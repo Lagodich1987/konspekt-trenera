@@ -1,0 +1,480 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 4. Стрессовая травма кости</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .dot { stroke: var(--panel); stroke-width: 2; }
+svg .pit { fill: var(--panel); }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); }
+.f-win { fill: var(--muted); fill-opacity: .16; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* выноска */
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-main { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 4 · чт, 5 ноября · травма и прехаб · 8 минут</p>
+  <h1>Стрессовая травма кости</h1>
+  <p class="deck">Кость устаёт как металл и чинит себя с задержкой. Сам ремонт ослабляет её на недели, поэтому боль приходит через месяц после ошибки, рентген обычно чистый, а часы считают совсем другую нагрузку.</p>
+</header>
+
+<section>
+  <h2>Кость подводит через месяц после ошибки</h2>
+  <p>Микротрещины от бега нормальны. Их находит и заменяет целевое ремоделирование: остеокласты рассасывают участок около 4 недель, остеобласты заполняют полость ещё примерно 3 месяца, полная минерализация занимает до года <a class="ref" href="#s1">[1]</a><a class="ref" href="#s2">[2]</a>.</p>
+  <p>Слабое место в стыке этих фаз. Рассасывание создаёт пористость, усталостная прочность падает, и если нагрузка продолжает расти, повреждений становится ещё больше.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 292" role="img" aria-label="Шкала 16 недель после резкого роста нагрузки. Рассасывание занимает первые 4 недели, заполнение следующие 12. Боль появляется на 3–4 неделе, у рекрутов частота растёт с 3 недели, пик на 8 неделе. Окно пористости на стыке фаз.">
+        <text x="14" y="18" class="t-head">Что происходит после ошибки в нагрузке</text>
+        <rect x="80" y="30" width="40" height="218" class="f-win"/>
+        <text x="100" y="44" text-anchor="middle" class="t-mute">пористость</text>
+        <!-- кора кости: три состояния -->
+        <rect x="20" y="52" width="320" height="30" rx="3" class="f-bone"/>
+        <path d="M36 60 L46 74 M58 58 L52 72 M72 62 L84 76" class="s-sol" stroke-width="2"/>
+        <circle class="pit" cx="96" cy="62" r="6"/><circle class="pit" cx="110" cy="72" r="7"/><circle class="pit" cx="124" cy="60" r="6"/><circle class="pit" cx="140" cy="71" r="5"/>
+        <circle cx="200" cy="66" r="9" fill="none" stroke="var(--gastroc)" stroke-width="2"/><circle cx="200" cy="66" r="4" fill="none" stroke="var(--gastroc)" stroke-width="2"/>
+        <circle cx="240" cy="66" r="9" fill="none" stroke="var(--gastroc)" stroke-width="2"/><circle cx="240" cy="66" r="4" fill="none" stroke="var(--gastroc)" stroke-width="2"/>
+        <circle cx="280" cy="66" r="9" fill="none" stroke="var(--gastroc)" stroke-width="2"/><circle cx="280" cy="66" r="4" fill="none" stroke="var(--gastroc)" stroke-width="2"/>
+        <circle cx="320" cy="66" r="9" fill="none" stroke="var(--gastroc)" stroke-width="2"/><circle cx="320" cy="66" r="4" fill="none" stroke="var(--gastroc)" stroke-width="2"/>
+        <!-- фазы -->
+        <text x="20" y="102">Рассасывание, ~4 нед</text>
+        <path d="M20 108 H96 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H20 Z" class="f-sol"><title>Остеокласты: около 4 недель</title></path>
+        <text x="340" y="142" text-anchor="end">Заполнение, ~3 мес</text>
+        <path d="M100 148 H336 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H100 Z" class="f-gas"><title>Остеобласты: около 3 месяцев</title></path>
+        <text x="20" y="184">Боль после крупной ошибки</text>
+        <rect x="80" y="190" width="20" height="10" rx="2" fill="currentColor"><title>Через 3–4 недели</title></rect>
+        <text x="340" y="214" text-anchor="end">Рекруты: пик на 8-й</text>
+        <path d="M80 226 H180" stroke="currentColor" stroke-width="2"/>
+        <circle cx="180" cy="226" r="6" fill="currentColor" class="dot"><title>Пик на 8-й неделе</title></circle>
+        <line x1="20" x2="340" y1="252" y2="252" class="axis"/>
+        <g class="t-mute">
+          <text x="20" y="270" text-anchor="start" class="t-mute">0</text><text x="100" y="270" text-anchor="middle" class="t-mute">4</text><text x="180" y="270" text-anchor="middle" class="t-mute">8</text><text x="260" y="270" text-anchor="middle" class="t-mute">12</text><text x="340" y="270" text-anchor="end" class="t-mute">16</text>
+        </g>
+        <path class="axis" d="M20 252 v5 M100 252 v5 M180 252 v5 M260 252 v5 M340 252 v5"/>
+        <text x="180" y="288" text-anchor="middle" class="t-mute">недели после роста нагрузки</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Сроки фаз в масштабе, кость сверху нарисована схематично: красным трещины, на стыке полости рассасывания, синим новые остеоны. Ширина окна пористости условная, точной её границы в обзорах нет. Warden 2021, Hoenig 2022.</figcaption>
+  </figure>
+  <p>Отсюда сроки: травмы проявляются примерно через 3–4 недели после крупной ошибки в нагрузке <a class="ref" href="#s1">[1]</a>, а у рекрутов частота растёт с 3-й недели и пикует на 8-й <a class="ref" href="#s2">[2]</a>.</p>
+  <p class="note"><b>Вывод для тренера.</b> Причину ищи в дневнике за прошлые 4–6 недель <a class="ref" href="#s2">[2]</a>. Неделя, когда заболело, почти ничего не объясняет.</p>
+</section>
+
+<section>
+  <h2>Скорость стоит дороже километров</h2>
+  <p>Усталость кости подчиняется степенному закону. Для нагрузок бега рост напряжения на 10 % оценочно сокращает число циклов до разрушения вдвое. В пробирке скорость накопления повреждений растёт с деформацией в степени 17. Километры при этом добавляют риск примерно линейно. В вероятностной модели та же дистанция на 2,5 м/с (6:40 на км) вместо 3,5 м/с (4:46 на км) снижала вероятность травмы большеберцовой вдвое <a class="ref" href="#s1">[1]</a>.</p>
+  <p>Здесь NSCA даёт половину картины. В главе о травмах стрессовый перелом связан с резким ростом объёма и объёмом на жёстких покрытиях <a class="ref" href="#s3">[3]</a>, скорость в этом месте не упомянута. Обзоры добавляют скорость и считают безопаснее сначала поднимать объём <a class="ref" href="#s1">[1]</a><a class="ref" href="#s2">[2]</a>. Правда, это выводы из модели и материаловедения: проспективного показателя, который предсказывал бы эти травмы, пока нет <a class="ref" href="#s1">[1]</a>.</p>
+  <p>Свежие данные про всплески дала когорта 5205 бегунов с Garmin за 18 месяцев, травму получили 1820 человек. Риск рос, когда одна пробежка превышала самую длинную за прошлые 30 дней: на 10–30 % относительная частота 1,64, на 30–100 % 1,52, больше чем вдвое 2,28. Недельный прирост связи не показал, у ACWR связь оказалась обратной <a class="ref" href="#s5">[5]</a>. Ограничения: травмы по самоотчёту, все перегрузочные вместе, костные отдельно не считали, средний возраст 46 лет, женщин 22 %. Я читал только реферат и блог авторов.</p>
+  <p class="note"><b>Вывод для тренера.</b> Контролируй две вещи: самую длинную пробежку и долю быстрого бега. Сумма за неделю в этой когорте ничего не предсказала, хотя для кости отдельно это не проверяли (мой вывод).</p>
+</section>
+
+<section>
+  <h2>Часы считают одну силу, кость получает другую</h2>
+  <p>Реакция опоры при беге составляет 2–3 веса тела, сила на нижнем конце большеберцовой 6–14 <a class="ref" href="#s6">[6]</a>. Разницу создают мышцы: стопа работает рычагом, ахиллово тянет пятку вверх, опора давит на носок, а голень сжимается между ними. Пик этой нагрузки приходится ближе к середине опоры <a class="ref" href="#s1">[1]</a>, ударный пик в это время уже прошёл.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 350" role="img" aria-label="Голень и стопа сбоку в середине опоры. Икроножно-камбаловидный комплекс через ахиллово сухожилие тянет пятку вверх, реакция опоры давит на передний отдел стопы вверх, большеберцовая кость сжимается в голеностопе.">
+          <text x="14" y="20" class="t-head">Середина опоры</text>
+          <path class="bone" stroke-width="16" d="M112 36 V196"/>
+          <path class="f-bone" d="M100 200 H130 L172 226 Q178 246 160 250 L26 268 Q12 268 18 258 L92 214 Z"/>
+          <circle class="joint" cx="114" cy="204" r="11"/>
+          <path class="f-sol" d="M124 56 C160 66 170 118 158 150 C152 166 148 172 146 180 L136 178 C132 150 124 110 124 56 Z"/>
+          <path class="s-ten" stroke-width="7" d="M142 176 L166 236"/>
+          <path d="M14 272 H200" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/>
+          <path class="s-fg" stroke-width="3" d="M46 326 V276 M38 286 L46 276 L54 286"/>
+          <path class="s-fg" stroke-width="3" d="M172 262 V226 M164 236 L172 226 L180 236" style="stroke:var(--tendon)"/>
+          <path class="s-sol" stroke-width="5" d="M112 92 V180 M103 170 L112 182 L121 170"/>
+          <text x="66" y="322">Реакция опоры</text>
+          <text x="66" y="338" class="t-mute">2–3 веса тела</text>
+          <path class="lead" d="M162 100 L206 84"/><text x="210" y="82">Икроножная</text><text x="210" y="98">и камбаловидная</text>
+          <path class="lead" d="M158 206 L206 182"/><text x="210" y="174">Ахиллово</text><text x="210" y="190">тянет пятку</text>
+          <path class="lead" d="M104 124 L92 124"/><text x="88" y="112" text-anchor="end">Сжатие</text><text x="88" y="128" text-anchor="end">6–14 весов</text><text x="88" y="144" text-anchor="end">тела</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 350" role="img" aria-label="Сверху шкала в весах тела: реакция опоры 2–3, сила в большеберцовой 6–14. Снизу коэффициенты корреляции с пиковой силой в большеберцовой: ударный пик минус 0,29, скорость нагружения минус 0,20, активный пик плюс 0,72.">
+          <text x="14" y="20" class="t-head">Силы в весах тела</text>
+          <text x="20" y="46">Реакция опоры</text>
+          <path d="M62.9 54 H84.3" stroke="var(--muted)" stroke-width="12"/>
+          <text x="20" y="88">Нижний конец большеберцовой</text>
+          <path d="M148.6 96 H320" class="f-none" stroke="var(--soleus)" stroke-width="12"/>
+          <line x1="20" x2="320" y1="112" y2="112" class="axis"/>
+          <path class="axis" d="M20 112 v5 M105.7 112 v5 M191.4 112 v5 M277.1 112 v5"/>
+          <text x="20" y="132" class="t-mute">0</text><text x="105.7" y="132" text-anchor="middle" class="t-mute">4</text><text x="191.4" y="132" text-anchor="middle" class="t-mute">8</text><text x="277.1" y="132" text-anchor="middle" class="t-mute">12</text>
+          <text x="14" y="172" class="t-head">Связь с силой в кости, r</text>
+          <line x1="170" x2="170" y1="186" y2="314" stroke="currentColor" stroke-opacity=".35"/>
+          <text x="20" y="204">Ударный пик</text>
+          <circle cx="126.5" cy="218" r="6" class="f-sol dot"><title>r = −0,29</title></circle><text x="140" y="238" class="t-mute">−0,29</text>
+          <text x="20" y="256">Скорость нагружения</text>
+          <circle cx="140" cy="270" r="6" class="f-sol dot"><title>r = −0,20</title></circle><text x="152" y="288" class="t-mute">−0,20</text>
+          <text x="330" y="204" text-anchor="end">Активный пик</text>
+          <circle cx="278" cy="218" r="6" class="f-gas dot"><title>r = +0,72</title></circle><text x="278" y="238" text-anchor="middle" class="t-mute">+0,72</text>
+          <line x1="20" x2="320" y1="314" y2="314" class="axis"/>
+          <path class="axis" d="M20 314 v5 M170 314 v5 M320 314 v5"/>
+          <text x="20" y="334" class="t-mute">−1</text><text x="170" y="334" text-anchor="middle" class="t-mute">0</text><text x="320" y="334" text-anchor="end" class="t-mute">+1</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Слева схема без масштаба, справа масштаб по данным Matijevich 2019: средние по 10 людям. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Tibia">большеберцовая кость в Википедии</a>.</figcaption>
+  </figure>
+  <p>Это проверили прямо. Десять бегунов пробежали 30 условий: 2,6–4,0 м/с (6:25–4:10 на км), уклоны до ±9°. Рост ударного пика и скорости нагружения не сопровождался ростом силы в кости, связи даже отрицательные. Из 80 личных корреляций 76 не показали сильной положительной связи <a class="ref" href="#s6">[6]</a>. Активный пик держался лучше, но у отдельных людей r падал до 0,16. Силу в кости авторы считали моделью, это расчёт.</p>
+  <p>Прямых измерений мало. Самое яркое: троим людям вставили в большеберцовую скобу с тензодатчиком. На 11 км/ч (3,06 м/с, 5:27 на км) деформации на земле были на 48–285 % выше, чем на дорожке. Авторы делают вывод, что дорожка снижает риск перелома и хуже укрепляет кость <a class="ref" href="#s7">[7]</a>. Трое человек, сам перелом не изучали.</p>
+</section>
+
+<section>
+  <h2>Короткий шаг окупает лишние циклы, по крайней мере в модели</h2>
+  <p>Шаг короче означает больше циклов на километр, и логично бояться этого. В модели десяти мужчин укорочение шага на 10 % при той же скорости снижало вероятность перелома на 3–6 %, рост объёма с 3 до 7 миль в день (4,8–11,3 км) повышал её на 4–10 %. Для кости величина нагрузки оказалась важнее числа циклов <a class="ref" href="#s8">[8]</a>. Укорочение на 10 % равно каденсу примерно +11 %, это арифметика.</p>
+  <p>Клинические данные слабее модели. У школьников нижняя четверть по каденсу имела в 6,7 раза больше травм голени, наблюдательная работа <a class="ref" href="#s1">[1]</a>. Систематический обзор 18 работ называет рабочим прирост 5–10 % и всё равно просит проспективных данных, журнал скромный <a class="ref" href="#s9">[9]</a>. РКИ именно по стрессовым травмам я не нашёл. Совет «приземляйся мягче» осторожнее: он снижает реакцию опоры, но может поднять мышечную силу, а с ней нагрузку на кость <a class="ref" href="#s1">[1]</a>.</p>
+</section>
+
+<section>
+  <h2>Бег плохо строит кость</h2>
+  <p>Клетки кости теряют 95 % чувствительности после 20 циклов подряд, 90 % возвращается за 4–8 часов <a class="ref" href="#s1">[1]</a>. В опыте на 144 крысах полное восстановление заняло около 8 часов, а формирование кости было вдвое выше, чем при перерыве до 30 минут <a class="ref" href="#s10">[10]</a>. Это животная модель, перенос на людей прямо не проверен. Зато NSCA приходит к тому же: при достаточной нагрузке больше 30–35 повторений кости ничего не добавляют <a class="ref" href="#s3">[3]</a>.</p>
+  <p>Отсюда парадокс. Гимнасты и баскетболисты имеют крепкие кости и всё равно часто получают эти травмы, пловцы и велосипедисты с лёгкими костями почти нет <a class="ref" href="#s1">[1]</a>. Плотность не страхует, важен разрыв между нагрузкой и запасом. Плохая новость для взрослых: размер кости реагирует на нагрузку в основном до конца роста, после него надёжных данных нет <a class="ref" href="#s1">[1]</a>. Хорошая: на животных прирост массы меньше 10 % дал более чем стократный рост усталостной стойкости <a class="ref" href="#s1">[1]</a>.</p>
+</section>
+
+<section>
+  <h2>Энергодефицит работает как лишние километры</h2>
+  <p>В проспективной когорте 259 девушек и женщин (средний возраст 18 лет) травму получили 10,8 %. По одному фактору риск был 15–20 %, в комбинациях 30–50 %. Сочетание 12+ часов нагрузки в неделю, вида спорта с контролем веса и ограничений в еде дало 46,2 % (OR 8,7) <a class="ref" href="#s11">[11]</a>. Женщины-спортсменки получают эти травмы в 1,8–2,3 раза чаще мужчин <a class="ref" href="#s2">[2]</a>. Энергодефицит опасен и мужчинам, просто лучше изучен у женщин.</p>
+  <p>В РКИ на 5201 новобранце 2000 мг кальция и 800 МЕ витамина D в день снизили частоту с 6,6 до 5,3 % за 8 недель <a class="ref" href="#s12">[12]</a>. Это женщины в базовой подготовке, для бегунов-любителей с нормальным питанием перенос осторожный. Длительный приём НПВС связан с риском в когорте больше миллиона рекрутов, причинность не доказана, но при известной травме их лучше избегать <a class="ref" href="#s2">[2]</a>.</p>
+</section>
+
+<section>
+  <h2>Место важнее диагноза</h2>
+  <p>Деление на низкий и высокий риск идёт от механики. На сжатой поверхности заживает легче. На растянутой стороне, при бедном кровоснабжении и в опорной кости идёт хуже <a class="ref" href="#s2">[2]</a>. В голени это разница в сантиметрах: задне-медиальная поверхность большеберцовой низкого риска, передняя кора высокого.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 400" role="img" aria-label="Правая нога спереди. Высокий риск: шейка бедра, надколенник, передняя кора большеберцовой, медиальная лодыжка. Низкий риск: задне-медиальная большеберцовая, малоберцовая.">
+          <text x="14" y="20" class="t-head">Нога спереди</text>
+          <circle cx="178" cy="52" r="16" class="f-bone"/>
+          <path class="bone" stroke-width="16" stroke-linecap="butt" d="M172 58 L136 80"/>
+          <path class="bone" stroke-width="20" d="M126 72 L134 84"/>
+          <path class="bone" stroke-width="20" d="M134 84 L156 206"/>
+          <ellipse cx="156" cy="216" rx="30" ry="13" class="f-bone"/>
+          <ellipse cx="160" cy="240" rx="28" ry="9" class="f-bone"/>
+          <path class="bone" stroke-width="16" d="M164 244 L166 352"/>
+          <path class="bone" stroke-width="7" d="M138 252 L142 364"/>
+          <path class="f-bone" d="M162 348 H182 Q186 362 178 372 L170 372 Z"/>
+          <circle cx="154" cy="68" r="7" class="f-sol dot"><title>Шейка бедра, высокий риск</title></circle>
+          <circle cx="156" cy="218" r="9" class="f-sol dot"><title>Надколенник, высокий риск</title></circle>
+          <circle cx="165" cy="284" r="7" class="f-sol dot"><title>Передняя кора большеберцовой, высокий риск</title></circle>
+          <circle cx="172" cy="322" r="7" class="f-gas dot"><title>Задне-медиальная большеберцовая, низкий риск</title></circle>
+          <circle cx="141" cy="330" r="7" class="f-gas dot"><title>Малоберцовая, низкий риск</title></circle>
+          <circle cx="176" cy="362" r="7" class="f-sol dot"><title>Медиальная лодыжка, высокий риск</title></circle>
+          <path class="lead" d="M161 68 L208 64"/><text x="212" y="68">Шейка бедра</text>
+          <path class="lead" d="M165 218 L208 208"/><text x="212" y="212">Надколенник</text>
+          <path class="lead" d="M172 284 L208 266"/><text x="212" y="262">Передняя кора</text><text x="212" y="278">большеберцовой</text>
+          <path class="lead" d="M179 322 L208 318"/><text x="212" y="314">Задне-медиальная</text><text x="212" y="330">большеберцовая</text>
+          <path class="lead" d="M183 362 L208 364"/><text x="212" y="362">Медиальная</text><text x="212" y="378">лодыжка</text>
+          <path class="lead" d="M134 330 L108 330"/><text x="104" y="334" text-anchor="end">Малоберцовая</text>
+          <circle cx="24" cy="44" r="6" class="f-sol"/><text x="36" y="48">высокий риск</text>
+          <circle cx="24" cy="66" r="6" class="f-gas"/><text x="36" y="70">низкий риск</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 400" role="img" aria-label="Правая стопа сверху. Высокий риск: сесамовидные большого пальца, основание пятой плюсневой, ладьевидная, таранная. Низкий риск: тела второй и третьей плюсневых.">
+          <text x="14" y="20" class="t-head">Стопа сверху</text>
+          <ellipse cx="146" cy="352" rx="32" ry="36" class="f-bone"/>
+          <ellipse cx="136" cy="286" rx="30" ry="22" class="f-bone"/>
+          <ellipse cx="108" cy="246" rx="27" ry="12" transform="rotate(-8 108 246)" class="f-bone"/>
+          <rect x="150" y="226" width="44" height="40" rx="7" class="f-bone"/>
+          <rect x="84" y="206" width="20" height="26" rx="4" class="f-bone"/><rect x="107" y="204" width="17" height="26" rx="4" class="f-bone"/><rect x="127" y="204" width="17" height="24" rx="4" class="f-bone"/>
+          <path class="bone" stroke-width="13" d="M94 198 L80 118"/>
+          <path class="bone" stroke-width="8" d="M117 196 L110 104"/>
+          <path class="bone" stroke-width="8" d="M136 196 L134 106"/>
+          <path class="bone" stroke-width="8" d="M160 220 L156 114"/>
+          <path class="bone" stroke-width="8" d="M184 224 L176 124"/>
+          <path class="bone" stroke-width="11" d="M78 104 L74 66"/>
+          <path class="bone" stroke-width="7" d="M109 92 L107 60 M133 94 L133 64 M155 102 L156 76 M175 112 L178 90"/>
+          <circle cx="74" cy="124" r="7" class="f-sol dot"><title>Сесамовидная, высокий риск</title></circle>
+          <circle cx="90" cy="126" r="7" class="f-sol dot"><title>Сесамовидная, высокий риск</title></circle>
+          <circle cx="114" cy="150" r="7" class="f-gas dot"><title>Вторая плюсневая, низкий риск</title></circle>
+          <circle cx="135" cy="150" r="7" class="f-gas dot"><title>Третья плюсневая, низкий риск</title></circle>
+          <circle cx="184" cy="216" r="7" class="f-sol dot"><title>Основание пятой плюсневой, высокий риск</title></circle>
+          <circle cx="110" cy="246" r="7" class="f-sol dot"><title>Ладьевидная, высокий риск</title></circle>
+          <circle cx="140" cy="288" r="7" class="f-sol dot"><title>Таранная, высокий риск</title></circle>
+          <path class="lead" d="M70 118 L38 72"/><text x="14" y="48">Сесамовидные</text><text x="14" y="64">под I плюсневой</text>
+          <path class="lead" d="M142 150 L214 134"/><text x="218" y="122">Тела II и III</text><text x="218" y="138">плюсневых</text>
+          <path class="lead" d="M191 216 L214 200"/><text x="218" y="192">Основание</text><text x="218" y="208">V плюсневой</text>
+          <path class="lead" d="M117 246 L214 262"/><text x="218" y="266">Ладьевидная</text>
+          <path class="lead" d="M147 288 L214 310"/><text x="218" y="314">Таранная</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 3. Схема без масштаба, правая нога. Стороны и точки по Hoenig 2022 и Nattiv 2013. Сесамовидные лежат с подошвенной стороны. Классификация удобна, но авторы сами пишут, что она частично без доказательств. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Stress_fracture">стрессовый перелом</a> и <a href="https://en.wikipedia.org/wiki/Navicular_bone">ладьевидная кость</a> в Википедии.</figcaption>
+  </figure>
+  <p>Мета-анализ 76 работ и 2974 травм показал это в днях: от 44 у задне-медиальной большеберцовой до 127 у ладьевидной. Вернулись в спорт больше 90 % <a class="ref" href="#s13">[13]</a>. В проспективной работе на студентах-легкоатлетах возврат занял заметно дольше <a class="ref" href="#s14">[14]</a>, вероятно, из-за критерия полного участия в спорте (моё объяснение). При степени 3–4 зоны с губчатой костью заняли там 38,1 недели против 18,8 в кортикальных.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 372" role="img" aria-label="Возврат в спорт, дни с 95-процентным интервалом: ладьевидная 127, шейка бедра 107, малоберцовая 56, задне-медиальная большеберцовая 44. Недели до полного возврата по степени МРТ: 1 степень 11,4, 2 степень 13,5, 3 степень 18,8, 4 степень 31,7.">
+        <text x="14" y="18" class="t-head">Дни до возврата, 95 % ДИ</text>
+        <text x="14" y="44">Ладьевидная: 127 (102–151)</text>
+        <path d="M218 54 H316" class="s-sol" stroke-width="2"/><circle cx="268" cy="54" r="6" class="f-sol dot"><title>127 дней, ДИ 102–151</title></circle>
+        <text x="14" y="78">Шейка бедра: 107 (79–135)</text>
+        <path d="M172 88 H284" class="s-sol" stroke-width="2"/><circle cx="228" cy="88" r="6" class="f-sol dot"><title>107 дней, ДИ 79–135</title></circle>
+        <text x="14" y="112">Малоберцовая: 56 (13–100)</text>
+        <path d="M40 122 H214" class="s-gas" stroke-width="2"/><circle cx="126" cy="122" r="6" class="f-gas dot"><title>56 дней, ДИ 13–100</title></circle>
+        <text x="14" y="146">Задне-медиальная б/б: 44 (27–61)</text>
+        <path d="M68 156 H136" class="s-gas" stroke-width="2"/><circle cx="102" cy="156" r="6" class="f-gas dot"><title>44 дня, ДИ 27–61</title></circle>
+        <line x1="14" x2="334" y1="172" y2="172" class="axis"/>
+        <path class="axis" d="M14 172 v5 M94 172 v5 M174 172 v5 M254 172 v5 M334 172 v5"/>
+        <text x="14" y="192" class="t-mute">0</text><text x="94" y="192" text-anchor="middle" class="t-mute">40</text><text x="174" y="192" text-anchor="middle" class="t-mute">80</text><text x="254" y="192" text-anchor="middle" class="t-mute">120</text><text x="334" y="192" text-anchor="end" class="t-mute">160</text>
+        <text x="14" y="228" class="t-head">Недели до полного возврата, по МРТ</text>
+        <text x="14" y="257">Степень 1</text>
+        <path d="M86 244 H162 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H86 Z" fill="var(--muted)"><title>11,4 недели</title></path><text x="172" y="257">11,4</text>
+        <text x="14" y="285">Степень 2</text>
+        <path d="M86 272 H176.5 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H86 Z" fill="var(--muted)"><title>13,5 недели</title></path><text x="186.5" y="285">13,5</text>
+        <text x="14" y="313">Степень 3</text>
+        <path d="M86 300 H213.6 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H86 Z" fill="var(--muted)"><title>18,8 недели</title></path><text x="223.6" y="313">18,8</text>
+        <text x="14" y="341">Степень 4</text>
+        <path d="M86 328 H303.9 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H86 Z" fill="var(--muted)"><title>31,7 недели</title></path><text x="313.9" y="341">31,7</text>
+        <text x="14" y="365" class="t-mute">степень 4 это видимая линия перелома</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 4. Верх: Hoenig 2023, мета-анализ, красные зоны высокого риска, синие низкого. Широкий интервал малоберцовой говорит о малых данных. Низ: Nattiv 2013, 34 спортсмена с травмой из 211, другая выборка и другое определение возврата, блоки напрямую не сравнивай.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Чистый рентген не значит «всё в порядке»</h2>
+  <p>В той же работе первичный рентген был нормальным в 78,6 % случаев <a class="ref" href="#s14">[14]</a>. Клинически помогает прыжок на больной ноге: для большеберцовой чувствительность 100 %, специфичность 45 %, поэтому отрицательный тест помогает исключить перелом, положительный ничего не подтверждает. Камертон почти бесполезен <a class="ref" href="#s2">[2]</a>. Боль обычно точечная, усиливается под нагрузкой и стихает без неё, при запущенной травме появляется в покое и ночью.</p>
+  <p>Диагноз ставит врач. Твоя работа заметить картину и убрать ударную нагрузку до МРТ. Признак тревоги для тебя: боль точечная, на кости, на фоне роста нагрузки. Низкий риск обычно не требует ограничивать опору, если она безболезненна, возврат начинают, когда нет боли в быту. Высокий риск традиционно требует примерно 6 недель без опоры, иногда операции <a class="ref" href="#s2">[2]</a>. Прошлая стрессовая травма остаётся самым универсальным фактором риска следующей <a class="ref" href="#s2">[2]</a>.</p>
+</section>
+
+<section>
+  <h2>Карбон: пять случаев и один вопрос</h2>
+  <p>В серии из 5 случаев сильные бегуны и триатлеты получили травму ладьевидной в карбоновой обуви. Трое были в ней впервые на длинной дистанции или почти впервые: 10 км, полумарафон, 22 мили (35 км). Такая обувь в более ранней работе снижала каденс, удлиняла шаг и поднимала реакцию опоры <a class="ref" href="#s15">[15]</a>. Сравнить не с чем: знаменателя нет, элитные спортсмены, у двоих прошлая травма ладьевидной, причина неясна. Авторы советуют вводить такую обувь постепенно. Там же важная цифра: диагноз ладьевидной в среднем ставят дольше 8 месяцев.</p>
+</section>
+
+<section>
+  <h2>Как готовить кость и голень</h2>
+  <p>Сборка моя, ни один пункт как протокол профилактики не проверен. В «Анатомии профилактики травм» укрепление, например, задней большеберцовой названо лучшим подходом к шинсплинту <a class="ref" href="#s4">[4]</a>. Данных на это я не нашёл: обзор 2022 года пишет, что роль силовой ещё не определена <a class="ref" href="#s2">[2]</a>, а в пользу мышц говорят проспективные связи объёма и силы мышц с меньшим риском и ретроспектива у курсантов: меньше 7 месяцев силовых дали риск в 4 раза выше <a class="ref" href="#s1">[1]</a>. Икры и мышцы стопы разумные цели по механике <a class="ref" href="#s16">[16]</a>.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек в прыжке, стрелки показывают разные направления приземления">
+        <rect x="8" y="140" width="104" height="6" rx="2" class="f-bone"/>
+        <circle cx="60" cy="16" r="9" class="fig-man"/>
+        <path class="fig-man" d="M60 26 V70 L46 102 L54 122 M60 70 L76 100 L68 122"/>
+        <path class="fig-man" d="M60 34 L40 54 M60 34 L80 54"/>
+        <path class="fig-arrow" d="M22 132 H6 M12 126 L6 132 L12 138 M98 132 H114 M108 126 L114 132 L108 138"/>
+      </svg>
+      <div>
+        <h3>Короткий блок прыжков</h3>
+        <p class="dose">10–20 контактов · разные направления · 2 блока в день с паузой 4–8 ч</p>
+        <p>Логика: 20 циклов, потом кости нужен отдых. Считай эти контакты в общей нагрузке и вводи только здоровому клиенту. Эффект на людях для профилактики этих травм не доказан.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек стоит на краю ступени с гантелью на носках">
+        <rect x="8" y="128" width="62" height="18" rx="2" class="f-bone"/>
+        <circle cx="72" cy="14" r="9" class="fig-man"/>
+        <path class="fig-man" d="M72 24 V114 L54 127 M72 114 L80 118"/>
+        <path class="fig-man" d="M72 32 L60 62"/>
+        <rect x="53" y="62" width="14" height="7" rx="2" fill="var(--fg)"/>
+        <path class="fig-main" d="M76 80 L75 106"/>
+        <path class="fig-arrow" d="M98 124 V96 M92 103 L98 96 L104 103"/>
+      </svg>
+      <div>
+        <h3>Тяжёлый присед и подъём на носки</h3>
+        <p class="dose">многосуставные 3–5 × 5–10 · подъём как в статье 1</p>
+        <p>NSCA ставит на структурные упражнения с большой внешней нагрузкой: присед лучше жима ногами поднимал плотность вертела бедра <a class="ref" href="#s3">[3]</a>. Сила ног даёт запас от усталости: после утомления деформации большеберцовой выше <a class="ref" href="#s1">[1]</a>.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Бегун с коротким шагом, стопа приземляется ближе к проекции таза">
+        <rect x="8" y="140" width="104" height="6" rx="2" class="f-bone"/>
+        <circle cx="66" cy="14" r="9" class="fig-man"/>
+        <path class="fig-man" d="M64 24 L58 74 L66 104 L60 138 M58 74 L84 92 L100 86"/>
+        <path class="fig-man" d="M63 34 L44 52 L54 66 M63 34 L82 50"/>
+        <path class="fig-main" d="M64 102 L61 128"/>
+      </svg>
+      <div>
+        <h3>Каденс +5–10 %</h3>
+        <p class="dose">только после повторных травм · метроном · в лёгком беге</p>
+        <p>Warden оставляет этот инструмент тем, у кого травмы повторяются <a class="ref" href="#s1">[1]</a>. Здоровому бегуну без жалоб технику я бы не трогал.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны.</b> За раз поднимай одно: скорость, объём или покрытие. Самую длинную пробежку держи в пределах +10 % к максимуму за 30 дней. Когда растёт доля быстрого бега, объём на это время снижай. Warden советует минимум 1 день отдыха в неделю и неделю разгрузки раз в 3 месяца <a class="ref" href="#s1">[1]</a>.</li>
+    <li><b>Трейлраннеры.</b> Переход на тропу считай новой нагрузкой: другие величина и направление деформаций, усталость наступает быстрее <a class="ref" href="#s2">[2]</a>.</li>
+    <li><b>Танцоры и игровики.</b> Крепкая кость не защищает. Опасные периоды у сезонных видов это предсезонка и рост интенсивности к соревнованиям <a class="ref" href="#s1">[1]</a>, поэтому дай подводку. У баскетболистов 51 % травм в плюсневых <a class="ref" href="#s2">[2]</a>, боль в середине стопы сразу отправляй к врачу.</li>
+    <li><b>Новички и программисты, начавшие бегать.</b> Главный фактор риска здесь непривычная нагрузка <a class="ref" href="#s2">[2]</a>. Первые 8 недель следи за болью на кости.</li>
+    <li><b>Лёгкие клиентки с большим объёмом.</b> Спроси про цикл, еду, прошлые переломы. Это такой же скрининг, как боль в колене. При подозрении направь к врачу и диетологу.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Warden et al. Curr Osteoporos Rep 2021. Обзор. <a href="https://doi.org/10.1007/s11914-021-00666-y">doi:10.1007/s11914-021-00666-y</a></li>
+    <li id="s2">Hoenig et al. Nat Rev Dis Primers 2022. <a href="https://doi.org/10.1038/s41572-022-00352-y">doi:10.1038/s41572-022-00352-y</a></li>
+    <li id="s3">Essentials of Strength Training and Conditioning, 5-е изд., стр. 311, 313–315, 1638. Файл проекта.</li>
+    <li id="s4">Анатомия профилактики травм в спорте (2022), гл. 9, стр. 151. Файл проекта.</li>
+    <li id="s5">Frandsen et al. Br J Sports Med 2025. Реферат. <a href="https://doi.org/10.1136/bjsports-2024-109380">doi:10.1136/bjsports-2024-109380</a></li>
+    <li id="s6">Matijevich et al. PLoS One 2019. <a href="https://doi.org/10.1371/journal.pone.0210000">doi:10.1371/journal.pone.0210000</a></li>
+    <li id="s7">Milgrom et al. Br J Sports Med 2003. Реферат. <a href="https://doi.org/10.1136/bjsm.37.2.160">doi:10.1136/bjsm.37.2.160</a></li>
+    <li id="s8">Edwards et al. Med Sci Sports Exerc 2009. Реферат. <a href="https://doi.org/10.1249/MSS.0b013e3181a984c4">doi:10.1249/MSS.0b013e3181a984c4</a></li>
+    <li id="s9">Figueiredo et al. Cureus 2025. Реферат. <a href="https://doi.org/10.7759/cureus.90322">doi:10.7759/cureus.90322</a></li>
+    <li id="s10">Robling et al. J Exp Biol 2001. Реферат. <a href="https://doi.org/10.1242/jeb.204.19.3389">doi:10.1242/jeb.204.19.3389</a></li>
+    <li id="s11">Barrack et al. Am J Sports Med 2014. Реферат. <a href="https://doi.org/10.1177/0363546513520295">doi:10.1177/0363546513520295</a></li>
+    <li id="s12">Lappe et al. J Bone Miner Res 2008. Реферат. <a href="https://doi.org/10.1359/jbmr.080102">doi:10.1359/jbmr.080102</a></li>
+    <li id="s13">Hoenig et al. Br J Sports Med 2023. Реферат. <a href="https://doi.org/10.1136/bjsports-2022-106328">doi:10.1136/bjsports-2022-106328</a></li>
+    <li id="s14">Nattiv et al. Am J Sports Med 2013. <a href="https://doi.org/10.1177/0363546513490645">doi:10.1177/0363546513490645</a></li>
+    <li id="s15">Tenforde et al. Sports Med 2023. <a href="https://doi.org/10.1007/s40279-023-01818-z">doi:10.1007/s40279-023-01818-z</a></li>
+    <li id="s16">Warden et al. J Orthop Sports Phys Ther 2014. Реферат. <a href="https://doi.org/10.2519/jospt.2014.5334">doi:10.2519/jospt.2014.5334</a></li>
+  </ol>
+  <p class="eyebrow">Тексты и рефераты получены через PubMed. Поиск в PubMed сегодня не работал, поэтому статьи я находил через WebSearch, и отбор мог что-то упустить.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. Какая величина считается минимальной эффективной деформацией (MES), запускающей рост кости?",
+      a: ["1/2 силы перелома", "1/5 силы перелома", "1/10 силы перелома", "1/15 силы перелома"],
+      c: 2, why: "В NSCA MES оценивается примерно в 1/10 силы, нужной для перелома. Для экзамена запомни эту цифру." },
+    { q: "Какая локализация стрессовой травмы относится к высокому риску?",
+      a: ["Задне-медиальная большеберцовая", "Малоберцовая", "Тело второй плюсневой", "Ладьевидная"],
+      c: 3, why: "Ладьевидная: 127 дней до возврата и высокий процент осложнений. Три другие зоны относятся к низкому риску." },
+    { q: "Почему ударный пик на часах плохо отражает нагрузку на большеберцовую?",
+      a: ["Основную нагрузку создают мышцы, и она приходится ближе к середине опоры", "Часы занижают ударный пик вдвое", "Большеберцовая почти не несёт нагрузку в беге", "Ударный пик появляется только у бегунов на носке"],
+      c: 0, why: "Сила в кости 6–14 весов тела против 2–3 у реакции опоры. У Matijevich ударный пик коррелировал с ней с r = −0,29." },
+    { q: "Вопрос NSCA, зона ответственности. Клиент жалуется на точечную боль на кости голени после роста объёма, рентген чистый. Твой следующий шаг?",
+      a: ["Сменить обувь и продолжать программу", "Убрать ударную нагрузку и направить к врачу за МРТ", "Добавить растяжку и подъёмы на носки", "Дать ибупрофен и снизить темп"],
+      c: 1, why: "Первичный рентген был чистым в 78,6 % случаев. Диагноз вне компетенции тренера, его задача заметить картину и направить к врачу." },
+    { q: "Повторение, статья 1. От чего зависит рост жёсткости сухожилия?",
+      a: ["Только от типа сокращения", "От длины волокон камбаловидной", "От величины нагрузки, тип сокращения роли не играет", "От числа повторений в подходе"],
+      c: 2, why: "По мета-анализу Bohm 2015 решает величина нагрузки. Тип сокращения на результат не влиял." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

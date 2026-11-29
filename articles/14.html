@@ -1,0 +1,356 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 14. Бег и колени</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .dot { stroke: var(--panel); stroke-width: 2; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-mute { fill: var(--muted); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 14 · вс, 15 ноября · миф · 8 минут</p>
+  <h1>Бег убивает колени?</h1>
+  <p class="deck">У любителей артроз колена и тазобедренного встречается реже, чем у тех, кто не бегает. Популярное объяснение «на километр нагрузка как при ходьбе» в модели не выдерживает проверки: колено спасает адаптация хряща и кости. Главный враг сустава это травма: она повышает шансы артроза в разы.</p>
+</header>
+
+<section>
+  <h2>Любители болеют артрозом реже, чем сидячие</h2>
+  <p>Самый цитируемый мета-анализ собрал 25 работ, 17 из них (114&nbsp;829 человек) вошли в расчёт <a class="ref" href="#s1">[1]</a>. Артроз колена или тазобедренного сустава нашли у <span class="num">3,5&nbsp;%</span> бегунов-любителей, у <span class="num">10,2&nbsp;%</span> не бегающих и у <span class="num">13,3&nbsp;%</span> бегунов соревновательного уровня (профессионалы и участники международных стартов).</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 192" role="img" aria-label="Распространённость артроза колена или тазобедренного сустава: любители 3,5 процента, не бегающие 10,2 процента, соревнующиеся бегуны 13,3 процента.">
+        <text x="14" y="20" class="t-head">Артроз колена или бедра, распространённость</text>
+        <path class="grid" d="M185 40 V168 M240 40 V168 M295 40 V168"/>
+        <text x="122" y="64" text-anchor="end" style="font-weight:600">Любители</text>
+        <path class="f-sol" d="M130 51 H164.5 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H130 Z"><title>Любители: 3,5 % (95 % ДИ 3,4–3,6)</title></path>
+        <text x="176" y="64" style="font-weight:600">3,5 %</text>
+        <text x="122" y="104" text-anchor="end">Не бегают</text>
+        <path class="f-mute" opacity=".55" d="M130 91 H238.2 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H130 Z"><title>Не бегают: 10,2 % (9,9–10,6)</title></path>
+        <path class="s-fg" stroke-width="1.5" d="M238.9 100 H246.6 M238.9 95 V105 M246.6 95 V105"/>
+        <text x="253" y="104">10,2 %</text>
+        <text x="122" y="144" text-anchor="end">Соревнующиеся</text>
+        <path class="f-mute" opacity=".55" d="M130 131 H272.3 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H130 Z"><title>Соревнующиеся: 13,3 % (11,6–15,2)</title></path>
+        <path class="s-fg" stroke-width="1.5" d="M257.6 140 H297.2 M257.6 135 V145 M297.2 135 V145"/>
+        <text x="304" y="144">13,3 %</text>
+        <line x1="130" y1="168" x2="330" y2="168" class="axis"/>
+        <path class="axis" d="M130 168 v5 M185 168 v5 M240 168 v5 M295 168 v5"/>
+        <text x="130" y="186" text-anchor="middle" class="t-mute">0</text>
+        <text x="185" y="186" text-anchor="middle" class="t-mute">5</text>
+        <text x="240" y="186" text-anchor="middle" class="t-mute">10</text>
+        <text x="295" y="186" text-anchor="middle" class="t-mute">15 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Alentorn-Geli 2017, значения в масштабе, усы показывают 95&nbsp;% ДИ (у любителей он уже толщины линии). Наведи на полосу, чтобы увидеть интервал.</figcaption>
+  </figure>
+  <p>Теперь то, что обычно не цитируют. Отношение шансов против контроля у соревнующихся <span class="num">1,34</span> (95&nbsp;% ДИ 0,97–1,86), у любителей <span class="num">0,86</span> (0,69–1,07). Оба интервала пересекают единицу: ни вред профессионального бега, ни защита любительского по отдельности статистически не доказаны. Значимо другое: любители и профессионалы отличаются друг от друга (p&nbsp;&lt;&nbsp;0,001), а стаж бега меньше 15 лет связан с меньшим риском, ОШ <span class="num">0,6</span>. Работы наблюдательные, в основном поперечные. Авторы прямо пишут, что не смогли отделить бег от других факторов, например прошлых травм.</p>
+</section>
+
+<section>
+  <h2>Часть защиты объясняет масса тела</h2>
+  <p>В когорте National Runners' Health Study 74&nbsp;752 бегуна наблюдали в среднем 7,1 года, 2004 из них сообщили о диагнозе артроза <a class="ref" href="#s2">[2]</a>. Бег от 1,8 МЕТ·ч в день снижал риск артроза на <span class="num">16,5&nbsp;%</span>. Каждый лишний кг/м² ИМТ повышал риск на <span class="num">5&nbsp;%</span>. После поправки на ИМТ снижение упало до <span class="num">8,6&nbsp;%</span> и стало незначимым. Ходьба с тем же расходом энергии давала такой же эффект, как бег. Диагноз здесь со слов участников, рентгена нет.</p>
+  <p>В Osteoarthritis Initiative (2637 человек, средний возраст 64 года) у тех, кто бегал раньше или бегает сейчас, симптомный артроз колена встречался не чаще, чем у никогда не бегавших: ОШ <span class="num">0,81</span> и <span class="num">0,64</span>, после поправок картина та же <a class="ref" href="#s3">[3]</a>. Поперечное исследование с самоотбором: кому колено мешало, те могли бросить бег раньше.</p>
+  <p class="note"><b>Что говорит учебник NSCA.</b> Essentials 5-го издания на стр. 351 пишет то же: у людей без артроза бег колену, по-видимому, не вредит. Там же пример, полезный для экзамена: среди бывших элитных спортсменов госпитализаций по поводу раннего артроза больше у представителей силовых и смешанных видов (футбол, баскетбол, лёгкая атлетика), а стайеров госпитализировали в более старшем возрасте <a class="ref" href="#s4">[4]</a>. Здесь книга с исследованиями согласна.</p>
+</section>
+
+<section>
+  <h2>Пик втрое выше, на метр пути почти столько же</h2>
+  <p>Парадокс механики: в беге колено нагружено намного сильнее. Миллер с коллегами посчитали силы в коленном суставе у 14 человек, которые шли и бежали в своём темпе <a class="ref" href="#s5">[5]</a>. Пиковая сила в беге оказалась втрое выше: <span class="num">8,02</span> веса тела против <span class="num">2,72</span>. Но шаг в беге длиннее, а опора короче, поэтому нагрузка на метр пути почти не отличалась: <span class="num">0,80</span> против <span class="num">0,75</span> веса тела на метр, разница незначима. С ростом скорости пик рос, а нагрузка на метр падала.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 216" role="img" aria-label="Пиковая сила в колене: ходьба 2,72 веса тела, бег 8,02. Нагрузка на метр пути: ходьба 0,75, бег 0,80 веса тела на метр.">
+        <text x="14" y="20" class="t-head">Пиковая сила в колене, веса тела</text>
+        <text x="102" y="48" text-anchor="end">Ходьба</text>
+        <path class="f-gas" d="M110 36 H169.5 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H110 Z"><title>Ходьба: 2,72</title></path>
+        <text x="182" y="49">2,72</text>
+        <text x="102" y="70" text-anchor="end" style="font-weight:600">Бег</text>
+        <path class="f-sol" d="M110 58 H293.1 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H110 Z"><title>Бег: 8,02</title></path>
+        <text x="305" y="71" style="font-weight:600">8,02</text>
+        <line x1="110" y1="84" x2="320" y2="84" class="axis"/>
+        <path class="axis" d="M110 84 v5 M180 84 v5 M250 84 v5 M320 84 v5"/>
+        <text x="110" y="102" text-anchor="middle" class="t-mute">0</text>
+        <text x="180" y="102" text-anchor="middle" class="t-mute">3</text>
+        <text x="250" y="102" text-anchor="middle" class="t-mute">6</text>
+        <text x="320" y="102" text-anchor="middle" class="t-mute">9</text>
+        <text x="14" y="132" class="t-head">Нагрузка на метр пути, веса тела/м</text>
+        <text x="102" y="160" text-anchor="end">Ходьба</text>
+        <path class="f-gas" d="M110 148 H263.5 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H110 Z"><title>Ходьба: 0,75</title></path>
+        <text x="276" y="161">0,75</text>
+        <text x="102" y="182" text-anchor="end" style="font-weight:600">Бег</text>
+        <path class="f-sol" d="M110 170 H274 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H110 Z"><title>Бег: 0,80</title></path>
+        <text x="286" y="183" style="font-weight:600">0,80</text>
+        <line x1="110" y1="196" x2="320" y2="196" class="axis"/>
+        <path class="axis" d="M110 196 v5 M215 196 v5 M320 196 v5"/>
+        <text x="110" y="213" text-anchor="middle" class="t-mute">0</text>
+        <text x="215" y="213" text-anchor="middle" class="t-mute">0,5</text>
+        <text x="320" y="213" text-anchor="middle" class="t-mute">1</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Miller 2014, 14 человек, силы рассчитаны по модели. Две шкалы разные, сравнивай полосы только внутри своего блока.</figcaption>
+  </figure>
+  <p>Отсюда родилась «гипотеза накопленной нагрузки»: за километр колено получает примерно столько же, сколько при ходьбе, значит, беспокоиться не о чем. Её пересказывают в статьях и курсах. Проверка показала, что она не работает.</p>
+</section>
+
+<section>
+  <h2>Хрящ устаёт от пиков, поэтому без адаптации расчёт не сходится</h2>
+  <p>Через шесть лет Миллер и Крупеневич взяли 22 молодых человека, записали ходьбу (<span class="num">1,52 м/с</span>) и бег (<span class="num">2,58 м/с</span>, 6:28 на км) и прогнали через цепочку моделей: силы в медиальном отделе колена, деформация хряща, вероятность его усталостного разрушения за 60 лет взрослой жизни <a class="ref" href="#s6">[6]</a>. Ключевой момент: у хряща, как у любого материала, усталость растёт с амплитудой деформации круто, по степенному закону. Один большой цикл вредит намного сильнее двух маленьких.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 300" role="img" aria-label="Колено сбоку при ходьбе: сила в медиальном отделе 2,9 веса тела, хрящ сжат на 23 процента.">
+          <text x="14" y="20" class="t-head">Ходьба</text>
+          <path class="s-fg" stroke-width="2.5" d="M160 30 V52 M153 44 L160 52 L167 44"/>
+          <rect x="136" y="58" width="48" height="70" rx="4" class="f-bone"/>
+          <circle cx="160" cy="140" r="52" class="f-bone"/>
+          <path class="s-sol" stroke-width="8" d="M106 140 A54 54 0 0 0 214 140"/>
+          <polygon points="88,186 88,202 124,202" class="f-gas"/>
+          <polygon points="232,186 232,202 196,202" class="f-gas"/>
+          <rect x="88" y="202" width="144" height="8" class="f-sol"/>
+          <rect x="84" y="210" width="152" height="26" rx="4" class="f-bone"/>
+          <rect x="136" y="236" width="48" height="56" rx="4" class="f-bone"/>
+          <text x="176" y="44">2,9 веса тела</text>
+          <path class="lead" d="M200 180 L246 150"/>
+          <text x="250" y="138">Хрящ</text>
+          <text x="250" y="154">сжат</text>
+          <text x="250" y="172" style="font-weight:600">на 23 %</text>
+          <path class="lead" d="M226 196 L250 214"/>
+          <text x="254" y="220">Мениск</text>
+          <text x="14" y="120" class="t-mute">Бедренная</text>
+          <text x="14" y="270" class="t-mute">Большеберцовая</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 300" role="img" aria-label="Колено сбоку в беге: сила в медиальном отделе 5,6 веса тела, хрящ сжат на 40–45 процентов.">
+          <text x="14" y="20" class="t-head">Бег, 6:28 на км</text>
+          <path class="s-sol" stroke-width="4" d="M160 26 V52 M151 42 L160 52 L169 42"/>
+          <rect x="136" y="61" width="48" height="70" rx="4" class="f-bone"/>
+          <circle cx="160" cy="143" r="52" class="f-bone"/>
+          <path class="s-sol" stroke-width="5" d="M107.5 143 A52.5 52.5 0 0 0 212.5 143"/>
+          <polygon points="88,188 88,202 124,202" class="f-gas"/>
+          <polygon points="232,188 232,202 196,202" class="f-gas"/>
+          <rect x="88" y="202" width="144" height="5" class="f-sol"/>
+          <rect x="84" y="207" width="152" height="26" rx="4" class="f-bone"/>
+          <rect x="136" y="233" width="48" height="59" rx="4" class="f-bone"/>
+          <text x="178" y="44" style="font-weight:600">5,6 веса тела</text>
+          <path class="lead" d="M200 182 L246 150"/>
+          <text x="250" y="138">Хрящ</text>
+          <text x="250" y="154">сжат</text>
+          <text x="250" y="172" style="font-weight:600">на 40–45 %</text>
+          <text x="14" y="270" class="t-mute">Нагрузка на</text>
+          <text x="14" y="286" class="t-mute">метр та же</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 3. Медиальный отдел колена, вид сбоку, схема без масштаба. Красным суставной хрящ бедренной и большеберцовой костей, синим мениск, серым кости. Цифры из Miller 2020: пиковая сила и наибольшая деформация хряща в момент пика. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Knee">коленный сустав в Википедии</a> и рис. 8.1 на стр. 122 в «Анатомии профилактики травм».</figcaption>
+  </figure>
+  <p>Результат. Пиковая сила в медиальном отделе в беге <span class="num">5,59</span> веса тела против <span class="num">2,90</span> в ходьбе. Наибольшая деформация хряща <span class="num">39,7–44,7&nbsp;%</span> против <span class="num">23,0&nbsp;%</span>. Нагрузка на метр при этом одинаковая, <span class="num">0,64</span> веса тела на метр в обоих случаях. Дальше модель считала вероятность разрушения хряща к концу жизни при 6 км в день. Только ходьба: <span class="num">13,4&nbsp;%</span> с учётом восстановления хряща, что близко к реальной частоте артроза. Три километра ходьбы плюс три бега без адаптации: <span class="num">95,2&nbsp;%</span>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 232" role="img" aria-label="Вероятность усталостного разрушения медиального хряща за 60 лет по модели: ходьба 6 км в день 13,4 процента; 3 км ходьбы и 3 км бега без адаптации 95,2 процента; то же с адаптацией хряща и кости около 13,4 процента.">
+        <text x="14" y="20" class="t-head">Разрушение хряща за 60 лет, модель</text>
+        <text x="14" y="48">Ходьба 6 км в день</text>
+        <path class="f-gas" d="M14 56 H47.5 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>13,4 %</title></path>
+        <text x="60" y="68">13,4 %</text>
+        <text x="14" y="98">3 км ходьбы + 3 км бега, без адаптации</text>
+        <path class="f-sol" d="M14 106 H276.6 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>95,2 %</title></path>
+        <text x="289" y="118" style="font-weight:600">95,2 %</text>
+        <text x="14" y="148">То же + адаптация хряща и кости</text>
+        <path class="f-sol" opacity=".5" d="M14 156 H47.5 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>Около 13,4 %, подобрано</title></path>
+        <text x="60" y="168">≈13,4 %</text>
+        <line x1="14" y1="190" x2="294" y2="190" class="axis"/>
+        <path class="axis" d="M14 190 v5 M84 190 v5 M154 190 v5 M224 190 v5 M294 190 v5"/>
+        <text x="14" y="210" text-anchor="middle" class="t-mute">0</text>
+        <text x="84" y="210" text-anchor="middle" class="t-mute">25</text>
+        <text x="154" y="210" text-anchor="middle" class="t-mute">50</text>
+        <text x="224" y="210" text-anchor="middle" class="t-mute">75</text>
+        <text x="294" y="210" text-anchor="middle" class="t-mute">100 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 4. Miller 2020, средние по 22 людям, все варианты с восстановлением хряща. Третья полоса задана условием: авторы подбирали, какая адаптация нужна, чтобы бег сравнялся с ходьбой.</figcaption>
+  </figure>
+  <p>Свести риск к уровню ходьбы удалось только одним способом: одновременно повысить в модели жёсткость хряща, его толщину и конгруэнтность суставных поверхностей кости, каждую на 1,15 стандартного отклонения. Например, толщину хряща с 5,0 до 6,7&nbsp;мм. Авторы ссылаются на опыты с собаками, у которых за 15 недель бега хрящ стал на 19–23&nbsp;% толще, чем у контрольных. Прямых данных о такой адаптации у людей нет.</p>
+  <p>Ограничения серьёзные: это цепочка моделей с типовыми параметрами, данные об усталости хряща взяты из одной лабораторной работы на эксплантах, клинического прогноза модель не даёт, что признают и авторы. Вывод при этом важный, и он мой: «нагрузка на километр как при ходьбе» плохое объяснение безопасности бега. Лучшее из имеющихся звучит так: сустав выдерживает бег, потому что приспосабливается к нему. А приспособление требует времени и здоровой ткани.</p>
+</section>
+
+<section>
+  <h2>После пробежки хрящ сжимается и за часы возвращается</h2>
+  <p>Что видно на МРТ. Мета-анализ 24 работ (446 коленей): сразу после бега толщина и объём хряща уменьшаются на <span class="num">3,3–4,9&nbsp;%</span>, время релаксации T2 в бедренно-большеберцовом хряще возвращается к исходному за 91 минуту, уже существующие дефекты за 48 часов не меняются <a class="ref" href="#s7">[7]</a>. Уверенность в данных очень низкая. Похоже на губку, из которой под нагрузкой уходит жидкость: износа эти данные не показывают. Другой обзор 43 работ: умеренные доказательства, что бег не создаёт новых повреждений хряща <a class="ref" href="#s8">[8]</a>.</p>
+  <p>В лондонской работе 44 новичка (средний возраст 46 лет) прошли 4-месячную подготовку к первому марафону. Через полгода после старта часть отёков костного мозга и повреждений хряща, найденных ещё до подготовки, на МРТ уменьшилась, новых не появилось <a class="ref" href="#s9">[9]</a>. Контрольной группы не было, выборка маленькая, поэтому работа снимает страх, но пользы не доказывает.</p>
+</section>
+
+<section>
+  <h2>Колено ломает травма</h2>
+  <p>Свод систематических обзоров: после травмы передней крестообразной связки шансы артроза колена выше почти в 7 раз (ОШ <span class="num">6,81</span>), после её реконструкции в 7,7 раза. Примерно через 10 лет после операции артроз находят у <span class="num">36&nbsp;%</span>, и операция не снижает эту долю по сравнению с консервативным лечением <a class="ref" href="#s10">[10]</a>. Консенсус OPTIKNEE добавляет: повреждения мениска, коллатеральных связок, хряща, вывих надколенника тоже повышают шансы симптомного артроза, уверенность умеренная <a class="ref" href="#s11">[11]</a>.</p>
+  <p>Сравни масштабы: бег меняет шансы в пределах интервала около единицы, травма связки умножает их в разы. Почему у профессиональных бегунов артроза больше, данные не говорят. Моё предположение: свою роль могут играть прошлые травмы и годы работы на пределе, но это не проверено.</p>
+</section>
+
+<section>
+  <h2>С артрозом бегать можно, если бег не усиливает боль</h2>
+  <p>В той же Osteoarthritis Initiative взяли 1203 человека старше 50 лет с уже имеющимся артрозом колена, 11,5&nbsp;% из них бегали <a class="ref" href="#s12">[12]</a>. За 4 года бег не был связан ни с рентгенологическим ухудшением (ОШ <span class="num">0,9</span>, 95&nbsp;% ДИ 0,6–1,3), ни с новой частой болью (<span class="num">0,9</span>, 0,6–1,6). Боль у бегунов чаще проходила (<span class="num">1,7</span>, 1,0–2,8, на границе значимости). Ограничение очевидно: бегали те, кому колено позволяло, и, вероятно, понемногу.</p>
+  <p>Если бег пока не идёт, накопленную нагрузку можно дозировать через велосипед. В работе 2026 года на 56 велосипедистах, включая 19 с артрозом, по суммарной взвешенной нагрузке на колено час бега на <span class="num">3,0 м/с</span> (5:33 на км) соответствовал 3–5 часам велосипеда, а час ходьбы 1–2 часам <a class="ref" href="#s13">[13]</a>. Это модель внешних моментов, а не измеренные силы в суставе.</p>
+  <p class="note"><b>Итог по мифу.</b> Известно: любительский бег не связан с большей частотой артроза, а у людей с артрозом не связан с его ухудшением. Масса тела и травмы колена весят больше, чем километры. Неизвестно: есть ли у бега собственный защитный эффект после поправки на вес, где у здорового колена верхний предел объёма и скорость, с которой хрящ и кость адаптируются у людей. Рандомизированных исследований по этой теме нет и, скорее всего, не будет: артроз развивается десятилетиями.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейлраннеры без травм колена.</b> Объём для их суставов не враг, говорить «бег сотрёт колени» нет оснований. Наращивай нагрузку постепенно: если верна гипотеза адаптации, суставу нужно время. Это моя логика, сроки адаптации у людей не измерены.</li>
+    <li><b>Танцоры, игровики, единоборцы, лыжники.</b> Их главный риск артроза это травмы связок и менисков. Нервно-мышечные программы профилактики, по данным из «Анатомии профилактики травм», снижают число разрывов ПКС примерно вдвое <a class="ref" href="#s14">[14]</a>. Это вклад в колено на десятилетия вперёд.</li>
+    <li><b>Клиенты после травмы ПКС или мениска.</b> Это группа, у которой артроз действительно вероятен, бегают они или нет. Бег им не запрещён, но им особенно нужны сила бедра и контроль нагрузки, а план согласуй с их врачом или физиотерапевтом.</li>
+    <li><b>Клиенты с артрозом колена.</b> Бег можно сохранять, если он не усиливает боль. Если усиливает, велосипед и ходьба дают нагрузку на колено мягче.</li>
+    <li><b>Программисты и новички с лишним весом.</b> Снижение массы тела самый устойчивый рычаг в данных по артрозу. Бег и ходьба с одинаковым расходом энергии давали в когорте одинаковое снижение риска, так что начинать можно с ходьбы.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Alentorn-Geli et al. J Orthop Sports Phys Ther 2017, систематический обзор и мета-анализ наблюдательных работ. Реферат. <a href="https://doi.org/10.2519/jospt.2017.7137">doi:10.2519/jospt.2017.7137</a></li>
+    <li id="s2">Williams. Med Sci Sports Exerc 2013, проспективная когорта, диагноз со слов участников. Реферат. <a href="https://doi.org/10.1249/MSS.0b013e3182885f26">doi:10.1249/MSS.0b013e3182885f26</a></li>
+    <li id="s3">Lo et al. Arthritis Care Res 2017, поперечное исследование, Osteoarthritis Initiative. Реферат. <a href="https://doi.org/10.1002/acr.22939">doi:10.1002/acr.22939</a></li>
+    <li id="s4">Essentials of Strength Training and Conditioning, 5-е изд., стр. 351. Файл проекта.</li>
+    <li id="s5">Miller et al. Med Sci Sports Exerc 2014, 14 человек, модель. Реферат. <a href="https://doi.org/10.1249/MSS.0000000000000135">doi:10.1249/MSS.0000000000000135</a></li>
+    <li id="s6">Miller, Krupenevich. PeerJ 2020, 22 человека, модель. Полный текст. <a href="https://doi.org/10.7717/peerj.9676">doi:10.7717/peerj.9676</a></li>
+    <li id="s7">Coburn et al. Osteoarthritis Cartilage 2023, систематический обзор и мета-анализ МРТ. Реферат. <a href="https://doi.org/10.1016/j.joca.2022.09.013">doi:10.1016/j.joca.2022.09.013</a></li>
+    <li id="s8">Khan et al. Sports Med 2022, систематический обзор и мета-анализ. Реферат. <a href="https://doi.org/10.1007/s40279-021-01533-7">doi:10.1007/s40279-021-01533-7</a></li>
+    <li id="s9">Horga et al. Skeletal Radiol 2020, 44 новичка, МРТ 3,0 Т, без контрольной группы. Реферат. <a href="https://doi.org/10.1007/s00256-020-03391-2">doi:10.1007/s00256-020-03391-2</a></li>
+    <li id="s10">Webster, Hewett. Clin J Sport Med 2022, зонтичный обзор и мета-анализ. Реферат. <a href="https://doi.org/10.1097/JSM.0000000000000894">doi:10.1097/JSM.0000000000000894</a></li>
+    <li id="s11">Whittaker et al. Br J Sports Med 2022, мета-анализ для консенсуса OPTIKNEE. Реферат. <a href="https://doi.org/10.1136/bjsports-2022-105496">doi:10.1136/bjsports-2022-105496</a></li>
+    <li id="s12">Lo et al. Clin Rheumatol 2018, вложенная когорта, Osteoarthritis Initiative. Реферат. <a href="https://doi.org/10.1007/s10067-018-4121-3">doi:10.1007/s10067-018-4121-3</a></li>
+    <li id="s13">Ebbecke et al. Scand J Med Sci Sports 2026, 56 человек, модель. Реферат. <a href="https://doi.org/10.1111/sms.70369">doi:10.1111/sms.70369</a></li>
+    <li id="s14">Анатомия профилактики травм в спорте (2022), гл. 8, стр. 122–124. Файл проекта.</li>
+    <li id="s15">Riel et al. Br J Sports Med 2023, РКИ FIX-Heel. <a href="https://doi.org/10.1136/bjsports-2023-106948">doi:10.1136/bjsports-2023-106948</a> (для вопроса на повторение, из статьи 11)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. По данным, которые приводит учебник, у бывших элитных спортсменов каких видов чаще госпитализации по поводу раннего артроза?",
+      a: ["Бегуны на длинные дистанции", "Пловцы", "Силовые и смешанные виды: футбол, баскетбол, лёгкая атлетика", "Разницы между видами нет"],
+      c: 2, why: "Стайеров тоже госпитализировали, но в более старшем возрасте. Учебник связывает это с меньшим ИМТ и активным образом жизни у выносливых атлетов." },
+    { q: "Какова распространённость артроза колена или бедра у бегунов-любителей в мета-анализе Alentorn-Geli?",
+      a: ["3,5 %", "10,2 %", "13,3 %", "25 %"],
+      c: 0, why: "3,5 % у любителей, 10,2 % у не бегающих, 13,3 % у соревнующихся. При этом отношения шансов против контроля в обеих группах бегунов статистически незначимы." },
+    { q: "Что показала модель Miller 2020 при одинаковой нагрузке на метр пути в беге и ходьбе?",
+      a: ["Бег и ходьба повреждают хрящ одинаково", "Хрящ в беге деформируется меньше благодаря скорости нагрузки", "Бег безопасен, потому что шаг длиннее", "Без адаптации хряща и кости бег копил бы намного больше повреждений, чем ходьба той же дистанции"],
+      c: 3, why: "Деформация хряща в беге почти вдвое больше, а усталость растёт с деформацией круто. Без адаптации риск разрушения 95,2 % против 13,4 % у ходьбы." },
+    { q: "Повторение, статья 11. Что в РКИ FIX-Heel дало выигрыш к 12-й неделе, который исчез к 26-й?",
+      a: ["Подъёмы на носки с полотенцем", "Укол кортикостероида вместе с подъёмами", "Силиконовая пяточная чашка", "Индивидуальные стельки"],
+      c: 1, why: "Укол давал больше людей, которым лечение больше не нужно, к 12-й неделе, к 26-й преимущество пропало. Подъёмы поверх совета и чашки почти ничего не добавили [15]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

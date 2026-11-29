@@ -1,0 +1,412 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 25. Плечевой импиджмент</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .zero { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 4 4; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-fg { fill: var(--fg); } .f-panel { fill: var(--panel); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-mute { stroke: var(--muted); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-mus { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 25 · чт, 26 ноября · травма · 8 минут</p>
+  <h1>Плечевой импиджмент</h1>
+  <p class="deck">Полвека боль сбоку плеча объясняли тем, что акромион трёт надостную. Операцию, которая сбривает этот край кости, сравнили с имитацией операции: через 10 лет разницы нет. Упражнения помогают, но рецепт почти не важен, лишь бы нагрузка росла.</p>
+</header>
+
+<section>
+  <h2>Название сменили, потому что механизм не подтвердился</h2>
+  <p>«Импиджмент» означал простую картину: при подъёме руки большой бугорок плечевой кости подходит к акромиону и зажимает между ними сухожилие надостной и субакромиальную сумку. Отсюда логика лечения: шире пространство, меньше трения, меньше боли. Сейчас диагноз называют субакромиальным болевым синдромом. Описывает он место и симптомы: тупая боль сверху, сбоку или спереди плеча, иногда по наружной стороне плеча вниз, острая при подъёме руки выше плеча, при работе вытянутой рукой и во сне на больном боку. Под подозрением надостная, длинная головка бицепса и сумка <a class="ref" href="#s1">[1]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Правое плечо спереди, схема. Надостная мышца красная, идёт над лопаткой под акромионом, её сухожилие охристое огибает головку плечевой кости и крепится к большому бугорку. Между сухожилием и акромионом лежит сумка. Снаружи сустав покрывает дельтовидная мышца, синяя.">
+          <text x="14" y="20" class="t-head">Что лежит под акромионом</text>
+          <path class="f-bone" opacity=".5" d="M20 90 L92 126 L92 200 L46 300 L20 300 Z"/>
+          <path class="bone" stroke-width="14" d="M20 62 H168 Q192 62 200 82"/>
+          <rect x="90" y="126" width="14" height="74" rx="4" class="f-bone"/>
+          <path class="bone" stroke-width="30" d="M142 196 L152 318"/>
+          <circle cx="138" cy="162" r="38" class="f-bone"/>
+          <circle cx="172" cy="134" r="10" class="f-bone"/>
+          <path class="f-sol" d="M22 78 L94 88 Q108 94 112 102 L96 110 L22 100 Z"/>
+          <path class="s-ten" stroke-width="8" d="M108 102 Q144 94 170 124"/>
+          <ellipse cx="150" cy="86" rx="24" ry="5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3" style="color:var(--muted)"/>
+          <path class="f-gas" opacity=".85" d="M194 72 Q232 110 222 200 Q216 240 194 264 L180 258 Q200 212 200 160 Q198 112 184 82 Z"/>
+          <path class="lead" d="M196 66 L236 44"/>
+          <text x="240" y="48">Акромион</text>
+          <path class="lead" d="M174 86 L236 80"/>
+          <text x="240" y="84">Сумка</text>
+          <path class="lead" d="M150 108 L236 116"/>
+          <text x="240" y="114">Сухожилие</text>
+          <text x="240" y="130">надостной</text>
+          <path class="lead" d="M220 176 L236 176"/>
+          <text x="240" y="180">Дельтовидная</text>
+          <path class="lead" d="M180 140 L236 150"/>
+          <text x="240" y="154" class="t-mute">бугорок</text>
+          <path class="lead" d="M162 284 L236 284"/>
+          <text x="240" y="280">Плечевая</text>
+          <text x="240" y="296">кость</text>
+          <text x="22" y="124" class="t-b">надостная</text>
+          <text x="96" y="222" class="t-mute">суставная</text>
+          <text x="96" y="238" class="t-mute">впадина</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="То же плечо. Нижний край акромиона заштрихован: его срезает субакромиальная декомпрессия, и пространство над сухожилием становится шире. В испытаниях с имитацией операции результат был таким же, как без удаления кости.">
+          <text x="14" y="20" class="t-head">Что убирает декомпрессия</text>
+          <path class="f-bone" opacity=".5" d="M20 90 L92 126 L92 200 L46 300 L20 300 Z"/>
+          <path class="bone" stroke-width="14" d="M20 62 H168 Q192 62 200 82"/>
+          <path d="M128 69 L176 69 Q190 70 196 86 L186 88 Q172 76 150 75 Z" fill="none" stroke="var(--fg)" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <rect x="90" y="126" width="14" height="74" rx="4" class="f-bone"/>
+          <path class="bone" stroke-width="30" d="M142 196 L152 318"/>
+          <circle cx="138" cy="162" r="38" class="f-bone"/>
+          <circle cx="172" cy="134" r="10" class="f-bone"/>
+          <path class="f-sol" d="M22 78 L94 88 Q108 94 112 102 L96 110 L22 100 Z"/>
+          <path class="s-ten" stroke-width="8" d="M108 102 Q144 94 170 124"/>
+          <path class="fig-arrow" d="M150 92 V78 M145 84 L150 78 L155 84"/>
+          <path class="lead" d="M184 78 L236 44"/>
+          <text x="240" y="40" class="t-b">Срезают</text>
+          <text x="240" y="56" class="t-b">нижний край</text>
+          <text x="240" y="72" class="t-b">и сумку</text>
+          <text x="240" y="112">Над сухо-</text>
+          <text x="240" y="128">жилием</text>
+          <text x="240" y="144">становится</text>
+          <text x="240" y="160">просторнее</text>
+          <path class="lead" d="M160 86 L236 124"/>
+          <text x="196" y="228" class="t-b">Боль через</text>
+          <text x="196" y="244" class="t-b">2, 5 и 10 лет:</text>
+          <text x="196" y="260" class="t-b">как после</text>
+          <text x="196" y="276" class="t-b">имитации</text>
+          <text x="22" y="124" class="t-b">надостная</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Правое плечо спереди, схема без масштаба: надостная красная, её сухожилие охристое, дельтовидная синяя, кости серые, сумка пунктиром. Справа штрихом показан объём, который удаляет операция. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Supraspinatus_muscle">Supraspinatus muscle</a> и <a href="https://en.wikipedia.org/wiki/Shoulder_impingement_syndrome">Shoulder impingement syndrome</a> в Википедии; мышцы манжеты подписаны на рисунке на стр. 35 «Анатомии профилактики травм».</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Убрали кость, а результат как после имитации</h2>
+  <p>Если боль от трения о кость, удаление кости должно работать лучше, чем операция без удаления. Это проверили два слепых испытания с имитацией.</p>
+  <p>CSAW: 313 человек с болью больше 3 месяцев и целой манжетой, которым уже не помогли упражнения и хотя бы одна инъекция стероида. Три группы: декомпрессия, артроскопия без удаления кости и мягких тканей (имитация), наблюдение без лечения. Через 6 месяцев по шкале Oxford (0–48) декомпрессия дала <span class="num">32,7</span>, имитация <span class="num">34,2</span>, разница <span class="num">−1,3</span> балла (95&nbsp;% ДИ от −3,9 до 1,3). Обе операции оказались чуть лучше наблюдения, на <span class="num">2,8</span> и <span class="num">4,2</span> балла, при заранее заданной значимой разнице в 4,5 балла <a class="ref" href="#s2">[2]</a>. Слабое место: назначенное лечение к 6 месяцам не получили 23&nbsp;% группы декомпрессии и 42&nbsp;% группы имитации.</p>
+  <p>Финское FIMPACT: 210 человек 35–65 лет, декомпрессия против диагностической артроскопии и против программы упражнений. Пациенты и оценщики не знали, какую операцию сделали. Главный исход: боль по шкале 0–100, значимой считали разницу в 15 баллов <a class="ref" href="#s3">[3]</a>. Ни через 2 года, ни через 5, ни через 10 лет декомпрессия не обогнала имитацию <a class="ref" href="#s4">[4]</a> <a class="ref" href="#s5">[5]</a>. На работу к 2 годам вернулись 88&nbsp;% после декомпрессии, 88&nbsp;% после имитации и 90&nbsp;% после упражнений <a class="ref" href="#s6">[6]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 262" role="img" aria-label="FIMPACT, боль при движении рукой, разница между группами по шкале 0–100. Декомпрессия минус имитация: 2 года −9,0 от −18,1 до 0,2; 5 лет −8,0 от −17,3 до 1,3; 10 лет −3,2 от −13,0 до 6,5. Декомпрессия минус упражнения, 10 лет: −9,4 от −19,0 до 0,3. Все точки не доходят до порога значимости −15.">
+        <text x="14" y="20" class="t-head">Боль при движении: разница групп</text>
+        <rect x="130" y="34" width="35" height="168" class="f-ten" opacity=".14"/>
+        <path class="grid" d="M200 34 V202 M235 34 V202 M305 34 V202"/>
+        <line x1="165" y1="34" x2="165" y2="202" stroke="var(--tendon)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <line x1="270" y1="34" x2="270" y2="202" class="zero"/>
+        <text x="14" y="56" class="t-b">2 года</text>
+        <text x="14" y="72" class="t-mute">−9,0</text>
+        <path class="s-sol" stroke-width="2" d="M143.3 60 H271.4"/>
+        <circle cx="207" cy="60" r="6" class="f-sol"><title>2 года: −9,0 [−18,1; 0,2]</title></circle>
+        <text x="14" y="96" class="t-b">5 лет</text>
+        <text x="14" y="112" class="t-mute">−8,0</text>
+        <path class="s-sol" stroke-width="2" d="M148.9 100 H279.1"/>
+        <circle cx="214" cy="100" r="6" class="f-sol"><title>5 лет: −8,0 [−17,3; 1,3]</title></circle>
+        <text x="14" y="136" class="t-b">10 лет</text>
+        <text x="14" y="152" class="t-mute">−3,2</text>
+        <path class="s-sol" stroke-width="2" d="M179 140 H315.5"/>
+        <circle cx="247.6" cy="140" r="6" class="f-sol"><title>10 лет: −3,2 [−13,0; 6,5]</title></circle>
+        <text x="14" y="176" class="t-b">против ЛФК</text>
+        <text x="14" y="192" class="t-mute">10 лет, −9,4</text>
+        <path class="s-gas" stroke-width="2" d="M137 180 H272.1"/>
+        <circle cx="204.2" cy="180" r="6" class="f-gas"><title>Декомпрессия минус упражнения, 10 лет: −9,4 [−19,0; 0,3]</title></circle>
+        <line x1="130" y1="206" x2="340" y2="206" class="axis"/>
+        <path class="axis" d="M130 206 v5 M165 206 v5 M200 206 v5 M235 206 v5 M270 206 v5 M305 206 v5 M340 206 v5"/>
+        <text x="130" y="226" text-anchor="middle" class="t-mute">−20</text>
+        <text x="165" y="226" text-anchor="middle" class="t-mute">−15</text>
+        <text x="200" y="226" text-anchor="middle" class="t-mute">−10</text>
+        <text x="235" y="226" text-anchor="middle" class="t-mute">−5</text>
+        <text x="270" y="226" text-anchor="middle" class="t-mute">0</text>
+        <text x="305" y="226" text-anchor="middle" class="t-mute">5</text>
+        <text x="340" y="226" text-anchor="end" class="t-mute">10</text>
+        <text x="130" y="250" class="t-mute">левее −15: операция заметно лучше</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. FIMPACT, в масштабе: точка и 95&nbsp;% ДИ разницы в боли при движении рукой по шкале 0–100 <a class="ref" href="#s3">[3]</a> <a class="ref" href="#s4">[4]</a> <a class="ref" href="#s5">[5]</a>. Красные строки: декомпрессия минус имитация, синяя: декомпрессия минус упражнения. Охристая полоса левее −15 показывает разницу, которую авторы заранее назвали значимой; туда не попала ни одна точка, а к 10 годам разница почти исчезла.</figcaption>
+  </figure>
+  <p>Отсюда главный вывод: пространство под акромионом сделали шире, а боль изменилась так же, как после артроскопа, введённого и вынутого. Значит, сужение пространства в большинстве случаев не причина боли. Что именно болит, точно не знает никто; вероятнее всего, сухожилие и сумка, плохо переносящие текущую нагрузку. Это моя формулировка, в испытаниях механизм не изучали.</p>
+</section>
+
+<section>
+  <h2>Снимок с «надрывом» ещё не диагноз</h2>
+  <p>Сводный анализ 30 работ и 6112 плеч: изменения манжеты на снимках встречались у <span class="num">9,7&nbsp;%</span> людей до 20 лет и у <span class="num">62&nbsp;%</span> старше 80, и с возрастом их доля росла одинаково у людей с болью и без неё <a class="ref" href="#s7">[7]</a>. Систематический обзор 2025 года собрал 53 работы только по плечам без симптомов. В популяционных выборках УЗИ находило полный разрыв у 11–17&nbsp;%, тендинопатию или частичный разрыв у 34&nbsp;%. У спортсменов на МРТ тендинопатию или частичный разрыв описывали у 6–96&nbsp;% в зависимости от работы <a class="ref" href="#s8">[8]</a>. Достоверность данных авторы оценили как низкую и очень низкую, разброс огромный. Но вывод устойчив: «частичный надрыв» и «остеофит акромиона» в заключении есть у многих людей, у которых плечо не болит.</p>
+</section>
+
+<section>
+  <h2>Упражнения работают, рецепт почти не важен</h2>
+  <p>Обзор 16 систематических обзоров даёт сильную рекомендацию: упражнения как лечение первой линии. Мануальную терапию можно добавить в начале. Лазер, ударно-волновая терапия, электромагнитные импульсы и ультразвук по данным умеренного качества не работают <a class="ref" href="#s9">[9]</a>.</p>
+  <p>Самое убедительное испытание сделали у тех, кому упражнения «уже не помогли». Холмгрен взяла 102 человека, которые больше полугода ждали декомпрессию. Одна группа 12 недель делала эксцентрическую работу на манжету и концентрически-эксцентрическую на стабилизаторы лопатки, плюс мобилизацию. Другая выполняла неспецифические движения шеей и плечом <a class="ref" href="#s10">[10]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 214" role="img" aria-label="Holmgren 2012. Выбрали операцию: специфическая программа 20 процентов, контроль 63. Большое улучшение или выздоровление по оценке пациента: 69 процентов против 24.">
+        <text x="14" y="20" class="t-head">12 недель упражнений до операции</text>
+        <rect x="14" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="31" y="42">манжета и лопатка</text>
+        <rect x="170" y="31" width="12" height="12" rx="2" class="f-gas"/><text x="187" y="42">неспецифические</text>
+        <line x1="130" y1="56" x2="130" y2="190" class="axis"/>
+        <text x="122" y="80" text-anchor="end">Выбрали</text>
+        <text x="122" y="96" text-anchor="end">операцию</text>
+        <rect x="130" y="64" width="40" height="18" rx="3" class="f-sol"><title>Специфическая программа: 20 %</title></rect>
+        <text x="176" y="78">20&nbsp;%</text>
+        <rect x="130" y="84" width="126" height="18" rx="3" class="f-gas"><title>Контроль: 63 %</title></rect>
+        <text x="262" y="98">63&nbsp;%</text>
+        <text x="122" y="140" text-anchor="end">Большое</text>
+        <text x="122" y="156" text-anchor="end">улучшение</text>
+        <rect x="130" y="128" width="138" height="18" rx="3" class="f-sol"><title>Специфическая программа: 69 %</title></rect>
+        <text x="274" y="142">69&nbsp;%</text>
+        <rect x="130" y="148" width="48" height="18" rx="3" class="f-gas"><title>Контроль: 24 %</title></rect>
+        <text x="184" y="162">24&nbsp;%</text>
+              </svg>
+    </div>
+    <figcaption>Рисунок 3. Holmgren 2012, в масштабе <a class="ref" href="#s10">[10]</a>. Шкала Constant выросла на 24 балла против 9. Решение об операции принималось через 3 месяца, длинного наблюдения в этой работе нет.</figcaption>
+  </figure>
+  <p>При этом детали программы влияют мало. Датское РКИ RoCTEx: 100 человек с тендинопатией манжеты, 12 недель прогрессирующей тяжёлой нагрузки или традиционной лёгкой. Шкала DASH улучшилась на <span class="num">7,1</span> и <span class="num">8,4</span> балла, разница незначима, по боли, амплитуде и силе тоже <a class="ref" href="#s11">[11]</a>. В английском РКИ одна самостоятельная нагрузочная программа на самое болезненное движение сработала не хуже обычной физиотерапии, хотя из 86 человек до трёхмесячной оценки не дошли 26 <a class="ref" href="#s12">[12]</a>.</p>
+  <p>Важнее другое: растёт ли нагрузка. Мета-анализ 7 РКИ сравнил упражнения с плацебо или отсутствием лечения. Прогрессирующие упражнения с сопротивлением дали 15 баллов из 100 по сумме боли и функции (95&nbsp;% ДИ 9–21), упражнения без прогрессии и сопротивления 4 балла, незначимо <a class="ref" href="#s13">[13]</a>. Достоверность низкая, но направление понятное. И боль во время упражнения не повод их бросать: при хронической скелетно-мышечной боли упражнения «в боль» дали небольшой выигрыш в коротком сроке, а на длинном не отличались от безболевых <a class="ref" href="#s14">[14]</a>.</p>
+</section>
+
+<section>
+  <h2>Сутулость не отличает больное плечо от здорового</h2>
+  <p>Систематический обзор 10 работ: по данным умеренного уровня грудной кифоз у людей с болью в плече и без неё не различается. Сильные данные есть только про то, что в выпрямленной позе максимальная амплитуда подъёма руки больше, чем в сутулой, но это замеры за одно занятие <a class="ref" href="#s15">[15]</a>. Выпрямиться перед жимом над головой разумно, лечить боль «исправлением осанки» данных нет.</p>
+</section>
+
+<section>
+  <h2>Где база расходится с данными</h2>
+  <p>Rehab Science правильно ставит реабилитацию первой линией и правильно говорит про сроки: при грамотной программе 4–12 недель <a class="ref" href="#s1">[1]</a>. Расхождений два. Первое: книга пишет, что операцию предложат при «костной шпоре», и что у большинства это «просто воспаление». Под декомпрессией как раз и понимают удаление шпоры и мягких тканей, и в CSAW и FIMPACT она не обогнала имитацию <a class="ref" href="#s2">[2]</a> <a class="ref" href="#s5">[5]</a>; сама по себе шпора на снимке решения не меняет. Второе: подбор упражнений книга объясняет нейтральным положением лопатки и раскрытием груди. Связи кифоза с болью нет <a class="ref" href="#s15">[15]</a>, а работают программы, скорее всего, за счёт прогрессии нагрузки <a class="ref" href="#s13">[13]</a>. Сами упражнения из протокола хорошие, спорно только обоснование. Полный разрыв книга оставляет хирургам, и тут она права: у него своя история.</p>
+</section>
+
+<section>
+  <h2>Как вести клиента</h2>
+  <p>Ниже моя сборка из данных выше; упражнения и ориентир по боли взяты из протокола Rehab Science <a class="ref" href="#s1">[1]</a>, дозировки мои. Логика: сохранить паттерны недели, урезать амплитуду и вес в болезненном секторе, прибавлять нагрузку раз в 1–2 недели.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек лежит на боку, верхняя рука согнута в локте под 90 градусов, локоть прижат к боку, гантель поднимается вращением плеча наружу">
+        <rect x="4" y="126" width="112" height="4" rx="2" class="f-bone"/>
+        <circle cx="14" cy="104" r="8" class="fig-man"/>
+        <path class="fig-man" d="M22 110 L104 118 M30 106 L56 104 L56 80"/>
+        <rect x="48" y="70" width="16" height="8" rx="2" class="f-fg"/>
+        <path class="fig-mus" d="M26 100 L34 98"/>
+        <path class="fig-arrow" d="M80 100 Q84 82 70 70 M70 78 L70 70 L78 70"/>
+      </svg>
+      <div>
+        <h3>Наружная ротация лёжа на боку</h3>
+        <p class="dose">3 × 10–15 · медленно · +0,5–1 кг раз в 1–2 недели</p>
+        <p>Стартовое упражнение на заднюю часть манжеты в протоколе. Полотенце под локоть, движение только во вращении. С началом снижения боли переходи на ротацию с отведением 90/90, ближе к позициям броска и удара.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек стоит и поднимает прямые руки с гантелями чуть впереди плоскости тела, в плоскости лопатки, до уровня плеч">
+        <rect x="4" y="142" width="112" height="4" rx="2" class="f-bone"/>
+        <circle cx="60" cy="18" r="9" class="fig-man"/>
+        <path class="fig-man" d="M60 28 V86 M60 86 L50 140 M60 86 L70 140"/>
+        <path class="fig-man" d="M60 40 L22 50 M60 40 L98 50"/>
+        <rect x="12" y="46" width="12" height="8" rx="2" class="f-fg"/>
+        <rect x="96" y="46" width="12" height="8" rx="2" class="f-fg"/>
+        <path class="fig-mus" d="M62 36 L74 36"/>
+        <path class="fig-arrow" d="M22 82 Q12 70 16 60 M12 64 L16 60 L21 64"/>
+      </svg>
+      <div>
+        <h3>Подъём в плоскости лопатки</h3>
+        <p class="dose">3 × 8–12 · до уровня плеч, потом выше по переносимости</p>
+        <p>В протоколе один из лучших вариантов для надостной. Руки под углом около 30° вперёд от фронтальной плоскости, большой палец вверх. Если середина подъёма болит сильнее 3 из 10, работай ниже и наращивай вес там, потом возвращай амплитуду.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек стоит в полуприседе и выжимает вверх и вперёд конец штанги, другой конец которой упирается в пол">
+        <rect x="4" y="142" width="112" height="4" rx="2" class="f-bone"/>
+        <path d="M110 140 L44 46" stroke="var(--bone)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="38" cy="30" r="9" class="fig-man"/>
+        <path class="fig-man" d="M38 40 L44 88 L30 112 L34 140 M44 88 L58 112 L56 140"/>
+        <path class="fig-man" d="M40 50 L50 66 L46 48"/>
+        <path class="fig-mus" d="M38 46 L44 52"/>
+        <path class="fig-arrow" d="M78 62 L58 34 M58 42 L58 34 L66 36"/>
+      </svg>
+      <div>
+        <h3>Жим штанги в упор (лэндмайн)</h3>
+        <p class="dose">3 × 6–10 · одной рукой · вместо жима над головой</p>
+        <p>Регрессия вертикального жима: рука уходит вверх и вперёд, верхний болезненный сектор не задействован, вектор недели сохраняется. Горизонтальный жим на время переводи в жим с пола: в протоколе это способ убрать заднюю часть амплитуды.</p>
+      </div>
+    </article>
+  </div>
+  <p class="note"><b>Правило остановки.</b> Боль во время упражнения до 3 из 10 допустима <a class="ref" href="#s1">[1]</a>. Если к следующему утру боль в покое или ночью выросла, урезай в этом упражнении сначала амплитуду, потом вес; тяги и остальные паттерны не трогай. К врачу: резкая слабость после падения или рывка (не может поднять руку), онемение и боль ниже локтя, ночная боль без связи с нагрузкой, нет прогресса после 8–12 недель честной программы <a class="ref" href="#s1">[1]</a>.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Единоборцы и игровики (теннис, падел).</b> Боль сбоку плеча не повод снимать клиента с зала: убери болезненный сектор, сохрани удары по самочувствию, грузи манжету и лопатку с прогрессией 12 недель. Ротация 90/90 в каждой неделе после стихания боли.</li>
+    <li><b>Клиенты с МРТ на руках.</b> «Частичный надрыв» и «шпора» встречаются и у людей без боли. Обсуждай функцию и переносимость нагрузки. Если хирург предлагает декомпрессию, дай клиенту данные CSAW и FIMPACT и предложи сначала 12 недель программы вместе с реабилитологом. Решение за клиентом и врачом.</li>
+    <li><b>Программисты.</b> Не продавай «исправление сутулости» как лечение плеча. Силовая на манжету и лопатку плюс общая программа; выпрямление корпуса полезно как способ добрать амплитуду перед подъёмом руки.</li>
+    <li><b>Гипертрофия.</b> Жим над головой на время заменяй лэндмайном и наклонным жимом в комфортной амплитуде. Махи в стороны оставляй в плоскости лопатки и ниже болезненного сектора.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Rehab Science, Shoulder: Shoulder Impingement (Subacromial Pain Syndrome) и протокол Shoulder Pain, фазы 1–3. Файл проекта.</li>
+    <li id="s2">Beard et al. Lancet 2018, РКИ с имитацией операции (CSAW), 313 человек. Реферат. <a href="https://doi.org/10.1016/S0140-6736(17)32457-1">doi:10.1016/S0140-6736(17)32457-1</a></li>
+    <li id="s3">Paavola et al. BMJ 2018, РКИ с имитацией операции (FIMPACT), 210 человек, 2 года. Реферат. <a href="https://doi.org/10.1136/bmj.k2860">doi:10.1136/bmj.k2860</a></li>
+    <li id="s4">Paavola et al. Br J Sports Med 2021, FIMPACT, 5 лет. Реферат. <a href="https://doi.org/10.1136/bjsports-2020-102216">doi:10.1136/bjsports-2020-102216</a></li>
+    <li id="s5">Kanto et al. BMJ 2025, FIMPACT, 10 лет, 168 человек дошли до конца. Реферат. <a href="https://doi.org/10.1136/bmj-2025-086201">doi:10.1136/bmj-2025-086201</a></li>
+    <li id="s6">Bäck et al. BMC Musculoskelet Disord 2021, FIMPACT, возврат к работе. Реферат. <a href="https://doi.org/10.1186/s12891-021-04768-7">doi:10.1186/s12891-021-04768-7</a></li>
+    <li id="s7">Teunis et al. J Shoulder Elbow Surg 2014, систематический обзор и сводный анализ, 30 работ, 6112 плеч. Реферат. <a href="https://doi.org/10.1016/j.jse.2014.08.001">doi:10.1016/j.jse.2014.08.001</a></li>
+    <li id="s8">Sanders et al. J Orthop Sports Phys Ther 2025, систематический обзор 53 работ, плечи без симптомов. Реферат. <a href="https://doi.org/10.2519/jospt.2025.13611">doi:10.2519/jospt.2025.13611</a></li>
+    <li id="s9">Pieters et al. J Orthop Sports Phys Ther 2020, обзор 16 систематических обзоров. Реферат. <a href="https://doi.org/10.2519/jospt.2020.8498">doi:10.2519/jospt.2020.8498</a></li>
+    <li id="s10">Holmgren et al. BMJ 2012, РКИ, 102 человека в листе ожидания операции, 12 недель. Реферат. <a href="https://doi.org/10.1136/bmj.e787">doi:10.1136/bmj.e787</a></li>
+    <li id="s11">Ingwersen et al. Orthop J Sports Med 2017, двойное слепое РКИ RoCTEx, 100 человек. Реферат. <a href="https://doi.org/10.1177/2325967117723292">doi:10.1177/2325967117723292</a></li>
+    <li id="s12">Littlewood et al. Clin Rehabil 2016, прагматическое РКИ, 86 человек. Реферат. <a href="https://doi.org/10.1177/0269215515593784">doi:10.1177/0269215515593784</a></li>
+    <li id="s13">Naunton et al. Clin Rehabil 2020, мета-анализ 7 РКИ, 468 человек. Реферат. <a href="https://doi.org/10.1177/0269215520934147">doi:10.1177/0269215520934147</a></li>
+    <li id="s14">Smith et al. Br J Sports Med 2017, мета-анализ 7 РКИ, 385 человек. Реферат. <a href="https://doi.org/10.1136/bjsports-2016-097383">doi:10.1136/bjsports-2016-097383</a></li>
+    <li id="s15">Barrett et al. Man Ther 2016, систематический обзор 10 работ. Реферат. <a href="https://doi.org/10.1016/j.math.2016.07.008">doi:10.1016/j.math.2016.07.008</a></li>
+    <li id="s16">Анатомия профилактики травм в спорте (2022), стр. 35. Файл проекта.</li>
+    <li id="s17">Esteve-Lanao et al. J Strength Cond Res 2007. <a href="https://doi.org/10.1519/R-19725.1">doi:10.1519/R-19725.1</a> (для вопроса на повторение, из статьи 20)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Что показало испытание CSAW, где декомпрессию сравнили с артроскопией без удаления кости?",
+      a: ["Декомпрессия лучше на 10 баллов из 48", "Декомпрессия хуже из-за осложнений", "Разница −1,3 балла, незначима: удаление кости ничего не добавило", "Обе операции значимо уступили наблюдению"],
+      c: 2, why: "32,7 против 34,2 балла по шкале Oxford через 6 месяцев. Обе операции были чуть лучше наблюдения, но меньше заданной значимой разницы в 4,5 балла." },
+    { q: "Клиентке 45 лет, играет в падел, плечо болит сбоку 4 месяца. На МРТ «частичный надрыв надостной и остеофит акромиона», ортопед предлагает декомпрессию. Как действуешь?",
+      a: ["Снимаю с тренировок до операции, чтобы не усугубить", "Предлагаю 12 недель прогрессирующей программы на манжету и лопатку вместе с реабилитологом и показываю данные испытаний с имитацией; решение за ней и врачом", "Начинаю с коррекции осанки и растяжки груди", "Программа без отягощений, только амплитуда"],
+      c: 1, why: "Такие находки часто есть и у людей без боли, декомпрессия не обогнала имитацию до 10 лет, а у Холмгрен после 12 недель упражнений операцию выбрали 20 % против 63 %. Без прогрессии и сопротивления эффект незначим." },
+    { q: "Что показало РКИ RoCTEx про тяжёлую и лёгкую нагрузку при тендинопатии манжеты?",
+      a: ["Тяжёлая нагрузка вдвое лучше по DASH", "Лёгкая нагрузка значимо лучше", "Обе группы ухудшились", "Обе группы улучшились, разница незначима"],
+      c: 3, why: "DASH улучшилась на 7,1 и 8,4 балла за 12 недель, разница −1,37 (p = 0,61). Важнее, чтобы нагрузка вообще росла: по мета-анализу Naunton без прогрессии эффект незначим." },
+    { q: "Повторение, статья 20. В РКИ Эстеве-Ланао победившая группа тренировалась 80,5 · 11,8 · 8,3 % по зонам 1, 2 и 3. Что это за распределение?",
+      a: ["Пирамида: зоны 2 больше, чем зоны 3", "Строго полярное", "Пороговое", "Высокоинтенсивное"],
+      c: 0, why: "По определению Z1 > Z2 > Z3 это пирамида. Работа показала пользу большого лёгкого объёма, а превосходство полярной модели не показала [17]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

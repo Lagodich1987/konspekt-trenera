@@ -1,0 +1,396 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 1. Камбаловидная мышца</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--soleus); }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+
+/* выноска */
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-calf { stroke: var(--soleus); stroke-width: 7; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 1 · пн, 2 ноября · мышца · 7 минут</p>
+  <h1>Камбаловидная мышца</h1>
+  <p class="deck">Лежит под икроножной, колено не пересекает и держит на себе почти весь бег. Растёт при этом очень неохотно, а привычный подъём сидя помогает ей меньше, чем принято думать.</p>
+</header>
+
+<section aria-label="Паспорт мышцы">
+  <dl class="passport">
+    <dt>Названия</dt><dd>m. soleus · soleus · sóleo</dd>
+    <dt>Начало</dt><dd>головка и верхняя четверть задней поверхности малоберцовой кости, линия камбаловидной мышцы и медиальный край большеберцовой <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Прикрепление</dt><dd>пяточная кость через ахиллово сухожилие <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Действие</dt><dd>подошвенное сгибание стопы</dd>
+    <dt>Пересекает</dt><dd>голеностоп и подтаранный сустав, колено нет</dd>
+    <dt>Нерв</dt><dd>большеберцовый, S1–S2</dd>
+    <dt>Архитектура</dt><dd>волокна 4,4 см, угол 28°, PCSA 51,8 см² <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Волокна</dt><dd>в основном медленные окислительные <a class="ref" href="#s14">[14]</a></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Одно отличие решает всё</h2>
+  <p>Икроножная начинается на бедре, камбаловидная на голени. Внизу обе сходятся в ахиллово сухожилие. Получается трёхглавая мышца голени с двумя режимами: одна часть зависит от положения колена, другая нет.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 350" role="img" aria-label="Нога сбоку с прямым коленом: икроножная идёт от бедра к пятке и натянута, камбаловидная идёт от голени к пятке.">
+          <text x="128" y="20" class="t-head">Колено прямое</text>
+          <path class="bone" stroke-width="14" d="M110 8 V130"/>
+          <path class="bone" stroke-width="12" d="M110 140 V296"/>
+          <path class="f-bone" d="M118 302 L146 306 Q156 318 146 330 L30 334 Q16 334 20 324 L90 308 Z"/>
+          <path class="f-gas" d="M122 112 C156 130 186 175 176 222 C170 248 154 258 144 268 L136 266 C146 244 154 224 150 200 C146 170 130 136 122 112 Z"/>
+          <path class="f-sol" d="M118 158 C148 170 156 215 150 240 C146 256 142 266 140 276 L130 276 C126 250 118 205 118 158 Z"/>
+          <path class="s-ten" stroke-width="7" d="M138 266 L145 312"/>
+          <circle class="joint" cx="110" cy="130" r="13"/>
+          <circle class="joint" cx="110" cy="300" r="9"/>
+          <path class="lead" d="M124 112 L202 90"/><circle cx="124" cy="112" r="2.5" class="f-gas"/>
+          <text x="206" y="94">Начало на бедре</text>
+          <path class="lead" d="M178 196 L202 176"/>
+          <text x="206" y="180">Икроножная</text>
+          <path class="lead" d="M146 226 L202 226"/>
+          <text x="206" y="230">Камбаловидная</text>
+          <path class="lead" d="M144 292 L202 292"/>
+          <text x="206" y="296">Ахиллово</text>
+          <text x="206" y="312">сухожилие</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 350" role="img" aria-label="Нога сбоку с коленом под 90 градусов: начало икроножной приблизилось к пятке и её натяжение упало, камбаловидная нарисована той же самой длины.">
+          <text x="128" y="20" class="t-head">Колено 90°</text>
+          <path class="bone" stroke-width="14" d="M110 130 H330"/>
+          <path class="bone" stroke-width="12" d="M110 140 V296"/>
+          <path class="f-bone" d="M118 302 L146 306 Q156 318 146 330 L30 334 Q16 334 20 324 L90 308 Z"/>
+          <path class="f-gas" opacity=".55" d="M142 140 C166 148 192 182 182 226 C176 250 156 258 144 268 L136 266 C146 246 152 226 150 204 C148 178 144 158 142 140 Z"/>
+          <path class="f-sol" d="M118 158 C148 170 156 215 150 240 C146 256 142 266 140 276 L130 276 C126 250 118 205 118 158 Z"/>
+          <path class="s-ten" stroke-width="7" d="M138 266 L145 312"/>
+          <circle class="joint" cx="110" cy="130" r="13"/>
+          <circle class="joint" cx="110" cy="300" r="9"/>
+          <path class="lead" d="M146 143 L202 164"/><circle cx="146" cy="143" r="2.5" class="f-gas"/>
+          <text x="206" y="162">Начало ближе</text>
+          <text x="206" y="178">к пятке</text>
+          <path class="lead" d="M184 210 L202 212"/>
+          <text x="206" y="210">Икроножная:</text>
+          <text x="206" y="226">натяжение упало</text>
+          <path class="lead" d="M146 254 L202 262"/>
+          <text x="206" y="258">Камбаловидная:</text>
+          <text x="206" y="274">длина та же</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Вид сбоку, схема без масштаба. Сгибание колена приближает начало икроножной к пятке, и она теряет способность создавать силу. Камбаловидная на обеих панелях нарисована одной и той же линией. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Soleus_muscle">иллюстрации в Википедии</a> и рис. 9.3 на стр. 150 в «Анатомии профилактики травм».</figcaption>
+  </figure>
+  <p>На бумаге отсюда следует простой вывод: согни колено и получишь акцент на камбаловидную. Так написано и в книге <a class="ref" href="#s1">[1]</a>. Что икроножная при этом выключается, верно. Получает ли камбаловидная больше, уже сложнее, к этому вернёмся.</p>
+</section>
+
+<section>
+  <h2>Почему она такая сильная</h2>
+  <p>Сила мышцы зависит от числа волокон, идущих параллельно, то есть от физиологического поперечника (PCSA). В анатомическом исследовании 21 ноги камбаловидная оказалась самой сильной мышцей ноги с самым большим PCSA: <span class="num">51,8 см²</span> против <span class="num">30,8 см²</span> у обеих головок икроножной вместе <a class="ref" href="#s2">[2]</a>. Волокна короткие и идут под большим углом. Амплитуда у такой мышцы маленькая, зато сила большая.</p>
+</section>
+
+<section>
+  <h2>Что она делает в беге</h2>
+  <p>В модели десяти бегунов на скоростях от 2 до 5 м/с (это от 8:20 до 3:20 на км) камбаловидная давала самый большой вклад в ускорение центра масс и вверх, и вперёд. На 5 м/с это около двух весов тела реакции опоры <a class="ref" href="#s3">[3]</a>. До 7 м/с (2:23 на км) подошвенные сгибатели остаются главным источником опорной силы, а прибавка скорости идёт через длину шага. Быстрее прибавку дают мышцы бедра и таза через частоту шагов <a class="ref" href="#s4">[4]</a>. Марафон на 3:30 это <span class="num">3,3 м/с</span>, глубоко в зоне камбаловидной.</p>
+  <p>Интереснее другое: сама мышца при этом почти не меняет длину. Ультразвук показал, что на пучки приходится только 35 % укорочения всей мышечно-сухожильной единицы и 20 % её скорости, остальное делает ахиллово сухожилие <a class="ref" href="#s5">[5]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 214" role="img" aria-label="Две полосы мышечно-сухожильной единицы. От пика нагрузки до отрыва пучки укорачиваются на 35 процентов общего укорочения, сухожилие на 65 процентов.">
+        <text x="14" y="20" class="t-head">Пик нагрузки в опоре</text>
+        <text x="14" y="42" class="t-mute">пучки</text>
+        <text x="110" y="42" class="t-mute">ахиллово сухожилие</text>
+        <rect x="14" y="50" width="90" height="26" rx="4" class="f-sol"/>
+        <path class="s-ten" stroke-width="9" d="M108 63 H310"/>
+        <circle cx="318" cy="63" r="10" class="f-bone"/>
+        <text x="14" y="112" class="t-head">Отрыв от опоры</text>
+        <text x="14" y="134" class="t-mute">−35 %</text>
+        <text x="80" y="134" class="t-mute">−65 %</text>
+        <rect x="14" y="142" width="58.5" height="26" rx="4" class="f-sol"/>
+        <path class="s-ten" stroke-width="9" d="M76.5 155 H220"/>
+        <circle cx="228" cy="155" r="10" class="f-bone"/>
+        <path class="lead" d="M238 155 H328 M328 150 V160 M238 150 V160"/>
+        <text x="283" y="146" text-anchor="middle" class="t-mute">вся единица</text>
+        <text x="283" y="176" text-anchor="middle" class="t-mute">100 %</text>
+        <text x="228" y="200" text-anchor="middle" class="t-mute">пятка</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Абсолютные длины условные. Доли укорочения из работы Lai 2015, бег и ходьба от 0,7 до 5 м/с.</figcaption>
+  </figure>
+  <p>Пучки работают рядом с оптимальной длиной, на <span class="num">0,90</span> от неё. Чем медленнее они укорачиваются, тем меньше энергии стоит бег: связь между силовым потенциалом мышцы и экономичностью в одном исследовании составила <span class="num">r = −0,52</span> <a class="ref" href="#s6">[6]</a>. Это корреляция, но механизм понятный.</p>
+  <p class="note"><b>Вывод для тренера.</b> Камбаловидная в беге работает как тяжёлая почти изометрическая опора для пружины. Поэтому готовим большую силу на малой скорости и жёсткое сухожилие. Двести лёгких подъёмов на носки эту задачу не решают.</p>
+</section>
+
+<section>
+  <h2>Подъём сидя переоценён</h2>
+  <p>Четырнадцать нетренированных человек 12 недель делали подъёмы на носки: одна нога стоя, другая сидя с коленом под 90°. Обе ноги получали 5 подходов по 10 с 70 % от максимума, два раза в неделю. Объём мышц мерили по МРТ <a class="ref" href="#s7">[7]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 214" role="img" aria-label="Прирост объёма за 12 недель. Латеральная икроножная: стоя 12,4 процента, сидя 1,7. Медиальная икроножная: стоя 9,2, сидя 0,6. Камбаловидная: стоя 2,1, сидя 2,9.">
+        <text x="14" y="20" class="t-head">Прирост объёма за 12 недель</text>
+        <rect x="14" y="31" width="12" height="12" rx="2" fill="currentColor"/><text x="31" y="42">стоя</text>
+        <rect x="78" y="31" width="12" height="12" rx="2" fill="currentColor" opacity=".38"/><text x="95" y="42">сидя</text>
+        <line x1="124" y1="56" x2="124" y2="204" stroke="currentColor" stroke-opacity=".3"/>
+        <text x="116" y="80" text-anchor="end">Икроножная,</text><text x="116" y="96" text-anchor="end">латеральная</text>
+        <path class="f-gas" d="M124 62 H288 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H124 Z"><title>Стоя 12,4 %</title></path>
+        <text x="298" y="75">12,4 %</text>
+        <path class="f-gas" opacity=".38" d="M124 80 H143.3 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H124 Z"><title>Сидя 1,7 %</title></path>
+        <text x="153" y="93">1,7 %</text>
+        <text x="116" y="128" text-anchor="end">Икроножная,</text><text x="116" y="144" text-anchor="end">медиальная</text>
+        <path class="f-gas" d="M124 110 H243.3 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H124 Z"><title>Стоя 9,2 %</title></path>
+        <text x="253" y="123">9,2 %</text>
+        <path class="f-gas" opacity=".38" d="M124 128 H128.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H124 Z"><title>Сидя 0,6 %</title></path>
+        <text x="138" y="141">0,6 %</text>
+        <text x="116" y="184" text-anchor="end" style="font-weight:600">Камбаловидная</text>
+        <path class="f-sol" d="M124 158 H150.5 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H124 Z"><title>Стоя 2,1 %</title></path>
+        <text x="160" y="171" style="font-weight:600">2,1 %</text>
+        <path class="f-sol" opacity=".38" d="M124 176 H161.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H124 Z"><title>Сидя 2,9 %</title></path>
+        <text x="171" y="189" style="font-weight:600">2,9 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Kinoshita 2023. Разница в камбаловидной статистически незначима (p = 0,41). Икроножная при коленях под 90° почти не выросла.</figcaption>
+  </figure>
+  <p>Сидячий вариант выключил икроножную, но камбаловидной ничего не добавил. ЭМГ говорит о том же: ни один угол в колене не выделяет отдельную головку трёхглавой мышцы, и пик активности камбаловидной на 45° встречается так же часто, как на прямой ноге, а сидя пиковая активность бывает редко <a class="ref" href="#s8">[8]</a>. С опорой на стопу сигнал камбаловидной выше, чем без неё <a class="ref" href="#s9">[9]</a>.</p>
+  <p>Вероятная причина в весе: стоя работают обе мышцы, поэтому нагрузка больше, а сидя всё держит одна. Это моё объяснение, в работе оно не проверялось. Ограничения у исследования обычные: 14 человек, без тренировочного опыта, один режим нагрузки. И заметь масштаб: за 12 недель камбаловидная прибавила 2–3 %. Быстрых результатов здесь ждать не стоит.</p>
+</section>
+
+<section>
+  <h2>Как тренировать</h2>
+  <p>Ниже моя сборка из данных выше, это не проверенный протокол. Основа: тяжело, полная амплитуда, без отскока внизу. Жёсткость сухожилия зависит от величины нагрузки, а от типа сокращения нет. При 12 неделях и дольше эффект в среднем выше, хотя эта разница незначима <a class="ref" href="#s10">[10]</a>.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек стоит на прямой ноге на краю ступени с гантелью">
+        <rect x="8" y="128" width="62" height="18" rx="2" class="f-bone"/>
+        <circle cx="72" cy="14" r="9" class="fig-man"/>
+        <path class="fig-man" d="M72 24 V58 L72 114 L54 127 M72 114 L80 118"/>
+        <path class="fig-man" d="M72 32 L60 62"/>
+        <rect x="53" y="62" width="14" height="7" rx="2" fill="var(--fg)"/>
+        <path class="fig-calf" d="M76 80 L75 106"/>
+        <path class="fig-arrow" d="M98 124 V96 M92 103 L98 96 L104 103"/>
+      </svg>
+      <div>
+        <h3>Подъём стоя, колено прямое</h3>
+        <p class="dose">3–5 × 8–12 · 70–80 % · 2 раза в неделю</p>
+        <p>База для всей трёхглавой. Только этот вариант в исследовании выше растил и икроножную, и камбаловидную. Тренажёр или штанга, медленно вверх и вниз, пауза внизу на 1 с.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек стоит на ступени, колено согнуто примерно на 45 градусов, в руке гантель">
+        <rect x="8" y="128" width="60" height="18" rx="2" class="f-bone"/>
+        <circle cx="72" cy="17" r="9" class="fig-man"/>
+        <path class="fig-man" d="M75 27 L84 62 L62 88 L72 116 L52 127 M72 116 L80 120"/>
+        <path class="fig-man" d="M77 34 L68 66"/>
+        <rect x="61" y="66" width="14" height="7" rx="2" fill="var(--fg)"/>
+        <path class="fig-calf" d="M72 92 L78 110"/>
+        <path class="fig-arrow" d="M100 124 V96 M94 103 L100 96 L106 103"/>
+      </svg>
+      <div>
+        <h3>Подъём с коленом около 45°</h3>
+        <p class="dose">3 × 8–15 · одна нога · гиря в руке</p>
+        <p>Стопа в опоре, пик активности камбаловидной здесь встречается так же часто, как на прямой ноге, а икроножная уже укорочена. Удобный вариант для бегуна: угол близок к середине опоры. Держи угол в колене постоянным, движение только в голеностопе.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек сидит, колено под 90 градусов, вес лежит на колене, стопа на подставке">
+        <rect x="78" y="74" width="34" height="72" rx="2" class="f-bone"/>
+        <rect x="6" y="128" width="46" height="18" rx="2" class="f-bone"/>
+        <circle cx="92" cy="16" r="9" class="fig-man"/>
+        <path class="fig-man" d="M92 26 V66 H44 V112 L24 126 M44 112 L54 116"/>
+        <path class="fig-man" d="M92 34 L60 52"/>
+        <rect x="34" y="52" width="24" height="10" rx="2" fill="var(--fg)"/>
+        <path class="fig-calf" d="M49 76 V104"/>
+        <path class="fig-arrow" d="M66 124 V98 M60 105 L66 98 L72 105"/>
+      </svg>
+      <div>
+        <h3>Подъём сидя</h3>
+        <p class="dose">3 × 12–20 · в конце тренировки</p>
+        <p>Нужен, когда икроножную надо убрать: восстановление после её растяжения, добор объёма после тяжёлой работы. Для объёма по одной ноге подойдёт схема 3 × 20 с паузой 2 минуты из протокола Jumper's Knee <a class="ref" href="#s15">[15]</a>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Где ломается</h2>
+  <p>Растяжения в этой области чаще случаются в медиальной головке икроножной, но травмы камбаловидной, вероятно, недоучитывают <a class="ref" href="#s1">[1]</a>. В реестре Австралийской футбольной лиги (149 случаев) травма на беге означала более долгий возврат, повреждение апоневроза тоже: <span class="num">31 день</span> против <span class="num">19</span>. Для повтора в течение двух сезонов прошлая травма икры дала отношение рисков 6,7, а данные МРТ повтор не предсказывали <a class="ref" href="#s13">[13]</a>. Для прогноза история травм важнее снимка, хотя данные тут из футбола, а не из бега.</p>
+  <p>Ахиллова тендинопатия: классический эксцентрический протокол Алфредсона выполняют и с прямым коленом, и с согнутым <a class="ref" href="#s12">[12]</a>. Тяжёлая медленная работа дала такой же результат через год, а тренировки посещали лучше, <span class="num">92 %</span> против <span class="num">78 %</span> <a class="ref" href="#s11">[11]</a>.</p>
+</section>
+
+<section>
+  <h2>Неожиданное: мышца для сидячих</h2>
+  <p>Камбаловидная весит около 1 % массы тела. В работе 2022 года её изолированные сокращения сидя (soleus push-up) поднимали локальный окислительный обмен на часы без утомления и почти без расхода гликогена. Подъём глюкозы после еды оказался на 52 % меньше, инсулин на 60 % <a class="ref" href="#s14">[14]</a>. Это одна лабораторная работа с особой техникой движения, поэтому результат пока рано считать доказанной практикой. Для клиента за столом это бесплатный эксперимент без риска.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны.</b> Тяжёлый подъём стоя и подъём с коленом 45° дважды в неделю, минимум 12 недель. Прирост мышцы будет скромным, ждём прежде всего силу и жёсткость сухожилия.</li>
+    <li><b>Танцоры и игровики.</b> Те же подъёмы, а прыжковую работу добавляй поверх силы.</li>
+    <li><b>Программисты.</b> Подъёмы на носки сидя под столом как перерыв в сидении. Пользу для силы не обещай.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Анатомия профилактики травм в спорте (2022), гл. 9, стр. 149–150, 157. Файл проекта.</li>
+    <li id="s2">Ward et al. Clin Orthop Relat Res 2009. <a href="https://doi.org/10.1007/s11999-008-0594-8">doi:10.1007/s11999-008-0594-8</a></li>
+    <li id="s3">Hamner, Delp. J Biomech 2013. <a href="https://doi.org/10.1016/j.jbiomech.2012.11.024">doi:10.1016/j.jbiomech.2012.11.024</a></li>
+    <li id="s4">Dorn et al. J Exp Biol 2012. <a href="https://doi.org/10.1242/jeb.064527">doi:10.1242/jeb.064527</a></li>
+    <li id="s5">Lai et al. J Appl Physiol 2015. <a href="https://doi.org/10.1152/japplphysiol.00128.2015">doi:10.1152/japplphysiol.00128.2015</a></li>
+    <li id="s6">Bohm et al. Proc Biol Sci 2019. <a href="https://doi.org/10.1098/rspb.2019.2560">doi:10.1098/rspb.2019.2560</a></li>
+    <li id="s7">Kinoshita et al. Front Physiol 2023. <a href="https://doi.org/10.3389/fphys.2023.1272106">doi:10.3389/fphys.2023.1272106</a></li>
+    <li id="s8">Hébert-Losier et al. J Electromyogr Kinesiol 2011. <a href="https://doi.org/10.1016/j.jelekin.2011.04.009">doi:10.1016/j.jelekin.2011.04.009</a></li>
+    <li id="s9">Hébert-Losier, Holmberg. J Electromyogr Kinesiol 2013. <a href="https://doi.org/10.1016/j.jelekin.2013.03.012">doi:10.1016/j.jelekin.2013.03.012</a></li>
+    <li id="s10">Bohm et al. Sports Med Open 2015. <a href="https://doi.org/10.1186/s40798-015-0009-9">doi:10.1186/s40798-015-0009-9</a></li>
+    <li id="s11">Beyer et al. Am J Sports Med 2015. <a href="https://doi.org/10.1177/0363546515584760">doi:10.1177/0363546515584760</a></li>
+    <li id="s12">Alfredson et al. Am J Sports Med 1998. <a href="https://doi.org/10.1177/03635465980260030301">doi:10.1177/03635465980260030301</a></li>
+    <li id="s13">Green et al. Am J Sports Med 2020. <a href="https://doi.org/10.1177/0363546520959327">doi:10.1177/0363546520959327</a></li>
+    <li id="s14">Hamilton et al. iScience 2022. <a href="https://doi.org/10.1016/j.isci.2022.104869">doi:10.1016/j.isci.2022.104869</a></li>
+    <li id="s15">Jumper's Knee Protocol, день 4. Файл проекта.</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Почему при согнутом колене икроножная меньше участвует в подошвенном сгибании?",
+      a: ["Коленный рефлекс выключает её полностью", "Она укорочена со стороны колена и теряет способность создавать силу", "Камбаловидная растягивается и забирает нагрузку", "Подколенная мышца блокирует её сухожилие"],
+      c: 1, why: "Икроножная двусуставная: сгибание колена приближает её начало к пятке. Длина камбаловидной при этом не меняется." },
+    { q: "Какой показатель архитектуры мышцы лучше всего говорит о её максимальной силе?",
+      a: ["Анатомический обхват", "Длина волокон", "Физиологический поперечник (PCSA)", "Масса сухожилия"],
+      c: 2, why: "PCSA отражает число волокон, работающих параллельно. Длина волокон отвечает за амплитуду и скорость." },
+    { q: "Какая часть укорочения мышечно-сухожильной единицы камбаловидной в беге приходится на сами пучки?",
+      a: ["Около 10 %", "Около 35 %", "Около 65 %", "Около 90 %"],
+      c: 1, why: "По Lai 2015 пучки дают около 35 % изменения длины. Остальное делает ахиллово сухожилие." },
+    { q: "Что случилось с камбаловидной в исследовании подъёмов стоя и сидя?",
+      a: ["Выросла вдвое больше в сидячем варианте", "Выросла только в стоячем варианте", "Не выросла ни в одном", "Выросла примерно одинаково в обоих"],
+      c: 3, why: "2,1 % стоя и 2,9 % сидя, разница незначима. Сидячий вариант лишил роста икроножную и ничего не добавил камбаловидной." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

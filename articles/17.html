@@ -1,0 +1,416 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 17. Передняя зубчатая мышца</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-fg { fill: var(--fg); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-mute { stroke: var(--muted); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-mus { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 17 · ср, 18 ноября · мышца · 8 минут</p>
+  <h1>Передняя зубчатая мышца</h1>
+  <p class="deck">Прижимает лопатку к рёбрам и поворачивает её так, чтобы рука поднялась над головой. Её коронное упражнение, отжимание с плюсом, лопатку вверх почти не поворачивает, а «неправильную» лопатку находят у половины людей без всякой боли.</p>
+</header>
+
+<section aria-label="Паспорт мышцы">
+  <dl class="passport">
+    <dt>Названия</dt><dd>m. serratus anterior · serratus anterior · serrato anterior; иногда «мышца боксёра» <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Начало</dt><dd>наружная поверхность рёбер с 1-го по 9-е, обычно 10 зубцов: от 2-го ребра два <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Прикрепление</dt><dd>рёберная (передняя) поверхность медиального края лопатки по всей длине <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Действие</dt><dd>протракция и прижатие лопатки к грудной клетке, поворот лопатки вверх вместе с трапецией; при фиксированном плечевом поясе помогает вдоху <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Нерв</dt><dd>длинный грудной, C5–C7 <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Части</dt><dd>верхняя к верхнему углу, средняя к медиальному краю, нижняя к нижнему углу <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Архитектура</dt><dd>PCSA частей 1,3, 2,2 и 3,0&nbsp;см²; угол пучков к вертикали 29°, 90° и 59° (8 препаратов) <a class="ref" href="#s2">[2]</a></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Три части тянут лопатку в три стороны</h2>
+  <p>Мышца начинается зубцами на боковой поверхности девяти верхних рёбер, обходит грудную клетку назад и уходит под лопатку, к её медиальному краю <a class="ref" href="#s1">[1]</a>. Лопатка оказывается зажата между зубчатой и рёбрами: мышца прижимает её к грудной клетке и тянет вперёд по ней.</p>
+  <p>В учебниках зубчатую рисуют однородным веером. Уэбб с коллегами разобрали 8 препаратов по отдельным пучкам и нашли три части с разной геометрией <a class="ref" href="#s2">[2]</a>. Верхняя (1-е ребро и верхний пучок 2-го) идёт к верхнему углу лопатки круто, под 29° к вертикали. Средняя (нижний пучок 2-го ребра и 3-е ребро) идёт к медиальному краю горизонтально. Нижняя (рёбра с 4-го по 8–9-е) сходится к нижнему углу под 59°, и её поперечник самый большой: <span class="num">3,0 см²</span> против <span class="num">2,2</span> у средней и <span class="num">1,3</span> у верхней. Препараты формалиновые и от пожилых людей, поэтому абсолютные цифры у живого спортсмена будут больше. Полезно соотношение: основная масса мышцы приходится на нижний угол.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 360" role="img" aria-label="Грудная клетка сбоку, спина слева. Зубцы передней зубчатой начинаются на рёбрах 1–9 спереди сбоку и уходят назад под лопатку: верхние к верхнему углу, средние к медиальному краю, нижние сходятся к нижнему углу.">
+          <text x="14" y="20" class="t-head">Сбоку, спина слева</text>
+          <path class="bone" stroke-width="10" d="M30 60 V330"/>
+          <path class="bone" stroke-width="5" d="M46 82 Q129 90 212 128"/>
+          <path class="bone" stroke-width="5" d="M46 106 Q129 114 212 152"/>
+          <path class="bone" stroke-width="5" d="M46 130 Q129 138 212 176"/>
+          <path class="bone" stroke-width="5" d="M46 154 Q129 162 212 200"/>
+          <path class="bone" stroke-width="5" d="M46 178 Q129 186 212 224"/>
+          <path class="bone" stroke-width="5" d="M46 202 Q129 210 212 248"/>
+          <path class="bone" stroke-width="5" d="M46 226 Q126 234 206 272"/>
+          <path class="bone" stroke-width="5" d="M46 250 Q123 258 200 296"/>
+          <path class="bone" stroke-width="5" d="M46 274 Q120 282 194 320"/>
+          <path class="f-sol" opacity=".9" d="M143.0 101.6 L157.0 106.1 L94.0 80.0 L90.0 76.0 Z"/>
+          <path class="f-sol" opacity=".9" d="M153.0 128.8 L167.0 133.6 L96.0 90.0 L92.0 86.0 Z"/>
+          <path class="f-sol" opacity=".9" d="M161.0 131.5 L175.0 136.6 L90.6 128.2 L86.6 124.2 Z"/>
+          <path class="f-sol" opacity=".9" d="M167.0 157.6 L181.0 162.9 L88.0 166.0 L84.0 162.0 Z"/>
+          <path class="f-sol" opacity=".9" d="M172.0 183.4 L184.0 188.0 L84.0 238.0 L80.0 234.0 Z"/>
+          <path class="f-sol" opacity=".9" d="M174.0 208.2 L186.0 212.8 L83.0 244.0 L79.0 240.0 Z"/>
+          <path class="f-sol" opacity=".9" d="M174.0 232.2 L186.0 236.8 L82.0 252.0 L78.0 248.0 Z"/>
+          <path class="f-sol" opacity=".9" d="M172.0 257.2 L184.0 262.1 L81.0 255.0 L77.0 251.0 Z"/>
+          <path class="f-sol" opacity=".9" d="M168.0 281.5 L180.0 286.6 L82.0 258.0 L78.0 254.0 Z"/>
+          <path class="f-sol" opacity=".9" d="M162.0 305.0 L174.0 310.3 L84.0 261.0 L80.0 257.0 Z"/>
+          <path class="f-bone" opacity=".62" stroke="var(--muted)" stroke-width="1" d="M92 78 L150 96 L80 250 Z"/>
+          <text x="104" y="190" class="t-mute">лопатка</text>
+          <path class="lead" d="M158 104 L222 74"/>
+          <text x="226" y="70" style="font-weight:600">Верхняя</text>
+          <text x="226" y="86" class="t-mute">рёбра 1–2</text>
+          <path class="lead" d="M182 160 L222 140"/>
+          <text x="226" y="136" style="font-weight:600">Средняя</text>
+          <text x="226" y="152" class="t-mute">рёбра 2–3</text>
+          <path class="lead" d="M188 236 L222 236"/>
+          <text x="226" y="232" style="font-weight:600">Нижняя</text>
+          <text x="226" y="248" class="t-mute">рёбра 4–9,</text>
+          <text x="226" y="264" class="t-mute">к нижнему углу</text>
+          <text x="14" y="350" class="t-mute">позвоночник</text>
+          <text x="326" y="350" text-anchor="end" class="t-mute">грудина →</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 360" role="img" aria-label="Правая лопатка сзади. Пунктир: исходное положение. Нижняя часть зубчатой тянет нижний угол наружу и вперёд, верхняя трапеция тянет акромион вверх, нижняя трапеция тянет основание ости вниз. Лопатка поворачивается, суставная впадина смотрит вверх.">
+          <text x="14" y="20" class="t-head">Сзади, правая лопатка</text>
+          <path class="bone" stroke-width="10" d="M40 40 V330"/>
+          <path d="M108 92 L200 104 L118 262 Z" fill="none" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <path class="f-bone" stroke="var(--muted)" stroke-width="1" d="M84.5 113.8 L171.4 81.2 L173.2 259.2 Z"/>
+          <path class="bone" stroke-width="7" stroke="var(--muted)" opacity=".7" d="M101.3 141.1 L179 65.8"/>
+          <path class="s-mute" stroke-width="2" d="M206 112 Q196 84 178 76"/>
+          <path class="s-mute" stroke-width="2" d="M184 70 L177 76 L186 80"/>
+          <path class="s-sol" stroke-width="5" d="M176 258 L224 248"/>
+          <path class="f-sol" d="M236 245 L222 240 L225 256 Z"/>
+          <path class="s-gas" stroke-width="5" d="M176 62 L152 38"/>
+          <path class="f-gas" d="M144 30 L148 45 L159 34 Z"/>
+          <path class="s-gas" stroke-width="5" d="M98 146 L72 186"/>
+          <path class="f-gas" d="M66 196 L67 181 L79 189 Z"/>
+          <text x="190" y="44" style="font-weight:600">Верхняя</text>
+          <text x="190" y="60">трапеция</text>
+          <text x="214" y="112" class="t-mute">Впадина</text>
+          <text x="214" y="128" class="t-mute">смотрит вверх</text>
+          <text x="240" y="240" style="font-weight:600">Нижняя</text>
+          <text x="240" y="256">часть</text>
+          <text x="240" y="272">зубчатой</text>
+          <text x="48" y="216" style="font-weight:600">Нижняя</text>
+          <text x="48" y="232">трапеция</text>
+          <text x="14" y="350" class="t-mute">пунктир: лопатка в покое</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Схемы без масштаба: красная зубчатая, синяя трапеция, серые кости. Слева лопатка полупрозрачная, зубцы уходят под неё. Справа три тяги, которые вместе поворачивают лопатку вверх. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Serratus_anterior_muscle">Serratus anterior muscle в Википедии</a>, третий рисунок с прозрачными лопатками. В «Анатомии профилактики травм» отдельного рисунка зубчатой я не нашёл: на стр. 38 она упомянута только как вспомогательная мышца.</figcaption>
+  </figure>
+  <p>Направление волокон решает, что делает каждая часть. Средняя тянет лопатку вперёд по рёбрам: это протракция, конец удара или толчка. Нижняя тянет вперёд и наружу нижний угол, и лопатка поворачивается так, что суставная впадина смотрит вверх. Вместе с верхней и нижней частями трапеции это пара сил. Экстром называет трапецию и зубчатую единственными ротаторами лопатки вверх <a class="ref" href="#s3">[3]</a>, а без поворота вверх рука высоко не поднимется.</p>
+</section>
+
+<section>
+  <h2>При боли в плече зубчатая работает тише</h2>
+  <p>Людевиг и Кук обследовали 52 строителя, которые постоянно работают с руками над головой, с симптомами импинджмента и без них <a class="ref" href="#s4">[4]</a>. Испытуемые поднимали руку в плоскости лопатки без веса, с 2,3 и с 4,6&nbsp;кг. В группе с болью лопатка меньше поворачивалась вверх в начале подъёма, сильнее наклонялась вперёд в диапазоне 91–120° и, с весом, сильнее поворачивалась внутрь. Активность зубчатой была ниже во всех фазах при всех нагрузках, а трапеция работала сильнее.</p>
+  <p>Это одномоментное сравнение. Слабая зубчатая может вести к боли, а может быть её следствием, как торможение многораздельной при боли в спине из статьи 10. По этим данным порядок событий не установить.</p>
+</section>
+
+<section>
+  <h2>Отжимание с плюсом почти не поворачивает лопатку</h2>
+  <p>«Плюс» это дополнительная протракция в верхней точке: руки прямые, грудная клетка уходит от пола, лопатки расходятся. Людевиг в 2004 году сравнил варианты на 30 людях, здоровых и с лёгкой дисфункцией плеча <a class="ref" href="#s5">[5]</a>. В фазе «плюс» классического отжимания активность зубчатой доходила до <span class="num">123&nbsp;%</span> от максимального произвольного изометрического сокращения, а отношение верхней трапеции к зубчатой было ниже <span class="num">0,2</span>. В отжимании с плюсом от стены и в части фаз других вариантов это отношение поднималось до <span class="num">2,0</span>: трапеция работала вдвое сильнее зубчатой. Отсюда репутация главного упражнения на зубчатую.</p>
+  <p>Трёхмерная кинематика добавляет неудобную деталь. Хори с коллегами записали движение лопатки у 18 мужчин в пяти упражнениях <a class="ref" href="#s6">[6]</a>. Лопатка поворачивалась вверх во всех, кроме отжимания с плюсом. Высокую активность зубчатой вместе с поворотом вверх дал подъём руки вперёд с горизонтальным приведением, то есть по диагонали к средней линии. Экстром ещё в 2003 году на 30 здоровых получил максимум зубчатой в упражнениях с большим поворотом лопатки: отведение в плоскости лопатки выше 120° и диагональ «сгибание, горизонтальное приведение, наружная ротация» <a class="ref" href="#s3">[3]</a>. Ограничения у всех трёх работ общие: поверхностная ЭМГ, здоровые или почти здоровые люди, один подход без утомления.</p>
+  <p class="note"><b>Где книга расходится с данными.</b> Протокол Rehab Science из базы даёт отжимание с плюсом, потому что зубчатая «важный ротатор лопатки вверх» <a class="ref" href="#s13">[13]</a>. Мышца в упражнении работает сильно, но поворот вверх оно почти не тренирует. Мой вывод: нужны два паттерна, упор с протракцией и подъём руки выше 120°, и одно другое не заменяет.</p>
+  <p>Нестабильная опора почти ничего не добавляет. Мета-анализ 38 работ: босу или фитбол в отжимании с плюсом поднимают активность зубчатой на SMD <span class="num">0,22</span> (95&nbsp;% ДИ 0,01–0,42), на грани значимости, а в обычном отжимании растёт в основном верхняя трапеция <a class="ref" href="#s7">[7]</a>. Опора на одну ногу в отжимании с плюсом у 26 мужчин с опытом пилатеса подняла активность зубчатой примерно на 30&nbsp;% в фазе протракции <a class="ref" href="#s14">[14]</a>. Проще всего нагрузку добавляет вес.</p>
+</section>
+
+<section>
+  <h2>«Неправильную» лопатку видят у половины здоровых</h2>
+  <p>Тест на дискинезию: человек 5 раз поднимает руки вперёд и в стороны, тренер смотрит, не отходит ли медиальный край и нет ли сбоя ритма. Пламмер с коллегами провели его у 135 человек, 67 с болью в плече и 68 без <a class="ref" href="#s8">[8]</a>. Дискинезию нашли у 67&nbsp;% людей с болью и у 53–62&nbsp;% здоровых, разница незначима. Эксперт, который знал про боль, видел дискинезию чаще, чем «слепой» коллега: 80&nbsp;% против 68&nbsp;% в сгибании. Авторы делают вывод, что дискинезия может быть нормальной вариабельностью движения.</p>
+  <p>Прогноз у неё всё-таки есть, но слабый. Мета-анализ Хикки собрал 5 проспективных работ, 419 атлетов без симптомов <a class="ref" href="#s9">[9]</a>. За 9–24 месяца боль в плече появилась у <span class="num">35&nbsp;%</span> атлетов с дискинезией (56 из 160) и у <span class="num">25&nbsp;%</span> без неё (65 из 259). Отношение рисков 1,43 (95&nbsp;% ДИ 1,05–1,93). Заголовок работы звучит как «+43&nbsp;% к риску», а в абсолютных цифрах это 10 процентных пунктов.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 330" role="img" aria-label="Слева сверху: дискинезия у людей с болью 67,2 процента и у здоровых 61,8 процента в сгибании, 67,2 и 52,9 процента в отведении. Снизу: боль в плече за 9–24 месяца у 35 процентов атлетов с дискинезией и у 25 процентов без неё.">
+        <text x="14" y="20" class="t-head">Дискинезия на тесте, Plummer 2017</text>
+        <path class="grid" d="M176.7 34 V156 M238.3 34 V156 M300.0 34 V156"/>
+        <text x="14" y="52" class="t-mute">Сгибание</text>
+        <text x="107" y="70" text-anchor="end">с болью</text>
+        <path class="f-sol" d="M115 59 H276.8 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H115 Z"><title>С болью, сгибание: 67,2 %</title></path>
+        <text x="290" y="70">67,2 %</text>
+        <text x="107" y="90" text-anchor="end">здоровые</text>
+        <path class="f-gas" d="M115 79 H263.4 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H115 Z"><title>Здоровые, сгибание: 61,8 %</title></path>
+        <text x="276" y="90">61,8 %</text>
+        <text x="14" y="114" class="t-mute">Отведение</text>
+        <text x="107" y="132" text-anchor="end">с болью</text>
+        <path class="f-sol" d="M115 121 H276.8 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H115 Z"><title>С болью, отведение: 67,2 %</title></path>
+        <text x="290" y="132">67,2 %</text>
+        <text x="107" y="152" text-anchor="end">здоровые</text>
+        <path class="f-gas" d="M115 141 H241.5 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H115 Z"><title>Здоровые, отведение: 52,9 %</title></path>
+        <text x="254" y="152">52,9 %</text>
+
+        <text x="14" y="200" class="t-head">Боль в плече за 9–24 мес, Hickey</text>
+        <path class="grid" d="M176.7 212 V276 M238.3 212 V276 M300.0 212 V276"/>
+        <text x="107" y="236" text-anchor="end">с дискинезией</text>
+        <path class="f-sol" d="M115 225 H197.3 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H115 Z"><title>С дискинезией: 35 % (56 из 160)</title></path>
+        <text x="210" y="236">35 %</text>
+        <text x="107" y="262" text-anchor="end">без неё</text>
+        <path class="f-gas" d="M115 251 H172.7 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H115 Z"><title>Без дискинезии: 25 % (65 из 259)</title></path>
+        <text x="186" y="262">25 %</text>
+
+        <line x1="115" y1="282" x2="300" y2="282" class="axis"/>
+        <path class="axis" d="M115 282 v5 M176.7 282 v5 M238.3 282 v5 M300.0 282 v5"/>
+        <text x="115" y="302" text-anchor="middle" class="t-mute">0</text>
+        <text x="176.7" y="302" text-anchor="middle" class="t-mute">25</text>
+        <text x="238.3" y="302" text-anchor="middle" class="t-mute">50</text>
+        <text x="300" y="302" text-anchor="middle" class="t-mute">75 %</text>
+        <text x="14" y="324" class="t-mute">одна шкала для обоих блоков</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. В масштабе. Сверху доля людей, у которых тест показал дискинезию <a class="ref" href="#s8">[8]</a>; разница между группами незначима. Снизу доля атлетов, у которых за время наблюдения появилась боль <a class="ref" href="#s9">[9]</a>. Наведи на полосу, чтобы увидеть значение.</figcaption>
+  </figure>
+  <p>Мой пересчёт: на 10 атлетов с дискинезией приходится примерно один лишний случай боли, а 65&nbsp;% из них за 9–24 месяца боли не получили. Для команды это умеренный сигнал, для отдельного клиента тест почти ничего не решает. Это мой вывод из двух работ выше.</p>
+</section>
+
+<section>
+  <h2>Лопаточные упражнения добавляют к лечению меньше сантиметра</h2>
+  <p>Если зубчатая при боли работает хуже, логично её тренировать. Данные это поддерживают, но эффект маленький. Мета-анализ 8 РКИ (387 человек) с субакромиальной болью: упражнения на стабилизацию лопатки против обычной физиотерапии снизили боль на <span class="num">0,94 см</span> по 10-сантиметровой шкале и улучшили индекс SPADI на 10 баллов из 100, объём движений не изменился <a class="ref" href="#s10">[10]</a>. Другой мета-анализ, 14 работ и 666 человек: лопаточная работа поверх общих упражнений снижает боль на <span class="num">0,8 см</span>, уверенность в данных низкая и очень низкая <a class="ref" href="#s11">[11]</a>.</p>
+  <p>Сетевой мета-анализ 2025 года сравнил семь типов упражнений при боли, связанной с вращательной манжетой (15–16 РКИ, около 900 человек) <a class="ref" href="#s12">[12]</a>. Лучше всех по функции и боли оказалась концентрическая силовая тренировка. Эксцентрическая и традиционная программа по функции значимо обошли моторный контроль и лопаточно-ориентированную тренировку.</p>
+  <p class="note"><b>Как это совместить (мой вывод).</b> Картина та же, что с многораздельной: мышца при боли меняется, а прицельная тренировка этой мышцы выигрывает немного. Работа на зубчатую уместна как часть силовой программы для плеча. Отдельным лечением её делать не стоит.</p>
+</section>
+
+<section>
+  <h2>Где ломается</h2>
+  <p>Поражение длинного грудного нерва даёт выраженную крыловидную лопатку: медиальный край отходит от рёбер, особенно когда человек упирается руками в стену. Это повод отправить клиента к врачу, тренировкой такое не исправить. Лёгкая асимметрия лопаток у человека без боли поводом не служит, как видно из данных Пламмера.</p>
+</section>
+
+<section>
+  <h2>Как тренировать</h2>
+  <p>Ниже моя сборка из данных выше, это не проверенный протокол. Два паттерна: упор с протракцией и подъём руки выше 120°.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Отжимание с плюсом: человек в упоре на прямых руках выталкивает грудную клетку от пола, лопатки расходятся">
+        <rect x="4" y="122" width="112" height="4" rx="2" class="f-bone"/>
+        <circle cx="20" cy="68" r="8" class="fig-man"/>
+        <path class="fig-man" d="M28 74 L80 92 L112 120"/>
+        <path class="fig-man" d="M38 78 L40 120"/>
+        <path class="fig-mus" d="M46 86 L62 91"/>
+        <path class="fig-arrow" d="M54 66 V42 M48 49 L54 42 L60 49"/>
+      </svg>
+      <div>
+        <h3>Отжимание с плюсом</h3>
+        <p class="dose">3 × 8–12 · пауза 2 с в протракции · 2 раза в неделю</p>
+        <p>Опускание и подъём обычные, наверху ещё 3–5 см вытолкнуть грудную клетку вверх. Прогрессия: от стены, с колен, с пола, затем с блином на спине или жилетом. Вариант у стены оставь для старта: в нём трапеция работает сильнее зубчатой.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Подъём руки с гантелью в плоскости лопатки выше головы">
+        <rect x="20" y="140" width="80" height="4" rx="2" class="f-bone"/>
+        <circle cx="56" cy="30" r="9" class="fig-man"/>
+        <path class="fig-man" d="M56 40 V92 L46 140 M56 92 L66 140"/>
+        <path class="fig-man" d="M56 48 L40 76"/>
+        <path class="fig-man" d="M58 46 L90 12"/>
+        <rect x="86" y="4" width="14" height="8" rx="2" transform="rotate(-45 93 8)" fill="var(--fg)"/>
+        <path class="fig-mus" d="M62 56 L64 74"/>
+        <path class="fig-arrow" d="M104 54 Q108 32 96 22 M96 30 L96 22 L104 22"/>
+      </svg>
+      <div>
+        <h3>Подъём в плоскости лопатки выше 120°</h3>
+        <p class="dose">3 × 10–15 · лёгкая гантель или лента · полная амплитуда</p>
+        <p>Рука идёт вверх под 30° вперёд от плоскости тела и проходит выше 120°, там зубчатая работает сильнее всего. Вариант по Хори: подъём вперёд с рукой, сведённой к средней линии. Без шрага: плечо к уху не тянуть.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Жим штанги в лэндмайне одной рукой: гриф упирается в пол, человек выжимает свободный конец вверх и вперёд">
+        <rect x="4" y="140" width="112" height="4" rx="2" class="f-bone"/>
+        <path stroke="var(--fg)" stroke-width="5" stroke-linecap="round" d="M8 138 L42 22"/>
+        <circle cx="80" cy="26" r="9" class="fig-man"/>
+        <path class="fig-man" d="M80 36 L76 88 L62 140 M76 88 L94 140"/>
+        <path class="fig-man" d="M78 44 L42 24"/>
+        <path class="fig-mus" d="M72 52 L66 66"/>
+        <path class="fig-arrow" d="M30 66 L22 92 M22 76 L30 66 L34 78"/>
+      </svg>
+      <div>
+        <h3>Жим в лэндмайне одной рукой</h3>
+        <p class="dose">3–4 × 6–10 · стоя или с колена · в конце дотянуться</p>
+        <p>Траектория вверх и вперёд, в конце лопатка уходит вперёд за грифом. Это моё предложение: упражнение сочетает протракцию с подъёмом руки, но прямых измерений зубчатой в нём я не нашёл.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Единоборцы.</b> Удар заканчивается протракцией, отсюда прозвище «мышца боксёра». Данных о том, что сильная зубчатая усиливает удар, я не нашёл. Отжимание с плюсом с весом и жим в лэндмайне готовят сам паттерн толчка.</li>
+    <li><b>Игровики с работой над головой</b> (волейбол, теннис, падел). Дискинезия при осмотре даёт умеренный сигнал на уровне команды, около 10 пунктов к риску. Программу из-за неё не переворачивай: добавь подъёмы выше 120° и следи за нагрузкой подач и бросков.</li>
+    <li><b>Программисты с болью в плече.</b> Основа силовая с концентрической работой для манжеты и жимами, лопаточные упражнения добавкой. Начни с отжимания с плюсом от стены, дальше с колен и с пола.</li>
+    <li><b>Танцоры.</b> Упоры на руки и поддержки над головой требуют обоих паттернов: упора с протракцией и подъёма руки выше 120°.</li>
+    <li><b>Гипертрофия.</b> В жиме лёжа лопатки сведены, протракции нет, поэтому зубчатую он не нагружает в её главной функции. Это моя логика. Отжимание с плюсом с весом в конце тренировки груди закрывает этот пробел.</li>
+    <li><b>Бегуны и лыжники.</b> Отдельная работа не нужна, хватит отжиманий и жимов над головой в общей силовой. Это моё мнение, данных по этим группам нет.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Serratus anterior muscle. Wikipedia. <a href="https://en.wikipedia.org/wiki/Serratus_anterior_muscle">en.wikipedia.org/wiki/Serratus_anterior_muscle</a></li>
+    <li id="s2">Webb et al. Anat Sci Int 2018, 8 формалиновых препаратов. Реферат. <a href="https://doi.org/10.1007/s12565-016-0379-1">doi:10.1007/s12565-016-0379-1</a></li>
+    <li id="s3">Ekstrom et al. J Orthop Sports Phys Ther 2003, 30 здоровых, поверхностная ЭМГ. Реферат. <a href="https://doi.org/10.2519/jospt.2003.33.5.247">doi:10.2519/jospt.2003.33.5.247</a></li>
+    <li id="s4">Ludewig, Cook. Phys Ther 2000, 52 строителя, кинематика и ЭМГ. Реферат. <a href="https://pubmed.ncbi.nlm.nih.gov/10696154/">PMID 10696154</a></li>
+    <li id="s5">Ludewig et al. Am J Sports Med 2004, 30 человек, ЭМГ. Реферат. <a href="https://doi.org/10.1177/0363546503258911">doi:10.1177/0363546503258911</a></li>
+    <li id="s6">Hori et al. J Bodyw Mov Ther 2024, 18 мужчин, 3D-кинематика и ЭМГ. Реферат. <a href="https://doi.org/10.1016/j.jbmt.2024.03.005">doi:10.1016/j.jbmt.2024.03.005</a></li>
+    <li id="s7">Arghadeh et al. Front Physiol 2023, систематический обзор и мета-анализ 38 работ. Реферат. <a href="https://doi.org/10.3389/fphys.2023.1296279">doi:10.3389/fphys.2023.1296279</a></li>
+    <li id="s8">Plummer et al. J Orthop Sports Phys Ther 2017, 135 человек, поперечное. Реферат. <a href="https://doi.org/10.2519/jospt.2017.7268">doi:10.2519/jospt.2017.7268</a></li>
+    <li id="s9">Hickey et al. Br J Sports Med 2018, мета-анализ 5 проспективных работ. Реферат. <a href="https://doi.org/10.1136/bjsports-2017-097559">doi:10.1136/bjsports-2017-097559</a></li>
+    <li id="s10">Zhong et al. Front Neurol 2024, мета-анализ 8 РКИ. Реферат. <a href="https://doi.org/10.3389/fneur.2024.1357763">doi:10.3389/fneur.2024.1357763</a></li>
+    <li id="s11">Brasileiro et al. Phys Sportsmed 2025, мета-анализ 14 работ. Реферат. <a href="https://doi.org/10.1080/00913847.2025.2470115">doi:10.1080/00913847.2025.2470115</a></li>
+    <li id="s12">Zhang et al. J Orthop Surg Res 2025, сетевой мета-анализ РКИ. Реферат. <a href="https://doi.org/10.1186/s13018-025-06514-4">doi:10.1186/s13018-025-06514-4</a></li>
+    <li id="s13">Rehab Science, Shoulder, протокол при боли во вращательной манжете, фаза с жимами. Файл проекта.</li>
+    <li id="s14">Jung et al. Life (Basel) 2025, 26 мужчин, ЭМГ. Реферат. <a href="https://doi.org/10.3390/life15121840">doi:10.3390/life15121840</a></li>
+    <li id="s15">Miller et al. Med Sci Sports Exerc 2014. <a href="https://doi.org/10.1249/MSS.0000000000000135">doi:10.1249/MSS.0000000000000135</a> (для вопроса на повторение, из статьи 14)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. Какие мышцы вместе поворачивают лопатку вверх при подъёме руки над головой?",
+      a: ["Ромбовидные и мышца, поднимающая лопатку", "Верхняя и нижняя части трапеции и передняя зубчатая", "Большая грудная и широчайшая", "Малая грудная и подключичная"],
+      c: 1, why: "Это пара сил: верхняя трапеция тянет акромион вверх, нижняя тянет основание ости вниз, нижняя часть зубчатой тянет нижний угол наружу и вперёд. Ромбовидные и мышца, поднимающая лопатку, поворачивают её вниз." },
+    { q: "Как дискинезия лопатки у атлетов без симптомов связана с будущей болью в плече по мета-анализу Хикки?",
+      a: ["Повышает риск в 4 раза", "Никак не связана", "Повышает риск на 10 % относительно", "Повышает риск примерно на 43 % относительно: 35 % против 25 %"],
+      c: 3, why: "Отношение рисков 1,43. В абсолютных цифрах это 10 процентных пунктов, и 65 % атлетов с дискинезией боли за 9–24 месяца не получили." },
+    { q: "Что в работе Хори 2024 отличало отжимание с плюсом от остальных лопаточных упражнений?",
+      a: ["Лопатка в нём почти не поворачивалась вверх", "Зубчатая в нём почти не работала", "Сильнее всего работала верхняя трапеция", "Лопатка сильнее всего наклонялась назад"],
+      c: 0, why: "Лопатка поворачивалась вверх во всех упражнениях, кроме отжимания с плюсом. Зубчатая при этом работала сильно: упражнение тренирует протракцию, а для поворота вверх нужен подъём руки." },
+    { q: "Вопрос NSCA. Какой нерв иннервирует переднюю зубчатую мышцу?",
+      a: ["Дорсальный нерв лопатки", "Надлопаточный", "Длинный грудной, C5–C7", "Грудоспинной"],
+      c: 2, why: "Длинный грудной нерв. Его поражение даёт выраженную крыловидную лопатку. Дорсальный нерв лопатки идёт к ромбовидным, надлопаточный к надостной и подостной, грудоспинной к широчайшей." },
+    { q: "Повторение, статья 14. Что Миллер 2014 нашёл про силу в коленном суставе в беге и ходьбе?",
+      a: ["В беге и пик, и нагрузка на метр втрое выше", "В беге пик ниже из-за короткой опоры", "Разницы нет ни в пике, ни на метр", "Пик в беге втрое выше, а нагрузка на метр пути почти такая же"],
+      c: 3, why: "8,02 веса тела против 2,72 в пике, но 0,80 против 0,75 веса тела на метр пути. Позже модель Миллера 2020 показала, что это ещё не объясняет безопасность бега: хрящ устаёт от пиков [15]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

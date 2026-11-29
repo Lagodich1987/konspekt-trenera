@@ -1,0 +1,392 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 23. Перекрёстный перенос силы</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-panel { fill: var(--panel); } .f-bg { fill: var(--bg); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-mute { stroke: var(--muted); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-main { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-off { stroke: var(--gastroc); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 23 · вт, 24 ноября · физиология · 7 минут</p>
+  <h1>Перекрёстный перенос силы</h1>
+  <p class="deck">Тренируешь одну ногу, а сильнее становится и вторая. Мышца на нетренированной стороне при этом не растёт, перестраивается нервная система. Самая полезная часть эффекта проявляется, когда вторая конечность в гипсе. А вот после операции на ПКС крупные РКИ дают противоположные ответы.</p>
+</header>
+
+<section>
+  <h2>Плюс 8–12&nbsp;% на стороне, которую не трогали</h2>
+  <p>Явление описали в 1894 году. С тех пор его находили после произвольных, воображаемых и вызванных током сокращений, в мышцах рук и ног, у мужчин и женщин, в любом возрасте. Эффект специфичен для одноимённой мышцы на другой стороне. Первый мета-анализ оценил его в <span class="num">7,8&nbsp;%</span> исходной силы нетренированной конечности <a class="ref" href="#s1">[1]</a>.</p>
+  <p>Свежие данные дают больше. Мета-анализ 31 РКИ (785 человек): в среднем <span class="num">+11,9&nbsp;%</span> силы на нетренированной стороне, в ногах <span class="num">16,4&nbsp;%</span>, в руках <span class="num">9,4&nbsp;%</span> <a class="ref" href="#s2">[2]</a>. Сильнее всего переносит эксцентрика.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 262" role="img" aria-label="Прирост силы нетренированной конечности по мета-анализу Manca 2017. Изометрия 8,2 процента, концентрика 11,3, динамика 15,9, эксцентрика 17,7. Руки 9,4, ноги 16,4. Все работы вместе 11,9.">
+        <text x="14" y="20" class="t-head">Прирост силы на другой стороне</text>
+        <path class="grid" d="M180 34 V226 M230 34 V226 M280 34 V226 M330 34 V226"/>
+        <text x="122" y="51" text-anchor="end">Изометрия</text>
+        <path class="f-sol" d="M130 40 H208 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Изометрия 8,2 %</title></path>
+        <text x="220" y="51">8,2 %</text>
+        <text x="122" y="75" text-anchor="end">Концентрика</text>
+        <path class="f-sol" d="M130 64 H239 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Концентрика 11,3 %</title></path>
+        <text x="251" y="75">11,3 %</text>
+        <text x="122" y="99" text-anchor="end">Динамика</text>
+        <path class="f-sol" d="M130 88 H285 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Динамика 15,9 %</title></path>
+        <text x="297" y="99">15,9 %</text>
+        <text x="122" y="123" text-anchor="end">Эксцентрика</text>
+        <path class="f-sol" d="M130 112 H303 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Эксцентрика 17,7 %</title></path>
+        <text x="312" y="123">17,7 %</text>
+        <line x1="14" y1="140" x2="340" y2="140" class="grid"/>
+        <text x="122" y="161" text-anchor="end">Руки</text>
+        <path class="f-sol" d="M130 150 H220 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Руки 9,4 %</title></path>
+        <text x="232" y="161">9,4 %</text>
+        <text x="122" y="185" text-anchor="end">Ноги</text>
+        <path class="f-sol" d="M130 174 H290 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Ноги 16,4 %</title></path>
+        <text x="302" y="185">16,4 %</text>
+        <text x="122" y="209" text-anchor="end" class="t-b">Всё вместе</text>
+        <path class="f-sol" d="M130 198 H245 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Всё вместе 11,9 %</title></path>
+        <text x="257" y="209" class="t-b">11,9 %</text>
+        <line x1="130" y1="226" x2="330" y2="226" class="axis"/>
+        <path class="axis" d="M130 226 v5 M180 226 v5 M230 226 v5 M280 226 v5 M330 226 v5"/>
+        <text x="130" y="248" text-anchor="middle" class="t-mute">0</text>
+        <text x="180" y="248" text-anchor="middle" class="t-mute">5</text>
+        <text x="230" y="248" text-anchor="middle" class="t-mute">10</text>
+        <text x="280" y="248" text-anchor="middle" class="t-mute">15</text>
+        <text x="330" y="248" text-anchor="middle" class="t-mute">20 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Manca 2017, 31 РКИ, значения в масштабе. Все подгруппы значимы, но риск систематической ошибки во включённых работах авторы оценили как высокий.</figcaption>
+  </figure>
+  <p>Мета-анализ 29 работ только по ногам подтверждает эффект и по 1ПМ (SMD 0,59), и по изокинетике. Деталь: в подгруппах только эксцентрическая тренировка значимо подняла изометрический момент другой ноги, концентрическая нет <a class="ref" href="#s3">[3]</a>. Ориентир по дозе из ещё одного мета-анализа (10 работ, 409 человек): эффект больше в длинных программах с быстрой эксцентрикой, 3 подхода по 10, отдых 2 минуты. С объёмом и относительной интенсивностью размер эффекта связан не был <a class="ref" href="#s15">[15]</a>.</p>
+</section>
+
+<section>
+  <h2>Мышца не растёт, меняется торможение в коре</h2>
+  <p>Свежий мета-анализ 31 РКИ по рукам (1214 человек): сила на нетренированной стороне выросла (SMD 0,42 по изометрии, 0,36 по 1ПМ), а толщина мышцы нет, SMD 0,14 с интервалом через ноль <a class="ref" href="#s4">[4]</a>. Уверенность в доказательствах авторы оценили как низкую и очень низкую. Значит, перенос в здоровой конечности почти целиком нервный.</p>
+  <p>Где именно, известно хуже. В 22 РКИ с нейрофизиологией перенос составил в среднем <span class="num">21,1&nbsp;%</span>. ЭМГ и амплитуда вызванного моторного ответа на нетренированной стороне не менялись. Укоротился корковый период молчания и снизилось внутрикорковое торможение (SICI) в «нетренированном» полушарии. Но величина переноса с этими сдвигами не коррелировала, так что прямую причинную связь доказать не удалось <a class="ref" href="#s5">[5]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 360" role="img" aria-label="Гипотеза перекрёстной активации. Тренируется правая нога, ею управляет левое полушарие. Сильное сокращение через мозолистое тело возбуждает и правое полушарие, и его путь к левой ноге адаптируется тоже.">
+          <text x="14" y="22" class="t-head">Перекрёстная активация</text>
+          <ellipse cx="112" cy="84" rx="58" ry="38" class="f-sol" opacity=".9"/>
+          <ellipse cx="228" cy="84" rx="58" ry="38" class="f-gas" opacity=".55"/>
+          <rect x="150" y="78" width="40" height="12" rx="4" class="f-bone"/>
+          <text x="112" y="88" text-anchor="middle" style="fill:#fff" class="t-b">левое</text>
+          <text x="228" y="88" text-anchor="middle" class="t-b">правое</text>
+          <path class="s-mute" stroke-width="2" stroke-dasharray="4 4" d="M140 64 Q170 44 200 64"/>
+          <path class="s-mute" stroke-width="2" d="M192 56 L200 64 L190 67"/>
+          <text x="170" y="40" text-anchor="middle" class="t-mute">возбуждает</text>
+          <path class="s-sol" stroke-width="4" d="M120 120 C126 140 160 146 172 164 L176 262 C190 280 226 288 236 300"/>
+          <path class="s-gas" stroke-width="4" d="M220 120 C214 140 180 146 168 164 L164 262 C150 280 114 288 104 300"/>
+          <text x="186" y="216" class="t-mute">спинной</text>
+          <text x="186" y="232" class="t-mute">мозг</text>
+          <path class="lead" d="M170 170 L60 186"/>
+          <text x="14" y="204" class="t-mute">перекрест</text>
+          <rect x="92" y="300" width="24" height="44" rx="8" class="f-gas" opacity=".55"/>
+          <rect x="224" y="300" width="24" height="44" rx="8" class="f-sol"/>
+          <text x="104" y="356" text-anchor="middle">левая</text>
+          <text x="236" y="356" text-anchor="middle" class="t-b">правая, тренируется</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 360" role="img" aria-label="Гипотеза общего доступа. Адаптации записываются только в левом полушарии, которое управляет тренируемой правой ногой. Правое полушарие при максимальном усилии левой ногой обращается к этой программе через мозолистое тело.">
+          <text x="14" y="22" class="t-head">Общий доступ к программе</text>
+          <ellipse cx="112" cy="84" rx="58" ry="38" class="f-sol" opacity=".9"/>
+          <ellipse cx="228" cy="84" rx="58" ry="38" class="f-gas" opacity=".55"/>
+          <rect x="150" y="78" width="40" height="12" rx="4" class="f-bone"/>
+          <text x="112" y="80" text-anchor="middle" style="fill:#fff" class="t-b">программа</text>
+          <text x="112" y="96" text-anchor="middle" style="fill:#fff">движения</text>
+          <text x="228" y="88" text-anchor="middle" class="t-b">правое</text>
+          <path class="s-mute" stroke-width="2" stroke-dasharray="4 4" d="M200 64 Q170 44 140 64"/>
+          <path class="s-mute" stroke-width="2" d="M148 56 L140 64 L150 67"/>
+          <text x="170" y="40" text-anchor="middle" class="t-mute">обращается</text>
+          <path class="s-sol" stroke-width="4" d="M120 120 C126 140 160 146 172 164 L176 262 C190 280 226 288 236 300"/>
+          <path class="s-gas" stroke-width="4" stroke-dasharray="6 5" d="M220 120 C214 140 180 146 168 164 L164 262 C150 280 114 288 104 300"/>
+          <text x="186" y="216" class="t-mute">спинной</text>
+          <text x="186" y="232" class="t-mute">мозг</text>
+          <rect x="92" y="300" width="24" height="44" rx="8" class="f-gas" opacity=".55"/>
+          <rect x="224" y="300" width="24" height="44" rx="8" class="f-sol"/>
+          <text x="104" y="356" text-anchor="middle">левая</text>
+          <text x="236" y="356" text-anchor="middle" class="t-b">правая, тренируется</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Две гипотезы из обзора Lee и Carroll <a class="ref" href="#s1">[1]</a>, вид сзади, схема без масштаба. Красным тренируемая сторона и управляющее ею левое полушарие, синим нетренируемая. Большая часть волокон пирамидного пути перекрещивается в продолговатом мозге, поэтому правой ногой управляет левое полушарие. Гипотезы не исключают друг друга. Анатомия: <a href="https://en.wikipedia.org/wiki/Corticospinal_tract">пирамидный путь</a> и <a href="https://en.wikipedia.org/wiki/Corpus_callosum">мозолистое тело</a> в Википедии.</figcaption>
+  </figure>
+  <p>Ещё одна неочевидная деталь. 30 человек 4 недели тренировали подошвенное сгибание одной ногой: тяжело (75&nbsp;% 1ПМ, 4 × 10) или легко с окклюзией (20&nbsp;%). Максимальная сила другой ноги не выросла ни в одной группе, а скорость нарастания момента выросла на 12–26&nbsp;%, вместе с ранней ЭМГ камбаловидной. После 4 недель без тренировок прибавка исчезла <a class="ref" href="#s6">[6]</a>. Работа маленькая, но показывает: переносится в первую очередь нервное управление, и держится оно недолго.</p>
+</section>
+
+<section>
+  <h2>Настоящая польза: вторая рука в гипсе</h2>
+  <p>В здоровом теле лишние 10&nbsp;% на другой стороне мало что меняют. Ценность появляется, когда вторую конечность тренировать нельзя. Шестнадцати людям на 4 недели загипсовали недоминантное предплечье. Половина три раза в неделю делала эксцентрическое сгибание кисти свободной рукой <a class="ref" href="#s7">[7]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 226" role="img" aria-label="Изменение силы сгибателей кисти за 4 недели. Загипсованная рука: группа тренировки минус 2,4 процента, контроль минус 21,6. Свободная рука: тренировка плюс 30,8, контроль минус 7,4.">
+        <text x="14" y="20" class="t-head">Сила сгибателей кисти за 4 недели</text>
+        <rect x="14" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="31" y="42">тренировка</text>
+        <rect x="120" y="31" width="12" height="12" rx="2" class="f-gas"/><text x="137" y="42">контроль</text>
+        <path class="grid" d="M80 56 V186 M240 56 V186 M320 56 V186"/>
+        <text x="14" y="70" class="t-b">Загипсованная рука</text>
+        <rect x="150.4" y="78" width="9.6" height="14" rx="4" class="f-sol"><title>Тренировка: −2,4 %</title></rect>
+        <text x="144" y="89" text-anchor="end" class="t-b">−2,4 %</text>
+        <rect x="73.6" y="96" width="86.4" height="14" rx="4" class="f-gas"><title>Контроль: −21,6 %</title></rect>
+        <text x="68" y="107" text-anchor="end">−21,6 %</text>
+        <text x="14" y="136" class="t-b">Свободная рука</text>
+        <rect x="160" y="144" width="123.2" height="14" rx="4" class="f-sol"><title>Тренировка: +30,8 %</title></rect>
+        <text x="290" y="155" class="t-b">+30,8 %</text>
+        <rect x="130.4" y="162" width="29.6" height="14" rx="4" class="f-gas"><title>Контроль: −7,4 %</title></rect>
+        <text x="124" y="173" text-anchor="end">−7,4 %</text>
+        <line x1="160" y1="56" x2="160" y2="186" class="axis"/>
+        <line x1="60" y1="186" x2="340" y2="186" class="axis"/>
+        <text x="80" y="206" text-anchor="middle" class="t-mute">−20</text>
+        <text x="160" y="206" text-anchor="middle" class="t-mute">0</text>
+        <text x="240" y="206" text-anchor="middle" class="t-mute">+20</text>
+        <text x="320" y="206" text-anchor="middle" class="t-mute">+40 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Andrushko 2018, 16 человек, сила по всем трём типам сокращения, значения в масштабе. Обе разницы между группами значимы (p = 0,04).</figcaption>
+  </figure>
+  <p>Без тренировки загипсованная рука потеряла пятую часть силы, с тренировкой другой руки почти ничего. И, в отличие от здоровой конечности, в гипсе сохранился размер: площадь сечения <span class="num">+1,3&nbsp;%</span> против <span class="num">−2,3&nbsp;%</span>, толщина сгибателей <span class="num">+2,8&nbsp;%</span> против <span class="num">−3,2&nbsp;%</span>. Сохранение было специфично для тренируемых сгибателей, разгибателей оно не коснулось, но работало для всех типов сокращения. Обзор той же группы обобщает: в здоровой руке за 3–4 недели гипса перенос может полностью убрать ожидаемую потерю около 13&nbsp;% силы и 4&nbsp;% размера <a class="ref" href="#s8">[8]</a>.</p>
+  <p>Мета-анализы 2026 года это подтверждают. По восьми работам с иммобилизацией руки (189 человек) потеря силы смягчалась с эффектом g = 0,53, а размер сохранялся слабо (g = 0,19), и только при иммобилизации плеча или локтя, не кисти <a class="ref" href="#s9">[9]</a>. В модели гипса у здоровых эффект большой (0,85) и с высокой уверенностью по GRADE <a class="ref" href="#s10">[10]</a>.</p>
+  <p class="note"><b>Где ожидания расходятся с данными.</b> В том же мета-анализе Valdés 2026 у пациентов с травмами и болезнями опорно-двигательного аппарата значимого эффекта не нашлось, как и в подгруппе работ на ногах (p = 0,093). Большой эффект показали гипс у здоровых и инсульт <a class="ref" href="#s10">[10]</a>. Метод отлично работает в лабораторной модели и пока плохо доказан там, где он нужнее всего тренеру.</p>
+</section>
+
+<section>
+  <h2>После ПКС два хороших РКИ спорят</h2>
+  <p>Харпут с коллегами взяли 48 пациентов после пластики ПКС сухожилием подколенных. С 4-й недели две группы 8 недель тренировали здоровый квадрицепс на изокинетике (60°/с, 3 раза в неделю), концентрически или эксцентрически. К 12-й и 24-й неделе сила квадрицепса оперированной ноги была выше, чем в контроле, на 28 и 31&nbsp;% <a class="ref" href="#s11">[11]</a>. Прыжок на одной ноге и шкала IKDC при этом не отличались.</p>
+  <p>Нидерландская группа рандомизировала 43 пациента, тренировка здорового квадрицепса шла с 1-й по 12-ю неделю. Ни по основному исходу (самооценка функции колена), ни по одному из 33 вторичных, включая силу, эффекта не было до 26-й недели <a class="ref" href="#s12">[12]</a>.</p>
+  <p>Мета-анализ пяти РКИ даёт средний ответ: изометрическая сила квадрицепса к 8–12 неделям выше (SMD 0,60), а функция колена различалась только в одной работе <a class="ref" href="#s13">[13]</a>. Добавление окклюзии к тренировке здоровой ноги ничего не дало: в обеих группах симметрия силы квадрицепса выросла примерно с 50&nbsp;% до 72–75&nbsp;% <a class="ref" href="#s14">[14]</a>.</p>
+  <p>Почему результаты расходятся, точно неизвестно. Мои гипотезы: разный старт (неделя 1 против недели 4), разное оборудование и то, что стандартная реабилитация в Нидерландах сама по себе давала много работы. Вывод для практики: перенос дешёвый и безопасный, он может прибавить силы, но ускорения функционального возврата от него ждать не стоит. Поиском по протоколу Aspetar из базы я раздела о перекрёстном переносе не нашёл <a class="ref" href="#s16">[16]</a>.</p>
+</section>
+
+<section>
+  <h2>Как применять</h2>
+  <p>Ниже моя сборка из данных выше, единого проверенного протокола нет. Правила: та же мышца, что у пострадавшей стороны; тяжело и с эксцентрикой; начинать в первые дни иммобилизации, пока есть что сохранять.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Разгибание голени в тренажёре одной ногой, вторая нога в ортезе">
+        <rect x="14" y="80" width="56" height="10" rx="2" class="f-bone"/>
+        <rect x="12" y="34" width="10" height="56" rx="2" class="f-bone"/>
+        <circle cx="34" cy="22" r="9" class="fig-man"/>
+        <path class="fig-man" d="M32 32 L36 78 L80 78 L104 108"/>
+        <path class="fig-main" d="M44 72 L74 72"/>
+        <rect x="98" y="104" width="16" height="10" rx="2" fill="var(--fg)"/>
+        <path class="fig-man" d="M34 46 L50 66"/>
+        <path class="fig-off" opacity=".55" d="M56 86 L62 128"/>
+        <path class="fig-arrow" d="M104 132 Q92 140 84 126 M84 136 L84 126 L94 128"/>
+      </svg>
+      <div>
+        <h3>Разгибание голени одной ногой</h3>
+        <p class="dose">3 × 10 · отдых 2 мин · 3 раза в неделю · вниз 3 с</p>
+        <p>Для колена после травмы или операции: здоровый квадрицепс. Опускание под контролем, тяжело, 1–2 повтора в запасе. Частота и сроки как в положительном РКИ после ПКС <a class="ref" href="#s11">[11]</a>, объём из мета-анализа доз <a class="ref" href="#s15">[15]</a>.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Жим ногой одной ногой полулёжа">
+        <path class="f-bone" d="M10 110 L40 132 L46 124 L18 100 Z"/>
+        <circle cx="16" cy="88" r="9" class="fig-man"/>
+        <path class="fig-man" d="M22 96 L42 120 L72 86 L96 64"/>
+        <path class="fig-main" d="M46 112 L68 90"/>
+        <rect x="92" y="40" width="10" height="44" rx="2" fill="var(--fg)" transform="rotate(-40 97 62)"/>
+        <path class="fig-arrow" d="M104 96 L82 118 M82 108 L82 118 L92 118"/>
+      </svg>
+      <div>
+        <h3>Жим ногой или сплит-присед на здоровую ногу</h3>
+        <p class="dose">3–4 × 6–10 · медленная эксцентрика · 2–3 раза в неделю</p>
+        <p>Многосуставная работа на ту же сторону: держит хинж и колено-доминантный паттерн здоровой ноги, пока вторая в ортезе. Прямых данных о переносе именно от жима ногой я не нашёл, это перенос логики по механизму.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Стоя, одна рука сгибает гантель, вторая в гипсе прижата к телу">
+        <rect x="0" y="142" width="120" height="6" rx="2" class="f-bone"/>
+        <circle cx="60" cy="16" r="9" class="fig-man"/>
+        <path class="fig-man" d="M60 26 V84 L50 140 M60 84 L70 140"/>
+        <path class="fig-man" d="M60 36 L84 66 L80 40"/>
+        <path class="fig-main" d="M64 42 L82 64"/>
+        <rect x="74" y="30" width="12" height="10" rx="2" fill="var(--fg)"/>
+        <path class="fig-off" opacity=".55" d="M58 40 L40 62 L52 74"/>
+        <path class="fig-arrow" d="M100 70 Q108 50 94 36 M92 46 L94 36 L104 38"/>
+      </svg>
+      <div>
+        <h3>Свободная рука при гипсе</h3>
+        <p class="dose">3 × 8–10 · эксцентрика · 3 раза в неделю · 4 недели гипса</p>
+        <p>Перелом кисти или предплечья: та же мышечная группа свободной рукой, что важна загипсованной (сгибатели кисти, бицепс, трицепс). Сохранение специфично для тренируемой группы, поэтому выбирай по тому, какая сила понадобится после снятия гипса <a class="ref" href="#s7">[7]</a>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Реабилитация колена и ПКС.</b> С первых недель тяжёлая работа на здоровый квадрицепс и подколенные 3 раза в неделю, как дополнение к основной программе. Обещай клиенту силу, а не более быстрый возврат: функциональные тесты от этого не улучшались.</li>
+    <li><b>Единоборцы и игровики с переломом кисти или предплечья.</b> Самый доказанный сценарий. Свободная рука тренирует те же группы с эксцентрикой все недели гипса.</li>
+    <li><b>Бегуны и трейлраннеры в ортезе.</b> После растяжения голеностопа или стрессовой травмы держи силовую на здоровую ногу, включая тяжёлые подъёмы на носки. Данных именно для голени мало, сохранение силы в модели гипса показано на руке.</li>
+    <li><b>Лыжники и танцоры с односторонней травмой.</b> То же правило: одноимённая мышца, тяжело, эксцентрика. Это заодно держит привычку тренироваться, пока реабилитация идёт по критериям.</li>
+    <li><b>Гипертрофия.</b> Одностороннюю работу не выбирай ради «роста второй стороны»: в здоровом теле толщина мышцы от переноса не растёт.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Lee, Carroll. Sports Med 2007, обзор механизмов. Реферат. <a href="https://doi.org/10.2165/00007256-200737010-00001">doi:10.2165/00007256-200737010-00001</a></li>
+    <li id="s2">Manca et al. Eur J Appl Physiol 2017, мета-анализ 31 РКИ, 785 человек. Реферат. <a href="https://doi.org/10.1007/s00421-017-3720-z">doi:10.1007/s00421-017-3720-z</a></li>
+    <li id="s3">Altheyab et al. Exp Physiol 2026, систематический обзор и мета-анализ 29 работ, ноги. Реферат. <a href="https://doi.org/10.1113/EP091881">doi:10.1113/EP091881</a></li>
+    <li id="s4">Hernando-Garijo et al. Physiother Theory Pract 2026, мета-анализ 31 РКИ, руки. Реферат. <a href="https://doi.org/10.1080/09593985.2026.2689440">doi:10.1080/09593985.2026.2689440</a></li>
+    <li id="s5">Manca et al. J Appl Physiol 2018, мета-анализ нейрофизиологии, 22 РКИ. Реферат. <a href="https://doi.org/10.1152/japplphysiol.01016.2017">doi:10.1152/japplphysiol.01016.2017</a></li>
+    <li id="s6">Mendonca et al. Eur J Appl Physiol 2021, РКИ, 30 человек, 4 недели. Реферат. <a href="https://doi.org/10.1007/s00421-021-04708-2">doi:10.1007/s00421-021-04708-2</a></li>
+    <li id="s7">Andrushko et al. J Appl Physiol 2018, РКИ, 16 человек, гипс 4 недели. Реферат. <a href="https://doi.org/10.1152/japplphysiol.00971.2017">doi:10.1152/japplphysiol.00971.2017</a></li>
+    <li id="s8">Andrushko et al. Appl Physiol Nutr Metab 2018, обзор. Реферат. <a href="https://doi.org/10.1139/apnm-2018-0073">doi:10.1139/apnm-2018-0073</a></li>
+    <li id="s9">Rodríguez-Coloma et al. J Appl Physiol 2026, мета-анализ 8 работ с иммобилизацией руки, 189 человек. Реферат. <a href="https://doi.org/10.1152/japplphysiol.00081.2026">doi:10.1152/japplphysiol.00081.2026</a></li>
+    <li id="s10">Valdés et al. Sports Med 2026, трёхуровневый мета-анализ 24 работ, клинические группы. Реферат. <a href="https://doi.org/10.1007/s40279-026-02476-7">doi:10.1007/s40279-026-02476-7</a></li>
+    <li id="s11">Harput et al. Knee Surg Sports Traumatol Arthrosc 2019, РКИ, 48 пациентов после ПКС. Реферат. <a href="https://doi.org/10.1007/s00167-018-5040-1">doi:10.1007/s00167-018-5040-1</a></li>
+    <li id="s12">Zult et al. Knee Surg Sports Traumatol Arthrosc 2019, РКИ, 43 пациента после ПКС. Реферат. <a href="https://doi.org/10.1007/s00167-018-5116-y">doi:10.1007/s00167-018-5116-y</a></li>
+    <li id="s13">Cuyul-Vásquez et al. J Sport Rehabil 2022, мета-анализ 5 РКИ после ПКС. Реферат. <a href="https://doi.org/10.1123/jsr.2021-0204">doi:10.1123/jsr.2021-0204</a></li>
+    <li id="s14">Sevinc et al. Knee Surg Sports Traumatol Arthrosc 2025, РКИ, 24 пациента после ПКС. Реферат. <a href="https://doi.org/10.1002/ksa.12553">doi:10.1002/ksa.12553</a></li>
+    <li id="s15">Cirer-Sastre et al. J Sports Sci Med 2017, мета-анализ 10 работ, 409 человек. Реферат. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5465979/">PMC5465979</a></li>
+    <li id="s16">Aspetar ACL Rehabilitation Protocol. Файл проекта.</li>
+    <li id="s17">Breda et al. Br J Sports Med 2021. <a href="https://doi.org/10.1136/bjsports-2020-103403">doi:10.1136/bjsports-2020-103403</a> (для вопроса на повторение, из статьи 18)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Каков средний прирост силы нетренированной конечности в мета-анализе 31 РКИ (Manca 2017)?",
+      a: ["Около 3 %", "Около 12 %, в ногах больше, чем в руках", "Около 25 %, одинаково в руках и ногах", "Значимого прироста нет"],
+      c: 1, why: "11,9 % в среднем, ноги 16,4 %, руки 9,4 %. Эксцентрика переносит сильнее всего, 17,7 %." },
+    { q: "Боксёру на 4 недели загипсовали правое предплечье. Что даст больше для силы сгибателей правой кисти после снятия гипса?",
+      a: ["Отдых, чтобы перелом быстрее сросся", "Лёгкие упражнения на разгибатели левой кисти", "Тяжёлая эксцентрика сгибателей левой кисти 3 раза в неделю", "Только работа на ноги и корпус"],
+      c: 2, why: "У Andrushko 2018 такая тренировка сохранила силу (−2,4 % против −21,6 %) и размер сгибателей. Эффект специфичен для одноимённой мышцы: разгибатели сгибателям не помогут." },
+    { q: "Что меняется на нетренированной стороне в здоровом теле?",
+      a: ["Толщина мышцы растёт так же, как на тренируемой", "Растёт амплитуда ЭМГ и вызванного моторного ответа", "Растёт только выносливость, сила нет", "Сила растёт без роста мышцы, в коре снижается внутрикорковое торможение"],
+      c: 3, why: "Толщина мышцы не меняется (SMD 0,14), ЭМГ и вызванный ответ тоже. Укорачивается корковый период молчания и снижается SICI, но с размером переноса это не коррелирует." },
+    { q: "Повторение, статья 18. Когда в РКИ JUMPER лестница нагрузки обогнала эксцентрику на доске?",
+      a: ["К 24-й неделе, во второй половине программы, когда пошли прыжки", "Уже к 12-й неделе", "Только по доле вернувшихся в спорт", "Не обогнала ни по одному показателю"],
+      c: 0, why: "К 12 неделям разница была 1 балл VISA-P, к 24 неделям 9 баллов. Возврат в спорт 43 % против 27 %, но эта разница незначима [17]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

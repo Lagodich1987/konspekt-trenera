@@ -1,0 +1,467 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 5. Ягодичный мост со штангой</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .dash { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+svg .dot { stroke: var(--panel); stroke-width: 2; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; }
+.s-mute { stroke: var(--muted); fill: none; stroke-linecap: round; }
+
+/* выноска */
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-main { stroke: var(--soleus); stroke-width: 7; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 5 · пт, 6 ноября · упражнение · 8 минут</p>
+  <h1>Ягодичный мост со штангой</h1>
+  <p class="deck">ЭМГ вдвое выше приседа, рост ягодиц такой же. Пик нагрузки приходится на низ, хотя все держат в голове вершину. А горизонтальный вектор силы оказался горизонтальным только в зале.</p>
+</header>
+
+<section>
+  <h2>Бедро ходит на 75°, колено на 21°, голеностоп почти молчит</h2>
+  <p>Лопатки на лавке, стопы на полу, штанга на тазе. У 19 тренированных мужчин на 70&nbsp;% от 1ПМ штанга проходила <span class="num">0,36 м</span> за <span class="num">0,83 с</span>, бедро разгибалось на 75°, колено на 21°, моменты в голеностопе оказались ничтожными. На пике на стопы приходилось <span class="num">2,16</span> веса тела, на лавку <span class="num">1,69</span> <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Большая ягодичная идёт от гребня подвздошной кости, крестца, копчика и крестцово-бугорной связки к ягодичной бугристости и подвздошно-большеберцовому тракту <a class="ref" href="#s1">[1]</a>. Сустав она огибает сзади, поэтому внизу мышца длиннее.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 300" role="img" aria-label="Человек лопатками на лавке, таз внизу, бедро согнуто. Большая ягодичная огибает сустав и растянута, штанга опирается блинами почти на пол.">
+          <text x="14" y="20" class="t-head">Низ</text>
+          <path d="M0 245 H340" class="s-mute" stroke-width="2" opacity=".45"/>
+          <rect x="8" y="126" width="70" height="119" rx="3" class="f-bone"/>
+          <text x="43" y="192" text-anchor="middle">лавка</text>
+          <circle cx="34" cy="106" r="12" class="f-bone"/>
+          <path class="bone" stroke-width="15" d="M60 118 L135 210"/>
+          <path class="bone" stroke-width="11" d="M135 210 L209 143"/>
+          <path class="bone" stroke-width="9" d="M209 143 L280 233"/>
+          <path class="bone" stroke-width="8" d="M272 240 H314"/>
+          <path class="s-gas" stroke-width="5" d="M128 226 Q190 208 224 162"/>
+          <path class="s-sol" stroke-width="14" d="M112 200 Q134 252 163 196"/>
+          <circle cx="135" cy="195" r="50" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="3 5"/>
+          <circle cx="135" cy="195" r="6" fill="var(--fg)"/>
+          <circle class="joint" cx="135" cy="210" r="8"/>
+          <circle class="joint" cx="209" cy="143" r="7"/>
+          <path class="fig-arrow" d="M135 104 V138 M129 131 L135 138 L141 131"/>
+          <text x="148" y="118">штанга</text>
+          <path class="lead" d="M136 233 V258"/>
+          <text x="14" y="274" font-weight="600">Большая ягодичная длиннее</text>
+          <text x="14" y="292" class="t-mute">Пик момента на бедре, сгибание 59–83°</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 300" role="img" aria-label="Тот же человек на вершине: корпус и бедро на одной линии, большая ягодичная короче, момент на бедре упал примерно на две трети.">
+          <text x="14" y="20" class="t-head">Вершина</text>
+          <path d="M0 245 H340" class="s-mute" stroke-width="2" opacity=".45"/>
+          <rect x="8" y="126" width="70" height="119" rx="3" class="f-bone"/>
+          <text x="43" y="192" text-anchor="middle">лавка</text>
+          <circle cx="34" cy="106" r="12" class="f-bone"/>
+          <path class="bone" stroke-width="15" d="M60 118 H180"/>
+          <path class="bone" stroke-width="11" d="M180 118 H280"/>
+          <path class="bone" stroke-width="9" d="M280 118 V233"/>
+          <path class="bone" stroke-width="8" d="M272 240 H314"/>
+          <path class="s-gas" stroke-width="5" d="M176 131 Q230 140 274 128"/>
+          <path class="s-sol" stroke-width="14" d="M158 130 Q182 146 210 127"/>
+          <circle cx="180" cy="103" r="50" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="3 5"/>
+          <circle cx="180" cy="103" r="6" fill="var(--fg)"/>
+          <circle class="joint" cx="180" cy="118" r="8"/>
+          <circle class="joint" cx="280" cy="118" r="7"/>
+          <path class="lead" d="M238 136 V162"/>
+          <text x="196" y="178">Задняя</text>
+          <text x="196" y="194">поверхность</text>
+          <text x="196" y="210">бедра</text>
+          <path class="lead" d="M184 142 V258"/>
+          <text x="14" y="274" font-weight="600">Большая ягодичная короче</text>
+          <text x="14" y="292" class="t-mute">Момент меньше примерно на ⅔, но он есть</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Вид сбоку, схема без масштаба, пунктирный круг это блин. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Gluteus_maximus">большая ягодичная в Википедии</a> и рис. 6.2 на стр. 82 в «Анатомии профилактики травм».</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Пик нагрузки внизу, на вершине остаётся треть</h2>
+  <p>Популярная логика такая: штанга давит вниз, бедро встаёт горизонтально, значит, максимум приходится на полное разгибание. Это повторяли и в научных статьях. Брэзил проверил обратной динамикой. Момент разгибания достигал <span class="num">3,52 Н·м/кг</span> на ногу на 14&nbsp;% времени подъёма, при сгибании 83°, а к вершине падал примерно на две трети <a class="ref" href="#s2">[2]</a>. Оцука на 11 спринтерах с весом 6ПМ получил пик при 59° <a class="ref" href="#s3">[3]</a>. Разница, вероятно, в лавке, блинах и способе считать угол (моё предположение). До вершины далеко в обоих случаях.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 340" role="img" aria-label="Угол сгибания бедра в момент пикового момента разгибания. Мост у Оцуки 59 градусов, становая 78, присед 74, мост у Брэзила 83. Вершина моста это ноль. Ниже момент на ногу: 3,52 на пике и около 1,2 у вершины.">
+        <text x="14" y="18" class="t-head">Где момент на бедре максимален</text>
+        <line x1="30" x2="30" y1="30" y2="196" class="dash"/>
+        <text x="38" y="56" class="t-mute">вершина моста</text>
+        <text x="348" y="42" text-anchor="end">Мост, Оцука: 59°</text>
+        <path d="M163.4 56 H238.8" class="s-sol" stroke-width="2"/><circle cx="201.1" cy="56" r="6" class="f-sol dot"><title>59 ± 13°</title></circle>
+        <text x="348" y="82" text-anchor="end">Мост, Брэзил: 83°</text>
+        <path d="M224.3 96 H317.1" class="s-sol" stroke-width="2"/><circle cx="270.7" cy="96" r="6" class="f-sol dot"><title>83 ± 16°</title></circle>
+        <text x="348" y="122" text-anchor="end">Становая, Оцука: 78°</text>
+        <path d="M230.1 136 H282.3" class="s-gas" stroke-width="2"/><circle cx="256.2" cy="136" r="6" class="f-gas dot"><title>78 ± 9°</title></circle>
+        <text x="348" y="162" text-anchor="end">Присед, Оцука: 74°</text>
+        <path d="M221.4 176 H267.8" class="s-gas" stroke-width="2"/><circle cx="244.6" cy="176" r="6" class="f-gas dot"><title>74 ± 8°</title></circle>
+        <line x1="30" x2="320" y1="196" y2="196" class="axis"/>
+        <path class="axis" d="M30 196 v5 M88 196 v5 M146 196 v5 M204 196 v5 M262 196 v5 M320 196 v5"/>
+        <text x="30" y="216" text-anchor="middle" class="t-mute">0</text><text x="88" y="216" text-anchor="middle" class="t-mute">20</text><text x="146" y="216" text-anchor="middle" class="t-mute">40</text><text x="204" y="216" text-anchor="middle" class="t-mute">60</text><text x="262" y="216" text-anchor="middle" class="t-mute">80</text><text x="320" y="216" text-anchor="middle" class="t-mute">100</text>
+        <text x="175" y="234" text-anchor="middle" class="t-mute">сгибание бедра, °, среднее ± SD</text>
+        <text x="14" y="268" class="t-head">Момент на ногу в мосте, Брэзил</text>
+        <path class="f-sol" d="M14 278 H250 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>3,52 Н·м/кг</title></path>
+        <text x="264" y="290">3,52 Н·м/кг</text>
+        <path class="f-sol" opacity=".45" d="M14 306 H93 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>примерно на две трети меньше</title></path>
+        <text x="107" y="318">около 1,2 у вершины</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Цифра у вершины получена мной из фразы авторов «упал примерно на две трети», точной в тексте нет. Мост красный, сравнение синее. Выборки 19 и 11 человек, мужчины.</figcaption>
+  </figure>
+  <p>Оговорка моя: у Брэзила повтор начинали с пола с максимальным намерением, а пик внешней силы приходился на 20&nbsp;% подъёма. Значит, в цифре сидит разгон штанги. При медленном темпе кривая, вероятно, будет ровнее, работ с разным темпом я не нашёл.</p>
+  <p>Сила упражнения в другом месте. В приседе момент на бедре у полного разгибания близок к нулю, а здесь он сохраняется <a class="ref" href="#s2">[2]</a>. Мост нагружает последние градусы разгибания, куда присед почти не достаёт.</p>
+  <p>ЭМГ рисует другую картину. У 20 женщин на 80&nbsp;% от 1ПМ сигнал ягодичной был выше всего в верхней трети, а в болгарском сплит-приседе в нижней <a class="ref" href="#s4">[4]</a>. Короткая мышца слабее, и на то же усилие ей нужна более сильная команда (моё объяснение). При этом в изометрическом мосте у 10 мужчин сгибание в бедре поднимало и силу, и сигнал ягодичной <a class="ref" href="#s17">[17]</a>, так что и тут единства нет.</p>
+  <p class="note"><b>Вывод для тренера.</b> «Мост грузит ягодицу в сокращении» верно про сигнал и неверно про момент. Нижнюю половину амплитуды не обрезай: два исследования в обзоре показали, что полная амплитуда растит ягодичную лучше короткой <a class="ref" href="#s10">[10]</a>.</p>
+</section>
+
+<section>
+  <h2>Штанга тяжелее на треть, момент как в становой</h2>
+  <p>У спринтеров 6ПМ в мосте составил <span class="num">156 кг</span> против <span class="num">118 кг</span> в становой и в приседе. Пик момента на бедре при этом <span class="num">237 Н·м</span> в мосте, 242 в тяге, 172 в приседе. На пояснично-крестцовом уровне 385, 410 и 320 <a class="ref" href="#s3">[3]</a>. Момент равен силе на плечо <a class="ref" href="#s20">[20]</a>: штанга лежит рядом с суставом, плечо короткое, поэтому вес большой при том же моменте (моё объяснение).</p>
+  <p>Ландоу пишет, что мост грузит ноги «без высокой нагрузки на позвоночный столб» <a class="ref" href="#s18">[18]</a>. Про сжатие вдоль оси это правдоподобно, хотя Брэзил называет меньшее сжатие только возможным <a class="ref" href="#s2">[2]</a>. Про разгибатели поясницы формулировка вводит в заблуждение: момент там уровня становой. Данных о травмах спины в мосте я не нашёл ни в одну сторону.</p>
+</section>
+
+<section>
+  <h2>ЭМГ вдвое выше, рост такой же</h2>
+  <p>В 2015 году Контрерас показал на 13 тренированных женщинах с весом 10ПМ средний сигнал ягодичной 69,5 и 86,8&nbsp;% против 29,4 и 45,4&nbsp;% в приседе <a class="ref" href="#s5">[5]</a>. Авторы сами написали, что нужны длительные работы. Через 8 лет такая вышла, с МРТ: 34 нетренированных, 9 недель, два раза в неделю, 3–6 подходов по 8–12 до отказа <a class="ref" href="#s6">[6]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 392" role="img" aria-label="Средняя ЭМГ в процентах от максимума, мост и присед. Верх большой ягодичной 69,5 и 29,4. Низ 86,8 и 45,4. Двуглавая бедра 40,8 и 14,9. Латеральная широкая 99,5 и 110.">
+          <text x="14" y="20" class="t-head">ЭМГ, % от максимума</text>
+          <rect x="14" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="31" y="42">мост</text>
+          <rect x="78" y="31" width="12" height="12" rx="2" class="f-gas"/><text x="95" y="42">присед</text>
+          <text x="14" y="76">Большая ягодичная, верх</text>
+          <path class="f-sol" d="M14 83 H125.8 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>69,5 %</title></path><text x="138" y="95">69,5</text>
+          <path class="f-gas" d="M14 99 H59 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>29,4 %</title></path><text x="71" y="111">29,4</text>
+          <text x="14" y="146">Большая ягодичная, низ</text>
+          <path class="f-sol" d="M14 153 H154.7 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>86,8 %</title></path><text x="167" y="165">86,8</text>
+          <path class="f-gas" d="M14 169 H85.7 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>45,4 %</title></path><text x="98" y="181">45,4</text>
+          <text x="14" y="216">Двуглавая бедра</text>
+          <path class="f-sol" d="M14 223 H78 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>40,8 %</title></path><text x="90" y="235">40,8</text>
+          <path class="f-gas" d="M14 239 H34.8 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>14,9 %</title></path><text x="47" y="251">14,9</text>
+          <text x="14" y="286">Латеральная широкая</text>
+          <path class="f-sol" d="M14 293 H175.8 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>99,5 %</title></path><text x="188" y="305">99,5</text>
+          <path class="f-gas" d="M14 309 H193.3 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>110 %</title></path><text x="206" y="321">110</text>
+          <text x="14" y="356" class="t-mute">Контрерас 2015, 13 женщин,</text>
+          <text x="14" y="374" class="t-mute">один подход 10ПМ</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 392" role="img" aria-label="Разница прироста площади сечения между приседом и мостом, 95-процентный интервал. Большая ягодичная низ минус 1,6, середина минус 0,5, верх минус 0,5, средняя и малая минус 1,8, задняя поверхность 0,1: все интервалы накрывают ноль. Квадрицепс 3,6 и приводящие 2,5 в пользу приседа.">
+          <text x="14" y="20" class="t-head">Рост за 9 недель, разница, см²</text>
+          <text x="14" y="42" class="t-mute">← больше мост</text>
+          <text x="326" y="42" text-anchor="end" class="t-mute">больше присед →</text>
+          <line x1="170" x2="170" y1="50" y2="340" stroke="currentColor" stroke-opacity=".3"/>
+          <text x="14" y="62">Большая ягодичная, низ</text>
+          <path d="M51 72 H209" class="s-sol" stroke-width="2"/><circle cx="138.8" cy="72" r="6" class="f-sol dot"><title>−1,6 (−6,1; 2,0)</title></circle>
+          <text x="14" y="102">середина</text>
+          <path d="M92 112 H220.7" class="s-sol" stroke-width="2"/><circle cx="160.3" cy="112" r="6" class="f-sol dot"><title>−0,5 (−4,0; 2,6)</title></circle>
+          <text x="14" y="142">верх</text>
+          <path d="M56.9 152 H250" class="s-sol" stroke-width="2"/><circle cx="160.3" cy="152" r="6" class="f-sol dot"><title>−0,5 (−5,8; 4,1)</title></circle>
+          <text x="14" y="182">Средняя и малая ягодичные</text>
+          <path d="M80.3 192 H197.3" class="s-sol" stroke-width="2"/><circle cx="134.9" cy="192" r="6" class="f-sol dot"><title>−1,8 (−4,6; 1,4)</title></circle>
+          <text x="14" y="222">Задняя поверхность бедра</text>
+          <path d="M152.5 232 H197.3" class="s-gas" stroke-width="2"/><circle cx="172" cy="232" r="6" class="f-gas dot"><title>0,1 (−0,9; 1,4)</title></circle>
+          <text x="14" y="262">Квадрицепс</text>
+          <path d="M183.7 272 H294.8" class="s-gas" stroke-width="2"/><circle cx="240.2" cy="272" r="6" class="f-gas dot"><title>3,6 (0,7; 6,4)</title></circle>
+          <text x="14" y="302">Приводящие</text>
+          <path d="M193.4 312 H246.1" class="s-gas" stroke-width="2"/><circle cx="218.8" cy="312" r="6" class="f-gas dot"><title>2,5 (1,2; 3,9)</title></circle>
+          <line x1="14" x2="326" y1="340" y2="340" class="axis"/>
+          <path class="axis" d="M14 340 v5 M92 340 v5 M170 340 v5 M248 340 v5 M326 340 v5"/>
+          <text x="14" y="362" class="t-mute">−8</text><text x="92" y="362" text-anchor="middle" class="t-mute">−4</text><text x="170" y="362" text-anchor="middle" class="t-mute">0</text><text x="248" y="362" text-anchor="middle" class="t-mute">4</text><text x="326" y="362" text-anchor="end" class="t-mute">8</text>
+          <text x="14" y="384" class="t-mute">Плоткин 2023, 95 % интервал, МРТ</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 3. Разные люди и разные работы, построчно панели не сравнивай. Ягодицы у Плоткина сложены с двух сторон, мышцы бедра усреднены по ногам. Значения в масштабе.</figcaption>
+  </figure>
+  <p>Точки по ягодичной чуть в пользу моста, интервалы широкие и накрывают ноль. Квадрицепс и приводящие выросли больше от приседа. Сила специфична: присед прибавил 44&nbsp;% в своей группе и 17&nbsp;% у мостовиков, мост 63 и 34&nbsp;%. Становая и толчок в стену росли одинаково. ЭМГ первого занятия не предсказала рост ни между людьми, ни между зонами, ни между упражнениями, а сильнее работу в мосте почувствовали все <a class="ref" href="#s6">[6]</a>. Ещё деталь: сигнал латеральной широкой у Контрераса в мосте и приседе был одинаков, квадрицепс от приседа вырос больше. Работы разные, и всё же предсказание опять мимо (мой вывод).</p>
+  <p>Ограничения: новички, у которых растёт почти от всего, и всего 9 недель. Широкие интервалы оставляют место небольшому выигрышу. Контрерас соавтор работы, а тренажёр для моста сделан его компанией. Приседали на максимальную глубину, и это важно: при полном приседе ягодичная за 10 недель прибавила 6,7&nbsp;% объёма, при половинном 2,2&nbsp;% <a class="ref" href="#s7">[7]</a>.</p>
+  <p>Одна работа спорит: у 22 тренированных женщин присед дал 9,4&nbsp;% толщины ягодичной против 3,7&nbsp;% <a class="ref" href="#s8">[8]</a>. Я бы на неё не опирался. Вигоцкий, Нуколс и Хезерс в 2020 году просили отозвать её вместе с другими работами этой группы из-за невероятных паттернов в данных <a class="ref" href="#s9">[9]</a>. В PubMed пометки об отзыве сейчас нет, а страницу журнала я открыть не смог. Мост там к тому же шёл в неполной амплитуде <a class="ref" href="#s10">[10]</a>. Мета-анализ 2025 года включает её и всё равно приходит к простому выводу: ягодичную растят разные упражнения, SMD 0,71 <a class="ref" href="#s10">[10]</a>. В систематическом обзоре ЭМГ на первом месте стоит степ-ап, мост идёт в общем ряду <a class="ref" href="#s22">[22]</a>.</p>
+  <p class="note"><b>Вывод для тренера.</b> Контрерас пишет «сила создаёт объём» и выбирает варианты по активации <a class="ref" href="#s19">[19]</a>. Первое согласуется с прогрессией, второе данными о росте пока не подтверждено. Мост нужен, когда хочешь ягодицы без прибавки в бёдрах. Глубокий присед даёт те же ягодицы и бёдра в придачу.</p>
+</section>
+
+<section>
+  <h2>Горизонтальный вектор горизонтален только относительно зала</h2>
+  <p>Теория вектора силы говорит: нагрузка спереди назад относительно тела переносится в разгон лучше вертикальной. Брэзил замечает слабое место: бегун на разгоне наклонён, поэтому в его собственной системе координат сила идёт ближе к оси корпуса. В мосте она идёт поперёк <a class="ref" href="#s2">[2]</a>. Глядя из тела, мост от спринта дальше приседа, и количественно это пока не проверено.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 236" role="img" aria-label="В мосте корпус лежит горизонтально, сила штанги направлена поперёк оси корпуса.">
+          <text x="14" y="20" class="t-head">Мост</text>
+          <path d="M0 205 H340" class="s-mute" stroke-width="2" opacity=".45"/>
+          <rect x="30" y="118" width="60" height="87" rx="3" class="f-bone"/>
+          <circle cx="44" cy="96" r="11" class="f-bone"/>
+          <path class="bone" stroke-width="13" d="M70 110 H170"/>
+          <path class="bone" stroke-width="10" d="M170 110 H240"/>
+          <path class="bone" stroke-width="8" d="M240 110 V195"/>
+          <path class="bone" stroke-width="7" d="M233 200 H270"/>
+          <path class="dash" d="M14 110 H326"/>
+          <path class="s-sol" stroke-width="4" d="M170 36 V92 M162 82 L170 94 L178 82"/>
+          <text x="186" y="56">Сила поперёк</text>
+          <text x="186" y="72">оси корпуса</text>
+          <text x="326" y="102" text-anchor="end" class="t-mute">ось корпуса</text>
+          <text x="14" y="226" class="t-mute">Вертикально в зале, спереди назад в теле</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 236" role="img" aria-label="На разгоне бегун наклонён вперёд, сила опоры идёт вверх и вперёд, почти вдоль оси корпуса.">
+          <text x="14" y="20" class="t-head">Разгон</text>
+          <path d="M0 205 H340" class="s-mute" stroke-width="2" opacity=".45"/>
+          <path class="dash" d="M84 215 L260 39"/>
+          <path class="bone" stroke-width="13" d="M170 130 L222 78"/>
+          <circle cx="240" cy="62" r="11" class="f-bone"/>
+          <path class="bone" stroke-width="10" d="M170 130 L130 170"/>
+          <path class="bone" stroke-width="8" d="M130 170 L104 198"/>
+          <path class="bone" stroke-width="10" d="M170 130 L214 150"/>
+          <path class="bone" stroke-width="8" d="M214 150 L192 186"/>
+          <path class="s-sol" stroke-width="4" d="M122 200 L198 124 M185 126 L199 123 L196 137"/>
+          <text x="216" y="118">Сила почти</text>
+          <text x="216" y="134" dy="0">вдоль оси</text>
+          <text x="14" y="226" class="t-mute">Вперёд в зале, вдоль тела в теле</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 4. Схема идеи из работы Брэзила, углы условные. Красная стрелка показывает направление силы, пунктир ось корпуса.</figcaption>
+  </figure>
+  <p>Мета-анализ 2026 года, 20 РКИ: мост растит собственную силу (g = 0,53), в силу приседа не переходит (g = −0,21, незначимо), в прыжок тоже (g = 0,14). Спринт g = 0,31, а без программ с добавочными упражнениями 0,22 при p = 0,05, смена направления 0,25. Ни одна работа не получила низкий риск смещения, уверенность низкая или очень низкая, а авторы считают эффекты завышенными <a class="ref" href="#s11">[11]</a>. Другой мета-анализ сравнил с приседом напрямую: присед лучше для вертикального прыжка, по спринту и прыжку в длину предпочтения нет <a class="ref" href="#s12">[12]</a>. В пользу теории остаётся маленькое РКИ: у 19 тренированных горизонтальная программа дала +7,6&nbsp;% в прыжке в длину против +1,6&nbsp;% <a class="ref" href="#s13">[13]</a>, но там кроме моста были и другие упражнения.</p>
+  <p>Лучше выглядит острый эффект: мост перед спринтом дал g = 0,55, при отдыхе меньше 4 минут результат подавлялся, несколько подходов работали лучше одного. Уверенность очень низкая <a class="ref" href="#s11">[11]</a>.</p>
+</section>
+
+<section>
+  <h2>Для задней поверхности бедра мост не тренировка</h2>
+  <p>В модели на МРТ и ЭМГ у 20 человек (в среднем 73 кг на штанге, RPE 9) сила в полуперепончатой в мосте была ниже, чем при ходьбе, в двуглавой не отличалась от ходьбы и бега трусцой, растяжение двуглавой оказалось меньше ходьбы. Для сравнения двуглавая в тяге на прямых ногах: <span class="num">1,6</span> веса тела, в спринте <span class="num">1,0</span> <a class="ref" href="#s14">[14]</a>. Считали эксцентрическую фазу, это расчёт. Точных цифр по мосту в тексте статьи нет, они на графике.</p>
+  <p>ЭМГ двуглавой в мосте почти втрое выше, чем в приседе <a class="ref" href="#s5">[5]</a>, а рост задней поверхности в работе Плоткина был близок к нулю в обеих группах <a class="ref" href="#s6">[6]</a>. В «Анатомии профилактики» сильная ягодичная подаётся как способ снять нагрузку с задней поверхности и снизить риск растяжения у спринтеров <a class="ref" href="#s1">[1]</a>. Та же книга на стр. 110 признаёт, что связь растяжений со слабой ягодичной не подтверждена. Как прехаб задней поверхности мост не считай.</p>
+</section>
+
+<section>
+  <h2>Три варианта и что они меняют</h2>
+  <p>Дозы ниже взяты из названных работ, сборка моя.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек лопатками на лавке, бедро и корпус на одной линии, штанга на тазе, стопы на полу">
+        <rect x="4" y="88" width="30" height="58" rx="2" class="f-bone"/>
+        <rect x="0" y="143" width="120" height="4" class="f-bone"/>
+        <circle cx="16" cy="70" r="8" class="fig-man"/>
+        <path class="fig-man" d="M24 80 H66 H100 V140 H114"/>
+        <path class="fig-main" d="M58 88 Q68 94 80 86"/>
+        <circle cx="66" cy="62" r="17" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 4"/><circle cx="66" cy="62" r="3" fill="var(--fg)"/>
+      </svg>
+      <div>
+        <h3>С лавки</h3>
+        <p class="dose">3–6 × 8–12 · 2 раза в неделю · подъём 1 с, опускание 2 с</p>
+        <p>Схема Плоткина. Блин почти касается пола, вверху голень вертикальна. Контрерас просит полное разгибание с задним наклоном таза, штангу чуть выше лобка и накладку <a class="ref" href="#s19">[19]</a>. Преимущество заднего наклона прямо не измеряли, в работе Брэзила движение таза относительно корпуса шло в разные стороны у разных людей, 12 ± 21°.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек лежит на полу, таз поднят, колени согнуты, штанга на тазе">
+        <rect x="0" y="143" width="120" height="4" class="f-bone"/>
+        <circle cx="14" cy="130" r="8" class="fig-man"/>
+        <path class="fig-man" d="M24 136 L64 106 L92 92 L104 140 H116"/>
+        <path class="fig-main" d="M56 118 Q68 118 76 108"/>
+        <circle cx="64" cy="92" r="17" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 4"/><circle cx="64" cy="92" r="3" fill="var(--fg)"/>
+      </svg>
+      <div>
+        <h3>С пола</h3>
+        <p class="dose">4 × 12 · Контрерас, недели 1–4</p>
+        <p>У 10 мужчин сигнал ягодичной был выше, чем с лавки, латеральной широкой ниже <a class="ref" href="#s16">[16]</a>. Контрерас пишет то же про квадрицепс <a class="ref" href="#s19">[19]</a>. Это только ЭМГ, рост не сравнивали. Брать стоит, когда нет лавки или клиент чувствует работу в бёдрах.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек лопатками на лавке, одна стопа на полу, другая нога поднята">
+        <rect x="4" y="88" width="30" height="58" rx="2" class="f-bone"/>
+        <rect x="0" y="143" width="120" height="4" class="f-bone"/>
+        <circle cx="16" cy="70" r="8" class="fig-man"/>
+        <path class="fig-man" d="M24 80 H66 H100 V140 H114"/>
+        <path class="fig-man" d="M66 80 L92 52 L116 68"/>
+        <path class="fig-main" d="M58 88 Q68 94 80 86"/>
+      </svg>
+      <div>
+        <h3>На одной ноге</h3>
+        <p class="dose">12ПМ · пауза 1 с вверху и внизу</p>
+        <p>В модели у 14 футболисток сила большой ягодичной 505–640 Н, в одном верхнем ряду с нагруженным сплит-приседом и тягой на одной ноге. Для большинства упражнений пик силы совпал с наибольшей длиной волокна <a class="ref" href="#s15">[15]</a>. Вариант удобен, когда блинов мало.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Клиентки на ягодицы.</b> Мост дважды в неделю плюс глубокий присед или выпад, если бёдра расти могут. Если не должны, мост становится основным. Для верхней части добавь отведение: в работе на 17 людях разгибание бедра растило в основном низ (14&nbsp;%), отведение верх (10&nbsp;%) <a class="ref" href="#s21">[21]</a>. Упражнения на блоке, работа одна.</li>
+    <li><b>Бегуны и трейлраннеры.</b> Мост дополняет присед и тягу и их не заменяет. Его ценность в малой нагрузке на голеностоп <a class="ref" href="#s2">[2]</a>: бедро можно грузить, пока ахилл или голень в разгрузке. Это мой перенос, реабилитационных работ я не нашёл. При стрессовой травме решает врач.</li>
+    <li><b>Лыжники и танцоры.</b> Квадрицепс и приводящие растит присед, в данных выше мост их почти не трогает. Основа остаётся за приседом и выпадом.</li>
+    <li><b>Игровики и единоборцы.</b> Как силовое для спринта слабый ответ. Как подготовка перед спринтом можно попробовать: несколько подходов около 85&nbsp;%, отдых от 4 минут, проверяй на самом клиенте секундомером.</li>
+    <li><b>Программисты с поясницей.</b> Нет осевой штанги, момент на поясницу остаётся. Начинай с веса тела и смотри на реакцию (моя логика, данных нет).</li>
+    <li><b>Задняя поверхность после травмы.</b> Мост не считается. Нужны тяга на прямых ногах и одноногий мост на подколенные (hamstring bridge): они дали наибольшее растяжение <a class="ref" href="#s14">[14]</a>.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Анатомия профилактики травм в спорте (2022), гл. 6–7, стр. 81–82, 91–92, 110. Файл проекта.</li>
+    <li id="s2">Brazil et al. PLoS One 2021. <a href="https://doi.org/10.1371/journal.pone.0249307">doi:10.1371/journal.pone.0249307</a></li>
+    <li id="s3">Otsuka et al. PLoS One 2021. <a href="https://doi.org/10.1371/journal.pone.0251418">doi:10.1371/journal.pone.0251418</a></li>
+    <li id="s4">McCurdy et al. J Strength Cond Res 2021. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000004035">doi:10.1519/JSC.0000000000004035</a></li>
+    <li id="s5">Contreras et al. J Appl Biomech 2015. Реферат. <a href="https://doi.org/10.1123/jab.2014-0301">doi:10.1123/jab.2014-0301</a></li>
+    <li id="s6">Plotkin et al. Front Physiol 2023. <a href="https://doi.org/10.3389/fphys.2023.1279170">doi:10.3389/fphys.2023.1279170</a></li>
+    <li id="s7">Kubo et al. Eur J Appl Physiol 2019. Реферат. <a href="https://doi.org/10.1007/s00421-019-04181-y">doi:10.1007/s00421-019-04181-y</a></li>
+    <li id="s8">Barbalho et al. Int J Sports Med 2020. Реферат. <a href="https://doi.org/10.1055/a-1082-1126">doi:10.1055/a-1082-1126</a></li>
+    <li id="s9">Marcus A. Retraction Watch, 21 июля 2020. <a href="https://retractionwatch.com/?p=120048">retractionwatch.com/?p=120048</a></li>
+    <li id="s10">Krause Neto et al. Front Physiol 2025. <a href="https://doi.org/10.3389/fphys.2025.1542334">doi:10.3389/fphys.2025.1542334</a></li>
+    <li id="s11">Lin et al. PeerJ 2026. <a href="https://doi.org/10.7717/peerj.20785">doi:10.7717/peerj.20785</a></li>
+    <li id="s12">Asghari et al. Sports Biomech 2025. Реферат. <a href="https://doi.org/10.1080/14763141.2025.2553700">doi:10.1080/14763141.2025.2553700</a></li>
+    <li id="s13">Bartolomei et al. J Sports Med Phys Fitness 2024. Реферат. <a href="https://doi.org/10.23736/S0022-4707.24.16218-4">doi:10.23736/S0022-4707.24.16218-4</a></li>
+    <li id="s14">Breed et al. Br J Sports Med 2026. <a href="https://doi.org/10.1136/bjsports-2025-110847">doi:10.1136/bjsports-2025-110847</a></li>
+    <li id="s15">Collings et al. Med Sci Sports Exerc 2023. Реферат. <a href="https://doi.org/10.1249/MSS.0000000000003091">doi:10.1249/MSS.0000000000003091</a></li>
+    <li id="s16">Kennedy et al. Sports Biomech 2022. Реферат. <a href="https://doi.org/10.1080/14763141.2022.2074875">doi:10.1080/14763141.2022.2074875</a></li>
+    <li id="s17">Goodwin, Bull. J Strength Cond Res 2022. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000004012">doi:10.1519/JSC.0000000000004012</a></li>
+    <li id="s18">Landow, Fighting Combat, стр. 112. Файл проекта.</li>
+    <li id="s19">Контрерас. Как увеличить ягодицы, не увеличивая ноги (2019), стр. 14, 32, 42, 44–45. Файл проекта.</li>
+    <li id="s20">Essentials of Strength Training and Conditioning, 5-е изд., стр. 118. Файл проекта.</li>
+    <li id="s21">Attarieh et al. J Strength Cond Res 2026. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000005701">doi:10.1519/JSC.0000000000005701</a></li>
+    <li id="s22">Neto et al. J Sports Sci Med 2020. Реферат. <a href="https://pubmed.ncbi.nlm.nih.gov/32132843/">PMID 32132843</a></li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. У спринтеров 6ПМ в мосте был 156 кг, в становой 118 кг, а пик момента на бедре почти одинаков. Что это объясняет?",
+      a: ["В мосте работают только быстрые волокна", "В мосте выше механическая работа за повтор", "Плечо внешней нагрузки относительно бедра в мосте короче", "В мосте сильнее работает голеностоп"],
+      c: 2, why: "Момент равен силе на плечо. Штанга лежит рядом с тазобедренным суставом, поэтому большой вес даёт тот же момент. Голеностоп в мосте почти не нагружен." },
+    { q: "Сигнал большой ягодичной в мосте вдвое выше, чем в приседе. Что показала МРТ за 9 недель?",
+      a: ["Рост ягодичной сходный, присед дополнительно вырастил квадрицепс и приводящие", "Мост вырастил ягодичную вдвое больше", "Присед вырастил ягодичную вдвое больше", "Ни одно упражнение ягодичную не вырастило"],
+      c: 0, why: "Плоткин 2023: интервалы по ягодичной накрывают ноль, квадрицепс +3,6 см² и приводящие +2,5 см² в пользу приседа. ЭМГ рост не предсказала. Люди были нетренированные." },
+    { q: "Где момент разгибания бедра в мосте максимален?",
+      a: ["Точно на вершине", "Он постоянен по всей амплитуде", "Только во время паузы", "Ближе к низу, к вершине падает примерно на две трети"],
+      c: 3, why: "Брэзил: 3,52 Н·м/кг при сгибании 83°, рано в подъёме. Оговорка: повтор шёл с разгоном, при медленном темпе кривая может быть ровнее. На вершине момент всё же остаётся, в отличие от приседа." },
+    { q: "Повторение, статья 1. Подъём на носки сидя убрал рост икроножной. Что случилось с камбаловидной?",
+      a: ["Выросла втрое больше, чем стоя", "Выросла примерно как в варианте стоя", "Уменьшилась", "Выросла только у тренированных"],
+      c: 1, why: "2,1 % стоя и 2,9 % сидя, разница незначима. Та же ловушка, что с мостом: логика изоляции обещает больше, чем даёт рост." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

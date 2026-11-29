@@ -1,0 +1,313 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 2. Как адаптируется сухожилие</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--soleus); }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+
+/* выноска */
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-calf { stroke: var(--soleus); stroke-width: 7; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* сухожилие и графики */
+.f-ten { fill: var(--tendon); }
+svg .t-res { font-weight: 600; font-size: 14px; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .air { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
+svg .dot { stroke: var(--panel); stroke-width: 1.5; }
+svg .trace { fill: var(--tendon); fill-opacity: .28; stroke: var(--tendon); stroke-width: 2; stroke-linejoin: round; }
+svg .mark { fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 2 · вт, 3 ноября · физиология · 8 минут</p>
+  <h1>Как адаптируется сухожилие</h1>
+  <p class="deck">Ядро ахиллова складывается примерно к 17 годам и потом почти не обновляется. Жёсткость того же сухожилия при этом растёт на десятки процентов за 14 недель. Разбираем, что тут известно, какой стимул работает и почему бег им не считается.</p>
+</header>
+
+<section>
+  <h2>Ядерные испытания датировали ахиллово</h2>
+  <p>Испытания 1955–1963 годов почти удвоили углерод-14 в атмосфере, потом его уровень стал падать. Ткань, которая постоянно обновляется, несёт уровень текущего года. Ткань без обновления хранит уровень года своего образования.</p>
+  <p>Heinemeier и коллеги взяли 28 образцов ядра ахиллова и 4 образца мышцы при судебных вскрытиях в 2000 году <a class="ref" href="#s1">[1]</a>. Мышца показала атмосферу примерно двухлетней давности. Сухожилие показало атмосферу нескольких десятилетий назад. У 19 человек, родившихся с 1962 года, медиана пришлась на восьмой год после рождения, а данные легли на среднее атмосферы за первые 17 лет жизни.</p>
+  <figure>
+    <div class="plate narrow"><svg viewBox="0 0 360 304" role="img" aria-label="Углерод-14 в образцах по году рождения донора. Сухожилие держится на уровне 116–149 pMC, мышца у всех около 110, как воздух в 2000 году."><text x="14" y="18" class="t-head">Углерод-14 в тканях, взятых в 2000 году</text><circle cx="20" cy="37" r="5" class="f-ten"/><text x="31" y="42">сухожилие, ядро</text><rect x="162" y="32" width="10" height="10" class="f-sol"/><text x="178" y="42">мышца</text><line x1="48" x2="350" y1="243.5" y2="243.5" class="grid"/><text x="42" y="248.0" text-anchor="end" class="t-mute">100</text><line x1="48" x2="350" y1="169.5" y2="169.5" class="grid"/><text x="42" y="174.0" text-anchor="end" class="t-mute">120</text><line x1="48" x2="350" y1="95.5" y2="95.5" class="grid"/><text x="42" y="100.0" text-anchor="end" class="t-mute">140</text><line x1="48" x2="350" y1="210.2" y2="210.2" class="air"/><text x="350" y="227.2" text-anchor="end" class="t-mute">воздух в 2000 году: 109</text><text x="48.0" y="280" text-anchor="middle" class="t-mute">1945</text><text x="122.5" y="280" text-anchor="middle" class="t-mute">1955</text><text x="197.0" y="280" text-anchor="middle" class="t-mute">1965</text><text x="271.5" y="280" text-anchor="middle" class="t-mute">1975</text><text x="346.0" y="280" text-anchor="middle" class="t-mute">1985</text><text x="199" y="299" text-anchor="middle" class="t-mute">год рождения донора</text><circle cx="48.0" cy="243.7" r="4.5" class="f-ten dot"><title>Сухожилие, 1945 г.: 99,95 pMC</title></circle><circle cx="62.9" cy="111.4" r="4.5" class="f-ten dot"><title>Сухожилие, 1947 г.: 135,71 pMC</title></circle><circle cx="92.7" cy="176.8" r="4.5" class="f-ten dot"><title>Сухожилие, 1951 г.: 118,02 pMC</title></circle><circle cx="100.2" cy="139.5" r="4.5" class="f-ten dot"><title>Сухожилие, 1952 г.: 128,1 pMC</title></circle><circle cx="129.9" cy="182.9" r="4.5" class="f-ten dot"><title>Сухожилие, 1956 г.: 116,37 pMC</title></circle><circle cx="144.9" cy="64.1" r="4.5" class="f-ten dot"><title>Сухожилие, 1958 г.: 148,48 pMC</title></circle><circle cx="144.9" cy="174.3" r="4.5" class="f-ten dot"><title>Сухожилие, 1958 г.: 118,69 pMC</title></circle><circle cx="152.3" cy="75.4" r="4.5" class="f-ten dot"><title>Сухожилие, 1959 г.: 145,42 pMC</title></circle><circle cx="159.8" cy="177.5" r="4.5" class="f-ten dot"><title>Сухожилие, 1960 г.: 117,85 pMC</title></circle><circle cx="174.7" cy="79.9" r="4.5" class="f-ten dot"><title>Сухожилие, 1962 г.: 144,21 pMC</title></circle><circle cx="174.7" cy="62.2" r="4.5" class="f-ten dot"><title>Сухожилие, 1962 г.: 148,99 pMC</title></circle><circle cx="174.7" cy="75.4" r="4.5" class="f-ten dot"><title>Сухожилие, 1962 г.: 145,44 pMC</title></circle><circle cx="182.1" cy="64.1" r="4.5" class="f-ten dot"><title>Сухожилие, 1963 г.: 148,49 pMC</title></circle><circle cx="189.6" cy="67.7" r="4.5" class="f-ten dot"><title>Сухожилие, 1964 г.: 147,52 pMC</title></circle><circle cx="204.5" cy="100.2" r="4.5" class="f-ten dot"><title>Сухожилие, 1966 г.: 138,72 pMC</title></circle><circle cx="204.5" cy="103.7" r="4.5" class="f-ten dot"><title>Сухожилие, 1966 г.: 137,78 pMC</title></circle><circle cx="204.5" cy="76.0" r="4.5" class="f-ten dot"><title>Сухожилие, 1966 г.: 145,27 pMC</title></circle><circle cx="219.3" cy="112.3" r="4.5" class="f-ten dot"><title>Сухожилие, 1968 г.: 135,47 pMC</title></circle><circle cx="234.2" cy="150.7" r="4.5" class="f-ten dot"><title>Сухожилие, 1970 г.: 125,09 pMC</title></circle><circle cx="256.6" cy="118.2" r="4.5" class="f-ten dot"><title>Сухожилие, 1973 г.: 133,86 pMC</title></circle><circle cx="271.5" cy="151.3" r="4.5" class="f-ten dot"><title>Сухожилие, 1975 г.: 124,92 pMC</title></circle><circle cx="271.5" cy="156.3" r="4.5" class="f-ten dot"><title>Сухожилие, 1975 г.: 123,58 pMC</title></circle><circle cx="271.5" cy="120.7" r="4.5" class="f-ten dot"><title>Сухожилие, 1975 г.: 133,18 pMC</title></circle><circle cx="331.1" cy="175.9" r="4.5" class="f-ten dot"><title>Сухожилие, 1983 г.: 118,28 pMC</title></circle><circle cx="331.1" cy="184.5" r="4.5" class="f-ten dot"><title>Сухожилие, 1983 г.: 115,95 pMC</title></circle><rect x="58.4" y="202.1" width="9" height="9" class="f-sol dot"><title>Мышца, 1947 г.: 109,96 pMC</title></rect><rect x="140.4" y="202.8" width="9" height="9" class="f-sol dot"><title>Мышца, 1958 г.: 109,79 pMC</title></rect><rect x="222.3" y="197.7" width="9" height="9" class="f-sol dot"><title>Мышца, 1969 г.: 111,17 pMC</title></rect><rect x="319.2" y="203.9" width="9" height="9" class="f-sol dot"><title>Мышца, 1982 г.: 109,48 pMC</title></rect><path class="lead" d="M55.0 243.7 H70"/><text x="74" y="248.2">рождён до испытаний</text></svg></div>
+    <figcaption>Рисунок 1. Числа из таблицы Heinemeier 2013, 25 образцов сухожилия и 4 мышцы. Три образца без объяснимого уровня углерода авторы признали выбросами, здесь они не показаны. Единицы pMC, доля от современного стандарта.</figcaption>
+  </figure>
+  <p>Ограничения важные. История нагрузок доноров неизвестна. Измерена только сердцевина диаметром 4 мм в одном сухожилии. Коллаген от прочих белков не отделяли, и авторы прямо пишут, что часть белков в клетках и между фибриллами, вероятно, обновляется нормально: 10 % быстрого пула почти не сдвинули бы результат.</p>
+</section>
+
+<section>
+  <h2>Всплеск синтеза не равен новой ткани</h2>
+  <p>Классика из той же копенгагенской школы: час разгибаний ноги на 67 % от максимальной мощности поднял синтез коллагена в собственной связке надколенника до <span class="num">0,077 % в час</span> на пике через 24 часа. К 72 часам скорость падала, но оставалась выше покоя <a class="ref" href="#s3">[3]</a>. Распад тоже растёт и достигает пика раньше синтеза <a class="ref" href="#s4">[4]</a>.</p>
+  <p>Изотопы давали порядка 1 % в сутки, то есть полужизнь около двух месяцев, а оценки по лошадям доходили до 200 лет <a class="ref" href="#s1">[1]</a>. Heinemeier объясняет разрыв двумя способами. Изотоп считает весь синтез, включая белок, который быстро разрушается и в фибриллу не встраивается. Второе: биопсия захватывает внешние слои, а они могут вести себя иначе, чем ядро. Обе версии логичны, напрямую ни одна не доказана.</p>
+  <p class="note"><b>Вывод для тренера.</b> Маркер синтеза в крови или в околосухожильной жидкости показывает, что сухожилие отреагировало. Прибавку несущей ткани он не показывает.</p>
+</section>
+
+<section>
+  <h2>Сначала меняется материал, толщина потом и местами</h2>
+  <p>В мета-анализе 61 работы и 763 человек нагрузка дала прирост жёсткости с <span class="num">SMD 0,74</span>, модуля упругости <span class="num">0,82</span> и площади сечения только <span class="num">0,22</span>. Главным модератором жёсткости оказался модуль <a class="ref" href="#s5">[5]</a>. Более ранний мета-анализ пришёл к тому же: 0,70, 0,69 и 0,24 <a class="ref" href="#s6">[6]</a>.</p>
+  <p>Вот здесь и конфликт. Рост модуля значит, что сам материал стал жёстче, а ядро, судя по углероду, не перестраивается. Авторы мета-анализа называют возможные причины: выше концентрация коллагена, изменение гидратации, и отдельно оговаривают, что адаптация может ограничиваться периферией <a class="ref" href="#s5">[5]</a>. Какой механизм реален, в живом человеке никто не показал.</p>
+  <figure>
+    <div class="pair">
+<div class="plate"><svg viewBox="0 0 340 350" role="img" aria-label="Голень сбоку: икроножная и камбаловидная сходятся в ахиллово сухожилие, образец взят в двух–пяти сантиметрах над пяточной костью.">
+<text x="14" y="20" class="t-head">Где брали образец</text>
+<path class="bone" stroke-width="12" d="M80 34 V296"/>
+<path class="f-bone" d="M88 302 L126 306 Q136 318 126 330 L14 334 Q4 334 8 324 L60 308 Z"/>
+<path class="f-gas" d="M100 34 C150 46 176 110 164 158 C158 182 136 196 124 208 L116 200 C128 180 134 160 130 132 C126 96 108 62 100 34 Z"/>
+<path class="f-sol" d="M92 70 C126 86 134 140 128 170 C124 188 120 200 118 214 L108 214 C102 180 92 120 92 70 Z"/>
+<path class="s-ten" stroke-width="10" d="M117 204 C118 240 122 276 124 310"/>
+<circle class="joint" cx="80" cy="300" r="9"/>
+<path d="M112 262 H132 V292 H112 Z" class="mark"/>
+<path class="lead" d="M160 178 L198 178"/><text x="202" y="182">Икроножная</text>
+<path class="lead" d="M122 196 L198 208"/><text x="202" y="212">Камбаловидная</text>
+<path class="lead" d="M122 240 L198 240"/><text x="202" y="244">Ахиллово</text><text x="202" y="260">сухожилие</text>
+<path class="lead" d="M132 278 L198 290"/><text x="202" y="294">Образец: 2–5 см</text><text x="202" y="310">над пяткой</text>
+</svg></div>
+<div class="plate"><svg viewBox="0 0 340 350" role="img" aria-label="Поперечный срез сухожилия. В центре ядро, где обновления почти нет. Вокруг периферия, где адаптация возможна, но это гипотеза.">
+<text x="14" y="20" class="t-head">Поперечный срез</text>
+<circle cx="170" cy="138" r="104" class="f-ten" opacity=".32"/>
+<circle cx="170" cy="138" r="104" class="s-ten" stroke-width="2.5" stroke-dasharray="7 6"/>
+<circle cx="170" cy="138" r="58" class="f-ten"/>
+<path class="lead" d="M140 168 L60 266"/><circle cx="140" cy="168" r="3" fill="currentColor"/>
+<path class="lead" d="M250 196 L236 266"/><circle cx="250" cy="196" r="3" fill="currentColor"/>
+<text x="14" y="282" style="font-weight:600">Ядро</text>
+<text x="14" y="300">образец Ø 4 мм,</text><text x="14" y="316">почти нет обновления</text>
+<text x="190" y="282" style="font-weight:600">Периферия</text>
+<text x="190" y="300">адаптация здесь</text><text x="190" y="316">вероятна, это гипотеза</text>
+</svg></div>
+</div>
+    <figcaption>Рисунок 2. Схема без масштаба. Деление на ядро и периферию условное: граница в работах не измерена. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Achilles_tendon">ахиллово сухожилие в Википедии</a> и рис. 9.3, стр. 149–150 в «Анатомии профилактики травм» <a class="ref" href="#s25">[25]</a>.</figcaption>
+  </figure>
+  <p>Учебник NSCA перечисляет рост диаметра и числа фибрилл, числа поперечных связей и плотности упаковки и не делит сухожилие на зоны <a class="ref" href="#s7">[7]</a>. На экзамене отвечай по книге. В работе помни, что для ядра взрослого человека данные 14C такую картину не поддерживают.</p>
+  <p>Рост толщины выглядит долгой и местной адаптацией. За 9 недель разгибаний ноги сечение выросло на 5–6 % только в отдельных участках, а жёсткость на 24 % <a class="ref" href="#s9">[9]</a>. У семи фехтовальщиков и бадминтонистов с многолетней асимметрией разница оказалась на концах связки, а модуль почти не отличался <a class="ref" href="#s8">[8]</a>.</p>
+  <figure>
+    <div class="plate narrow"><svg viewBox="0 0 360 330" role="img" aria-label="Собственная связка надколенника на ведущей и другой ноге. Площадь сечения сверху 106 против 83, посередине 85 против 77, снизу 139 против 116 квадратных миллиметров."><text x="14" y="18" class="t-head">Сечение, мм²</text><text x="122" y="38" text-anchor="middle" style="font-weight:600">Другая нога</text><ellipse cx="122" cy="64" rx="38" ry="18" class="f-bone"/><path d="M97.1 74 C97.1 110 98.9 130 98.9 160 C98.9 190 87.2 215 87.2 248 L156.8 248 C156.8 215 145.1 190 145.1 160 C145.1 130 146.9 110 146.9 74 Z" class="f-ten"/><path d="M72 248 H172 V270 H72 Z" class="f-bone"/><text x="152.9" y="103">83</text><text x="151.1" y="165">77</text><text x="162.8" y="231">116</text><text x="122" y="292" text-anchor="middle">3494 Н/мм</text><text x="122" y="310" text-anchor="middle" class="t-mute">2,16 ГПа</text><text x="272" y="38" text-anchor="middle" style="font-weight:600">Ведущая нога</text><ellipse cx="272" cy="64" rx="38" ry="18" class="f-bone"/><path d="M240.2 74 C240.2 110 246.5 130 246.5 160 C246.5 190 230.3 215 230.3 248 L313.7 248 C313.7 215 297.5 190 297.5 160 C297.5 130 303.8 110 303.8 74 Z" class="f-ten"/><path d="M222 248 H322 V270 H222 Z" class="f-bone"/><text x="309.8" y="103">106</text><text x="303.5" y="165">85</text><text x="319.7" y="231">139</text><text x="272" y="292" text-anchor="middle">4766 Н/мм</text><text x="272" y="310" text-anchor="middle" class="t-mute">2,27 ГПа</text><text x="14" y="103" class="t-mute">верх</text><text x="14" y="165" class="t-mute">середина</text><text x="14" y="231" class="t-mute">низ</text><text x="14" y="292" class="t-mute">жёсткость</text><text x="14" y="310" class="t-mute">модуль</text></svg></div>
+    <figcaption>Рисунок 3. Вид спереди, ширина полосы пропорциональна площади сечения. Couppé 2008: 7 спортсменов, сравнение ног одного человека в одном срезе времени. Разница посередине незначима. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Patellar_ligament">собственная связка надколенника в Википедии</a>.</figcaption>
+  </figure>
+  <p>Получается такая гипотеза, в обзоре Bohm она тоже есть <a class="ref" href="#s6">[6]</a>: за месяцы растёт модуль, за годы жёсткость держится ещё и на толщине. Продольных работ дольше 14 недель почти нет, поэтому это пока сборка из разных дизайнов.</p>
+</section>
+
+<section>
+  <h2>Стимул это деформация, которая держится около трёх секунд</h2>
+  <p>Клетка сухожилия чувствует растяжение, а процент от 1ПМ лишь косвенно его отражает. Группа Арампатзиса поэтому меряла саму деформацию. При 14 неделях и равном объёме нога с деформацией <span class="num">4,55 %</span> прибавила жёсткость и модуль, нога с <span class="num">2,85 %</span> нет <a class="ref" href="#s10">[10]</a>. Деформация 4,72 % с ритмом 1 с и 1 с дала прибавку, а сечение осталось прежним <a class="ref" href="#s11">[11]</a>.</p>
+  <p>Затем сравнили режимы при почти одинаковой деформации и объёме: изометрия на 90 % от МПС, 5 подходов, 4 раза в неделю, 14 недель, 12–14 человек в группе <a class="ref" href="#s12">[12]</a>.</p>
+  <figure>
+    <div class="plate narrow"><svg viewBox="0 0 360 380" role="img" aria-label="Четыре режима нагрузки на ахиллово в одном масштабе. Три секунды при деформации около шести с половиной процентов дали прирост жёсткости 57 процентов, двенадцать секунд 25, прыжки незначимую тенденцию, малая деформация ничего."><text x="14" y="18" class="t-head">Деформация во времени и итог за 14 недель</text><line x1="14" x2="40" y1="33" y2="33" class="air"/><text x="46" y="38" class="t-mute">верхняя оценка порога, 4,55 %</text><text x="14" y="58">3 с нагрузка, 3 с отдых · 6,6 %</text><line x1="14" x2="242" y1="112" y2="112" class="axis"/><line x1="14" x2="242" y1="89.2" y2="89.2" class="air"/><path d="M14 112 L21.2 78.8 L71.0 78.8 L78.2 112 L128 112 L135.2 78.8 L185.0 78.8 L192.2 112 L242 112 Z" class="trace"/><text x="254" y="102" class="t-res">+57 %</text><text x="14" y="138">Одно удержание 12 с · 6,9 %</text><line x1="14" x2="242" y1="192" y2="192" class="axis"/><line x1="14" x2="242" y1="169.2" y2="169.2" class="air"/><path d="M14 192 L21.2 157.3 L236.3 157.3 L242 192 Z" class="trace"/><text x="254" y="182" class="t-res">+25 %</text><text x="14" y="218">Прыжки, контакт 0,26 с · 6,4 %</text><line x1="14" x2="242" y1="272" y2="272" class="axis"/><line x1="14" x2="242" y1="249.2" y2="249.2" class="air"/><path d="M14 272 L19.7 272 L22.2 239.8 L24.6 272 L38.7 272 L41.2 239.8 L43.6 272 L57.7 272 L60.2 239.8 L62.6 272 L76.7 272 L79.2 239.8 L81.6 272 L95.7 272 L98.2 239.8 L100.6 272 L114.7 272 L117.2 239.8 L119.6 272 L133.7 272 L136.2 239.8 L138.6 272 L152.7 272 L155.2 239.8 L157.6 272 L171.7 272 L174.2 239.8 L176.6 272 L190.7 272 L193.2 239.8 L195.6 272 L209.7 272 L212.2 239.8 L214.6 272 L228.7 272 L231.2 239.8 L233.6 272 L242 272 Z" class="trace"/><text x="254" y="262" class="t-res">p = 0,08</text><text x="14" y="298">3 с и 3 с, малая деформация · 2,85 %</text><line x1="14" x2="242" y1="352" y2="352" class="axis"/><line x1="14" x2="242" y1="329.2" y2="329.2" class="air"/><path d="M14 352 L21.2 337.8 L71.0 337.8 L78.2 352 L128 352 L135.2 337.8 L185.0 337.8 L192.2 352 L242 352 Z" class="trace"/><text x="254" y="342" class="t-res">без прироста</text><text x="14" y="372" class="t-mute">0</text><text x="242" y="372" text-anchor="end" class="t-mute">12 с</text></svg></div>
+    <figcaption>Рисунок 4. Bohm 2014 и Arampatzis 2007, деформация в масштабе, форма сигнала упрощена. Интервал между прыжками на рисунке условный. В части с 12-секундным удержанием опорный протокол дал 54 %, в части с прыжками 57 %. У прыжков d = 0,69, значимости нет.</figcaption>
+  </figure>
+  <p>Авторы объясняют результат вязкостью: за четверть секунды растяжение не успевает дойти до клеток, а за 12 секунд дополнительной пользы мало, повторяемость работает лучше. Это интерпретация одной лаборатории, а работы мелкие и в основном на мужчинах. Мета-анализы её поддерживают косвенно. Жёсткость от силовой <span class="num">SMD 0,80</span>, от прыжков <span class="num">0,49</span>, модуль и сечение уверенно растут только от силовой <a class="ref" href="#s5">[5]</a>. Пять плиометрических вмешательств дали от +28 % до −9 % <a class="ref" href="#s6">[6]</a>.</p>
+  <p>Тип сокращения не решает: изометрия <span class="num">0,95</span>, концентрика с эксцентрикой <span class="num">0,82</span>, чистая эксцентрика <span class="num">1,04</span>. Решает интенсивность: выше 70 % <span class="num">0,90</span>, ниже 70 % <span class="num">0,04</span> <a class="ref" href="#s6">[6]</a>. Так и в NSCA: 80 % работает, 20 % нет <a class="ref" href="#s7">[7]</a>. В более свежем анализе связь с относительной интенсивностью не подтвердилась, зато подтвердилась связь с деформацией <a class="ref" href="#s5">[5]</a>. Эти данные не спорят: процент от 1ПМ заменяет деформацию грубо, потому что у каждого своё соотношение силы и жёсткости (это моё прочтение).</p>
+</section>
+
+<section>
+  <h2>Бег сам по себе мало тренирует сухожилие</h2>
+  <p>В Берлине измерили ахиллово у 11 человек на ходьбе и беге. На ходьбе 1,4 м/с и беге 2,5 и 3,5 м/с (6:40 и 4:46 на км) пик деформации лежал между <span class="num">4,0 %</span> и <span class="num">4,9 %</span>, и авторы считают этого мало для адаптации <a class="ref" href="#s13">[13]</a>. Оценки сильно зависят от метода: в обзоре 107 работ пики растут от 4 % до 10 % и выше от сокращений к бегу и прыжкам <a class="ref" href="#s14">[14]</a>. Но контакт с землёй короткий в любом случае.</p>
+  <p>Интервенции согласуются с этим. Аэробные программы не дали явного прироста жёсткости, модуля и сечения <a class="ref" href="#s5">[5]</a>. Полгода службы в элитной пехоте подняли сечение с 47 до 50–51 мм², без контрольной группы и по УЗИ <a class="ref" href="#s15">[15]</a>. У бегуний сечение ахиллова не отличалось от нетренированных женщин, но это срез на 10 и 10 человек <a class="ref" href="#s16">[16]</a>.</p>
+  <p>При этом жёсткость окупается в беге. Подошвенные сгибатели 14 недель тренировали силовой работой: сила +7 %, жёсткость сухожильно-апоневротического комплекса +16 %, потребление кислорода на 3,0 и 3,5 м/с (5:33 и 4:46 на км) −4 %, контроль без изменений, по 13 человек <a class="ref" href="#s17">[17]</a>.</p>
+</section>
+
+<section>
+  <h2>Жёсткость уходит быстрее, чем пришла</h2>
+  <p>Kubo вёл 9 мужчин 3 месяца на изометрии икр и 3 месяца без неё. Жёсткость ахиллова статистически не менялась до второго месяца, к концу третьего выросла на <span class="num">50,3 %</span>. Через месяц отдыха вернулась к исходной <a class="ref" href="#s18">[18]</a>. На разгибателях колена (8 человек) она ушла за 2 месяца, а сила за весь отдых не упала <a class="ref" href="#s19">[19]</a>.</p>
+  <p>Такая скорость плохо вяжется с идеей новых прочных фибрилл. Сам Kubo предполагает изменение структуры волокон. Это две маленькие работы одной лаборатории на изометрии, повторений я не нашёл. Дозу, которая удерживает жёсткость, никто не определил.</p>
+  <p>Отсюда второй риск. Сила растёт раньше: у Kubo +29,6 % к двум месяцам, когда жёсткость ещё стояла <a class="ref" href="#s19">[19]</a>. Значит, растёт и деформация на максимуме. У подростков-спортсменов деформация 9 % и выше при максимальном усилии связана с риском боли в 2,3 раза выше. В контролируемой работе индивидуальная нагрузка на деформацию около <span class="num">6,2 %</span> сократила такие дисбалансы у гандболисток 13–16 лет <a class="ref" href="#s20">[20]</a>. Для взрослых эта цифра не проверена.</p>
+</section>
+
+<section>
+  <h2>Тендинопатия похожа на годы лишнего обмена</h2>
+  <p>Тот же метод применили к 25 тендинопатическим и 10 здоровым ахилловым. В здоровых коллаген за взрослую жизнь не заменялся. В больных значительная часть обновилась, и модель показала, что половина коллагена медленно обменивалась годами до первых симптомов <a class="ref" href="#s2">[2]</a>. Причина или следствие, неизвестно: авторы допускают обе версии. Боль может быть поздней фазой долгого процесса, а высокий обмен может быть фактором риска. По-моему, это повод осторожнее обещать, что нагрузка всегда строит сухожилие.</p>
+</section>
+
+<section>
+  <h2>Желатин и пептиды: жёсткость не прибавляют</h2>
+  <p>15 г желатина с витамином С за час до 6 минут скакалки удвоили N-концевой пропептид коллагена в крови, 8 человек, перекрёстный дизайн <a class="ref" href="#s21">[21]</a>. Маркер отражает весь организм и не говорит о сухожилии.</p>
+  <p>Рандомизированные работы расходятся по сечению. 5 г пептидов в день на 14 недель: ахиллово +11,0 % против +4,7 %, 40 человек <a class="ref" href="#s22">[22]</a>; у 50 человек связка надколенника прибавила больше на двух уровнях <a class="ref" href="#s23">[23]</a>. 15 г в день на 15 недель, 39 человек: разницы нет <a class="ref" href="#s24">[24]</a>. По жёсткости плацебо не проиграло ни в одной из этих работ. В работе <a class="ref" href="#s23">[23]</a> использован продукт Gelita, конфликт интересов авторы не заявляли. Травмы в них не считали.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейл.</b> Толчок голеностопом: изометрия или медленный подъём на носки, 5 × 4 по 3 с с паузой 3 с, тяжело, около 90 % от максимума. В исследовании было 4 раза в неделю, 2 раза это мой компромисс, он не проверялся. Минимум 14 недель. Объём бега этот стимул не заменяет.</li>
+    <li><b>Танцоры, игровики, единоборцы.</b> Прыжки остаются для реактивности, а за жёсткость отвечает тяжёлая работа с длинным удержанием. Плиометрику ставь поверх неё.</li>
+    <li><b>Новички на гипертрофии, ягодицы.</b> Первые 2 месяца сила обгоняет сухожилие, поэтому объём прыжков и бега в этот период не разгоняй (мой вывод). Подходы легче 70 % дают сухожилию мало, поэтому держи в неделе хотя бы один тяжёлый присед или подъём на носки (тоже мой вывод).</li>
+    <li><b>Реабилитация тендинопатии.</b> Обещай переносимость нагрузки и функцию. Восстановление ядра обещать нечем.</li>
+    <li><b>Лыжники и все на межсезонье.</b> Паузу в тяжёлой работе дольше месяца не закладывай. Дозу поддержания подбирай сам, данных нет.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Heinemeier et al. FASEB J 2013. <a href="https://doi.org/10.1096/fj.12-225599">doi:10.1096/fj.12-225599</a></li>
+    <li id="s2">Heinemeier et al. FASEB J 2018. <a href="https://doi.org/10.1096/fj.201701569R">doi:10.1096/fj.201701569R</a></li>
+    <li id="s3">Miller et al. J Physiol 2005. <a href="https://doi.org/10.1113/jphysiol.2005.093690">doi:10.1113/jphysiol.2005.093690</a></li>
+    <li id="s4">Magnusson et al. Nat Rev Rheumatol 2010. <a href="https://doi.org/10.1038/nrrheum.2010.43">doi:10.1038/nrrheum.2010.43</a></li>
+    <li id="s5">Lazarczuk et al. Sports Med 2022. <a href="https://doi.org/10.1007/s40279-022-01695-y">doi:10.1007/s40279-022-01695-y</a></li>
+    <li id="s6">Bohm et al. Sports Med Open 2015. <a href="https://doi.org/10.1186/s40798-015-0009-9">doi:10.1186/s40798-015-0009-9</a></li>
+    <li id="s7">Essentials of Strength Training and Conditioning, 5-е изд., гл. 5, стр. 316–320. Файл проекта.</li>
+    <li id="s8">Couppé et al. J Appl Physiol 2008. <a href="https://doi.org/10.1152/japplphysiol.90361.2008">doi:10.1152/japplphysiol.90361.2008</a></li>
+    <li id="s9">Seynnes et al. J Appl Physiol 2009. <a href="https://doi.org/10.1152/japplphysiol.00213.2009">doi:10.1152/japplphysiol.00213.2009</a></li>
+    <li id="s10">Arampatzis et al. J Exp Biol 2007. <a href="https://doi.org/10.1242/jeb.003814">doi:10.1242/jeb.003814</a></li>
+    <li id="s11">Arampatzis et al. J Biomech 2010. <a href="https://doi.org/10.1016/j.jbiomech.2010.08.014">doi:10.1016/j.jbiomech.2010.08.014</a></li>
+    <li id="s12">Bohm et al. J Exp Biol 2014. <a href="https://doi.org/10.1242/jeb.112268">doi:10.1242/jeb.112268</a></li>
+    <li id="s13">Kharazi et al. Sci Rep 2021. <a href="https://doi.org/10.1038/s41598-021-84847-w">doi:10.1038/s41598-021-84847-w</a></li>
+    <li id="s14">Adam et al. Sports Med Open 2023. <a href="https://doi.org/10.1186/s40798-023-00604-5">doi:10.1186/s40798-023-00604-5</a></li>
+    <li id="s15">Milgrom et al. Foot Ankle Int 2014. <a href="https://doi.org/10.1177/1071100714550651">doi:10.1177/1071100714550651</a></li>
+    <li id="s16">Westh et al. Scand J Med Sci Sports 2008. <a href="https://doi.org/10.1111/j.1600-0838.2007.00638.x">doi:10.1111/j.1600-0838.2007.00638.x</a></li>
+    <li id="s17">Albracht, Arampatzis. Eur J Appl Physiol 2013. <a href="https://doi.org/10.1007/s00421-012-2585-4">doi:10.1007/s00421-012-2585-4</a></li>
+    <li id="s18">Kubo et al. Eur J Appl Physiol 2012. <a href="https://doi.org/10.1007/s00421-011-2248-x">doi:10.1007/s00421-011-2248-x</a></li>
+    <li id="s19">Kubo et al. J Strength Cond Res 2010. <a href="https://doi.org/10.1519/JSC.0b013e3181c865e2">doi:10.1519/JSC.0b013e3181c865e2</a></li>
+    <li id="s20">Domroes et al. Sports Med Open 2025. <a href="https://doi.org/10.1186/s40798-025-00817-w">doi:10.1186/s40798-025-00817-w</a></li>
+    <li id="s21">Shaw et al. Am J Clin Nutr 2017. <a href="https://doi.org/10.3945/ajcn.116.138594">doi:10.3945/ajcn.116.138594</a></li>
+    <li id="s22">Jerger et al. Scand J Med Sci Sports 2022. <a href="https://doi.org/10.1111/sms.14164">doi:10.1111/sms.14164</a></li>
+    <li id="s23">Jerger et al. Eur J Sport Sci 2023. <a href="https://doi.org/10.1080/17461391.2023.2232758">doi:10.1080/17461391.2023.2232758</a></li>
+    <li id="s24">Balshaw et al. Med Sci Sports Exerc 2023. <a href="https://doi.org/10.1249/MSS.0000000000003242">doi:10.1249/MSS.0000000000003242</a></li>
+    <li id="s25">Анатомия профилактики травм в спорте (2022), гл. 9, стр. 149–150. Файл проекта.</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Тренер хочет повысить жёсткость ахиллова сухожилия у спортсмена. Какой выбор лучше соответствует данным из учебника NSCA?",
+      a: ["Лёгкие подъёмы, 20 % 1ПМ, большой объём", "Растяжка икр перед тренировкой", "Тяжёлые подъёмы, около 80 % 1ПМ", "Аэробный бег в низкой зоне"],
+      c: 2, why: "В NSCA главный стимул соединительной ткани это высокая интенсивность: 80 % 1ПМ поднимает жёсткость, 20 % нет. Мета-анализ Bohm 2015 это подтвердил: SMD 0,90 выше 70 % против 0,04 ниже." },
+    { q: "Что показал метод углерода-14 в ядре ахиллова сухожилия взрослых?",
+      a: ["Ядро складывается в годы роста и потом почти не обновляется", "Коллаген полностью заменяется каждые два месяца", "Обновление идёт с той же скоростью, что в мышце", "После 40 лет ядро заменяется рубцовой тканью"],
+      c: 0, why: "Уровень углерода в ядре совпал со средней атмосферой первых 17 лет жизни. Мышца несла уровень примерно двухлетней давности." },
+    { q: "Какой режим дал самый большой прирост жёсткости ахиллова при равной деформации около 6,5 % и равном объёме?",
+      a: ["Прыжки на одной ноге", "Одно удержание 12 с", "Ритм 1 с нагрузки и 1 с отдыха", "Изометрия 3 с с паузой 3 с"],
+      c: 3, why: "3 с нагрузки и 3 с отдыха дали 54–57 %, 12 с дали 25 %, прыжки только незначимую тенденцию. Вариант с ритмом 1 с и 1 с в этой работе не проверяли." },
+    { q: "Спортсмен прекратил тяжёлую работу на 4 недели. Что по данным Kubo изменится быстрее всего?",
+      a: ["Максимальная сила упадёт вдвое", "Жёсткость ахиллова вернётся к исходной", "Сечение сухожилия уменьшится на 20 %", "Ничего из перечисленного за этот срок не меняется"],
+      c: 1, why: "Жёсткость ахиллова, выросшая за 3 месяца на 50,3 %, вернулась к исходной через месяц отдыха. Это маленькая работа, 9 человек, но других данных такого дизайна я не нашёл." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

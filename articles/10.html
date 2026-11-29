@@ -1,0 +1,449 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 10. Многораздельная мышца</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-bg { fill: var(--panel); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-mus { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 10 · ср, 11 ноября · мышца · 8 минут</p>
+  <h1>Многораздельная мышца</h1>
+  <p class="deck">Самая изученная мышца поясницы. При острой боли она худеет на одном сегменте и сама не восстанавливается. Но отдельная тренировка «глубоких стабилизаторов» в итоге работает не лучше любых других упражнений.</p>
+</header>
+
+<section aria-label="Паспорт мышцы">
+  <dl class="passport">
+    <dt>Названия</dt><dd>m. multifidus · lumbar multifidus · multífido</dd>
+    <dt>Начало</dt><dd>в пояснице сосцевидные отростки позвонков; ниже задняя поверхность крестца до 4-го крестцового отверстия, задняя верхняя подвздошная ость, апоневроз выпрямителя <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Прикрепление</dt><dd>остистые отростки выше; поверхностные пучки перекидываются через 4 позвонка, глубокие соединяют соседние <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Действие</dt><dd>разгибание поясничных сегментов, контроль сгибания</dd>
+    <dt>Нерв</dt><dd>медиальная ветвь задней ветви спинномозгового нерва, посегментно <a class="ref" href="#s5">[5]</a></dd>
+    <dt>Архитектура</dt><dd>масса 146 г, волокна 5,66 см, PCSA 23,9 см², волокно 0,21 от длины мышцы <a class="ref" href="#s3">[3]</a></dd>
+    <dt>Саркомеры</dt><dd>1,98 мкм в разгибании, 2,70 мкм в сгибании <a class="ref" href="#s3">[3]</a></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Короткие пучки, каждый на свой сегмент</h2>
+  <p>Многораздельная лежит прямо на дугах позвонков, глубже длиннейшей и подвздошно-рёберной. Она состоит из множества пучков: каждый начинается на остистом отростке и уходит вниз и в сторону к сосцевидным отросткам на 2–4 уровня ниже или к крестцу. Получается веер, где у каждого позвонка своя порция мышцы и свой нерв.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 380" role="img" aria-label="Поясничный отдел сбоку, спина справа. От остистого отростка каждого позвонка пучки многораздельной идут вниз к сосцевидным отросткам на два-четыре уровня ниже и к крестцу. Выпрямитель спины идёт длинной полосой дальше от позвонков.">
+          <text x="14" y="18" class="t-head">Вид сбоку, спина справа</text>
+          <path class="s-gas" stroke-width="12" opacity=".75" d="M198 30 C202 120 200 250 186 362"/>
+          <rect x="24" y="30" width="66" height="44" rx="5" class="f-bone"/>
+          <rect x="24" y="88" width="66" height="44" rx="5" class="f-bone"/>
+          <rect x="24" y="146" width="66" height="44" rx="5" class="f-bone"/>
+          <rect x="24" y="204" width="66" height="44" rx="5" class="f-bone"/>
+          <rect x="24" y="262" width="66" height="44" rx="5" class="f-bone"/>
+          <path class="f-bone" d="M26 320 L96 318 L150 330 L156 372 L68 374 Z"/>
+          <g class="bone">
+            <path stroke-width="7" d="M90 44 L118 46 M90 102 L118 104 M90 160 L118 162 M90 218 L118 220 M90 276 L118 278"/>
+            <path stroke-width="10" d="M118 48 L160 64 M118 106 L160 122 M118 164 L160 180 M118 222 L160 238 M118 280 L160 296"/>
+          </g>
+          <g class="f-bone" stroke="var(--muted)" stroke-width="1">
+            <circle cx="114" cy="35" r="4.5"/><circle cx="114" cy="93" r="4.5"/><circle cx="114" cy="151" r="4.5"/><circle cx="114" cy="209" r="4.5"/><circle cx="114" cy="267" r="4.5"/>
+          </g>
+          <g class="s-sol" stroke-width="3.6" opacity=".9">
+            <path d="M160 64 Q150 110 117 150"/>
+            <path d="M160 64 Q158 140 117 208"/>
+            <path d="M160 122 Q150 168 117 208"/>
+            <path d="M160 122 Q158 198 117 266"/>
+            <path d="M160 180 Q150 226 117 266"/>
+            <path d="M160 180 Q162 270 140 334"/>
+            <path d="M160 238 Q154 290 136 336"/>
+            <path d="M160 296 Q152 324 124 348"/>
+          </g>
+          <text x="57" y="57" text-anchor="middle">L1</text>
+          <text x="57" y="115" text-anchor="middle">L2</text>
+          <text x="57" y="173" text-anchor="middle">L3</text>
+          <text x="57" y="231" text-anchor="middle">L4</text>
+          <text x="57" y="289" text-anchor="middle">L5</text>
+          <text x="76" y="356" text-anchor="middle">крестец</text>
+          <path class="lead" d="M203 52 L214 52"/>
+          <text x="218" y="56">Выпрямитель</text>
+          <path class="lead" d="M162 122 L214 112"/>
+          <text x="218" y="110">Остистый</text>
+          <text x="218" y="126">отросток</text>
+          <path class="lead" d="M146 160 L214 170"/>
+          <text x="218" y="168" style="font-weight:600">Многораздельная</text>
+          <text x="218" y="184" class="t-mute">пучки на 2–4</text>
+          <text x="218" y="200" class="t-mute">уровня вниз</text>
+          <path class="lead" d="M119 270 L214 252"/>
+          <text x="218" y="250">Сосцевидный</text>
+          <text x="218" y="266">отросток</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 380" role="img" aria-label="Один пучок на трёх позвонках. В прогибе остистые отростки сближаются, пучок короткий, саркомеры 1,98 микрометра. В наклоне вперёд они расходятся, пучок длиннее, саркомеры 2,70 микрометра.">
+          <text x="14" y="18" class="t-head">Прогиб</text>
+          <text x="186" y="18" class="t-head">Наклон вперёд</text>
+          <path class="f-bone" d="M43.4 48.0 L90.7 56.4 L84.8 89.9 L37.5 81.5 Z"/>
+          <path class="bone" stroke-width="7" d="M88.4 69.2 L110.1 73.0"/>
+          <path class="bone" stroke-width="9" d="M109.7 75.0 L132.9 93.3"/>
+          <circle cx="110.0" cy="61.8" r="4" class="f-bone"/>
+          <path class="f-bone" d="M40.0 103.0 L88.0 103.0 L88.0 137.0 L40.0 137.0 Z"/>
+          <path class="bone" stroke-width="7" d="M88.0 116.0 L110.0 116.0"/>
+          <path class="bone" stroke-width="9" d="M110.0 118.0 L136.0 132.0"/>
+          <circle cx="108.0" cy="105.0" r="4" class="f-bone"/>
+          <path class="f-bone" d="M37.5 158.5 L84.8 150.1 L90.7 183.6 L43.4 192.0 Z"/>
+          <path class="bone" stroke-width="7" d="M87.0 162.9 L108.7 159.1"/>
+          <path class="bone" stroke-width="9" d="M109.0 161.1 L137.1 170.4"/>
+          <circle cx="104.8" cy="148.6" r="4" class="f-bone"/>
+          <path class="s-sol" stroke-width="6" d="M132.9 93.3 L104.8 148.6"/>
+          <path class="f-bone" d="M202.1 59.6 L249.1 49.6 L256.1 82.9 L209.2 92.9 Z"/>
+          <path class="bone" stroke-width="7" d="M251.8 62.3 L273.3 57.8"/>
+          <path class="bone" stroke-width="9" d="M273.7 59.7 L302.1 68.0"/>
+          <circle cx="269.1" cy="47.4" r="4" class="f-bone"/>
+          <path class="f-bone" d="M205.0 113.0 L253.0 113.0 L253.0 147.0 L205.0 147.0 Z"/>
+          <path class="bone" stroke-width="7" d="M253.0 126.0 L275.0 126.0"/>
+          <path class="bone" stroke-width="9" d="M275.0 128.0 L301.0 142.0"/>
+          <circle cx="273.0" cy="115.0" r="4" class="f-bone"/>
+          <path class="f-bone" d="M209.2 167.1 L256.1 177.1 L249.1 210.4 L202.1 200.4 Z"/>
+          <path class="bone" stroke-width="7" d="M253.4 189.8 L275.0 194.4"/>
+          <path class="bone" stroke-width="9" d="M274.5 196.4 L297.1 215.5"/>
+          <circle cx="275.3" cy="183.2" r="4" class="f-bone"/>
+          <path class="s-sol" stroke-width="6" d="M302.1 68.0 L275.3 183.2"/>
+          <text x="14" y="252">Пучок короче</text>
+          <text x="14" y="270" class="t-mute">саркомер</text>
+          <text x="14" y="288" style="font-weight:600">1,98 мкм</text>
+          <text x="186" y="252">Пучок длиннее</text>
+          <text x="186" y="270" class="t-mute">саркомер</text>
+          <text x="186" y="288" style="font-weight:600">2,70 мкм</text>
+          <line x1="14" y1="316" x2="326" y2="316" stroke="var(--rule)"/>
+          <text x="14" y="340" class="t-mute">Сила растёт к наклону:</text>
+          <text x="14" y="358" class="t-mute">мышца ближе к оптимальной длине</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Схемы без масштаба: красная многораздельная, синий выпрямитель, серые кости. Слева показаны не все пучки. Справа разница в длине пучка преувеличена, цифры саркомеров из интраоперационных замеров Ward 2009 <a class="ref" href="#s3">[3]</a>. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Multifidus_muscle">Multifidus muscle в Википедии</a>; в «Анатомии профилактики травм» глубокие мышцы спины описаны на стр. 64.</figcaption>
+  </figure>
+  <p>Тут книга из базы упрощает. «Анатомия профилактики травм» описывает всю группу одной фразой: начало на поперечном отростке, прикрепление на остистом выше <a class="ref" href="#s1">[1]</a>. Для грудного отдела так и есть, а в пояснице нижняя точка пучка лежит на сосцевидном отростке, бугорке на верхнем суставном отростке <a class="ref" href="#s2">[2]</a>. Для тренера разница мелкая, для экзамена по анатомии нет.</p>
+</section>
+
+<section>
+  <h2>Сильнее всего в наклоне, слабее всего в прогибе</h2>
+  <p>Ward и коллеги разобрали многораздельную у 8 трупов и взяли биопсии во время операций на позвоночнике, в сгибании и в разгибании <a class="ref" href="#s3">[3]</a>. Архитектура как у камбаловидной из первой статьи: короткие волокна, большой поперечник. PCSA <span class="num">23,9 см²</span> при массе 146 г, примерно половина поперечника камбаловидной при меньшей массе. Мышца создаёт большую силу на малой амплитуде.</p>
+  <p>Главная находка в длине саркомеров. В разгибании они <span class="num">1,98 мкм</span>, в сгибании <span class="num">2,70 мкм</span>. Весь рабочий диапазон лежит на восходящей части кривой «длина–сила»: чем сильнее наклон вперёд, тем больше сила, которую может развить мышца.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 262" role="img" aria-label="Кривая длина–сила. По оси длины саркомера в масштабе отмечены три точки Ward 2009: 1,98 микрометра в разгибании, 2,27 в среднем у трупных препаратов, 2,70 в сгибании. Все три лежат на восходящей части кривой.">
+        <text x="14" y="20" class="t-head">Где работает многораздельная</text>
+        <line x1="50" y1="200" x2="340" y2="200" class="axis"/>
+        <line x1="50" y1="40" x2="50" y2="200" class="axis"/>
+        <text x="44" y="56" text-anchor="end" class="t-mute">сила</text>
+        <rect x="93.5" y="40" width="174" height="160" class="f-bone" opacity=".28"/>
+        <path class="s-fg" stroke-width="2" d="M50.0 179.5 L55.9 172.2 L61.8 165.3 L67.8 158.8 L73.7 152.7 L79.6 147.0 L85.5 141.6 L91.4 136.5 L97.4 131.7 L103.3 127.2 L109.2 123.0 L115.1 119.0 L121.0 115.2 L127.0 111.7 L132.9 108.4 L138.8 105.3 L144.7 102.4 L150.7 99.6 L156.6 97.0 L162.5 94.6 L168.4 92.3 L174.3 90.1 L180.3 88.1 L186.2 86.2 L192.1 84.4 L198.0 82.7 L203.9 81.1 L209.9 79.6 L215.8 78.2 L221.7 76.9 L227.6 75.7 L233.5 74.5 L239.5 73.4 L245.4 72.4 L251.3 71.4 L257.2 70.5 L263.1 69.6 L269.1 68.8 L275.0 68.1 L280.9 67.3 L286.8 66.7"/>
+        <path class="s-fg" stroke-width="2" stroke-dasharray="4 5" opacity=".6" d="M286.8 66.7 L288.2 66.5 L289.5 66.4 L290.8 66.2 L292.1 66.1 L293.5 66.0 L294.8 65.8 L296.1 65.7 L297.5 65.6 L298.8 65.4 L300.1 65.3 L301.5 65.2 L302.8 65.0 L304.1 64.9 L305.4 64.8 L306.8 64.7 L308.1 64.6 L309.4 64.4 L310.8 64.3 L312.1 64.2 L313.4 64.1 L314.7 64.0 L316.1 63.9 L317.4 63.8 L318.7 63.7 L320.1 63.6 L321.4 63.5 L322.7 63.4 L324.1 63.3 L325.4 63.2 L326.7 63.1 L328.0 63.0 L329.4 62.9 L330.7 62.8 L332.0 62.7 L333.4 62.6 L334.7 62.5 L336.0 62.4 L337.3 62.3 L338.7 62.2 L340.0 62.2"/>
+        <circle cx="93.5" cy="134.8" r="6" class="f-sol" stroke="var(--panel)" stroke-width="2"><title>Разгибание: 1,98 мкм</title></circle>
+        <circle cx="163.6" cy="94.2" r="6" class="f-sol" stroke="var(--panel)" stroke-width="2"><title>Трупные препараты: 2,27 мкм</title></circle>
+        <circle cx="267.5" cy="69.0" r="6" class="f-sol" stroke="var(--panel)" stroke-width="2"><title>Сгибание: 2,70 мкм</title></circle>
+        <text x="100" y="168">прогиб</text>
+        <text x="170" y="122">труп</text>
+        <text x="262" y="96" text-anchor="end">наклон</text>
+        <text x="290" y="46" class="t-mute">плато</text>
+        <path class="axis" d="M50 200 v5 M74.2 200 v5 M98.3 200 v5 M122.5 200 v5 M146.7 200 v5 M170.8 200 v5 M195 200 v5 M219.2 200 v5 M243.3 200 v5 M267.5 200 v5 M291.7 200 v5 M315.8 200 v5 M340 200 v5"/>
+        <text x="50" y="222" text-anchor="middle" class="t-mute">1,8</text>
+        <text x="146.7" y="222" text-anchor="middle" class="t-mute">2,2</text>
+        <text x="243.3" y="222" text-anchor="middle" class="t-mute">2,6</text>
+        <text x="340" y="222" text-anchor="end" class="t-mute">3,0</text>
+        <text x="195" y="248" text-anchor="middle" class="t-mute">длина саркомера, мкм</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Положение точек по горизонтали в масштабе: 1,98, 2,27 и 2,70 мкм <a class="ref" href="#s3">[3]</a>. Форма кривой и высота точек условные; что все три лежат на восходящей части, это вывод авторов. Серая полоса показывает рабочий диапазон мышцы.</figcaption>
+  </figure>
+  <p>Это расходится с учебной картинкой. NSCA Essentials пишет, что мышца сильнее всего на длине покоя, где перекрытие актина и миозина оптимально <a class="ref" href="#s15">[15]</a>. Для многораздельной «покой» в нейтрали ещё на подъёме кривой. Авторы делают вывод, что мышца устроена как стабилизатор, который включается сильнее, когда позвоночник уходит в наклон.</p>
+  <p>Ограничения: 8 трупов пожилого возраста, а живые замеры сделаны у пациентов под наркозом на операционном столе. Как длина меняется в приседе или тяге, напрямую не мерили.</p>
+  <p class="note"><b>Вывод для тренера (мой).</b> Разгибание с переразгибанием в конце нагружает многораздельную там, где она слабее всего. Работа от небольшого наклона до нейтрали попадает в её сильный диапазон. Упражнения с акцентом на прогиб для неё не лучший выбор.</p>
+</section>
+
+<section>
+  <h2>Боль выключает один сегмент, и он сам не возвращается</h2>
+  <p>В 1994 году Хайдс сделала УЗИ 26 пациентам с острой односторонней болью в пояснице <a class="ref" href="#s4">[4]</a>. Многораздельная на стороне боли оказалась меньше на <span class="num">31 ± 8&nbsp;%</span>, причём только на одном уровне. Выше и ниже разница была меньше 6&nbsp;%, у здоровых меньше 5&nbsp;% на всех уровнях. Уровень атрофии совпал с клиническим уровнем у 24 из 26. С силой боли степень асимметрии не коррелировала.</p>
+  <p>Атрофия на одном сегменте за несколько дней не похожа ни на общее неиспользование, ни на простой отказ от движения. Ходжес проверил это на 21 свинье <a class="ref" href="#s5">[5]</a>. После надреза диска L3–L4 поперечник многораздельной уменьшился на 3–6-й день только на уровне L4 и только на этой стороне. После перерезки медиальной ветви нерва L3 мышца уменьшилась на L4–L6: у денервации другой рисунок. В мышце нашли увеличенные жировые клетки. Авторы объясняют это рефлекторным торможением. Модель на животных, но она показывает, что изменения начинаются уже после травмы.</p>
+  <p>Через два года Хайдс выяснила главное: восстановление не автоматическое <a class="ref" href="#s6">[6]</a>. Из 39 пациентов с первым эпизодом группа без упражнений вернулась к обычной жизни, боль ушла, а мышца через 10 недель всё ещё была меньше. В группе со специальными упражнениями она восстановилась быстрее и полнее.</p>
+</section>
+
+<section>
+  <h2>При хронической боли заметнее жир, чем потеря размера</h2>
+  <p>Мета-анализ 2021 года собрал 20 исследований с контрольной группой <a class="ref" href="#s7">[7]</a>. Поперечник многораздельной у людей с болью меньше, но эффект маленький и интервал задевает ноль. Жировая инфильтрация выше уже с умеренным эффектом. У выпрямителя и поясничной мышцы различий не нашли.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 200" role="img" aria-label="Стандартизованная разница между людьми с болью в пояснице и без. Поперечник многораздельной минус 0,24, интервал от минус 0,5 до 0,03. Жировая инфильтрация 0,61, интервал от 0,30 до 0,91.">
+        <text x="14" y="20" class="t-head">Боль в спине против здоровых, SMD</text>
+        <text x="14" y="52">Поперечник</text>
+        <line x1="76.3" y1="70" x2="153.2" y2="70" class="s-sol" stroke-width="2"/>
+        <path class="axis" d="M76.3 64 v12 M153.2 64 v12"/>
+        <rect x="100" y="64" width="12" height="12" rx="2" class="f-sol" stroke="var(--panel)" stroke-width="2"><title>−0,24 (ДИ от −0,50 до 0,03)</title></rect>
+        <text x="106" y="96" text-anchor="middle">−0,24</text>
+        <text x="14" y="124">Жир в мышце</text>
+        <line x1="203.1" y1="142" x2="312" y2="142" class="s-sol" stroke-width="2"/>
+        <path class="axis" d="M203.1 136 v12 M312 136 v12"/>
+        <rect x="251.5" y="136" width="12" height="12" rx="2" class="f-sol" stroke="var(--panel)" stroke-width="2"><title>0,61 (ДИ от 0,30 до 0,91)</title></rect>
+        <text x="257.5" y="168" text-anchor="middle">0,61</text>
+        <line x1="148.8" y1="36" x2="148.8" y2="176" class="axis" stroke-dasharray="3 4"/>
+        <line x1="40" y1="176" x2="330" y2="176" class="axis"/>
+        <path class="axis" d="M58.1 176 v5 M148.8 176 v5 M239.4 176 v5 M330 176 v5"/>
+        <text x="58.1" y="194" text-anchor="middle" class="t-mute">−0,5</text>
+        <text x="148.8" y="194" text-anchor="middle" class="t-mute">0</text>
+        <text x="239.4" y="194" text-anchor="middle" class="t-mute">0,5</text>
+        <text x="330" y="194" text-anchor="end" class="t-mute">1,0</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Seyedhoseinpoor 2021, значения и 95&nbsp;% интервалы в масштабе. Отрицательное значение: у людей с болью меньше, положительное: больше. Интервал поперечника заходит за ноль.</figcaption>
+  </figure>
+  <p>Свежий мета-анализ 2025 года по хронической боли сильнее: меньше и общий, и «функциональный» поперечник, больше жира, в основном на уровнях L3–L4 до L5 <a class="ref" href="#s8">[8]</a>. Из всех мышц поясницы стабильнее всего меняется именно многораздельная. Гетерогенность между работами высокая: разные МРТ и способы разметки.</p>
+  <p>Все эти работы одномоментные. Что первично, жир или боль, они не говорят. Есть косвенный сигнал о прогнозе: в систематическом обзоре 6 работ (873 пациента) меньше жира в многораздельной до операции связано с лучшим результатом по боли и инвалидизации после неё <a class="ref" href="#s9">[9]</a>. Это хирургические пациенты, переносить на клиента в зале нельзя.</p>
+</section>
+
+<section>
+  <h2>Отдельная тренировка: громкий старт, скромный итог</h2>
+  <p>Отсюда выросла вся идея «активируй глубокие мышцы». Те же 39 пациентов Хайдс через год: рецидив у <span class="num">30&nbsp;%</span> в группе упражнений против <span class="num">84&nbsp;%</span> в контроле, через 2–3 года <span class="num">35&nbsp;%</span> против <span class="num">75&nbsp;%</span> <a class="ref" href="#s10">[10]</a>. Цифры сильные, но работа маленькая, опрос по телефону, а контрольная группа не делала никаких упражнений. По сути сравнивали упражнения с их отсутствием.</p>
+  <p>Когда сравнили с другой нагрузкой, преимущество исчезло. Кокрейновский обзор 29 РКИ (2431 человек) с хронической болью: упражнения на моторный контроль лучше минимального вмешательства, но клинически не лучше других упражнений и мануальной терапии <a class="ref" href="#s11">[11]</a>. Вывод авторов: выбор упражнений при хронической боли можно делать по предпочтениям пациента, цене и безопасности.</p>
+  <p>Свежие сетевые мета-анализы это подтверждают. В 24 РКИ эффективны все виды: стабилизация, силовая, обычная, комбинированная и моторный контроль; больше всего шансов быть лучшей у обычной тренировки и у курса от 16 недель <a class="ref" href="#s12">[12]</a>. В другом, 45 работ, иерархии эффективности не нашли, уверенность в большинстве оценок низкая <a class="ref" href="#s13">[13]</a>.</p>
+  <p class="note"><b>Как это совместить.</b> Мышца при боли действительно меняется, и это хорошо доказано. Изолированно включать её для лечения боли не обязательно. Общий вывод исследований: регулярная нагрузка любым разумным способом помогает примерно одинаково. МакГилл в «Большой тройке» даёт «птицу-собаку» как упражнение для разгибателей и многораздельной, и как стартовая доза для клиента с болью это нормально <a class="ref" href="#s16">[16]</a>. Особого лечебного эффекта у неё нет.</p>
+</section>
+
+<section>
+  <h2>Растёт от нагрузки с удержанием</h2>
+  <p>Поперечник при этом вернуть можно. Даннельс разделил 59 человек с хронической болью на три группы на 10 недель <a class="ref" href="#s14">[14]</a>. Только стабилизация: поперечник на КТ не изменился. Стабилизация плюс динамические разгибания с отягощением: тоже без значимых изменений. Стабилизация плюс те же разгибания с удержанием между подъёмом и опусканием: многораздельная выросла на всех трёх измеренных уровнях. Ограничения: КТ, 19–20 человек в группе, только пациенты с болью.</p>
+  <p>Ниже моя сборка из этих данных, это не проверенный протокол. Ведущее движение здесь хип-хинж и разгибание корпуса, работа от небольшого наклона к нейтрали, с паузой.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек на тренажёре для гиперэкстензии под 45 градусов, корпус на одной линии с ногами, пауза в этой точке">
+        <path class="f-bone" d="M60 112 L78 94 L86 102 L68 120 Z"/>
+        <path class="f-bone" d="M98 136 L112 136 L112 142 L98 142 Z"/>
+        <circle cx="26" cy="54" r="9" class="fig-man"/>
+        <path class="fig-man" d="M33 62 L70 100 L104 134"/>
+        <path class="fig-man" d="M42 72 L52 80"/>
+        <path class="fig-mus" d="M66 90 L52 76"/>
+        <path class="fig-arrow" d="M12 76 Q8 96 22 108 M14 100 L22 108 L24 98"/>
+      </svg>
+      <div>
+        <h3>Разгибание на 45° с паузой</h3>
+        <p class="dose">3–4 × 8–12 · пауза 2–3 с вверху · 2 раза в неделю</p>
+        <p>Вверху корпус на одной линии с ногами, без прогиба. Пауза в этой точке делает из обычного разгибания вариант с удержанием, как в группе, у которой мышца выросла. Вес на груди, когда 12 повторов с паузой даются легко.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Румынская тяга: человек наклонился вперёд с ровной спиной, колени слегка согнуты, штанга у колен">
+        <rect x="6" y="140" width="108" height="4" rx="2" class="f-bone"/>
+        <circle cx="26" cy="44" r="9" class="fig-man"/>
+        <path class="fig-man" d="M34 50 L78 74 L72 106 L76 138 M76 138 L88 138"/>
+        <path class="fig-man" d="M42 55 L44 96"/>
+        <rect x="30" y="94" width="30" height="6" rx="2" fill="var(--fg)"/>
+        <path class="fig-mus" d="M72 64 L56 56"/>
+        <path class="fig-arrow" d="M102 98 V64 M96 71 L102 64 L108 71"/>
+      </svg>
+      <div>
+        <h3>Румынская тяга</h3>
+        <p class="dose">3–5 × 5–8 · 70–85&nbsp;% · пауза 1 с у колен</p>
+        <p>Наклон вперёд с нейтральной поясницей: многораздельная держит сегменты в длинной, сильной для себя позиции, а нагрузку можно поднять высоко. Основа для бегунов, лыжников и всех, кому нужна тяга.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Птица-собака: человек на четвереньках вытягивает противоположные руку и ногу">
+        <rect x="6" y="128" width="108" height="4" rx="2" class="f-bone"/>
+        <circle cx="22" cy="70" r="8" class="fig-man"/>
+        <path class="fig-man" d="M32 80 L84 82"/>
+        <path class="fig-man" d="M36 80 L36 126"/>
+        <path class="fig-man" d="M34 80 L6 92"/>
+        <path class="fig-man" d="M84 82 L86 126 L106 126"/>
+        <path class="fig-man" d="M84 82 L116 80"/>
+        <path class="fig-mus" d="M52 76 L78 77"/>
+      </svg>
+      <div>
+        <h3>Птица-собака</h3>
+        <p class="dose">8–6–4 удержания по 8–10 с · по МакГиллу</p>
+        <p>Стартовая доза для клиента с острой болью, когда разгибания с весом пока нельзя. Как основную работу надолго я бы её не оставлял: для роста мышцы мало нагрузки, а для лечения она не лучше других упражнений.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Программисты с эпизодами боли в пояснице.</b> Когда острая боль ушла, мышца сама не догонит, а риск повтора высокий. Добавь разгибание на 45° с паузой и тягу, курс от 16 недель. Продавай это как силовую для спины, без «включения стабилизаторов».</li>
+    <li><b>Клиенты с хронической болью.</b> Выбирай нагрузку, которую клиент будет делать регулярно и без страха: по данным все виды упражнений работают примерно одинаково. Если цель вернуть мышце объём, понадобятся разгибания с отягощением и удержанием.</li>
+    <li><b>Бегуны, трейлраннеры, лыжники.</b> Хинж и разгибание с паузой в силовом блоке. Прямых данных, что многораздельная влияет на беговые травмы, я не нашёл, так что обещать профилактику не стоит.</li>
+    <li><b>Танцоры и гимнастика.</b> Много работы в глубоком прогибе, где многораздельная слабее всего. Силу добирай от наклона к нейтрали. Это мой перенос из данных Ward, на танцорах не проверяли.</li>
+    <li><b>Гипертрофия и ягодицы.</b> Если в программе только ягодичный мост и тренажёры, разгибание на 45° с паузой закроет спину без лишней нагрузки.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Анатомия профилактики травм в спорте (2022), стр. 64, глубокие мышцы спины. Файл проекта.</li>
+    <li id="s2">Multifidus muscle. Wikipedia. <a href="https://en.wikipedia.org/wiki/Multifidus_muscle">en.wikipedia.org/wiki/Multifidus_muscle</a></li>
+    <li id="s3">Ward et al. J Bone Joint Surg Am 2009, 8 трупов и интраоперационные биопсии. Реферат. <a href="https://doi.org/10.2106/JBJS.G.01311">doi:10.2106/JBJS.G.01311</a></li>
+    <li id="s4">Hides et al. Spine 1994, 26 пациентов и 51 здоровый, УЗИ. Реферат. <a href="https://doi.org/10.1097/00007632-199401001-00009">doi:10.1097/00007632-199401001-00009</a></li>
+    <li id="s5">Hodges et al. Spine 2006, 21 свинья. Реферат. <a href="https://doi.org/10.1097/01.brs.0000248453.51165.0b">doi:10.1097/01.brs.0000248453.51165.0b</a></li>
+    <li id="s6">Hides et al. Spine 1996, РКИ, 39 пациентов. Реферат. <a href="https://doi.org/10.1097/00007632-199612010-00011">doi:10.1097/00007632-199612010-00011</a></li>
+    <li id="s7">Seyedhoseinpoor et al. Spine J 2022, мета-анализ, 20 работ. Реферат. <a href="https://doi.org/10.1016/j.spinee.2021.10.018">doi:10.1016/j.spinee.2021.10.018</a></li>
+    <li id="s8">Kalli et al. Eur Spine J 2025, мета-анализ, 10 работ. Реферат. <a href="https://doi.org/10.1007/s00586-025-09454-z">doi:10.1007/s00586-025-09454-z</a></li>
+    <li id="s9">Jermy et al. Eur Spine J 2020, систематический обзор, 6 работ. Реферат. <a href="https://doi.org/10.1007/s00586-020-06423-6">doi:10.1007/s00586-020-06423-6</a></li>
+    <li id="s10">Hides et al. Spine 2001, РКИ, отдалённые результаты. Реферат. <a href="https://doi.org/10.1097/00007632-200106010-00004">doi:10.1097/00007632-200106010-00004</a></li>
+    <li id="s11">Saragiotto et al. Cochrane Database Syst Rev 2016, 29 РКИ. Реферат. <a href="https://doi.org/10.1002/14651858.CD012004">doi:10.1002/14651858.CD012004</a></li>
+    <li id="s12">Wang et al. Front Physiol 2026, сетевой мета-анализ, 24 РКИ. Реферат. <a href="https://doi.org/10.3389/fphys.2026.1836061">doi:10.3389/fphys.2026.1836061</a></li>
+    <li id="s13">Robles-García et al. J Clin Med 2026, сетевой мета-анализ, 45 работ. Реферат. <a href="https://doi.org/10.3390/jcm15124809">doi:10.3390/jcm15124809</a></li>
+    <li id="s14">Danneels et al. Br J Sports Med 2001, РКИ, 59 пациентов. Реферат. <a href="https://doi.org/10.1136/bjsm.35.3.186">doi:10.1136/bjsm.35.3.186</a></li>
+    <li id="s15">Essentials of Strength Training and Conditioning, 5-е изд., гл. 2, длина мышцы и сила, стр. 142–143. Файл проекта.</li>
+    <li id="s16">МакГилл, конспект «Здоровье поясницы», часть IV. Файл проекта.</li>
+    <li id="s17">Rowlands et al. J Sports Sci 2001. <a href="https://doi.org/10.1080/02640410152006108">doi:10.1080/02640410152006108</a> (для вопроса на повторение, из статьи 6)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. При какой длине мышца может развить наибольшую силу?",
+      a: ["При максимальном укорочении", "Около длины покоя, где перекрытие актина и миозина оптимально", "При максимальном растяжении", "Сила от длины не зависит"],
+      c: 1, why: "Так в учебнике: на длине покоя больше всего возможных мостиков. Укорочение даёт избыточное перекрытие, растяжение слишком малое. Многораздельная показывает, что «покой» не всегда совпадает с оптимумом: в нейтрали она ещё на восходящей части кривой." },
+    { q: "Что нашла Хайдс в 1994 году у пациентов с острой односторонней болью в пояснице?",
+      a: ["Симметричное уменьшение многораздельной на всех уровнях", "Атрофию, пропорциональную силе боли", "Уменьшение на стороне боли около 31 %, только на одном уровне", "Утолщение мышцы из-за спазма без потери объёма"],
+      c: 2, why: "Асимметрия 31 ± 8 % на одном сегменте, соседние уровни почти без разницы. С силой боли степень асимметрии не коррелировала." },
+    { q: "Что показал Кокрейновский обзор упражнений на моторный контроль при хронической боли в пояснице?",
+      a: ["Они лучше любых других упражнений", "Они не лучше минимального вмешательства", "Они вредны при грыже диска", "Они не лучше других упражнений и мануальной терапии"],
+      c: 3, why: "29 РКИ, 2431 человек. Против минимального вмешательства эффект есть, против других упражнений клинически значимой разницы нет." },
+    { q: "Какая программа у Даннельса увеличила поперечник многораздельной за 10 недель?",
+      a: ["Стабилизация плюс разгибания с отягощением и удержанием", "Только стабилизационные упражнения", "Стабилизация плюс динамические разгибания без паузы", "Ни одна из трёх"],
+      c: 0, why: "Значимый рост на всех уровнях был только в группе с удержанием между подъёмом и опусканием. Авторы считают паузу ключевым элементом в первые 10 недель." },
+    { q: "Повторение, статья 6. Какая группа в работе Роулендса получила меньше всего защиты от боли на повторном спуске?",
+      a: ["Привычный шаг", "Короткий шаг на первой сессии", "Длинный шаг на первой сессии", "Защита была одинаковой у всех"],
+      c: 1, why: "Короткий шаг сначала меньше повреждал мышцу, но и защиты от боли на второй сессии дал меньше всего. Меньше повреждения сегодня, меньше адаптации завтра [17]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,426 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 8. Большая приводящая мышца</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-main { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 8 · пн, 9 ноября · мышца · 7 минут</p>
+  <h1>Большая приводящая мышца</h1>
+  <p class="deck">По названию она приводит бедро, по устройству в основном разгибает его. Сильнее всего она работает в глубоком сгибании, где плечо большой ягодичной уже уменьшается, и растёт от глубокого приседа, даже если ты об этом не думал.</p>
+</header>
+
+<section aria-label="Паспорт мышцы">
+  <dl class="passport">
+    <dt>Названия</dt><dd>m. adductor magnus · adductor magnus · aductor mayor</dd>
+    <dt>Начало</dt><dd>нижняя ветвь лобковой кости и ветвь седалищной (приводящая часть), седалищный бугор (подколенная часть) <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Прикрепление</dt><dd>ягодичная бугристость, шероховатая линия и медиальная надмыщелковая линия бедра; подколенная часть отдельным сухожилием к приводящему бугорку <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Действие</dt><dd>разгибание и приведение бедра; по живой архитектуре разгибание вдвое сильнее <a class="ref" href="#s3">[3]</a></dd>
+    <dt>Пересекает</dt><dd>только тазобедренный сустав, колено нет</dd>
+    <dt>Нерв</dt><dd>два: запирательный к приводящей части, большеберцовая часть седалищного к подколенной</dd>
+    <dt>Размер</dt><dd>одна из самых крупных мышц ноги <a class="ref" href="#s3">[3]</a>; приводящие в целом самая сильная группа бедра по PCSA <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Особая деталь</dt><dd>между двумя частями приводящая щель, через неё бедренные сосуды уходят в подколенную ямку</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Две мышцы под одним названием</h2>
+  <p>Большая приводящая собрана из двух частей с разной иннервацией. Приводящая часть веером идёт от ветвей лобковой и седалищной костей к задней поверхности бедра по всей шероховатой линии. Подколенная часть начинается на седалищном бугре рядом с мышцами задней поверхности бедра и спускается почти вертикально к приводящему бугорку над внутренним мыщелком. Иннервирует её та же ветвь седалищного нерва, что и полусухожильную, поэтому её иногда называют четвёртой мышцей задней поверхности. Колено она при этом не пересекает.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 360" role="img" aria-label="Правое бедро сзади. Приводящая часть веером идёт от лобковой и седалищной ветвей к шероховатой линии бедра. Подколенная часть идёт от седалищного бугра вниз к приводящему бугорку. Между ними приводящая щель.">
+        <text x="14" y="20" class="t-head">Правое бедро, вид сзади</text>
+        <!-- таз: ветви и бугор -->
+        <path class="bone" stroke-width="14" d="M40 58 L106 90"/>
+        <circle cx="110" cy="98" r="11" class="f-bone"/>
+        <!-- бедро -->
+        <circle cx="214" cy="58" r="13" class="f-bone"/>
+        <path class="bone" stroke-width="13" d="M218 60 L234 72"/>
+        <circle cx="244" cy="72" r="10" class="f-bone"/>
+        <path class="bone" stroke-width="18" d="M228 72 L206 296"/>
+        <ellipse cx="202" cy="314" rx="30" ry="14" class="f-bone"/>
+        <!-- приводящая часть -->
+        <path class="f-sol" opacity=".5" d="M44 58 L104 86 C140 150 180 220 207 262 L211 240 L224 98 C170 84 100 66 44 58 Z"/>
+        <!-- подколенная часть -->
+        <path class="f-sol" d="M100 102 L120 104 C150 170 172 230 186 278 L174 282 C158 236 128 170 100 102 Z"/>
+        <path class="s-ten" stroke-width="6" d="M180 278 L187 302"/>
+        <!-- щель -->
+        <circle cx="200" cy="272" r="5" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/>
+        <!-- подписи -->
+        <text x="14" y="42">Лобковая и седалищная ветви</text>
+        <path class="lead" d="M100 104 L64 128"/>
+        <text x="14" y="146">Седалищный</text><text x="14" y="162">бугор</text>
+        <path class="lead" d="M164 120 L244 136"/>
+        <text x="248" y="134">Приводящая</text><text x="248" y="150">часть</text>
+        <path class="lead" d="M220 196 L244 196"/>
+        <text x="248" y="194">Шероховатая</text><text x="248" y="210">линия</text>
+        <path class="lead" d="M146 196 L96 222"/>
+        <text x="14" y="232">Подколенная</text><text x="14" y="248">часть</text>
+        <path class="lead" d="M205 272 L244 262"/>
+        <text x="248" y="260">Приводящая</text><text x="248" y="276">щель</text>
+        <path class="lead" d="M183 300 L132 318"/>
+        <text x="14" y="322">Приводящий</text><text x="14" y="338">бугорок</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Схема без масштаба. Светло-красная приводящая часть, насыщенно-красная подколенная, охристое сухожилие, серые кости, кружок отмечает приводящую щель. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Adductor_magnus_muscle">Adductor magnus в Википедии</a> и рис. 7.2 на стр. 99–100 в «Анатомии профилактики травм».</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Разгибает вдвое сильнее, чем приводит</h2>
+  <p>Главная свежая работа здесь Takahashi 2025 <a class="ref" href="#s3">[3]</a>. У 15 молодых людей мышцу целиком реконструировали по диффузионно-тензорной МРТ, пучок за пучком, и разделили на три части по месту прикрепления. Задняя и передне-дистальная части дали больше 80&nbsp;% объёма и физиологического поперечника. У обеих плечо для разгибания оказалось длиннее, чем для приведения. Итог: потенциальный момент всей мышцы для разгибания больше чем вдвое выше, чем для приведения, и он коррелировал с измеренным на динамометре максимальным моментом разгибания бедра.</p>
+  <p>Ограничения: 15 человек, только нейтральное положение бедра, потенциальный момент это расчёт из PCSA и плеча, силу самой мышцы никто не мерил. Связь с моментом на динамометре корреляционная.</p>
+  <p class="note"><b>Где книги расходятся с данными.</b> «Анатомия профилактики травм» приписывает приводящей части сгибание бедра, разгибание оставляя подколенной <a class="ref" href="#s1">[1]</a>. В NSCA Essentials в списке основных мышц для приседа и для тяги на прямых ногах большой приводящей нет совсем, разгибателями названы только большая ягодичная и мышцы задней поверхности <a class="ref" href="#s13">[13]</a>. Для 80&nbsp;% мышцы это расходится с архитектурой у живых людей. Про небольшую передне-проксимальную часть работа Takahashi вывода о сгибании не делает, тут вопрос открыт.</p>
+</section>
+
+<section>
+  <h2>Её плечо растёт там, где ягодичная слабеет</h2>
+  <p>Németh и Ohlsén ещё в 1985 году посчитали плечи трёх разгибателей бедра от 0 до 90° сгибания по 10 анатомическим препаратам и КТ 20 пациентов <a class="ref" href="#s4">[4]</a>. В анатомическом положении плечо большой ягодичной было <span class="num">79 мм</span>, мышц задней поверхности <span class="num">61 мм</span>, большой приводящей всего <span class="num">15 мм</span>. Дальше линии расходятся. У ягодичной плечо уменьшается со сгибанием, у задней поверхности растёт примерно до 35° и падает, у большой приводящей растёт до 75°.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 350" role="img" aria-label="Бедро сбоку в положении стоя. Линия тяги подколенной части идёт от седалищного бугра к колену почти через центр тазобедренного сустава, плечо около 15 миллиметров.">
+          <text x="14" y="20" class="t-head">Бедро выпрямлено</text>
+          <path class="f-bone" d="M104 96 L92 38 Q120 22 156 32 L138 98 Z"/>
+          <path class="bone" stroke-width="12" d="M118 98 L114 118"/>
+          <circle cx="114" cy="122" r="7" class="f-bone"/>
+          <path class="bone" stroke-width="14" d="M120 92 V288"/>
+          <circle class="joint" cx="120" cy="298" r="10"/>
+          <path class="bone" stroke-width="12" d="M120 310 V346"/>
+          <path d="M114 124 L112.6 78" class="lead" stroke-dasharray="3 4"/>
+          <path class="s-sol" stroke-width="10" d="M114.5 128 L118.8 266"/>
+          <path class="s-ten" stroke-width="5" d="M118.8 266 L120 290"/>
+          <circle class="joint" cx="120" cy="92" r="11"/>
+          <path class="s-fg" stroke-width="3" d="M120 92 H113"/>
+          <path class="lead" d="M131 94 L192 104"/>
+          <text x="196" y="100">Центр</text><text x="196" y="116">сустава</text>
+          <path class="lead" d="M112 90 L62 62"/>
+          <text x="14" y="52" style="font-weight:600">Плечо 15 мм</text>
+          <path class="lead" d="M106 122 L84 140"/>
+          <text x="14" y="156">Седалищный</text><text x="14" y="172">бугор</text>
+          <path class="lead" d="M123 200 L192 200"/>
+          <text x="196" y="196">Подколенная</text><text x="196" y="212">часть</text>
+          <path class="lead" d="M124 278 L192 270"/>
+          <text x="196" y="268">К приводящему</text><text x="196" y="284">бугорку</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 350" role="img" aria-label="Бедро сбоку согнуто под 90 градусов. Линия тяги от седалищного бугра к колену проходит заметно ниже центра тазобедренного сустава, плечо разгибания стало в несколько раз больше.">
+          <text x="14" y="20" class="t-head">Бедро согнуто 90°</text>
+          <path class="f-bone" d="M80 154 L68 96 Q96 80 132 90 L114 156 Z"/>
+          <path class="bone" stroke-width="12" d="M94 156 L90 174"/>
+          <circle cx="90" cy="179" r="7" class="f-bone"/>
+          <path class="bone" stroke-width="14" d="M96 150 H288"/>
+          <circle class="joint" cx="298" cy="150" r="10"/>
+          <path class="bone" stroke-width="12" d="M298 162 V300"/>
+          <path class="s-sol" stroke-width="10" d="M96 177 L276 152.7"/>
+          <path class="s-ten" stroke-width="5" d="M276 152.7 L294 150.3"/>
+          <circle class="joint" cx="96" cy="150" r="11"/>
+          <path class="s-fg" stroke-width="3" d="M96 150 L99.5 176.2"/>
+          <path class="lead" d="M99 172 L66 214"/>
+          <text x="14" y="232" style="font-weight:600">Плечо растёт</text>
+          <text x="14" y="248" class="t-mute">до 75° сгибания</text>
+          <path class="lead" d="M190 168 L210 208"/>
+          <text x="150" y="226">Линия тяги ниже</text>
+          <text x="150" y="242">центра сустава</text>
+          <path class="lead" d="M108 112 L170 74"/>
+          <text x="174" y="64">Таз на месте,</text>
+          <text x="174" y="80">бедро поднялось</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Вид справа, схема без масштаба: красная подколенная часть, охристое сухожилие, серые кости. Короткий отрезок от центра сустава до линии тяги это плечо силы. Геометрия упрощена до прямой линии от бугра к колену, как в модели Németh 1985. Измерено там только плечо в анатомическом положении и направление его изменения.</figcaption>
+  </figure>
+  <p>Механика простая. Стоя, линия от седалищного бугра к колену идёт почти через центр сустава. Когда бедро поднимается, конец линии уходит вперёд, а начало на бугре остаётся сзади и снизу, и линия проходит всё ниже центра. Модель старая и грубая (прямая линия, трупные препараты), а Takahashi показывает, что у отдельных частей плечо в нейтральном положении и так немалое <a class="ref" href="#s3">[3]</a>. Направление вывода у обеих работ одно.</p>
+  <p class="note"><b>Вывод для тренера.</b> В нижней точке глубокого приседа, выпада и подъёма на высокую ступень разгибание бедра во многом держит большая приводящая. Чем ниже амплитуда, тем больше её доля.</p>
+</section>
+
+<section>
+  <h2>Глубокий присед растит её, задняя поверхность стоит</h2>
+  <p>Kubo 2019: 17 нетренированных мужчин 10 недель приседали дважды в неделю, полный или полуприсед <a class="ref" href="#s5">[5]</a>. По МРТ приводящие выросли на <span class="num">6,2&nbsp;%</span> в полном приседе и на <span class="num">2,7&nbsp;%</span> в полуприседе, большая ягодичная на <span class="num">6,7&nbsp;%</span> и <span class="num">2,2&nbsp;%</span>. Обе разницы значимы. Разгибатели колена выросли одинаково, прямая мышца бедра и задняя поверхность не изменились ни в одной группе.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 304" role="img" aria-label="Прирост объёма мышц. Присед за 10 недель: приводящие 6,2 процента в глубоком и 2,7 в полуприседе, большая ягодичная 6,7 и 2,2. Жим ногами за 12 недель: большая приводящая 6,2 процента, большая ягодичная 15,4.">
+        <text x="14" y="20" class="t-head">Прирост объёма по МРТ</text>
+        <rect x="14" y="31" width="12" height="12" rx="2" fill="currentColor"/><text x="31" y="42">полная амплитуда</text>
+        <rect x="160" y="31" width="12" height="12" rx="2" fill="currentColor" opacity=".38"/><text x="177" y="42">полуприсед</text>
+        <text x="14" y="74" class="t-mute">Присед, Kubo 2019, 10 недель</text>
+        <text x="150" y="102" text-anchor="end">Приводящие</text>
+        <path class="f-sol" d="M158 84 H212.1 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H158 Z"><title>Полный присед 6,2 %</title></path>
+        <text x="224" y="95">6,2 %</text>
+        <path class="f-sol" opacity=".38" d="M158 100 H179.3 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H158 Z"><title>Полуприсед 2,7 %</title></path>
+        <text x="191" y="111">2,7 %</text>
+        <text x="150" y="134" text-anchor="end">Большая</text><text x="150" y="150" text-anchor="end">ягодичная</text>
+        <path class="f-gas" d="M158 126 H216.8 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H158 Z"><title>Полный присед 6,7 %</title></path>
+        <text x="229" y="137">6,7 %</text>
+        <path class="f-gas" opacity=".38" d="M158 142 H174.6 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H158 Z"><title>Полуприсед 2,2 %</title></path>
+        <text x="187" y="153">2,2 %</text>
+        <text x="14" y="186" class="t-mute">Жим ногами, Kinoshita 2026, 12 недель</text>
+        <text x="150" y="207" text-anchor="end" style="font-weight:600">Большая приводящая</text>
+        <path class="f-sol" d="M158 196 H212.1 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H158 Z"><title>Жим ногами 6,2 %</title></path>
+        <text x="224" y="207" style="font-weight:600">6,2 %</text>
+        <text x="150" y="229" text-anchor="end">Большая ягодичная</text>
+        <path class="f-gas" d="M158 218 H298.4 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H158 Z"><title>Жим ногами 15,4 %</title></path>
+        <text x="310" y="229">15,4 %</text>
+        <line x1="158" y1="244" x2="308" y2="244" class="axis"/>
+        <path class="axis" d="M158 244 v5 M204.9 244 v5 M251.8 244 v5 M298.6 244 v5"/>
+        <text x="158" y="264" text-anchor="middle" class="t-mute">0</text>
+        <text x="204.9" y="264" text-anchor="middle" class="t-mute">5</text>
+        <text x="251.8" y="264" text-anchor="middle" class="t-mute">10</text>
+        <text x="298.6" y="264" text-anchor="middle" class="t-mute">15 %</text>
+        <text x="14" y="292" class="t-mute">Разгибание колена: обе мышцы не выросли</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Значения в масштабе. Красным приводящие, синим большая ягодичная. У Kubo мерили приводящие группой, у Kinoshita большую приводящую отдельно. Разные выборки и сроки, сравнивай внутри каждого блока.</figcaption>
+  </figure>
+  <p>Kinoshita 2026: 17 нетренированных 12 недель делали одной ногой разгибание колена, другой жим ногами, 5 × 10 с 70&nbsp;% от максимума <a class="ref" href="#s6">[6]</a>. Жим ногами вырастил большую ягодичную на <span class="num">15,4&nbsp;%</span> и большую приводящую на <span class="num">6,2&nbsp;%</span>, разгибание колена ни ту, ни другую. Plotkin 2023 сравнил присед и ягодичный мост у нетренированных за 9 недель: ягодичные выросли одинаково, а приводящие больше в приседе, разница <span class="num">2,5 см²</span> площади сечения (ДИ 1,2–3,9) <a class="ref" href="#s7">[7]</a>.</p>
+  <p>Откуда такая разница между соседями? Мышцы задней поверхности двусуставные: в приседе бедро сгибается и колено тоже, их длина меняется мало. Большая приводящая колено не пересекает и проходит всю амплитуду в тазобедренном суставе. Это моё объяснение, в работах его не проверяли.</p>
+</section>
+
+<section>
+  <h2>У спринтеров она работает почти как полусухожильная</h2>
+  <p>Arai 2026: 32 спринтера (100&nbsp;м за 11,02&nbsp;с) пробежали три максимальных отрезка по 60&nbsp;м, до и после сделали T2-МРТ бедра <a class="ref" href="#s8">[8]</a>. Сильнее всего изменился сигнал полусухожильной, на <span class="num">19,1&nbsp;%</span>, следом большой приводящей, на <span class="num">14,4&nbsp;%</span>, и разница между ними незначима. Квадрицепс дал заметно меньше. T2 только косвенно отражает нагрузку на мышцу, и снимок делали через 5 минут после бега.</p>
+  <p>У 22 спринтерш относительный объём большой приводящей отличал элиту от второго эшелона и был связан с личным рекордом на 100&nbsp;м. Вместе с портняжной она объяснила 58&nbsp;% разброса результата, сама по себе 17&nbsp;% <a class="ref" href="#s9">[9]</a>. Это поперечный срез, причинность не доказана: мышца могла вырасти от тех же тренировок, что сделали бегуний быстрыми.</p>
+  <p>Для длинного бега прямых данных я не нашёл. Логика переноса моя: в крутом подъёме на тропе и на ступенях бедро сильно согнуто, а это зона, где плечо большой приводящей максимально.</p>
+</section>
+
+<section>
+  <h2>Как тренировать</h2>
+  <p>Сборка моя. Принцип один: нагрузка в глубоком сгибании бедра. Тип упражнения вторичен, жим ногами, присед и выпад все работают, если амплитуда глубокая.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек в глубоком приседе со штангой на спине, таз ниже колен">
+        <rect x="8" y="140" width="104" height="6" rx="2" class="f-bone"/>
+        <circle cx="70" cy="30" r="9" class="fig-man"/>
+        <path class="fig-man" d="M66 40 L46 96 L80 90 L68 138 M68 138 L84 138"/>
+        <path class="fig-man" d="M62 52 L78 70"/>
+        <path class="fig-man" d="M44 48 L92 56" stroke-width="5"/>
+        <path class="fig-main" d="M52 99 L74 95"/>
+      </svg>
+      <div>
+        <h3>Глубокий присед</h3>
+        <p class="dose">3–5 × 6–10 · ниже параллели · 2 раза в неделю</p>
+        <p>Основной вариант: в работе Kubo именно полная амплитуда растила приводящие и ягодичную в 2–3 раза сильнее. Глубина ограничена тем, где клиент держит нейтральный таз и позвоночник.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек в болгарском сплит-приседе, задняя нога на скамье, передняя глубоко согнута">
+        <rect x="4" y="104" width="30" height="8" rx="2" class="f-bone"/>
+        <rect x="8" y="140" width="104" height="6" rx="2" class="f-bone"/>
+        <circle cx="64" cy="30" r="9" class="fig-man"/>
+        <path class="fig-man" d="M62 40 L56 90 L88 96 L86 138 M86 138 L100 138"/>
+        <path class="fig-man" d="M56 90 L40 124 L18 106"/>
+        <path class="fig-man" d="M61 50 L62 82"/>
+        <rect x="56" y="82" width="12" height="7" rx="2" fill="var(--fg)"/>
+        <path class="fig-main" d="M60 95 L82 99"/>
+      </svg>
+      <div>
+        <h3>Сплит-присед и выпад</h3>
+        <p class="dose">3 × 8–12 на ногу · корпус с небольшим наклоном</p>
+        <p>Выпад после 3 × 6 у футболистов нагружал проксимальную часть большой приводящей и длинной головки бицепса бедра, а эксцентрическое сгибание колена в основном полусухожильную <a class="ref" href="#s11">[11]</a>. Это T2-МРТ через 48 часов у 11 человек, данные слабые.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек в тренажёре для жима ногами, бедро прижато к груди, стопы на платформе">
+        <path class="bone" stroke-width="8" d="M8 70 L40 118"/>
+        <path class="bone" stroke-width="8" d="M88 22 L108 82"/>
+        <circle cx="18" cy="62" r="9" class="fig-man"/>
+        <path class="fig-man" d="M24 70 L42 108 L54 64 L92 52"/>
+        <path class="fig-man" d="M30 82 L44 88"/>
+        <path class="fig-main" d="M44 102 L52 72"/>
+      </svg>
+      <div>
+        <h3>Жим ногами</h3>
+        <p class="dose">3–5 × 10 · 70 % · насколько позволяет таз</p>
+        <p>Удобен, когда спину надо разгрузить. Протокол из работы Kinoshita: 5 × 10 с 70&nbsp;% дважды в неделю. Амплитуду в работе я не нашёл, глубокую рекомендую по логике плеча.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Где ломается</h2>
+  <p>Классическое место это проксимальная часть у седалищного бугра, рядом с мышцами задней поверхности. Askling 2007: 15 профессиональных танцоров получили травму задней поверхности при медленном растяжении, сгибании бедра с прямым коленом. Все повреждения лежали у седалищного бугра. Полуперепончатая была задета в 87&nbsp;%, квадратная мышца бедра в 87&nbsp;%, большая приводящая в 33&nbsp;%. До прежнего уровня танцоры возвращались в среднем за 50 недель, от 30 до 76 <a class="ref" href="#s10">[10]</a>. Это серия случаев без контроля.</p>
+  <p>В обзоре о возврате после растяжений большая приводящая названа среди мышц с повышенным риском повторной травмы вместе с бицепсом бедра и длинной приводящей <a class="ref" href="#s12">[12]</a>. Это обзор с низким уровнем доказательств, прямых проспективных данных по этой мышце мало. Глубокая боль у бугра после растяжки или шпагата повод сразу направить к врачу.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Ягодицы и гипертрофия.</b> Глубокий присед и жим ногами растят и ягодичную, и большую приводящую. Если клиентке нужна ягодица без роста внутренней поверхности бедра, основой ставь ягодичный мост: ягодичные растут так же, приводящие меньше.</li>
+    <li><b>Бегуны и трейлраннеры.</b> Глубокий сплит-присед и подъём на высокую ступень в силовой. Перенос на подъёмы в горы логичен, но не проверен.</li>
+    <li><b>Игровики, спринт, единоборцы.</b> Мышца нагружается в спринте почти как полусухожильная, поэтому силовая под разгибание бедра без глубокой амплитуды её недогружает.</li>
+    <li><b>Танцоры.</b> Пассивная растяжка в конце амплитуды и есть механизм травмы у бугра. Боль глубоко у седалищного бугра после шпагата отправляй к врачу сразу.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Анатомия профилактики травм в спорте (2022), гл. 7, стр. 100, рис. 7.2. Файл проекта.</li>
+    <li id="s2">Ward et al. Clin Orthop Relat Res 2009, 21 препарат. Реферат. <a href="https://doi.org/10.1007/s11999-008-0594-8">doi:10.1007/s11999-008-0594-8</a></li>
+    <li id="s3">Takahashi et al. J Appl Physiol 2025, ДТ-МРТ, 15 человек. Реферат. <a href="https://doi.org/10.1152/japplphysiol.00600.2024">doi:10.1152/japplphysiol.00600.2024</a></li>
+    <li id="s4">Németh, Ohlsén. J Biomech 1985. Реферат. <a href="https://doi.org/10.1016/0021-9290(85)90005-3">doi:10.1016/0021-9290(85)90005-3</a></li>
+    <li id="s5">Kubo et al. Eur J Appl Physiol 2019, РКИ. Реферат. <a href="https://doi.org/10.1007/s00421-019-04181-y">doi:10.1007/s00421-019-04181-y</a></li>
+    <li id="s6">Kinoshita et al. Med Sci Sports Exerc 2026, внутрииндивидуальное сравнение. Реферат. <a href="https://doi.org/10.1249/MSS.0000000000003957">doi:10.1249/MSS.0000000000003957</a></li>
+    <li id="s7">Plotkin et al. Front Physiol 2023, РКИ. Реферат. <a href="https://doi.org/10.3389/fphys.2023.1279170">doi:10.3389/fphys.2023.1279170</a></li>
+    <li id="s8">Arai et al. Front Physiol 2026, T2-МРТ. <a href="https://doi.org/10.3389/fphys.2026.1904100">doi:10.3389/fphys.2026.1904100</a></li>
+    <li id="s9">Miller et al. Med Sci Sports Exerc 2022, поперечное исследование. Реферат. <a href="https://doi.org/10.1249/MSS.0000000000002999">doi:10.1249/MSS.0000000000002999</a></li>
+    <li id="s10">Askling et al. Am J Sports Med 2007, серия случаев. Реферат. <a href="https://doi.org/10.1177/0363546507303563">doi:10.1177/0363546507303563</a></li>
+    <li id="s11">Mendiguchia et al. J Strength Cond Res 2013. Реферат. <a href="https://doi.org/10.1519/JSC.0b013e31825c2f38">doi:10.1519/JSC.0b013e31825c2f38</a></li>
+    <li id="s12">Orchard et al. Clin J Sport Med 2005, обзор. Реферат. <a href="https://doi.org/10.1097/01.jsm.0000188206.54984.65">doi:10.1097/01.jsm.0000188206.54984.65</a></li>
+    <li id="s13">Essentials of Strength Training and Conditioning, 5-е изд., гл. 15, стр. 1022 и 1041. Файл проекта.</li>
+    <li id="s14">Warden et al. Curr Osteoporos Rep 2021. <a href="https://doi.org/10.1007/s11914-021-00666-y">doi:10.1007/s11914-021-00666-y</a> (для вопроса на повторение, из статьи 4)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. Клиент поднимается из глубокого приседа. Какое действие в этот момент выполняет большая приводящая мышца?",
+      a: ["Приводит бедро и удерживает колени вместе", "Разгибает бедро в тазобедренном суставе", "Сгибает колено вместе с задней поверхностью", "Ротирует голень внутрь"],
+      c: 1, why: "Подколенная часть и большая часть приводящей тянут бедро назад. Колено мышца не пересекает, поэтому сгибать его не может. Плечо разгибания у неё растёт со сгибанием бедра, поэтому внизу приседа её вклад максимален." },
+    { q: "Почему в работе Kubo глубокий присед вырастил приводящие и ягодичную, а заднюю поверхность бедра нет?",
+      a: ["Задняя поверхность устроена из быстрых волокон", "Нагрузка была слишком лёгкой для задней поверхности", "Задняя поверхность работает только при сгибании колена", "Мышцы задней поверхности двусуставные, их длина в приседе меняется мало"],
+      c: 3, why: "Бедро и колено сгибаются одновременно, двусуставная мышца почти не меняет длину. Большая приводящая колено не пересекает и проходит всю амплитуду в тазобедренном суставе. Это объяснение из логики механики, в работе его не проверяли." },
+    { q: "По Németh 1985, до какого угла сгибания бедра растёт плечо разгибания большой приводящей?",
+      a: ["Примерно до 75°", "Примерно до 35°", "Оно максимально в анатомическом положении", "Не меняется"],
+      c: 0, why: "Плечо большой приводящей растёт до 75°, у задней поверхности примерно до 35°, а у большой ягодичной уменьшается со сгибанием." },
+    { q: "Повторение, статья 4. Через сколько после крупной ошибки в нагрузке обычно проявляется стрессовая травма кости?",
+      a: ["Через 2–3 дня", "Через неделю", "Через 3–4 недели", "Через полгода"],
+      c: 2, why: "Рассасывание при ремоделировании занимает около 4 недель, и в этот период кость пористее и слабее. Поэтому причину ищут в нагрузке за прошлые 4–6 недель [14]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,424 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 19. Болгарский сплит-присед</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-mute { fill: var(--muted); } .f-fg { fill: var(--fg); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-mute { stroke: var(--muted); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-main { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-band { stroke: var(--gastroc); stroke-width: 4; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 19 · пт, 20 ноября · упражнение · 8 минут</p>
+  <h1>Болгарский сплит-присед</h1>
+  <p class="deck">Задняя нога на скамье держит всего шестую часть веса, но работает как груз, который тянет таз вперёд, и этим добавляет работы передней ягодичной. На одну ногу упражнение нагружает разгибатели бедра сильнее приседа со штангой. При этом после реконструкции ПКС оно легко прячет слабость квадрицепса.</p>
+</header>
+
+<section aria-label="Карточка упражнения">
+  <dl class="passport">
+    <dt>Названия</dt><dd>Bulgarian split squat, rear-foot-elevated split squat (RFESS) · sentadilla búlgara</dd>
+    <dt>Паттерн</dt><dd>присед на одной ноге с опорой задней стопы</dd>
+    <dt>Главная работа</dt><dd>разгибание бедра и колена передней ноги; отведение и наружная ротация бедра удерживают таз <a class="ref" href="#s3">[3]</a></dd>
+    <dt>Доля веса</dt><dd>передняя стопа <span class="num">84&nbsp;%</span> вертикальной силы <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Вес снаряда</dt><dd>5ПМ около 0,6 массы тела против 1,16 в приседе на ящик (любители после ПКС) <a class="ref" href="#s12">[12]</a></dd>
+    <dt>Задняя нога</dt><dd>бедро разогнуто, сгибатели бедра на растяжении</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Почти полностью одноногий: 84&nbsp;% силы на передней стопе</h2>
+  <p>Хелм с коллегами поставили каждую стопу на свою силовую платформу и разобрали 715 повторений 26 тренированных мужчин в тесте на 5ПМ. Передняя стопа дала в среднем <span class="num">84,4&nbsp;%</span> вертикальной силы. С ростом веса её доля немного росла, а сила под задней стопой с весом не менялась вообще и соответствовала массе самой ноги <a class="ref" href="#s1">[1]</a>. Задняя нога в опоре почти ничего не толкает, она лежит.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 340" role="img" aria-label="Болгарский сплит-присед сбоку в нижней точке. Передняя стопа даёт 84 процента вертикальной силы, задняя 16. Большая ягодичная передней ноги разгибает бедро. Прямая мышца бедра и подвздошно-поясничная задней ноги растянуты и тянут таз в наклон вперёд, создавая момент сгибания, против которого работает передняя ягодичная.">
+        <rect x="14" y="214" width="92" height="12" rx="3" class="f-bone"/>
+        <path class="bone" stroke-width="6" d="M26 226 V296 M94 226 V296"/>
+        <line x1="8" y1="298" x2="352" y2="298" class="axis"/>
+        <!-- корпус -->
+        <path class="bone" stroke-width="12" d="M168 166 L176 58"/>
+        <circle cx="178" cy="38" r="15" class="f-bone"/>
+        <!-- таз -->
+        <path class="f-bone" d="M150 150 L190 152 L186 182 L156 184 Z"/>
+        <!-- передняя нога -->
+        <path class="bone" stroke-width="13" d="M172 172 L250 182"/>
+        <path class="bone" stroke-width="11" d="M252 186 L268 288"/>
+        <path class="f-bone" d="M258 286 L304 290 Q310 296 302 298 L254 298 Z"/>
+        <!-- задняя нога -->
+        <path class="bone" stroke-width="13" d="M166 178 L132 272"/>
+        <path class="bone" stroke-width="11" d="M128 276 L68 212"/>
+        <!-- мышцы -->
+        <path class="f-sol" d="M150 148 C132 160 134 194 152 204 C166 210 184 204 198 196 L194 186 C182 190 170 188 164 178 C160 168 158 156 150 148 Z"/>
+        <path class="s-gas" stroke-width="9" d="M184 166 C176 200 156 240 142 270"/>
+        <path class="s-ten" stroke-width="5" d="M258 196 L262 214"/>
+        <circle class="joint" cx="250" cy="184" r="10"/>
+        <circle class="joint" cx="130" cy="274" r="10"/>
+        <circle class="joint" cx="170" cy="172" r="9"/>
+        <!-- силы -->
+        <path class="s-fg" stroke-width="3" d="M274 334 V304 M266 312 L274 302 L282 312"/>
+        <text x="288" y="328" class="t-b">84 %</text>
+        <path class="s-fg" stroke-width="1.6" d="M60 208 V192 M55 197 L60 190 L65 197"/>
+        <text x="32" y="186" class="t-b">16 %</text>
+        <!-- момент -->
+        <path class="s-gas" stroke-width="2" d="M196 118 A34 34 0 0 1 212 152"/>
+        <path class="f-gas" d="M206 150 L214 160 L218 148 Z"/>
+        <!-- подписи -->
+        <path class="lead" d="M138 186 L72 150"/>
+        <text x="14" y="128">Большая</text>
+        <text x="14" y="144">ягодичная</text>
+        <path class="lead" d="M158 230 L176 246"/>
+        <text x="174" y="262">Сгибатели</text>
+        <text x="174" y="278" class="t-mute">растянуты</text>
+        <text x="222" y="100">Задняя нога</text>
+        <text x="222" y="116">тянет таз</text>
+        <text x="222" y="132">в наклон</text>
+        <path class="lead" d="M264 208 L268 228"/>
+        <text x="262" y="242">связка</text>
+        <text x="262" y="258">надколенника</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Вид сбоку в нижней точке, схема без масштаба. Красным большая ягодичная передней ноги, синим сгибатели бедра задней ноги (прямая мышца бедра и подвздошно-поясничная), охристым связка надколенника, серым кости. Доли силы по Helme 2022. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Gluteus_maximus">большая ягодичная</a> и <a href="https://en.wikipedia.org/wiki/Rectus_femoris_muscle">прямая мышца бедра</a> в Википедии; фото упражнения в NSCA Essentials, 5-е изд., стр. 1177–1178 файла проекта.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Задняя нога висит грузом на тазе</h2>
+  <p>Если задняя нога почти не держит вес, зачем она нужна? Аракава в 2025 году проверил идею, которую раньше только рисовали в моделях. Бедро задней ноги разогнуто за анатомический ноль, сгибатели бедра натянуты, и через них нога тянет таз в наклон вперёд. Передней ягодичной приходится разгибать бедро против двух сопротивлений: веса корпуса и этой тяги <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Девять тренированных мужчин делали присед без веса в двух стойках: широкой (130&nbsp;% длины ноги от носка до скамьи) и узкой (100&nbsp;%), смещение колена вперёд держали одинаковым. Обе ноги стояли на отдельных платформах.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 236" role="img" aria-label="Момент разгибания бедра передней ноги в нижней точке без веса: в широкой стойке 94 ньютон-метра, в узкой 73. Сопротивление от задней ноги: 79 и 67 ньютон-метров.">
+        <text x="14" y="20" class="t-head">Нижняя точка, без веса, Н·м</text>
+        <rect x="14" y="32" width="12" height="12" rx="2" class="f-sol"/><text x="31" y="43">разгибание бедра спереди</text>
+        <rect x="14" y="52" width="12" height="12" rx="2" class="f-gas"/><text x="31" y="63">тяга задней ноги</text>
+        <path class="grid" d="M150 76 V196 M190 76 V196 M230 76 V196 M270 76 V196 M310 76 V196"/>
+        <text x="140" y="112" text-anchor="end" class="t-b">Широкая</text>
+        <text x="140" y="128" text-anchor="end" class="t-mute">130 % ноги</text>
+        <path class="f-sol" d="M150 88 H296.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H150 Z"><title>94 Н·м</title></path>
+        <text x="306" y="101" class="t-b">94</text>
+        <path class="f-gas" d="M150 108 H272.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H150 Z"><title>79 Н·м</title></path>
+        <text x="282" y="121">79</text>
+        <text x="140" y="164" text-anchor="end" class="t-b">Узкая</text>
+        <text x="140" y="180" text-anchor="end" class="t-mute">100 % ноги</text>
+        <path class="f-sol" d="M150 140 H262.8 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H150 Z"><title>73 Н·м</title></path>
+        <text x="276" y="153" class="t-b">73</text>
+        <path class="f-gas" d="M150 160 H253.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H150 Z"><title>67 Н·м</title></path>
+        <text x="266" y="173">67</text>
+        <line x1="150" y1="200" x2="310" y2="200" class="axis"/>
+        <path class="axis" d="M150 200 v5 M190 200 v5 M230 200 v5 M270 200 v5 M310 200 v5"/>
+        <text x="150" y="222" text-anchor="middle" class="t-mute">0</text>
+        <text x="190" y="222" text-anchor="middle" class="t-mute">25</text>
+        <text x="230" y="222" text-anchor="middle" class="t-mute">50</text>
+        <text x="270" y="222" text-anchor="middle" class="t-mute">75</text>
+        <text x="310" y="222" text-anchor="middle" class="t-mute">100</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Arakawa 2025, 9 мужчин, средние значения, масштаб настоящий (94 и 79 Н·м в широкой стойке, 73 и 67 в узкой). Разница в моменте передней ноги между стойками значима (p &lt; 0,01), в тяге задней ноги нет (p = 0,116).</figcaption>
+  </figure>
+  <p>Без веса тяга задней ноги составила от <span class="num">62 до 98&nbsp;%</span> всего сопротивления для передней ягодичной. Широкая стойка дала больше разгибания бедра. В узкой стойке тяга задней ноги росла, когда корпус держали вертикальнее: бедро задней ноги при этом разгибалось ещё примерно на 10°, а пассивное натяжение сгибателей в таком положении резко растёт <a class="ref" href="#s2">[2]</a>.</p>
+  <p class="note"><b>Ограничения.</b> Девять студентов, вес тела, скамья 40 см. В узкой стойке модель, по признанию авторов, могла переоценить тягу задней ноги. С весом доля задней ноги падает: авторы оценивают её выше 25&nbsp;% при нагрузке 10ПМ, это их расчёт, прямо не измерено. Мой вывод: у клиента с «тугими» сгибателями бедра упражнение будет тяжелее для передней ягодичной при том же весе. Это следует из механики, проверки нет.</p>
+</section>
+
+<section>
+  <h2>На одну ногу разгибание бедра больше, чем в приседе</h2>
+  <p>Восемь регбистов четыре месяца тренировали оба упражнения, потом их сняли в 3D на 10ПМ. Момент разгибания бедра на одну ногу в сплит-приседе был больше, чем в приседе со штангой: на <span class="num">44&nbsp;%</span> в нижней точке и на <span class="num">47&nbsp;%</span> по пику. Моменты отведения и наружной ротации бедра в нижней точке тоже были больше <a class="ref" href="#s3">[3]</a>. Авторы объясняют это спиной: в приседе момент на бедре ограничен тем, сколько выдержат разгибатели поясницы, а в сплите на одну ногу приходится вдвое меньше корпуса. Сопоставимо пишут и в работе 2025 года: на тот же запрос к разгибателям бедра поясница получает примерно вдвое меньший момент <a class="ref" href="#s2">[2]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 196" role="img" aria-label="Момент разгибания бедра на одну ногу при нагрузке 10ПМ, присед со штангой принят за 100. В нижней точке сплит-присед 144, по пику 147.">
+        <text x="14" y="20" class="t-head">Разгибание бедра на ногу, присед = 100</text>
+        <rect x="14" y="32" width="12" height="12" rx="2" class="f-mute" opacity=".55"/><text x="31" y="43">присед со штангой</text>
+        <rect x="160" y="32" width="12" height="12" rx="2" class="f-sol"/><text x="177" y="43">сплит-присед</text>
+        <path class="grid" d="M120 58 V160 M172 58 V160 M224 58 V160 M276 58 V160"/>
+        <text x="110" y="86" text-anchor="end">Нижняя</text>
+        <text x="110" y="102" text-anchor="end">точка</text>
+        <path class="f-mute" opacity=".55" d="M120 66 H220 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H120 Z"><title>100</title></path>
+        <path class="f-sol" d="M120 84 H265.9 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H120 Z"><title>144</title></path>
+        <text x="280" y="96" class="t-b">144</text>
+        <text x="110" y="134" text-anchor="end">Пик</text>
+        <path class="f-mute" opacity=".55" d="M120 116 H220 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H120 Z"><title>100</title></path>
+        <path class="f-sol" d="M120 134 H268.9 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H120 Z"><title>147</title></path>
+        <text x="286" y="146" class="t-b">147</text>
+        <line x1="120" y1="164" x2="328" y2="164" class="axis"/>
+        <path class="axis" d="M120 164 v5 M172 164 v5 M224 164 v5 M276 164 v5 M328 164 v5"/>
+        <text x="120" y="186" text-anchor="middle" class="t-mute">0</text>
+        <text x="172" y="186" text-anchor="middle" class="t-mute">50</text>
+        <text x="224" y="186" text-anchor="middle" class="t-mute">100</text>
+        <text x="276" y="186" text-anchor="middle" class="t-mute">150</text>
+        <text x="328" y="186" text-anchor="middle" class="t-mute">200</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Arakawa 2023, 8 регбистов, нагрузка 10ПМ в обоих упражнениях. Индекс посчитал я из процентов в работе, абсолютные значения на рисунке не показаны.</figcaption>
+  </figure>
+  <p>Маккей и Риман сравнили присед на 70&nbsp;% от 1ПМ и сплит-присед с весом 35&nbsp;% от того же 1ПМ у 20 тренированных мужчин. Оба упражнения оказались «тазобедренными»: на бедре импульс и работа больше, чем на колене и голеностопе. В сплите колено сгибалось меньше, а работа колена не превышала работу голеностопа, в приседе превышала <a class="ref" href="#s4">[4]</a>. Это ещё один довод: сплит-присед на одну ногу нагружает бедро больше, а колено меньше, чем присед.</p>
+</section>
+
+<section>
+  <h2>Какие мышцы и на какой длине</h2>
+  <p>По ЭМГ при одинаковой относительной нагрузке до отказа пик активности большой ягодичной и латеральной широкой не отличался между сплит-приседом с задней ногой на полу, приседом на одной ноге и болгарским вариантом. Различия были в соседях: средняя ягодичная сильнее всего работала в приседе на одной ноге (<span class="num">81,9&nbsp;%</span> от максимума против <span class="num">54,9&nbsp;%</span> в болгарском), а двуглавая бедра больше в болгарском, чем с задней ногой на полу (<span class="num">76,1</span> против <span class="num">62,3&nbsp;%</span>) <a class="ref" href="#s5">[5]</a>.</p>
+  <p>Важнее, где в амплитуде работа. У 20 тренированных женщин на 80&nbsp;% от 1ПМ большая ягодичная, широкая и мышцы задней поверхности в сплит-приседе включались сильнее всего внизу, а в ягодичном мосту наверху <a class="ref" href="#s6">[6]</a>. Внизу бедро передней ноги согнуто глубоко, и ягодичная работает в удлинённом положении. Наклон корпуса вперёд добавлял активности большой ягодичной, двуглавой бедра и прямой мышце бедра <a class="ref" href="#s7">[7]</a>.</p>
+  <p>ЭМГ показывает активацию, о росте она говорит мало. Прямых данных о гипертрофии ягодичной именно от этого упражнения я не нашёл. По квадрицепсу есть: тренированные мужчины за 6 недель тяжёлого болгарского приседа (4 × 10 с 80&nbsp;%) прибавили в толщине латеральной широкой <span class="num">9,3&nbsp;%</span>, а 1ПМ в упражнении <span class="num">13&nbsp;%</span> <a class="ref" href="#s10">[10]</a>. Работа сравнивала ноги одного человека, это хорошо для контроля, но выборка 24 человека.</p>
+</section>
+
+<section>
+  <h2>Книга NSCA против двух РКИ</h2>
+  <p>В NSCA Essentials написано прямо: у тренированных и сильных есть билатеральная фасилитация, поэтому им не стоит делать односторонние упражнения главным способом развивать силу; для нетренированных, слабых и травмированных они полезны <a class="ref" href="#s11">[11]</a>.</p>
+  <p>Прямые сравнения этого не подтверждают. Восемнадцать регбистов академии 5 недель приседали только с задней ногой на скамье или только со штангой на спине. Обе группы одинаково прибавили в 1ПМ приседа, в 1ПМ сплит-приседа, на 40 м и в челноке; различий между группами не было ни по одному показателю <a class="ref" href="#s8">[8]</a>. У 23 юных футболистов за 6 недель обе схемы тоже работали, и каждая чуть лучше улучшала свой тест: двусторонняя присед, односторонняя сплит и односторонние прыжки <a class="ref" href="#s9">[9]</a>.</p>
+  <p>Ограничения серьёзные: молодые спортсмены, 5–6 недель, маленькие группы, специфичность теста. Это не опровергает пользу приседа для максимальной двусторонней силы. Мой вывод: для бегуна, лыжника или игровика болгарский присед может быть главным упражнением для ног, а утверждение книги сильнее, чем данные под ним.</p>
+</section>
+
+<section>
+  <h2>Где упражнение обманывает: ПКС и асимметрия</h2>
+  <p>Маэстрони с коллегами протестировали 53 спортсменов-любителей в среднем через 28 месяцев после реконструкции ПКС. В разгибании голени в тренажёре и в прыжках оперированная нога была слабее. В болгарском приседе на 5ПМ разницы между ногами не нашли <a class="ref" href="#s12">[12]</a>. Объяснение моё: упражнение позволяет перенести работу с колена на бедро, и слабый квадрицепс прячется за сильной ягодичной. Симметрия в этом тесте не значит, что колено восстановилось.</p>
+  <p>И как тест асимметрии упражнение среднее. Надёжность симметрии по весу на штанге между двумя сессиями была умеренной, ICC <span class="num">0,73</span> <a class="ref" href="#s13">[13]</a>. У регбистов лиги силу в этом тесте не связали с риском травм, только слабо со временем, потерянным из-за травм <a class="ref" href="#s14">[14]</a>. Использовать можно, делать выводы по разнице в 5–10&nbsp;% нельзя.</p>
+</section>
+
+<section>
+  <h2>Как настраивать</h2>
+  <p>Ниже моя сборка из данных выше. Длина стойки и наклон корпуса переносят нагрузку между бедром и коленом. Что узкая стойка с коленом далеко вперёд нагружает колено больше, следует из механики приседа; в работе Аракавы смещение колена держали постоянным, так что прямо это не измерено.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Длинная стойка, корпус наклонён вперёд, гантели в руках, задняя стопа на скамье">
+        <rect x="2" y="104" width="30" height="8" rx="2" class="f-bone"/>
+        <path class="bone" stroke-width="3" d="M6 112 V146 M28 112 V146"/>
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <circle cx="76" cy="22" r="8" class="fig-man"/>
+        <path class="fig-man" d="M72 30 L60 76 L92 88 L96 144 M96 144 L108 144 M60 76 L40 124 L18 104"/>
+        <path class="fig-man" d="M70 40 L70 74"/>
+        <rect x="64" y="74" width="12" height="7" rx="2" class="f-fg"/>
+        <path class="fig-main" d="M60 80 L74 86"/>
+      </svg>
+      <div>
+        <h3>Акцент на бедро: длинная стойка, наклон</h3>
+        <p class="dose">3–4 × 6–10 · 1–3 повтора в запасе · 2 раза в неделю</p>
+        <p>Широкая стойка дала больше разгибания бедра, наклон добавил активности ягодичной и задней поверхности. Гантели или гиря в руках, глубина до касания колена о мат. Вариант для ягодиц и для бегуна.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Короткая стойка, корпус вертикален, штанга на спине, колено передней ноги выходит за носок">
+        <rect x="14" y="104" width="30" height="8" rx="2" class="f-bone"/>
+        <path class="bone" stroke-width="3" d="M18 112 V146 M40 112 V146"/>
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <rect x="46" y="24" width="44" height="5" rx="2" class="f-fg"/>
+        <circle cx="68" cy="14" r="8" class="fig-man"/>
+        <path class="fig-man" d="M68 24 V78 L96 96 L84 144 M84 144 L100 144 M68 78 L52 128 L32 104"/>
+        <path class="fig-main" d="M72 82 L92 94"/>
+      </svg>
+      <div>
+        <h3>Акцент на колено: короткая стойка, корпус прямо</h3>
+        <p class="dose">3–4 × 6–10 · штанга или жилет</p>
+        <p>Колено уходит за носок, корпус вертикальный. Для лыжника и танцора, которым нужен квадрицепс в глубоком сгибании. При боли в колене начинай с изометрии и коленом над голеностопом, как в протоколе колена прыгуна <a class="ref" href="#s15">[15]</a>.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Изометрическое удержание в нижней точке, стрелки нет, часы">
+        <rect x="2" y="104" width="30" height="8" rx="2" class="f-bone"/>
+        <path class="bone" stroke-width="3" d="M6 112 V146 M28 112 V146"/>
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <circle cx="68" cy="26" r="8" class="fig-man"/>
+        <path class="fig-man" d="M68 36 L64 82 L90 92 L92 144 M92 144 L106 144 M64 82 L44 126 L20 104"/>
+        <path class="fig-man" d="M66 46 L78 64"/>
+        <path class="fig-main" d="M66 86 L86 92"/>
+        <circle cx="100" cy="28" r="11" class="fig-arrow"/>
+        <path class="fig-arrow" d="M100 21 V28 L105 31"/>
+      </svg>
+      <div>
+        <h3>Изометрия в нижней точке</h3>
+        <p class="dose">до 3 мин на ногу суммарно · колено 60–90°</p>
+        <p>Вариант из протокола колена прыгуна для раздражённого сухожилия. Там же отмечено, что он тяжелее обычного сплита, потому что почти весь вес на передней ноге <a class="ref" href="#s15">[15]</a>, это совпадает с 84&nbsp;% у Хелма.</p>
+      </div>
+    </article>
+  </div>
+  <p>Вес снаряда считай отдельно. У любителей после ПКС относительный 5ПМ в этом упражнении был около <span class="num">0,6</span> массы тела против <span class="num">1,16</span> в приседе на ящик <a class="ref" href="#s12">[12]</a>. Связь нагрузки и скорости штанги здесь тесная, <span class="num">r = −0,92</span>, но дозировать по скорости можно только по личному профилю клиента: общий профиль группы ошибался в процентах от 1ПМ с разбросом около <span class="num">15&nbsp;%</span> <a class="ref" href="#s16">[16]</a>.</p>
+</section>
+
+<section>
+  <h2>Кому давать и кому нет</h2>
+  <ul class="plain">
+    <li><b>Давать.</b> Тем, у кого присед ограничивает спина: на тот же стимул бедру поясница получает меньше. Тем, кому нужна сила одной ноги в глубоком сгибании бедра. Тем, у кого нет стойки и штанги: гантелей хватает.</li>
+    <li><b>Осторожно.</b> При остром раздражении связки надколенника короткая стойка с коленом вперёд; при боли спереди тазобедренного сустава задней ноги, где сгибатели и так натянуты: опусти скамью или поставь заднюю ногу на пол.</li>
+    <li><b>Не заменять им.</b> Тест квадрицепса после реконструкции ПКС: нужна изолированная проверка разгибания колена.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейлраннеры.</b> Можно сделать главным упражнением для ног вместо приседа со штангой: сила растёт сопоставимо, спина нагружена меньше. Длинная стойка для бедра, на спуски добавь короткую стойку для квадрицепса.</li>
+    <li><b>Лыжники.</b> Короткая стойка, корпус прямо, медленный спуск: квадрицепс в глубоком сгибании.</li>
+    <li><b>Гипертрофия и ягодицы.</b> Сочетай с ягодичным мостом: сплит нагружает ягодичную внизу амплитуды, мост наверху.</li>
+    <li><b>Игровики и единоборцы после ПКС.</b> Используй упражнение для силы, но решение о возвращении принимай по разгибанию колена и прыжкам. Ровный болгарский присед ничего не говорит о квадрицепсе.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Helme et al. J Strength Cond Res 2022, 26 мужчин, две силовые платформы, 715 повторений. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000003727">doi:10.1519/JSC.0000000000003727</a></li>
+    <li id="s2">Arakawa et al. Int J Exerc Sci 2025, 9 мужчин, вес тела, 3D и две платформы. Полный текст. <a href="https://doi.org/10.70252/NEXQ5666">doi:10.70252/NEXQ5666</a></li>
+    <li id="s3">Arakawa et al. J Strength Cond Res 2023, 8 регбистов, 10ПМ, обратная динамика. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000004351">doi:10.1519/JSC.0000000000004351</a></li>
+    <li id="s4">Mackey, Riemann. Int J Exerc Sci 2021, 20 тренированных мужчин. Реферат. <a href="https://doi.org/10.70252/CIYT8956">doi:10.70252/CIYT8956</a></li>
+    <li id="s5">Mausehund et al. J Strength Cond Res 2019, 11 человек, ЭМГ на 6–8ПМ до отказа. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000002617">doi:10.1519/JSC.0000000000002617</a></li>
+    <li id="s6">McCurdy et al. J Strength Cond Res 2021, 20 тренированных женщин, ЭМГ на 80 % 1ПМ. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000004035">doi:10.1519/JSC.0000000000004035</a></li>
+    <li id="s7">Aygun-Polat et al. BMC Sports Sci Med Rehabil 2025, 21 спортсменка, ЭМГ. Реферат. <a href="https://doi.org/10.1186/s13102-025-01306-z">doi:10.1186/s13102-025-01306-z</a></li>
+    <li id="s8">Speirs et al. J Strength Cond Res 2016, РКИ, 18 регбистов академии, 5 недель. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000001096">doi:10.1519/JSC.0000000000001096</a></li>
+    <li id="s9">Stern et al. J Strength Cond Res 2020, РКИ, 23 юных футболиста, 6 недель. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000003659">doi:10.1519/JSC.0000000000003659</a></li>
+    <li id="s10">Wang et al. Front Physiol 2026, 24 тренированных мужчины, рандомизация по ногам, 6 недель. Реферат. <a href="https://doi.org/10.3389/fphys.2026.1786733">doi:10.3389/fphys.2026.1786733</a></li>
+    <li id="s11">NSCA. Essentials of Strength Training and Conditioning, 5-е изд., раздел Unilateral Training, стр. 1135 файла; фото упражнения стр. 1177–1178. Файл проекта.</li>
+    <li id="s12">Maestroni et al. J Sports Med Phys Fitness 2026, 53 спортсмена после реконструкции ПКС, поперечное. Реферат. <a href="https://doi.org/10.23736/S0022-4707.26.17948-1">doi:10.23736/S0022-4707.26.17948-1</a></li>
+    <li id="s13">Helme et al. J Strength Cond Res 2019, 26 мужчин, тест-ретест. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000003378">doi:10.1519/JSC.0000000000003378</a></li>
+    <li id="s14">Helme et al. Phys Ther Sport 2023, проспективная когорта регбистов. Реферат. <a href="https://doi.org/10.1016/j.ptsp.2023.05.003">doi:10.1016/j.ptsp.2023.05.003</a></li>
+    <li id="s15">Jumper's Knee Protocol, упражнения Split Squat и ISO Rear Foot Elevated Split Squat. Файл проекта.</li>
+    <li id="s16">Liao et al. PeerJ 2023, 75 любителей, профиль нагрузка-скорость. Реферат. <a href="https://doi.org/10.7717/peerj.15863">doi:10.7717/peerj.15863</a></li>
+    <li id="s17">Seyedhoseinpoor et al. Spine J 2022. <a href="https://doi.org/10.1016/j.spinee.2021.10.018">doi:10.1016/j.spinee.2021.10.018</a> (для вопроса на повторение, из статьи 15)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Какая доля вертикальной силы приходится на переднюю стопу в болгарском сплит-приседе на 5ПМ?",
+      a: ["Около 50 %", "Около 65 %", "Около 84 %", "Почти 100 %"],
+      c: 2, why: "Helme 2022: 84,4 % в среднем по 715 повторениям. Сила под задней стопой с весом не менялась и соответствовала массе ноги." },
+    { q: "Игрок через 10 месяцев после реконструкции ПКС одинаково делает болгарский присед на 5ПМ обеими ногами, но в разгибании голени оперированная нога на 20 % слабее. Что делаешь?",
+      a: ["Продолжаю прицельно укреплять квадрицепс и проверяю его отдельно: сплит прячет его слабость", "Допускаю к игре: сплит симметричный", "Убираю разгибание голени из тестов как ненадёжное", "Перевожу на присед со штангой и сужу по нему"],
+      c: 0, why: "У Maestroni 2026 оперированная нога проигрывала в разгибании голени и прыжках, а в болгарском приседе разницы не было. Упражнение позволяет перенести работу на бедро." },
+    { q: "Почему, по Arakawa 2025, задняя нога на скамье добавляет работы передней ягодичной?",
+      a: ["Она давит на скамью и толкает тело вперёд", "Она снимает вес с передней ноги", "Она включает среднюю ягодичную передней ноги", "Её натянутые сгибатели бедра тянут таз в наклон, и передней ягодичной приходится этому противостоять"],
+      c: 3, why: "Без веса тяга задней ноги дала от 62 до 98 % сопротивления для разгибателей бедра спереди. Бедро задней ноги разогнуто, сгибатели натянуты." },
+    { q: "Повторение, статья 15. Что показал мета-анализ 20 работ о большой поясничной мышце у людей с болью в пояснице?",
+      a: ["Она атрофирована и с жировой инфильтрацией", "Различий в размере и жире, связанных с болью, нет", "Она гипертрофирована и укорочена", "Она увеличена только с одной стороны"],
+      c: 1, why: "Seyedhoseinpoor 2022: связанных с болью различий у большой поясничной не нашли, у многораздельной нашли [17]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

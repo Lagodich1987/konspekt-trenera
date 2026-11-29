@@ -1,0 +1,381 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 28. Кроссовки по типу пронации</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .zero { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 4 4; }
+svg .guide { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 5 4; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-fg { fill: var(--fg); } .f-mute { fill: var(--muted); } .f-panel { fill: var(--panel); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-mute { stroke: var(--muted); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 28 · вс, 29 ноября · миф · 7 минут</p>
+  <h1>Кроссовки по типу пронации</h1>
+  <p class="deck">Схема «низкий свод → контроль движения, высокий → амортизация» провалилась на семи тысячах новобранцев. При этом в слепом РКИ стабилизирующая версия той же модели снизила травмы у пронаторов почти втрое. Подбор по стопе не работает. Сама стабилизация, похоже, кому-то всё же нужна.</p>
+</header>
+
+<section aria-label="Коротко">
+  <dl class="passport">
+    <dt>Миф</dt><dd>по отпечатку стопы или своду определяют тип пронации и под него выбирают класс кроссовок, чтобы снизить риск травм</dd>
+    <dt>Вердикт</dt><dd>подбор по статичной форме стопы травмы не снижает <a class="ref" href="#s4">[4]</a>; стабилизация в мягкой обуви может помогать части пронаторов <a class="ref" href="#s7">[7]</a></dd>
+    <dt>Пронация и риск</dt><dd>слабая связь с медиальным большеберцовым стресс-синдромом (SMD 0,28), с остальными травмами связи нет <a class="ref" href="#s6">[6]</a></dd>
+    <dt>Уровень данных</dt><dd>три армейских РКИ, одно слепое РКИ на любителях с анализом подгрупп, большие когорты, мета-анализ проспективных работ</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Откуда взялась схема</h2>
+  <p>Логика выглядит механически безупречно. Пятка заваливается внутрь (выворот), за ней поворачивается внутрь голень, дальше колено и бедро. Значит, если ограничить выворот обувью, разгрузится вся цепочка. Отсюда магазинный алгоритм: посмотреть на свод или на мокрый след, назвать стопу пронирующей и выдать модель с контролем движения.</p>
+  <p>Ричардс с коллегами проверили восемь баз данных до мая 2007 года и искали хоть одно контролируемое исследование, где такой подбор проверяли бы по травмам, результату или здоровью бегунов. Не нашли ни одного <a class="ref" href="#s1">[1]</a>. Практика к тому времени держалась десятилетиями.</p>
+</section>
+
+<section>
+  <h2>Подбор по отпечатку на семи тысячах человек ничего не дал</h2>
+  <p>Армия США провела три похожих РКИ на базовой подготовке: сухопутные войска, ВВС и морская пехота. Опытной группе по форме отпечатка выдавали обувь с контролем движения при низком своде, стабильную при среднем и амортизирующую при высоком. Контроль получал стабильную модель независимо от стопы. Травмы считали по медицинским записям <a class="ref" href="#s2">[2]</a> <a class="ref" href="#s3">[3]</a>.</p>
+  <p>В сводном анализе около 7200 новобранцев (4963 мужчины, 2240 женщин) отношение частот травм между группами было <span class="num">0,97</span> и у мужчин (95&nbsp;% ДИ 0,88–1,06), и у женщин (0,85–1,08). При сравнении отдельных типов обуви разницы тоже не было <a class="ref" href="#s4">[4]</a>.</p>
+  <p>Ограничение очевидное: новобранцы не бегуны-любители. У них марши, строевая и полоса препятствий, бег лишь часть нагрузки. Но это уровень доказательности 1b, и на нём подбор по своду не дал ничего сверх одной модели для всех.</p>
+</section>
+
+<section>
+  <h2>Пронированная стопа сама по себе почти не предсказывает травму</h2>
+  <p>Датская когорта DANORUN: 927 новичков, 1854 стопы, всем выдали одну нейтральную модель и GPS-часы, год наблюдения, <span class="num">326&nbsp;803&nbsp;км</span> <a class="ref" href="#s5">[5]</a>. Тип стопы оценивали по индексу FPI. Через 250&nbsp;км кумулятивный риск у пронированных стоп был на <span class="num">8,1&nbsp;%</span> ниже, чем у нейтральных (интервал от −17,6 до +1,3, незначимо). На 1000&nbsp;км у пронаторов было на <span class="num">0,37</span> травмы меньше, и это уже значимо. Сильно пронированных стоп было всего 18, про них вывода нет.</p>
+  <p>Мета-анализ Нила 2014 года собрал 21 проспективную работу (6228 человек). Пронированная статичная стопа оказалась фактором риска медиального большеберцового стресс-синдрома, но со слабым эффектом: SMD <span class="num">0,28</span>. Для пателлофеморальной боли данные очень ограниченные (SMD <span class="num">0,33</span>, одна работа). Со стрессовыми реакциями кости, травмами стопы и голеностопа и травмами ноги в целом связи не нашли <a class="ref" href="#s6">[6]</a>. Авторы отдельно пишут, что статичная высота ладьевидной кости плохо коррелирует с её движением в беге.</p>
+  <p class="note"><b>Промежуточный итог.</b> Если сама пронация почти не связана с травмами, то и обувь против пронации не должна была бы ничего менять. На этом месте обычно ставят точку. Рано.</p>
+</section>
+
+<section>
+  <h2>Слепое РКИ, которое нарушает красивую историю</h2>
+  <p>Малису с коллегами в Люксембурге раздали 372 бегунам-любителям одну и ту же модель в двух версиях. Стабилизирующая отличалась только жёсткой пластиковой вставкой под медиальным краем среднего отдела и более плотной медиальной частью подошвы: твёрдость <span class="num">60</span> против <span class="num">51</span> по Аскеру C, на <span class="num">15&nbsp;%</span> выше. Марку скрыли, версию не знали ни бегуны, ни те, кто собирал данные. Полгода, в среднем 1,9 пробежки в неделю по 9&nbsp;км, средняя скорость 9,7&nbsp;км/ч (<span class="num">2,7&nbsp;м/с</span>, около 6:11 на км) <a class="ref" href="#s7">[7]</a>.</p>
+  <p>Травмировались <span class="num">32,4&nbsp;%</span> в стандартной версии и <span class="num">17,6&nbsp;%</span> в стабилизирующей, HR <span class="num">0,55</span> (0,36–0,85). По подгруппам эффект был значим только у пронаторов: HR <span class="num">0,34</span> (0,13–0,84).</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 252" role="img" aria-label="Доля травмированных за полгода по типу стопы и версии обуви. Супинированная стопа: стандартная 37 процентов, стабилизирующая 17. Нейтральная: 28 и 19. Пронированная: 40 и 15.">
+        <text x="14" y="20" class="t-head">Травмировались за 6 месяцев</text>
+        <rect x="14" y="32" width="12" height="12" rx="2" class="f-gas"/><text x="31" y="43">стандартная</text>
+        <rect x="132" y="32" width="12" height="12" rx="2" class="f-sol"/><text x="149" y="43">стабилизирующая</text>
+        <path class="grid" d="M174.4 58 V214 M218.9 58 V214 M263.3 58 V214 M307.8 58 V214"/>
+        <text x="122" y="84" text-anchor="end" class="t-b">Супинир.</text>
+        <text x="122" y="100" text-anchor="end" class="t-mute">n = 60</text>
+        <path class="f-gas" d="M130 66 H289.1 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Стандартная: 11 из 30, 36,7 %</title></path>
+        <text x="301" y="79">37 %</text>
+        <path class="f-sol" d="M130 84 H200.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Стабилизирующая: 5 из 30, 16,7 %</title></path>
+        <text x="212" y="97">17 %</text>
+        <text x="122" y="136" text-anchor="end" class="t-b">Нейтральная</text>
+        <text x="122" y="152" text-anchor="end" class="t-mute">n = 218</text>
+        <path class="f-gas" d="M130 118 H249.6 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Стандартная: 30 из 108, 27,8 %</title></path>
+        <text x="262" y="131">28 %</text>
+        <path class="f-sol" d="M130 136 H210.9 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Стабилизирующая: 21 из 110, 19,1 %</title></path>
+        <text x="223" y="149">19 %</text>
+        <text x="122" y="188" text-anchor="end" class="t-b">Пронир.</text>
+        <text x="122" y="204" text-anchor="end" class="t-mute">n = 94</text>
+        <path class="f-gas" d="M130 170 H305.6 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Стандартная: 19 из 47, 40,4 %</title></path>
+        <text x="317" y="183" class="t-b">40 %</text>
+        <path class="f-sol" d="M130 188 H192.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Стабилизирующая: 7 из 47, 14,9 %</title></path>
+        <text x="204" y="201" class="t-b">15 %</text>
+        <line x1="130" y1="218" x2="340" y2="218" class="axis"/>
+        <path class="axis" d="M130 218 v5 M174.4 218 v5 M218.9 218 v5 M263.3 218 v5 M307.8 218 v5"/>
+        <text x="130" y="240" text-anchor="middle" class="t-mute">0</text>
+        <text x="174.4" y="240" text-anchor="middle" class="t-mute">10</text>
+        <text x="218.9" y="240" text-anchor="middle" class="t-mute">20</text>
+        <text x="263.3" y="240" text-anchor="middle" class="t-mute">30</text>
+        <text x="307.8" y="240" text-anchor="middle" class="t-mute">40 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Malisoux 2016, таблица 4: доли травмированных из числа участников в каждой ячейке, масштаб настоящий. Значимая разница по версии обуви только у пронированных стоп (HR 0,34). Сильно пронированные и сильно супинированные стопы объединены с соседними группами.</figcaption>
+  </figure>
+  <p>Второй неудобный факт из той же работы: в стандартной обуви пронаторы травмировались чаще нейтральных, HR <span class="num">1,80</span> (1,01–3,22). Это прямо противоречит датской когорте. Вторичный анализ тех же данных разделил травмы на «пронационные» (ахиллова тендинопатия, плантарная фасциопатия, боль в голени, передняя боль в колене) и остальные. Стабилизирующая версия снизила первые (HR <span class="num">0,41</span>, 0,17–0,98) и не повлияла на вторые (0,68, 0,41–1,10) <a class="ref" href="#s8">[8]</a>. Механизм выглядит правдоподобно: защита ровно там, где её ждёшь.</p>
+  <p>Теперь ограничения, и они весомые. Анализ подгрупп вторичный, в «пронационных» травмах всего 25 случаев, интервал почти касается единицы. Исследование не зарегистрировано заранее. Трое соавторов работают в Decathlon, обувь дал производитель. Модель одна, и обе версии были мягкими: по оценке авторов, в нижних 10–15&nbsp;% рынка по жёсткости. Сами авторы предполагают, что в мягкой подошве стопе как раз не хватает опоры. Поэтому вывод узкий: в мягкой обуви медиальное уплотнение может защищать пронаторов. Переносить это на любую «стабильную» модель нельзя.</p>
+  <p>Есть и данные в обратную сторону. Райан дал 81 бегунье три уровня стабильности на 13 недель подготовки к полумарафону. Обувь с контролем движения дала больше боли у нейтральных и пронированных стоп и больше всего пропущенных дней: <span class="num">79</span> против <span class="num">51</span> у стабильной <a class="ref" href="#s9">[9]</a>. Работа маленькая и не слепая, а её «нейтральная» модель, по замечанию Малису, сама имела элементы контроля движения <a class="ref" href="#s7">[7]</a>. Обе стороны спора стоят на небольших выборках.</p>
+</section>
+
+<section>
+  <h2>Что обувь меняет в механике, а что нет</h2>
+  <p>Кинематику стабилизация меняет. Мета-анализ 2025 года (14 работ в количественном анализе): пиковый выворот пятки в обуви с контролем движения меньше, SMD <span class="num">−0,87</span> (−1,38 до −0,35); пиковая внутренняя ротация колена меньше слабо, SMD <span class="num">−0,30</span>. Серийная обувь с двойной плотностью подошвы работала сильнее самодельных клиньев <a class="ref" href="#s10">[10]</a>. Для ортезов с медиальным клином в абсолютных числах эффект скромный: выворот пятки меньше на <span class="num">2,1°</span>, внутренняя ротация голени на <span class="num">1,3°</span> <a class="ref" href="#s11">[11]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 340" role="img" aria-label="Правая голень сзади в мягкой обуви. Пяточная кость завалена медиально, медиальный край подошвы просел. Задняя большеберцовая мышца идёт за медиальной лодыжкой к стопе, малоберцовые за латеральной.">
+          <text x="14" y="20" class="t-head">Мягкая подошва</text>
+          <path class="f-sol" d="M158 52 C168 70 170 120 164 160 L156 160 C152 120 152 80 158 52 Z"/>
+          <path class="f-gas" d="M186 60 C198 84 198 130 192 168 L186 168 C184 130 182 90 186 60 Z"/>
+          <path class="bone" stroke-width="14" d="M148 34 V214"/>
+          <path class="bone" stroke-width="7" d="M178 44 V222"/>
+          <path class="s-ten" stroke-width="3" d="M160 160 C160 196 146 214 134 226 C126 236 120 250 116 262"/>
+          <path class="s-ten" stroke-width="3" d="M189 168 C190 200 192 220 190 236 C190 250 194 262 200 270"/>
+          <path class="s-ten" stroke-width="8" d="M166 120 V242"/>
+          <circle cx="138" cy="224" r="9" class="f-bone"/>
+          <circle cx="182" cy="230" r="8" class="f-bone"/>
+          <g transform="rotate(-12 152 288)"><rect x="130" y="240" width="44" height="48" rx="12" class="f-bone"/></g>
+          <line x1="151" y1="196" x2="151" y2="294" class="guide"/>
+          <line x1="152" y1="288" x2="132" y2="196" class="s-sol" stroke-width="2"/>
+          <path class="f-mute" d="M104 296 L206 290 L206 312 L104 312 Z" opacity=".45"/>
+          <line x1="96" y1="314" x2="214" y2="314" class="axis"/>
+          <path class="lead" d="M166 100 H212"/><text x="216" y="104">Ахиллово</text>
+          <path class="lead" d="M162 76 L120 60"/><text x="14" y="50">Задняя</text><text x="14" y="66">большеберцовая</text>
+          <path class="lead" d="M194 120 H212"/><text x="216" y="124">Малоберцовые</text>
+          <path class="lead" d="M140 228 L108 228"/><text x="14" y="232" class="t-mute">медиально</text>
+          <path class="lead" d="M168 268 H212"/><text x="216" y="272">Пятка завалена</text><text x="216" y="288">внутрь</text>
+          <path class="lead" d="M118 304 L110 330"/><text x="14" y="334" class="t-mute">край просел</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 340" role="img" aria-label="Та же голень в стабилизирующей версии. Медиальная часть подошвы плотнее и не проседает, пяточная кость завалена меньше.">
+          <text x="14" y="20" class="t-head">Плотный медиальный край</text>
+          <path class="f-sol" d="M158 52 C168 70 170 120 164 160 L156 160 C152 120 152 80 158 52 Z"/>
+          <path class="f-gas" d="M186 60 C198 84 198 130 192 168 L186 168 C184 130 182 90 186 60 Z"/>
+          <path class="bone" stroke-width="14" d="M148 34 V214"/>
+          <path class="bone" stroke-width="7" d="M178 44 V222"/>
+          <path class="s-ten" stroke-width="3" d="M160 160 C160 196 146 214 134 226 C126 236 120 250 116 262"/>
+          <path class="s-ten" stroke-width="3" d="M189 168 C190 200 192 220 190 236 C190 250 194 262 200 270"/>
+          <path class="s-ten" stroke-width="8" d="M166 120 V242"/>
+          <circle cx="138" cy="224" r="9" class="f-bone"/>
+          <circle cx="182" cy="230" r="8" class="f-bone"/>
+          <g transform="rotate(-5 152 288)"><rect x="130" y="240" width="44" height="48" rx="12" class="f-bone"/></g>
+          <line x1="151" y1="196" x2="151" y2="294" class="guide"/>
+          <line x1="152" y1="288" x2="143.5" y2="196" class="s-sol" stroke-width="2"/>
+          <path class="f-mute" d="M154 290 L206 290 L206 312 L154 312 Z" opacity=".45"/>
+          <path class="f-fg" d="M104 290 L154 290 L154 312 L104 312 Z" opacity=".7"/>
+          <line x1="96" y1="314" x2="214" y2="314" class="axis"/>
+          <path class="lead" d="M120 300 L110 326"/><text x="14" y="334">твёрдость +15 %</text>
+          <path class="lead" d="M168 268 H212"/><text x="216" y="272">Выворот</text><text x="216" y="288">меньше</text>
+          <text x="216" y="128" class="t-mute">мета-анализ:</text>
+          <text x="216" y="144" class="t-mute">SMD −0,87</text>
+          <text x="216" y="168" class="t-mute">ортезы:</text>
+          <text x="216" y="184" class="t-mute">−2,1° пятки</text>
+          <text x="216" y="200" class="t-mute">−1,3° голени</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Правая голень сзади, медиальная сторона слева, схема без масштаба, углы условные. Красная линия на пятке — её ось, пунктир — ось голени. Красным задняя большеберцовая (держит свод изнутри), синим малоберцовые, охрой их сухожилия и ахиллово, серым кости. Справа плотная медиальная часть подошвы, как в РКИ Малису. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Tibialis_posterior_muscle">Tibialis posterior</a> и <a href="https://en.wikipedia.org/wiki/Calcaneus">Calcaneus</a> в Википедии.</figcaption>
+  </figure>
+  <p>Пара градусов выворота против десятков процентов разницы в травмах у Малису. Моя интерпретация: если эффект настоящий, он вряд ли объясняется только углом пятки. Возможно, дело в распределении нагрузки на заднюю большеберцовую, ахиллово сухожилие и подошвенную фасцию, но прямых измерений нагрузки на ткани в этих работах нет.</p>
+</section>
+
+<section>
+  <h2>Прошлая травма весит больше кроссовок</h2>
+  <p>В том же РКИ Малису прошлая травма за последний год повышала риск сильнее, чем любая обувь его снижала: HR <span class="num">2,70</span> (1,77–4,11) <a class="ref" href="#s7">[7]</a>. Если положить всё на одну шкалу, видно, где главные рычаги.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 330" role="img" aria-label="Отношения рисков травмы, логарифмическая шкала. Подбор по своду у мужчин 0,97 и у женщин 0,97, интервалы вокруг единицы. Стабилизирующая обувь у всех 0,55, у пронаторов 0,34, у нейтральных 0,78 с интервалом через единицу. Пронатор в стандартной обуви 1,80. Прошлая травма 2,70.">
+        <text x="14" y="20" class="t-head">Что сдвигает риск травмы</text>
+        <text x="14" y="38" class="t-mute">HR или RR, 95% ДИ, лог. шкала</text>
+        <path class="grid" d="M183.7 52 V286 M228.2 52 V286 M295.5 52 V286"/>
+        <line x1="261.8" y1="52" x2="261.8" y2="286" class="zero"/>
+        <text x="14" y="70" class="t-b">Подбор по своду</text>
+        <text x="14" y="88">мужчины</text>
+        <path class="s-gas" stroke-width="2" d="M255.6 84 H264.7"/>
+        <circle cx="260.4" cy="84" r="6" class="f-gas"><title>Knapik 2014, мужчины: 0,97 [0,88; 1,06]</title></circle>
+        <text x="14" y="112">женщины</text>
+        <path class="s-gas" stroke-width="2" d="M253.9 108 H265.6"/>
+        <circle cx="260.4" cy="108" r="6" class="f-gas"><title>Knapik 2014, женщины: 0,97 [0,85; 1,08]</title></circle>
+        <text x="14" y="140" class="t-b">Стабилизирующая</text>
+        <text x="14" y="158">все бегуны</text>
+        <path class="s-sol" stroke-width="2" d="M212.2 154 H253.9"/>
+        <circle cx="232.8" cy="154" r="6" class="f-sol"><title>Malisoux 2016, все: 0,55 [0,36; 0,85]</title></circle>
+        <text x="14" y="182">пронаторы</text>
+        <path class="s-sol" stroke-width="2" d="M162.7 178 H253.4"/>
+        <circle cx="209.4" cy="178" r="6" class="f-sol"><title>Malisoux 2016, пронаторы: 0,34 [0,13; 0,84]</title></circle>
+        <text x="14" y="206">нейтральные</text>
+        <path class="s-gas" stroke-width="2" d="M222 202 H277.1"/>
+        <circle cx="249.8" cy="202" r="6" class="f-gas"><title>Malisoux 2016, нейтральные: 0,78 [0,44; 1,37]</title></circle>
+        <text x="14" y="234" class="t-b">Факторы бегуна</text>
+        <text x="14" y="252">пронатор*</text>
+        <path class="s-sol" stroke-width="2" d="M262.3 248 H318.6"/>
+        <circle cx="290.4" cy="248" r="6" class="f-sol"><title>Пронатор в стандартной обуви против нейтральной стопы: 1,80 [1,01; 3,22]</title></circle>
+        <text x="14" y="276">прошлая травма</text>
+        <path class="s-sol" stroke-width="2" d="M289.6 272 H330.5"/>
+        <circle cx="310.1" cy="272" r="6" class="f-sol"><title>Прошлая травма: 2,70 [1,77; 4,11]</title></circle>
+        <line x1="150" y1="290" x2="340" y2="290" class="axis"/>
+        <path class="axis" d="M183.7 290 v5 M228.2 290 v5 M261.8 290 v5 M295.5 290 v5 M340 290 v5"/>
+        <text x="183.7" y="310" text-anchor="middle" class="t-mute">0,2</text>
+        <text x="228.2" y="310" text-anchor="middle" class="t-mute">0,5</text>
+        <text x="261.8" y="310" text-anchor="middle" class="t-mute">1</text>
+        <text x="295.5" y="310" text-anchor="middle" class="t-mute">2</text>
+        <text x="340" y="310" text-anchor="end" class="t-mute">5</text>
+        <text x="14" y="326" class="t-mute">← риск ниже · риск выше →</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Масштаб настоящий, логарифмический. Подбор по своду: Knapik 2014, отношение частот, около 7200 новобранцев <a class="ref" href="#s4">[4]</a>. Остальное: Malisoux 2016, Cox-регрессия, 372 бегуна <a class="ref" href="#s7">[7]</a>. *Пронатор в стандартной версии против нейтральной стопы в той же версии. Красным интервалы, не пересекающие единицу, синим пересекающие.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Комфорт как фильтр: гипотеза, не протокол</h2>
+  <p>Нигг, один из главных биомехаников обуви, в 2015 году признал, что ни удар при приземлении, ни пронация так и не подтвердились как главные предикторы беговых травм. Он предложил две идеи: у каждого есть «предпочтительный путь движения», и человек интуитивно выбирает удобную обувь, которая его не ломает <a class="ref" href="#s12">[12]</a>. Это обзор с гипотезой. Крупного РКИ, где выбор по комфорту сравнивали бы с другим способом по травмам, я не нашёл.</p>
+  <p>В своде знаний проекта у нас записано «обувь по комфорту», уровень B <a class="ref" href="#s13">[13]</a>. Данные Малису эту строку уточняют: комфорт как основной критерий годится, но пронатору с историей «пронационных» травм в мягкой нейтральной модели стоит дать примерить стабилизирующую версию. Это моя сборка, проверенного алгоритма нет.</p>
+  <p class="note"><b>Вывод.</b> Миф наполовину. Ложно, что форма свода или отпечаток подсказывают, какая обувь снизит травмы: на тысячах людей это не сработало. Ложно и обратное упрощение «пронация вообще не важна». Одно слепое РКИ показывает пользу медиальной стабилизации для пронаторов в мягкой обуви, но это вторичный анализ одной модели с участием производителя. Ни один вариант обуви не перевешивает прошлую травму и управление нагрузкой.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Новички в беге.</b> Тест на мокрый след и «анализ пронации» в магазине не нужны. Удобная модель, по которой нет жалоб, плюс плавный рост объёма. Датская когорта на 927 новичках не нашла у пронаторов в нейтральной обуви повышенного риска.</li>
+    <li><b>Бегуны с историей боли в голени, ахиллова, подошвенной фасции или передней боли в колене и пронированной стопой по FPI.</b> Если бегают в очень мягкой нейтральной модели и травмы повторяются, предложи примерить стабилизирующую версию. Берём, только если она комфортна. Вводим постепенно, чередуя со старой парой. Главная работа остаётся прежней: нагрузка, сила икр и задней большеберцовой.</li>
+    <li><b>Клиентам с жёсткими советами из магазина.</b> Объясни коротко: подбор по своду не снижал травмы на тысячах людей, поэтому решающим аргументом он быть не может.</li>
+    <li><b>Трейлраннеры.</b> Все данные получены на асфальте и в армии. В горах обувь выбирают по сцеплению, защите и комфорту; переносить вывод о стабилизации на трейловые модели нельзя.</li>
+    <li><b>При оценке клиента.</b> FPI или навикулярный тест оставь как часть общей картины. Сильнее любой формы стопы риск предсказывает прошлая травма, её и спрашивай первой.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Richards et al. Br J Sports Med 2009, систематический поиск контролируемых работ. Реферат. <a href="https://doi.org/10.1136/bjsm.2008.046680">doi:10.1136/bjsm.2008.046680</a></li>
+    <li id="s2">Knapik et al. J Strength Cond Res 2009, РКИ, базовая подготовка армии США. Реферат. <a href="https://doi.org/10.1519/JSC.0b013e3181a0fc63">doi:10.1519/JSC.0b013e3181a0fc63</a></li>
+    <li id="s3">Knapik et al. Am J Sports Med 2010, РКИ, морская пехота. Реферат. <a href="https://doi.org/10.1177/0363546510369548">doi:10.1177/0363546510369548</a></li>
+    <li id="s4">Knapik et al. J Orthop Sports Phys Ther 2014, сводный анализ трёх РКИ. Реферат. <a href="https://doi.org/10.2519/jospt.2014.5342">doi:10.2519/jospt.2014.5342</a></li>
+    <li id="s5">Nielsen et al. Br J Sports Med 2014, проспективная когорта DANORUN, 927 новичков. Реферат. <a href="https://doi.org/10.1136/bjsports-2013-092202">doi:10.1136/bjsports-2013-092202</a></li>
+    <li id="s6">Neal et al. J Foot Ankle Res 2014, систематический обзор и мета-анализ 21 проспективной работы. Полный текст. <a href="https://doi.org/10.1186/s13047-014-0055-4">doi:10.1186/s13047-014-0055-4</a></li>
+    <li id="s7">Malisoux et al. Br J Sports Med 2016, РКИ с ослеплением, 372 бегуна. Полный текст. <a href="https://doi.org/10.1136/bjsports-2015-095031">doi:10.1136/bjsports-2015-095031</a></li>
+    <li id="s8">Willems et al. J Orthop Sports Phys Ther 2021, вторичный анализ того же РКИ. Реферат. <a href="https://doi.org/10.2519/jospt.2021.9710">doi:10.2519/jospt.2021.9710</a></li>
+    <li id="s9">Ryan et al. Br J Sports Med 2011, РКИ, 81 бегунья. Реферат. <a href="https://doi.org/10.1136/bjsm.2009.069849">doi:10.1136/bjsm.2009.069849</a></li>
+    <li id="s10">Esmaeili et al. Sports Med Open 2025, систематический обзор и мета-анализ кинематики. Реферат. <a href="https://doi.org/10.1186/s40798-025-00949-z">doi:10.1186/s40798-025-00949-z</a></li>
+    <li id="s11">Mills et al. Br J Sports Med 2010, систематический обзор и мета-анализ механизмов ортезов. Реферат. <a href="https://doi.org/10.1136/bjsm.2009.066977">doi:10.1136/bjsm.2009.066977</a></li>
+    <li id="s12">Nigg et al. Br J Sports Med 2015, обзор и гипотеза. Реферат. <a href="https://doi.org/10.1136/bjsports-2015-095054">doi:10.1136/bjsports-2015-095054</a></li>
+    <li id="s13">Свод знаний «Физкультура», раздел 5.5 «Бег: нагрузка и травмы». Документ проекта.</li>
+    <li id="s14">Betz et al. Med Sci Sports Exerc 2025. <a href="https://doi.org/10.1249/MSS.0000000000003723">doi:10.1249/MSS.0000000000003723</a> (для вопроса на повторение, из статьи 21)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Что показал сводный анализ трёх армейских РКИ Кнапика (около 7200 новобранцев), где обувь подбирали по отпечатку стопы?",
+      a: ["Травм стало на треть меньше", "Разницы с контролем почти нет: отношение частот 0,97 и у мужчин, и у женщин", "Травм стало больше у тех, кому дали контроль движения", "Эффект был только у женщин"],
+      c: 1, why: "И у мужчин, и у женщин отношение частот 0,97 с интервалом через единицу. Отдельные типы обуви тоже не различались." },
+    { q: "Клиентка бегает 2 раза в неделю, в прошлом году был синдром медиального большеберцового стресса, по FPI стопа пронированная. Бегает в очень мягкой нейтральной модели, сейчас без боли. Что предложишь?",
+      a: ["Срочно заказать ортопедические стельки", "Ничего не менять: пронация на риск не влияет", "Перейти на минималистичную обувь, чтобы укрепить стопу", "Дать примерить стабилизирующую версию, взять при комфорте и вводить постепенно, а основным оставить управление нагрузкой"],
+      c: 3, why: "У Малису в мягкой обуви медиальная стабилизация снизила травмы у пронаторов (HR 0,34) и «пронационные» травмы (HR 0,41). Но это вторичный анализ, а прошлая травма повышала риск сильнее (HR 2,70), поэтому нагрузка остаётся главным рычагом." },
+    { q: "Чем стабилизирующая версия в РКИ Малису отличалась от стандартной?",
+      a: ["Жёсткой вставкой под медиальным краем среднего отдела и более плотной медиальной частью подошвы, остальное идентично", "Дропом 4 мм вместо 10 мм", "Более толстой подошвой", "Другим брендом и колодкой"],
+      c: 0, why: "Твёрдость медиальной части 60 против 51 по Аскеру C, на 15 % выше. Дроп 10 мм у обеих, марка скрыта, версию не знали ни бегуны, ни исследователи." },
+    { q: "Повторение, статья 21. Почему холодная ванна после силовой хуже для синтеза мышечного белка, по работе Бетц 2025?",
+      a: ["Холод разрушает сателлитные клетки", "Холод снижает аппетит", "В холодной мышце меньше крови в микрососудах, и меньше аминокислот встраивается в белок", "Холод поднимает кортизол на сутки"],
+      c: 2, why: "Микрососудистый объём крови в холодной ноге был в 2,5 раза меньше сразу после ванны и оставался ниже 3 часа; разница в кровотоке коррелировала со встраиванием аминокислот (r = 0,65) [14]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,321 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 16. Остаточные эффекты</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .dash { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+svg .dot { stroke: var(--panel); stroke-width: 2; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-fg { fill: var(--fg); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* таблица сравнения */
+.cmp { overflow-x: auto; }
+.cmp table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 15px; line-height: 1.4; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 9px 8px 9px 0; border-bottom: 1px solid var(--rule); }
+.cmp th { font-weight: 600; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--rule); }
+.cmp td:nth-child(2) { font-family: var(--mono); font-size: 13.5px; white-space: nowrap; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 16 · вт, 17 ноября · физиология · 8 минут</p>
+  <h1>Остаточные эффекты</h1>
+  <p class="deck">Блоковая периодизация держится на таблице: аэробика и сила живут месяц, гликолиз две недели, скорость несколько дней. Измерения детренированности с ней сходятся плохо. Аэробика уходит раньше силы, а скорость за неделю отдыха не пропадает.</p>
+</header>
+
+<section>
+  <h2>Таблица Иссурина: красивая логика без прямых замеров</h2>
+  <p>Идея простая. Разные качества теряются с разной скоростью, поэтому сначала развивают долгоживущие (аэробная база, максимальная сила), а короткоживущие (гликолиз, скорость) ближе к старту. В конспекте из базы ориентиры такие: аэробная выносливость и максимальная сила около 25–35 дней, гликолитическая выносливость 10–20, максимальная скорость 2–8 <a class="ref" href="#s1">[1]</a>. Отсюда же правило: трансформирующий блок не длиннее 4 недель, иначе остаточный эффект базы заметно слабеет.</p>
+  <p>Сам конспект честно пишет, что цифры взяты из вторичных изложений и их стоит понимать как порядок величины <a class="ref" href="#s1">[1]</a>. В обзорах Иссурина остаточные эффекты описаны как концепция <a class="ref" href="#s2">[2]</a>. Экспериментальной работы, где эти сроки измерили бы для каждого качества, я не нашёл. Поэтому дальше сверяем таблицу с тем, что действительно мерили.</p>
+</section>
+
+<section>
+  <h2>МПК падает раньше силы</h2>
+  <p>Классическая работа Койла: 7 человек, тренированных на выносливость, полностью остановились, их мерили на 12, 21, 56 и 84 день. МПК упал на <span class="num">7&nbsp;%</span> за первые 21 день и остановился на уровне на <span class="num">16&nbsp;%</span> ниже исходного к 56 дню. Через 84 дня он всё ещё был выше, чем у 8 нетренированных: <span class="num">50,8</span> против <span class="num">43,3 мл/кг/мин</span> <a class="ref" href="#s6">[6]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 282" role="img" aria-label="МПК после остановки тренировок. Около 60,5 в начале, минус 7 процентов к 21 дню, минус 16 процентов к 56 дню и 50,8 на 84 день. Нетренированные 43,3. Окно Иссурина 25–35 дней начинается уже после первого заметного падения.">
+        <text x="14" y="20" class="t-head">МПК после остановки, мл/кг/мин</text>
+        <rect x="136.3" y="50" width="34.5" height="180" fill="var(--fg)" opacity=".08"/>
+        <text x="153.5" y="43" text-anchor="middle" class="t-mute">Иссурин: 25–35 дн</text>
+        <path class="grid" d="M50 80 H340 M50 117.5 H340 M50 155 H340 M50 192.5 H340"/>
+        <line x1="50" y1="230" x2="340" y2="230" class="axis"/>
+        <text x="44" y="84" text-anchor="end" class="t-mute">60</text>
+        <text x="44" y="121.5" text-anchor="end" class="t-mute">55</text>
+        <text x="44" y="159" text-anchor="end" class="t-mute">50</text>
+        <text x="44" y="196.5" text-anchor="end" class="t-mute">45</text>
+        <text x="44" y="234" text-anchor="end" class="t-mute">40</text>
+        <line x1="50" y1="205.3" x2="340" y2="205.3" class="dash"/>
+        <text x="336" y="222" text-anchor="end" class="t-mute">нетренированные, 43,3</text>
+        <polyline class="s-sol" stroke-width="2" points="50,76.3 122.5,107 243.3,149 340,149"/>
+        <circle cx="50" cy="76.3" r="6" class="f-sol dot"><title>День 0: около 60,5 (моя оценка из −16 %)</title></circle>
+        <circle cx="122.5" cy="107" r="6" class="f-sol dot"><title>День 21: −7 %</title></circle>
+        <circle cx="243.3" cy="149" r="6" class="f-sol dot"><title>День 56: −16 %</title></circle>
+        <circle cx="340" cy="149" r="6" class="f-sol dot"><title>День 84: 50,8</title></circle>
+        <text x="60" y="70">≈ 60,5</text>
+        <text x="132" y="100" style="font-weight:600">−7 %</text>
+        <text x="243.3" y="137" text-anchor="middle" style="font-weight:600">−16 %</text>
+        <text x="336" y="137" text-anchor="end">50,8</text>
+        <path class="axis" d="M50 230 v5 M98.3 230 v5 M146.7 230 v5 M195 230 v5 M243.3 230 v5 M291.7 230 v5 M340 230 v5"/>
+        <text x="50" y="250" text-anchor="middle" class="t-mute">0</text>
+        <text x="98.3" y="250" text-anchor="middle" class="t-mute">14</text>
+        <text x="146.7" y="250" text-anchor="middle" class="t-mute">28</text>
+        <text x="195" y="250" text-anchor="middle" class="t-mute">42</text>
+        <text x="243.3" y="250" text-anchor="middle" class="t-mute">56</text>
+        <text x="291.7" y="250" text-anchor="middle" class="t-mute">70</text>
+        <text x="340" y="250" text-anchor="end" class="t-mute">84</text>
+        <text x="195" y="272" text-anchor="middle" class="t-mute">дни без тренировок</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Coyle 1984, 7 человек, в масштабе. Значения на 21 и 56 день из процентов в работе; исходный уровень посчитал я из 50,8 и −16&nbsp;%. Отрезки соединяют замеры, форму кривой между ними работа не показывает. Серая полоса: срок остаточного эффекта аэробики по таблице Иссурина <a class="ref" href="#s1">[1]</a>.</figcaption>
+  </figure>
+  <p>Учебник NSCA говорит то же прямо: аэробные адаптации самые чувствительные к бездействию, потому что стоят на ферментах. У хорошо тренированных МПК падает на 4–14&nbsp;% за первые 4 недели и на 6–20&nbsp;% при более долгом перерыве <a class="ref" href="#s4">[4]</a>. Метаболика уходит ещё быстрее: в обзоре Мухики и Падильи рост доли углеводов в энергообеспечении, падение чувствительности к инсулину и GLUT-4 описаны в пределах 10 дней, порог лактата снижается, но остаётся выше, чем у нетренированных <a class="ref" href="#s8">[8]</a>. У недавно натренированных прирост МПК полностью уходит, если пауза длиннее 4 недель <a class="ref" href="#s8">[8]</a>.</p>
+</section>
+
+<section>
+  <h2>Первым уходит объём крови, капилляры держатся</h2>
+  <p>«Аэробная выносливость» это несколько систем с разными часами. У Койла раннее падение МПК объяснялось меньшим ударным объёмом, а позднее меньшей артериовенозной разницей по кислороду. Окислительные ферменты падали с полупериодом 12 дней и остановились на уровне на 50&nbsp;% выше, чем у нетренированных. Капилляризация за 84 дня не снизилась вообще <a class="ref" href="#s6">[6]</a>. Причина падения ударного объёма в быстрой потере объёма крови <a class="ref" href="#s7">[7]</a><a class="ref" href="#s8">[8]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 382" role="img" aria-label="Что и когда снижается после остановки. Объём крови и ударный объём падают в первые недели. Митохондриальные ферменты теряют половину прироста за 12 дней и выходят на плато. Капилляры не снижаются 12 недель. Площадь быстрых волокон минус 6,4 процента за 2 недели. Одноповторный максимум почти не меняется 4 недели и падает на 7–12 процентов к 8–12 неделям.">
+        <text x="14" y="20" class="t-head">Что и когда падает после остановки</text>
+        <rect x="14" y="32" width="12" height="12" rx="2" class="f-gas"/><text x="31" y="43">сердце и кровь</text>
+        <rect x="150" y="32" width="12" height="12" rx="2" class="f-sol"/><text x="167" y="43">мышца и сила</text>
+        <text x="14" y="64" class="t-mute">яркое — снижается, бледное — держится</text>
+
+        <text x="14" y="94">Объём крови, ударный объём</text>
+        <rect x="14" y="102" width="83" height="14" rx="3" class="f-gas"/>
+        <rect x="99" y="102" width="247" height="14" rx="3" class="f-gas" opacity=".28"/>
+
+        <text x="14" y="146">Ферменты: половина за 12 дней</text>
+        <rect x="14" y="154" width="110.7" height="14" rx="3" class="f-sol"/>
+        <rect x="126.7" y="154" width="219.3" height="14" rx="3" class="f-sol" opacity=".28"/>
+        <text x="342" y="146" text-anchor="end" class="t-mute">плато</text>
+
+        <text x="14" y="198">Капилляры: без снижения</text>
+        <rect x="14" y="206" width="332" height="14" rx="3" class="f-sol" opacity=".28"/>
+
+        <text x="14" y="250">Быстрые волокна: −6,4 % за 2 нед</text>
+        <rect x="14" y="258" width="332" height="14" rx="3" class="f-sol"/>
+
+        <text x="14" y="302">1ПМ: держится ~4 нед, потом −7–12 %</text>
+        <rect x="14" y="310" width="110.7" height="14" rx="3" class="f-sol" opacity=".28"/>
+        <rect x="126.7" y="310" width="219.3" height="14" rx="3" class="f-sol"/>
+
+        <line x1="14" y1="336" x2="346" y2="336" class="axis"/>
+        <path class="axis" d="M14 336 v5 M69.3 336 v5 M124.7 336 v5 M180 336 v5 M235.3 336 v5 M290.7 336 v5 M346 336 v5"/>
+        <text x="14" y="356" class="t-mute">0</text>
+        <text x="69.3" y="356" text-anchor="middle" class="t-mute">2</text>
+        <text x="124.7" y="356" text-anchor="middle" class="t-mute">4</text>
+        <text x="180" y="356" text-anchor="middle" class="t-mute">6</text>
+        <text x="235.3" y="356" text-anchor="middle" class="t-mute">8</text>
+        <text x="290.7" y="356" text-anchor="middle" class="t-mute">10</text>
+        <text x="346" y="356" text-anchor="end" class="t-mute">12</text>
+        <text x="180" y="376" text-anchor="middle" class="t-mute">недели без тренировок</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Схема, границы фаз приблизительные. Верхние три полосы по Coyle 1984 и Mujika 2001 у тренированных на выносливость <a class="ref" href="#s6">[6]</a><a class="ref" href="#s8">[8]</a>, нижние две по NSCA Essentials у тяжелоатлетов и силовиков <a class="ref" href="#s3">[3]</a>. Популяции разные, полосы показывают порядок, а не точные сроки.</figcaption>
+  </figure>
+  <p>Отсюда практическое следствие. Самая быстрая потеря, объём крови, и возвращается быстро. А то, что строится годами, капилляры и часть ферментов, переживает даже три месяца отдыха. Это совпадает с конспектом: капилляризация там тоже держится до 84–90 дней <a class="ref" href="#s1">[1]</a>.</p>
+</section>
+
+<section>
+  <h2>Сила держится дольше месяца, мышца уходит раньше силы</h2>
+  <p>По NSCA сила в целом сохраняется до 4 недель бездействия. У тренированных тяжелоатлетов 14 дней паузы почти не изменили 1ПМ в жиме (−1,7&nbsp;%) и приседе (−0,9&nbsp;%), прыжок не изменился. За 8–12 недель потеря силы обычно 7–12&nbsp;%. Сначала падает нервная составляющая, при более долгой паузе на первый план выходит атрофия <a class="ref" href="#s3">[3]</a>.</p>
+  <p>Интересно, что структура уходит раньше результата. У тех же тяжелоатлетов за 14 дней площадь быстрых волокон уменьшилась на <span class="num">6,4&nbsp;%</span>, медленные не изменились <a class="ref" href="#s3">[3]</a>, а 1ПМ при этом стоял. У Псиландера после 10 недель тренировки одной ноги и 20 недель паузы толщина мышцы и площадь волокон вернулись к исходным, а сила осталась повышенной. Авторы объясняют это долгим эффектом двигательного обучения <a class="ref" href="#s10">[10]</a>.</p>
+  <p>Мета-анализ Боске по 103 работам: прекращение силовой тренировки снижает все компоненты, но в разной степени. Субмаксимальная сила (SMD −0,62) страдает больше максимальной (−0,46), а мощность меньше всех (−0,20). Чем дольше пауза, тем больше потери. Сильнее теряют люди старше 65 лет и неактивные, меньше любители спорта <a class="ref" href="#s9">[9]</a>. Это сводная оценка по паузам разной длины, поэтому по ней нельзя сказать, через сколько дней что уходит.</p>
+</section>
+
+<section>
+  <h2>Скорость за пять дней не пропадает</h2>
+  <p>Таблица даёт максимальной скорости 2–8 дней. Прямых опытов с паузой в несколько дней и замером спринта я не нашёл. Косвенные данные с таблицей спорят. Мощность в мета-анализе Боске теряется слабее всего <a class="ref" href="#s9">[9]</a>. В мета-анализе межсезонья у футболистов (12 работ, паузы от 2 недель) полное прекращение тренировок значимо ухудшило МПК (ES −1,48), прыжок (−0,81) и повторные спринты, а среди значимых эффектов прекращения время спринта не появилось <a class="ref" href="#s16">[16]</a>. Работ мало, и отсутствие значимого эффекта не доказывает, что эффекта нет.</p>
+  <p>Есть и довод от практики. Тейпер работает: мета-анализ 27 работ показал, что лучше всего 2 недели, где объём снижают на 41–60&nbsp;%, а интенсивность и частоту не трогают <a class="ref" href="#s15">[15]</a>. Если бы скорость исчезала за 5 дней, две недели сниженной нагрузки ей бы вредили. Но в тейпере интенсивная работа остаётся, так что это довод в пользу поддержки малыми дозами, а не в пользу полного отдыха. Это мой вывод.</p>
+  <div class="cmp">
+    <table>
+      <thead><tr><th>Качество</th><th>Таблица</th><th>Что намерили</th></tr></thead>
+      <tbody>
+        <tr><td>Аэробная выносливость</td><td>25–35 дн</td><td>МПК −7&nbsp;% за 21 день <a class="ref" href="#s6">[6]</a>, −4–14&nbsp;% за 4 недели <a class="ref" href="#s4">[4]</a></td></tr>
+        <tr><td>Максимальная сила</td><td>25–35 дн</td><td>почти без потерь до 4 недель, −7–12&nbsp;% за 8–12 недель <a class="ref" href="#s3">[3]</a></td></tr>
+        <tr><td>Гликолитическая выносливость</td><td>10–20 дн</td><td>метаболические сдвиги за 10 дней, порог лактата снижается <a class="ref" href="#s8">[8]</a></td></tr>
+        <tr><td>Максимальная скорость</td><td>2–8 дн</td><td>прямых данных мало; мощность теряется меньше всего <a class="ref" href="#s9">[9]</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Где книга расходится с данными.</b> Конспект Иссурина ставит аэробику и максимальную силу в одну строку и объясняет долгий эффект силы большей мышечной массой <a class="ref" href="#s1">[1]</a>. Измерения разводят их: МПК начинает падать за 2–3 недели, сила держится около месяца, а мышечная масса уходит раньше силы. Порядок «скорость короче всего» тоже не подтверждён.</p>
+</section>
+
+<section>
+  <h2>Мышечная память есть, польза от неё пока не доказана</h2>
+  <p>У мышей мышечные ядра, полученные при гипертрофии, остаются после детренированности. У людей это подтвердили в 2024 году: 12 нетренированных, 10 недель тренировки сгибателей локтя одной рукой, 16 недель паузы. Число ядер в волокнах II типа осталось повышенным, площадь волокон вернулась вниз. Но при повторной тренировке прирост площади волокон не отличался от нетренированной руки <a class="ref" href="#s11">[11]</a>. У Псиландера ядер не прибавилось и ускоренного возврата тоже не было <a class="ref" href="#s10">[10]</a>.</p>
+  <p>Практичнее другой результат. Огасавара разделил 14 молодых мужчин: одни 24 недели жали без перерыва, другие циклами 6 недель тренировки и 3 недели отдыха. Итоговый прирост площади трицепса и грудной и 1ПМ оказался одинаковым: после пауз прирост шёл быстрее <a class="ref" href="#s12">[12]</a>. Ограничения: нетренированные, одно упражнение, маленькая выборка.</p>
+</section>
+
+<section>
+  <h2>Держать дешевле, чем строить</h2>
+  <p>Хиксон 1981: молодые люди 10 недель тренировались 6 раз в неделю по 40 минут и подняли МПК на 20–25&nbsp;%. Потом 15 недель занимались 4 или 2 раза в неделю с той же интенсивностью и длительностью, и МПК в обеих группах остался на уровне <a class="ref" href="#s13">[13]</a>. Обзор Спиринга с Мухикой обобщает: выносливость держится до 15 недель при 2 занятиях в неделю или объёме, сниженном на 33–66&nbsp;% (13–26 минут), если интенсивность по пульсу та же. Сила и размер мышц у молодых держатся до 32 недель при 1 занятии в неделю и 1 подходе на упражнение, если сохранён относительный вес. Пожилым для массы может понадобиться 2 занятия по 2–3 подхода. Для спортсменов данных мало <a class="ref" href="#s14">[14]</a>.</p>
+  <p>NSCA добавляет про кросс-тренинг: чтобы держать МПК другим видом нагрузки, он должен совпадать с основным по интенсивности и длительности, а лучше продолжать основной вид в меньшем объёме <a class="ref" href="#s5">[5]</a>.</p>
+  <p class="note"><b>Вывод для тренера.</b> Во всех работах, где форму удержали, сохраняли интенсивность и срезали объём и частоту. Минимальная доза: сила 1 тяжёлое занятие в неделю, выносливость 2 занятия с привычной интенсивностью. Если клиент выпадает целиком, первой проседает выносливость, и через 2–3 недели это уже заметно.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейлраннеры.</b> В пик беговой подготовки силовую держи одним коротким тяжёлым занятием в неделю, 1–2 рабочих подхода. Если бегун заболел или уехал, беговая форма уйдёт раньше силовой: в возврате начинай с бега. Тейпер 2 недели, объём минус 41–60&nbsp;%, интенсивность и частоту оставь.</li>
+    <li><b>Лыжники.</b> Силу набирай до сезона, в сезоне хватит одной тяжёлой сессии в неделю. Межсезонье без нагрузки бьёт по МПК сильнее, чем по ногам.</li>
+    <li><b>Игровики и единоборцы.</b> Неделя отдыха перед турниром скорость не уничтожит. Короткие спринты и прыжки малым объёмом сохраняй, добивать скорость в последние дни незачем.</li>
+    <li><b>Танцоры.</b> На гастролях и в период постановок одна силовая в неделю с прежними весами держит силу месяцами.</li>
+    <li><b>Гипертрофия и ягодицы.</b> Отпуск на 2–3 недели не отменит результат, а после него прогресс идёт быстрее. Плановые паузы можно использовать как разгрузку.</li>
+    <li><b>Программисты, новички, возрастные клиенты.</b> Неактивные и люди старше 65 теряют быстрее. Им минимальная доза выше: 2 занятия в неделю, 2–3 подхода.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Иссурин. Блоковая периодизация, конспект, ч. II и V. Файл проекта.</li>
+    <li id="s2">Issurin. J Sports Med Phys Fitness 2008, обзор. <a href="https://pubmed.ncbi.nlm.nih.gov/18212712/">PMID 18212712</a></li>
+    <li id="s3">Essentials of Strength Training and Conditioning, 5-е изд., раздел Detraining (анаэробные адаптации), стр. 333–334. Файл проекта.</li>
+    <li id="s4">Essentials of Strength Training and Conditioning, 5-е изд., раздел Detraining (аэробные адаптации), стр. 379. Файл проекта.</li>
+    <li id="s5">Essentials of Strength Training and Conditioning, 5-е изд., Cross-training, Detraining, Tapering, стр. 1551–1552. Файл проекта.</li>
+    <li id="s6">Coyle et al. J Appl Physiol 1984, 7 тренированных и 8 контрольных. Реферат. <a href="https://doi.org/10.1152/jappl.1984.57.6.1857">doi:10.1152/jappl.1984.57.6.1857</a></li>
+    <li id="s7">Mujika, Padilla. Sports Med 2000, обзор, часть I. Реферат. <a href="https://doi.org/10.2165/00007256-200030020-00002">doi:10.2165/00007256-200030020-00002</a></li>
+    <li id="s8">Mujika, Padilla. Med Sci Sports Exerc 2001, обзор. Реферат. <a href="https://doi.org/10.1097/00005768-200103000-00013">doi:10.1097/00005768-200103000-00013</a></li>
+    <li id="s9">Bosquet et al. Scand J Med Sci Sports 2013, мета-анализ 103 работ. Реферат. <a href="https://doi.org/10.1111/sms.12047">doi:10.1111/sms.12047</a></li>
+    <li id="s10">Psilander et al. J Appl Physiol 2019, 19 человек, биопсии. Реферат. <a href="https://doi.org/10.1152/japplphysiol.00917.2018">doi:10.1152/japplphysiol.00917.2018</a></li>
+    <li id="s11">Cumming et al. J Physiol 2024, 12 человек, биопсии и транскриптом. Реферат. <a href="https://doi.org/10.1113/JP285675">doi:10.1113/JP285675</a></li>
+    <li id="s12">Ogasawara et al. Eur J Appl Physiol 2013, РКИ, 14 человек, МРТ. Реферат. <a href="https://doi.org/10.1007/s00421-012-2511-9">doi:10.1007/s00421-012-2511-9</a></li>
+    <li id="s13">Hickson, Rosenkoetter. Med Sci Sports Exerc 1981, 12 человек. Реферат. <a href="https://pubmed.ncbi.nlm.nih.gov/7219129/">PMID 7219129</a></li>
+    <li id="s14">Spiering et al. J Strength Cond Res 2021, нарративный обзор. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000003964">doi:10.1519/JSC.0000000000003964</a></li>
+    <li id="s15">Bosquet et al. Med Sci Sports Exerc 2007, мета-анализ 27 работ. Реферат. <a href="https://doi.org/10.1249/mss.0b013e31806010e0">doi:10.1249/mss.0b013e31806010e0</a></li>
+    <li id="s16">Clemente et al. Sports Med 2021, мета-анализ 12 работ. Реферат. <a href="https://doi.org/10.1007/s40279-020-01407-4">doi:10.1007/s40279-020-01407-4</a></li>
+    <li id="s17">Cholp, Zemková. Front Physiol 2025, мета-анализ. <a href="https://doi.org/10.3389/fphys.2025.1631205">doi:10.3389/fphys.2025.1631205</a> (для вопроса на повторение, из статьи 12)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. Какие адаптации учебник называет самыми чувствительными к периоду бездействия?",
+      a: ["Максимальная сила", "Мощность", "Аэробные, потому что опираются на ферменты", "Подвижность суставов"],
+      c: 2, why: "По NSCA аэробные адаптации теряются быстрее всего: у хорошо тренированных МПК падает на 4–14 % за первые 4 недели, сила за это время почти не меняется." },
+    { q: "Насколько упал МПК у тренированных за первые 21 день без тренировок в работе Койла?",
+      a: ["Примерно на 7 %", "Примерно на 16 %", "Примерно на 30 %", "Не изменился"],
+      c: 0, why: "−7 % к 21 дню и плато −16 % после 56 дня. Через 84 дня МПК всё равно оставался выше, чем у нетренированных: капилляры не уменьшились." },
+    { q: "Вопрос NSCA. Как построить тейпер перед главным стартом по мета-анализу Боске 2007?",
+      a: ["Сохранить объём, снизить интенсивность", "Полный отдых 7–10 дней", "Снизить частоту вдвое, остальное оставить", "2 недели, объём минус 41–60 %, интенсивность и частота прежние"],
+      c: 3, why: "Лучший эффект дал двухнедельный тейпер со снижением объёма на 41–60 % без изменения интенсивности и частоты. NSCA тоже определяет тейпер как снижение объёма, а не интенсивности." },
+    { q: "Повторение, статья 12. Что дал малый объём нордических сгибаний (1–2 подхода по 3–5) в мета-анализе 2025 года у футболистов?",
+      a: ["Улучшил и силу, и длину пучков", "Улучшил эксцентрическую силу, но не архитектуру мышцы", "Ничего не улучшил", "Улучшил только толщину мышцы"],
+      c: 1, why: "Малый объём дал прирост силы (g = 0,46), но длина пучков и толщина росли только при большом объёме. Та же логика, что сегодня: силу держать дешевле, чем строить структуру [17]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

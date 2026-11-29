@@ -1,0 +1,529 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 26. Махи гирей</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-mute { fill: var(--muted); } .f-fg { fill: var(--fg); } .f-panel { fill: var(--panel); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-mute { stroke: var(--muted); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-main { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* рилс */
+.reel { display: flex; flex-direction: column; gap: 12px; }
+.reel-box { background: var(--panel); border-radius: 6px; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.reel-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.reel-head h3 { font-family: var(--sans); font-weight: 600; font-size: 17px; margin: 0; }
+.reel-head .eyebrow { margin-top: 2px; }
+.reel-text { font-family: var(--sans); font-size: 15.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.copy { appearance: none; font: inherit; font-family: var(--sans); font-size: 14px; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; flex-shrink: 0; touch-action: manipulation; }
+.copy:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 26 · пт, 27 ноября · упражнение · 8 минут</p>
+  <h1>Махи гирей</h1>
+  <p class="deck">Баллистический хинж, который двигает поясничный позвонок в обратную сторону по сравнению с тягой, по импульсу обгоняет присед и прыжок с весом и показывает пульс на 20 пунктов выше реальной аэробной нагрузки.</p>
+</header>
+
+<section aria-label="Карточка упражнения">
+  <dl class="passport">
+    <dt>Названия</dt><dd>kettlebell swing · махи гирей · swing con kettlebell; до уровня плеч (русские, hardstyle) и над головой (американские)</dd>
+    <dt>Паттерн</dt><dd>хинж, баллистический: разгон за счёт разгибания бедра, гиря летит по инерции</dd>
+    <dt>Главная работа</dt><dd>разгибание бедра; ягодичные около 80&nbsp;% МПС, разгибатели спины около 50&nbsp;% с гирей 16&nbsp;кг <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Позвоночник</dt><dd>сжатие около 3200&nbsp;Н с гирей 16&nbsp;кг; сдвиг L4 относительно L5 назад <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Задняя поверхность</dt><dd>полусухожильная по ЭМГ активнее двуглавой <a class="ref" href="#s8">[8]</a> <a class="ref" href="#s9">[9]</a></dd>
+    <dt>Место в занятии</dt><dd>слот мощности, на свежую ЦНС; одна из замен олимпийских движений по Бойлу <a class="ref" href="#s17">[17]</a></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Ягодичные дают короткий импульс, руки только держат</h2>
+  <p>Внизу бёдра уходят назад, колени согнуты немного, корпус наклонён, гиря проходит между бёдер. Ягодичные и задняя поверхность бедра растянуты и тормозят гирю. Дальше резкое разгибание бедра, и гиря летит вперёд по инерции. Наверху мышцы на мгновение расслабляются, пока гиря в полёте.</p>
+  <p>МакГилл и Маршалл записали это на ЭМГ: махи состоят из быстрых циклов «включение и выключение» большой амплитуды. С гирей 16&nbsp;кг ягодичные доходили примерно до 80&nbsp;% от максимального произвольного сокращения, разгибатели спины до 50&nbsp;% <a class="ref" href="#s1">[1]</a>. Такой ритм напряжения и расслабления сам по себе навык. Новички, которые учились только по видео, за неделю в большинстве перешли к схеме, где бедро разгоняется раньше плеч, без подсказок тренера <a class="ref" href="#s15">[15]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Нижняя точка махов, вид сбоку: бёдра отведены назад, корпус наклонён, гиря между бёдер. Большая ягодичная и задняя поверхность бедра растянуты.">
+          <text x="14" y="22" class="t-head">Внизу: бёдра назад</text>
+          <line x1="10" y1="312" x2="330" y2="312" class="axis"/>
+          <path class="bone" stroke-width="10" d="M176 300 L186 236"/>
+          <path class="bone" stroke-width="12" d="M186 236 L124 196"/>
+          <path class="bone" stroke-width="11" d="M124 196 L208 136"/>
+          <circle cx="226" cy="118" r="15" class="f-bone"/>
+          <path class="f-bone" d="M166 300 L210 302 Q214 312 206 312 L160 312 Z"/>
+          <path class="f-sol" d="M118 176 C96 182 92 214 110 224 C124 230 138 222 142 210 C132 206 126 196 124 186 Z"/>
+          <path class="s-gas" stroke-width="9" d="M122 214 C146 230 168 240 182 246"/>
+          <path class="s-fg" stroke-width="3.2" d="M206 140 L160 230"/>
+          <circle cx="152" cy="246" r="13" class="f-fg"/>
+          <path class="s-fg" stroke-width="2.5" d="M146 234 Q152 226 158 234"/>
+          <circle class="joint" cx="186" cy="236" r="8"/>
+          <circle class="joint" cx="124" cy="196" r="8"/>
+          <path class="lead" d="M100 196 L56 150"/>
+          <text x="14" y="128">Ягодичная</text>
+          <text x="14" y="144" class="t-mute">растянута</text>
+          <path class="lead" d="M160 236 L120 280"/>
+          <text x="14" y="276">Задняя поверхность</text>
+          <text x="14" y="292" class="t-mute">растянута</text>
+          <path class="lead" d="M164 256 L232 268"/>
+          <text x="236" y="272">гиря</text>
+          <path class="s-mute" stroke-width="2" d="M74 214 Q56 200 64 178 M58 188 L64 178 L72 186"/>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Верхняя точка махов: тело выпрямлено, ягодичные сократились, гиря на уровне груди летит по инерции, руки прямые.">
+          <text x="14" y="22" class="t-head">Вверху: таз вперёд</text>
+          <line x1="10" y1="312" x2="330" y2="312" class="axis"/>
+          <path class="bone" stroke-width="10" d="M150 300 L152 238"/>
+          <path class="bone" stroke-width="12" d="M152 238 L150 178"/>
+          <path class="bone" stroke-width="11" d="M150 178 L152 98"/>
+          <circle cx="153" cy="76" r="15" class="f-bone"/>
+          <path class="f-bone" d="M140 300 L184 302 Q188 312 180 312 L134 312 Z"/>
+          <path class="f-sol" d="M140 168 C126 172 124 196 136 204 C144 208 150 200 150 192 Z"/>
+          <path class="s-gas" stroke-width="9" d="M142 204 C142 218 144 228 146 238"/>
+          <path class="s-fg" stroke-width="3.2" d="M152 104 L240 116"/>
+          <circle cx="254" cy="118" r="13" class="f-fg"/>
+          <path class="s-fg" stroke-width="2.5" d="M244 112 Q240 104 246 100"/>
+          <circle class="joint" cx="152" cy="238" r="8"/>
+          <circle class="joint" cx="150" cy="178" r="8"/>
+          <path class="lead" d="M132 186 L70 186"/>
+          <text x="14" y="168">Ягодичная:</text>
+          <text x="14" y="184">импульс</text>
+          <text x="14" y="200" class="t-mute">и расслабление</text>
+          <path class="lead" d="M254 134 L262 170"/>
+          <text x="214" y="188">Гиря летит</text>
+          <text x="214" y="204" class="t-mute">по инерции</text>
+          <path class="s-mute" stroke-width="2" d="M276 142 Q300 120 284 92 M282 104 L284 92 L294 100"/>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Вид сбоку, схема без масштаба. Красным большая ягодичная, синим задняя поверхность бедра, серым кости. Внизу обе мышечные группы растянуты и тормозят гирю, вверху работа уже сделана. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Gluteus_maximus">большая ягодичная</a> и <a href="https://en.wikipedia.org/wiki/Hamstring">задняя поверхность бедра</a> в Википедии. Рисунка махов в книгах базы я не нашёл.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Позвонок сдвигается назад, а в тяге вперёд</h2>
+  <p>В той же работе модель позвоночника показала необычную вещь. При обычном подъёме груза L4 сдвигается относительно L5 вперёд. В махах сдвиг был обратным, назад <a class="ref" href="#s1">[1]</a>. Сжатие при этом около 3200&nbsp;Н, и это с лёгкой гирей 16&nbsp;кг.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 230" role="img" aria-label="Два сегмента позвоночника сбоку. При обычном подъёме груза позвонок L4 смещается относительно L5 вперёд. В махах гирей направление сдвига обратное, назад.">
+        <text x="14" y="22" class="t-head">Тяга с пола</text>
+        <text x="196" y="22" class="t-head">Махи гирей</text>
+        <rect x="36" y="58" width="96" height="44" rx="8" class="f-bone"/>
+        <rect x="24" y="108" width="96" height="10" rx="4" class="f-mute" opacity=".55"/>
+        <rect x="24" y="124" width="96" height="44" rx="8" class="f-bone"/>
+        <text x="84" y="85" text-anchor="middle" class="t-b">L4</text>
+        <text x="72" y="151" text-anchor="middle" class="t-b">L5</text>
+        <path class="s-fg" stroke-width="2.5" d="M100 44 H140 M132 38 L140 44 L132 50"/>
+        <rect x="204" y="58" width="96" height="44" rx="8" class="f-bone"/>
+        <rect x="216" y="108" width="96" height="10" rx="4" class="f-mute" opacity=".55"/>
+        <rect x="216" y="124" width="96" height="44" rx="8" class="f-bone"/>
+        <text x="252" y="85" text-anchor="middle" class="t-b">L4</text>
+        <text x="264" y="151" text-anchor="middle" class="t-b">L5</text>
+        <path class="s-sol" stroke-width="2.5" d="M236 44 H196 M204 38 L196 44 L204 50"/>
+        <text x="14" y="196" class="t-mute">← спина</text>
+        <text x="130" y="196" class="t-mute">живот →</text>
+        <text x="196" y="196" class="t-mute">← спина</text>
+        <text x="296" y="196" class="t-mute">живот →</text>
+        <text x="14" y="220">сдвиг L4 вперёд</text>
+        <text x="196" y="220" class="t-b">сдвиг L4 назад</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Схема сбоку, показано только направление сдвига по модели McGill 2012; смещения и силы не в масштабе. Серая полоса между позвонками это диск.</figcaption>
+  </figure>
+  <p>Авторы сами пишут, что это может объяснить, почему одни люди считают махи лечебными для спины, а у других они раздражают ткани <a class="ref" href="#s1">[1]</a>. Ограничения важные: семь мужчин и один мастер гиревого спорта, одна гиря 16&nbsp;кг, расчёт по модели, а не прямое измерение.</p>
+  <p>Есть и клиническая проверка. Сорок работников с частой болью в шее, плечах и пояснице (85&nbsp;% женщины, средний возраст 44 года) 8 недель трижды в неделю делали баллистические упражнения с гирей. По сравнению с контролем боль в шее и плечах упала на 2,1 балла из 10, в пояснице на 1,4; сила разгибателей спины выросла <a class="ref" href="#s5">[5]</a>. В той же выборке быстрее стала реакция на внезапный толчок: время остановки на 109&nbsp;мс короче <a class="ref" href="#s6">[6]</a>. Исходная боль была умеренной, около 3 баллов, так что это не данные про острую поясницу.</p>
+</section>
+
+<section>
+  <h2>По импульсу 32&nbsp;кг обгоняют присед и прыжок с весом</h2>
+  <p>Лейк и Лаудер поставили 16 мужчин на платформу: махи с 16, 24 и 32&nbsp;кг, присед на 20–80&nbsp;% от 1ПМ и прыжок с весом 0–60&nbsp;%. Пиковая сила в приседе и прыжке была выше. Мощность в махах была больше, чем в приседе, и в целом сравнима с прыжком. А по чистому импульсу, то есть по тому, сколько силы и как долго ушло на разгон тела, махи с 32&nbsp;кг вышли на первое место <a class="ref" href="#s2">[2]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 214" role="img" aria-label="Наибольший чистый импульс в каждом упражнении, ньютон-секунды: махи с 32 килограммами 276,1; прыжок с весом 40 процентов от 1ПМ 231,3; присед на 60 процентов 182,8.">
+        <text x="14" y="20" class="t-head">Чистый импульс, Н·с</text>
+        <path class="grid" d="M190 36 V164 M250 36 V164 M310 36 V164"/>
+        <text x="122" y="56" text-anchor="end" class="t-b">Махи, 32 кг</text>
+        <path class="f-sol" d="M130 42 H291.7 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 H130 Z"><title>276,1 Н·с</title></path>
+        <text x="302" y="58" class="t-b">276</text>
+        <text x="122" y="94" text-anchor="end">Прыжок,</text>
+        <text x="122" y="110" text-anchor="end" class="t-mute">40 % 1ПМ</text>
+        <path class="f-mute" opacity=".55" d="M130 86 H264.8 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 H130 Z"><title>231,3 Н·с</title></path>
+        <text x="276" y="102">231</text>
+        <text x="122" y="138" text-anchor="end">Присед,</text>
+        <text x="122" y="154" text-anchor="end" class="t-mute">60 % 1ПМ</text>
+        <path class="f-mute" opacity=".55" d="M130 130 H235.7 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 H130 Z"><title>182,8 Н·с</title></path>
+        <text x="248" y="146">183</text>
+        <line x1="130" y1="168" x2="310" y2="168" class="axis"/>
+        <path class="axis" d="M130 168 v5 M190 168 v5 M250 168 v5 M310 168 v5"/>
+        <text x="130" y="190" text-anchor="middle" class="t-mute">0</text>
+        <text x="190" y="190" text-anchor="middle" class="t-mute">100</text>
+        <text x="250" y="190" text-anchor="middle" class="t-mute">200</text>
+        <text x="310" y="190" text-anchor="middle" class="t-mute">300</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Lake, Lauder 2012, 16 мужчин, средние значения из реферата, масштаб настоящий. Для приседа и прыжка показаны нагрузки, названные в работе как сравнение (60&nbsp;% и 40&nbsp;% от 1ПМ).</figcaption>
+  </figure>
+  <p>С ростом веса гири растут моменты в L4/L5, тазобедренном и голеностопном суставах, а в колене нет. Так было у 30 любителей при гирях 10, 15 и 20&nbsp;% массы тела <a class="ref" href="#s11">[11]</a>. Колено в махах почти не нагружается, и это аргумент для тех, у кого оно болит.</p>
+  <p>Махи над головой нагрузку на бедро не добавляют. В 3D-анализе 15 человек пиковый момент в тазобедренном суставе был одинаковым (2,34 и 2,32 в единицах вес тела × рост), а цикл над головой длился на 34&nbsp;% дольше <a class="ref" href="#s12">[12]</a>. У 15 женщин мощность и работа в бедре над головой были выше, и авторы всё равно советуют сначала прибавлять вес гири, а уже потом переходить к махам над головой <a class="ref" href="#s13">[13]</a>. Плечо при этом получает лишний выход в крайнюю точку сгибания под инерцией. Если тяжелее гири нет, можно менять высоту маха: с гирей 56&nbsp;кг высота заметно меняла импульс и работу торможения и разгона <a class="ref" href="#s14">[14]</a>.</p>
+</section>
+
+<section>
+  <h2>Сила растёт, но штангу махи не заменяют</h2>
+  <p>В РКИ Лейка и Лаудера 21 мужчина 6 недель дважды в неделю делал либо махи (12 раундов: 30&nbsp;с работы и 30&nbsp;с отдыха, гиря 12 или 16&nbsp;кг), либо прыжки с весом. 1ПМ полуприседа вырос на <span class="num">9,8&nbsp;%</span>, высота прыжка на <span class="num">19,8&nbsp;%</span>, разницы между группами не было <a class="ref" href="#s3">[3]</a>. Пассивного контроля не было, а полуприсед у нетренированных растёт почти от всего.</p>
+  <p>Против штанги махи проигрывают. У 30 мужчин за 6 недель тяжёлый присед с силовым взятием дал больше прироста 1ПМ приседа, чем махи с гоблет-приседом; по прыжку разницы не было <a class="ref" href="#s4">[4]</a>. В двух работах на практиках функционального тренинга становая тяга после махов выросла на 8–13&nbsp;%, но в 12-недельной работе контрольной группы не было, а в 6-недельной она была маленькой, 6 человек <a class="ref" href="#s18">[18]</a> <a class="ref" href="#s19">[19]</a>.</p>
+  <p class="note"><b>Мой вывод.</b> Махи хорошо развивают быстрое разгибание бедра и годятся как мощностное упражнение для тех, кому не нужны олимпийские движения. Для максимальной силы тяжёлый хинж и присед остаются основой. Это совпадает с местом, которое отводят махам Бойл и свод знаний проекта: слот мощности или контрастная пара с тяжёлым упражнением по Йовановичу <a class="ref" href="#s17">[17]</a>.</p>
+</section>
+
+<section>
+  <h2>Пульс показывает больше, чем есть на самом деле</h2>
+  <p>Махи часто продают как кардио. Фаррар с коллегами дали 10 студентам с МПК около 53&nbsp;мл/кг/мин сделать за 12 минут как можно больше махов гирей 16&nbsp;кг. Получилось в среднем 265 повторений. Пульс держался на <span class="num">86,8&nbsp;%</span> от максимального, а потребление кислорода только на <span class="num">65,3&nbsp;%</span> от МПК <a class="ref" href="#s7">[7]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 170" role="img" aria-label="12 минут махов гирей 16 килограммов: пульс 86,8 процента от максимального, потребление кислорода 65,3 процента от максимального.">
+        <text x="14" y="20" class="t-head">12 минут махов, 16 кг</text>
+        <path class="grid" d="M175 36 V122 M220 36 V122 M265 36 V122 M310 36 V122"/>
+        <text x="122" y="52" text-anchor="end">Пульс,</text>
+        <text x="122" y="68" text-anchor="end" class="t-mute">% от макс.</text>
+        <path class="f-mute" opacity=".55" d="M130 44 H282.2 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 H130 Z"><title>86,8 %</title></path>
+        <text x="294" y="60">86,8</text>
+        <text x="122" y="96" text-anchor="end" class="t-b">VO₂,</text>
+        <text x="122" y="112" text-anchor="end" class="t-mute">% от МПК</text>
+        <path class="f-sol" d="M130 88 H243.5 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 H130 Z"><title>65,3 %</title></path>
+        <text x="256" y="104" class="t-b">65,3</text>
+        <line x1="130" y1="126" x2="310" y2="126" class="axis"/>
+        <path class="axis" d="M130 126 v5 M175 126 v5 M220 126 v5 M265 126 v5 M310 126 v5"/>
+        <text x="130" y="148" text-anchor="middle" class="t-mute">0</text>
+        <text x="175" y="148" text-anchor="middle" class="t-mute">25</text>
+        <text x="220" y="148" text-anchor="middle" class="t-mute">50</text>
+        <text x="265" y="148" text-anchor="middle" class="t-mute">75</text>
+        <text x="310" y="148" text-anchor="middle" class="t-mute">100 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 4. Farrar 2010, 10 мужчин, средние значения, масштаб настоящий. Разница значима (p &lt; 0,001).</figcaption>
+  </figure>
+  <p>Пульс завышает аэробную нагрузку примерно на 20 пунктов. Механизм вероятный: изометрия хвата и корпуса и ритмичные сокращения поднимают давление и пульс сильнее, чем поток кислорода в мышцы. Это моё объяснение, в работе его не проверяли. В 8-недельном РКИ на работниках аэробная форма вообще не изменилась <a class="ref" href="#s5">[5]</a>. Авторы первой работы считают, что 65&nbsp;% МПК может хватить для роста у нетренированных; для бегуна с хорошей базой это лёгкая аэробная зона, а ощущается как тяжёлая.</p>
+</section>
+
+<section>
+  <h2>Задняя поверхность: в работе больше полусухожильная</h2>
+  <p>Зебис с коллегами сравнили 14 упражнений у 16 элитных гандболисток и футболисток. Махи и румынская тяга нагружали полусухожильную сильнее двуглавой на 17–22&nbsp;%, при высокой активности 73–115&nbsp;% МПС. Сгибание голени лёжа на спине и разгибание бедра, наоборот, сильнее нагружали двуглавую <a class="ref" href="#s8">[8]</a>. Мета-анализ 2025 года подтвердил перевес полусухожильной в махах (SMD <span class="num">−0,59</span>), но авторы прямо пишут, что методы записи ЭМГ слишком разные для твёрдых выводов о выборочной активации <a class="ref" href="#s9">[9]</a>. Махи с хинжем включают заднюю поверхность сильнее, чем махи «приседом» или с двойным разгибанием колена <a class="ref" href="#s10">[10]</a>.</p>
+  <p>У футболистов с травмой задней поверхности в прошлом активность в махах после возврата в игру была ниже, чем у здоровых: двуглавая бедра на 28,7&nbsp;%, большая ягодичная на 24,3&nbsp;% <a class="ref" href="#s16">[16]</a>. Это поперечное сравнение 21 против 21, и регистрировали работу задним числом, но для тренера сигнал понятный: махи у таких игроков стоит проверять отдельно.</p>
+  <p>Чаще всего рвётся длинная головка двуглавой, поэтому махи не заменяют нордические сгибания и разгибание бедра из статьи 12. Это моя логика по ЭМГ, рост мышц здесь не измеряли.</p>
+</section>
+
+<section>
+  <h2>Как давать</h2>
+  <p>Ниже моя сборка из данных выше, это не проверенный протокол.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Махи двумя руками: человек в хинже, гиря между бёдер, стрелка вперёд-вверх">
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <circle cx="86" cy="42" r="8" class="fig-man"/>
+        <path class="fig-man" d="M76 50 L40 82 L62 112 L58 144 M58 144 L72 144"/>
+        <path class="fig-man" d="M72 54 L54 110"/>
+        <circle cx="52" cy="118" r="7" class="f-fg"/>
+        <path class="fig-main" d="M40 84 L58 108"/>
+        <path class="fig-arrow" d="M70 124 Q100 116 108 86 M100 92 L108 86 L112 96"/>
+      </svg>
+      <div>
+        <h3>Махи двумя руками до уровня груди</h3>
+        <p class="dose">5–10 × 5–10 или 30 с через 30 с · 16–32 кг · 2 раза в неделю</p>
+        <p>База. Мощность лучше короткими подходами без утомления; режим 30 через 30 в течение 12 минут дал прирост силы и прыжка у нетренированных <a class="ref" href="#s3">[3]</a>. Сначала растёт вес гири, высота маха остаётся на уровне груди.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Махи одной рукой: гиря в одной руке, вторая рука в сторону">
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <circle cx="62" cy="16" r="8" class="fig-man"/>
+        <path class="fig-man" d="M62 26 V82 L58 144 M62 82 L70 144"/>
+        <path class="fig-man" d="M62 34 L104 46 M62 34 L30 58"/>
+        <circle cx="108" cy="48" r="7" class="f-fg"/>
+        <path class="fig-main" d="M56 70 L60 88"/>
+        <path class="fig-arrow" d="M96 80 Q112 70 112 58"/>
+      </svg>
+      <div>
+        <h3>Махи одной рукой</h3>
+        <p class="dose">3–5 × 5–8 на руку · вес легче, чем двумя</p>
+        <p>Верхние разгибатели спины противоположной стороны работали на 14–25&nbsp;% сильнее, чем своей <a class="ref" href="#s20">[20]</a> <a class="ref" href="#s21">[21]</a>. Корпус получает задачу удержать скручивание и боковой наклон; засчитывай это в распределение антидвижений по неделе.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Изометрическая тяга от середины бедра в паре с махами: штанга у бёдер и стрелка к гире">
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <circle cx="48" cy="22" r="8" class="fig-man"/>
+        <path class="fig-man" d="M46 32 L40 82 L50 112 L46 144 M46 144 L60 144"/>
+        <path class="fig-man" d="M44 40 L44 84"/>
+        <rect x="14" y="84" width="60" height="5" rx="2" class="f-fg"/>
+        <path class="fig-main" d="M38 76 L44 96"/>
+        <circle cx="100" cy="120" r="9" class="f-fg"/>
+        <path class="fig-arrow" d="M76 70 Q96 76 100 104 M94 98 L100 106 L106 98"/>
+      </svg>
+      <div>
+        <h3>Контраст: тяжёлый хинж и махи</h3>
+        <p class="dose">изометрия 6 с или 2–3 тяжёлых повтора → отдых → 10 махов</p>
+        <p>Пара «грайнд и баллистика» из конспекта Йовановича: изометрическая тяга от середины бедра, потом махи 32&nbsp;кг × 10. Делай ради экономии времени и навыка, а не ради потенциации <a class="ref" href="#s17">[17]</a>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Кому давать и кому нет</h2>
+  <ul class="plain">
+    <li><b>Давать.</b> Тем, кому нужна мощность разгибания бедра без олимпийской техники. Тем, у кого болит колено: момент в колене с весом гири не растёт <a class="ref" href="#s11">[11]</a>. Работникам за столом с умеренной хронической болью в шее и пояснице <a class="ref" href="#s5">[5]</a>.</li>
+    <li><b>Осторожно.</b> Тем, у кого поясница раздражается на сдвиг и быстрые циклы напряжения: начинай с лёгкой гири, коротких подходов и смотри на реакцию в следующие сутки. Если боль, урезай вес и высоту маха, а хинж оставляй медленным.</li>
+    <li><b>Не давать как замену.</b> Ни для максимальной силы вместо тяжёлого хинжа, ни для аэробной базы вместо бега, ни для профилактики травм задней поверхности вместо нордических сгибаний.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейлраннеры.</b> Махи в слот мощности, короткими подходами. В учёт беговой нагрузки не засчитывай: пульс высокий, аэробный стимул умеренный.</li>
+    <li><b>Лыжники.</b> Махи в комплексе специфической выносливости, как в примере свода знаний, со становой и статикой в подседе. Помни, что колено махи почти не нагружают, квадрицепс тренируй отдельно.</li>
+    <li><b>Игровики и единоборцы.</b> Мощность бедра и махи одной рукой для антиротации. Тем, у кого была травма задней поверхности, проверь махи отдельно: активность там может оставаться сниженной после возврата.</li>
+    <li><b>Программисты.</b> Короткая сессия с гирей 2–3 раза в неделю: в РКИ на работниках снизила боль в шее и пояснице за 8 недель.</li>
+    <li><b>Гипертрофия и ягодицы.</b> Данных о росте ягодичных от махов я не нашёл. Махи можно оставить как разминку и мощность, а рост вести через мост, тягу и сплит-присед.</li>
+  </ul>
+</section>
+
+<section aria-label="Для рилса">
+  <h2>Для рилса</h2>
+  <p class="eyebrow">Готовый текст на 35–40 секунд. Кнопка копирует блок целиком.</p>
+  <div class="reel">
+    <div class="reel-box">
+      <div class="reel-head"><div><h3>Озвучка</h3></div><button type="button" class="copy" id="copy-voice" data-target="reel-voice">Копировать</button></div>
+      <p class="reel-text" id="reel-voice">Махи гирей: три факта, которые мало кто знает.
+
+Первый. Пульс тебя обманывает. В исследовании люди 12 минут махали гирей 16 кг. Пульс был почти 87 % от максимума, а кислорода они потребляли всего 65 % от максимума. По ощущениям это тяжёлое кардио, по факту умеренная аэробная нагрузка. В другом исследовании за 8 недель тренировок с гирей выносливость вообще не выросла.
+
+Второй. Это упражнение на мощность. По импульсу махи с гирей 32 кг обогнали и присед, и прыжки с весом. А колено при этом почти не нагружается.
+
+Третий. Спине махи могут как помочь, так и навредить. Нижний поясничный позвонок в махах сдвигается в обратную сторону по сравнению с обычной тягой. Поэтому одним махи помогают при боли в спине, а других раздражают.
+
+Вывод: махи хороши для взрывной силы бёдер, но не заменяют ни бег, ни тяжёлую становую.</p>
+    </div>
+    <div class="reel-box">
+      <div class="reel-head"><div><h3>Текст на экране</h3></div><button type="button" class="copy" id="copy-frames" data-target="reel-frames">Копировать</button></div>
+      <p class="reel-text" id="reel-frames">1. Махи гирей: 3 факта
+2. Пульс 87 %, а кислород только 65 %
+3. По импульсу сильнее приседа и прыжков с весом
+4. Колено почти не нагружается
+5. Позвонок сдвигается в обратную сторону, чем в тяге
+6. Для мощности да, вместо кардио нет</p>
+    </div>
+    <div class="reel-box">
+      <div class="reel-head"><div><h3>Описание к посту</h3></div><button type="button" class="copy" id="copy-caption" data-target="reel-caption">Копировать</button></div>
+      <p class="reel-text" id="reel-caption">Махи гирей часто продают как кардио. Данные говорят другое.
+
+🔹 12 минут махов дают пульс 87 % от максимума, но кислорода расходуется только 65 % от максимума. За 8 недель тренировок с гирей аэробная форма не выросла.
+🔹 По импульсу махи с 32 кг сильнее приседа на 60 % и прыжка с весом на 40 % от максимума.
+🔹 С ростом веса гири нагрузка растёт на бедро и поясницу, а на колено нет.
+🔹 Нижний поясничный позвонок в махах сдвигается назад, в тяге вперёд. Отсюда разная реакция спины у разных людей.
+
+Как использовать: короткие подходы в начале тренировки, когда ты свежий. Сначала увеличивай вес гири, а махи над головой оставь на потом.
+
+Исследования небольшие, от 7 до 40 человек. Это сигнал, а не закон.
+
+Источники: Farrar 2010; Jay 2011; Lake &amp; Lauder 2012; Levine 2022; McGill &amp; Marshall 2012.
+
+#махигирей #гиря #кеттлбелл #силоваяподготовка #доказательныйфитнес</p>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">McGill, Marshall. J Strength Cond Res 2012, 7 мужчин и один мастер, ЭМГ, 3D и модель позвоночника, гиря 16 кг. Реферат. <a href="https://doi.org/10.1519/JSC.0b013e31823a4063">doi:10.1519/JSC.0b013e31823a4063</a></li>
+    <li id="s2">Lake, Lauder. J Strength Cond Res 2012, 16 мужчин, силовая платформа, махи против приседа и прыжка. Реферат. <a href="https://doi.org/10.1519/JSC.0b013e3182474280">doi:10.1519/JSC.0b013e3182474280</a></li>
+    <li id="s3">Lake, Lauder. J Strength Cond Res 2012, РКИ, 21 мужчина, 6 недель, махи против прыжков с весом, без пассивного контроля. Реферат. <a href="https://doi.org/10.1519/JSC.0b013e31825c2c9b">doi:10.1519/JSC.0b013e31825c2c9b</a></li>
+    <li id="s4">Otto et al. J Strength Cond Res 2012, РКИ, 30 мужчин, 6 недель, тяжёлая атлетика против гирь. Реферат. <a href="https://doi.org/10.1519/JSC.0b013e31824f233e">doi:10.1519/JSC.0b013e31824f233e</a></li>
+    <li id="s5">Jay et al. Scand J Work Environ Health 2011, РКИ, 40 работников, 8 недель. Реферат. <a href="https://doi.org/10.5271/sjweh.3136">doi:10.5271/sjweh.3136</a></li>
+    <li id="s6">Jay et al. J Strength Cond Res 2013, та же выборка, реакция на толчок и прыжок. Реферат. <a href="https://doi.org/10.1519/JSC.0b013e318267a1aa">doi:10.1519/JSC.0b013e318267a1aa</a></li>
+    <li id="s7">Farrar et al. J Strength Cond Res 2010, 10 мужчин, газоанализ. Реферат. <a href="https://doi.org/10.1519/JSC.0b013e3181d15516">doi:10.1519/JSC.0b013e3181d15516</a></li>
+    <li id="s8">Zebis et al. Br J Sports Med 2013, 16 элитных спортсменок, ЭМГ 14 упражнений. Реферат. <a href="https://doi.org/10.1136/bjsports-2011-090281">doi:10.1136/bjsports-2011-090281</a></li>
+    <li id="s9">Sahinis et al. J Sports Sci 2025, систематический обзор и мета-анализ ЭМГ, 619 участников. Реферат. <a href="https://doi.org/10.1080/02640414.2025.2486879">doi:10.1080/02640414.2025.2486879</a></li>
+    <li id="s10">Del Monte et al. J Strength Cond Res 2020, 14 человек, три стиля махов, ЭМГ. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000002254">doi:10.1519/JSC.0000000000002254</a></li>
+    <li id="s11">Levine et al. Sports Biomech 2022, 30 любителей, обратная динамика, гири 10–20 % массы тела. Реферат. <a href="https://doi.org/10.1080/14763141.2020.1726442">doi:10.1080/14763141.2020.1726442</a></li>
+    <li id="s12">Bullock et al. Int J Sports Phys Ther 2017, 15 человек, 3D, махи до плеч и над головой. Полный текст: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5455182/">PMC5455182</a></li>
+    <li id="s13">Murphy et al. Int J Sports Phys Ther 2025, 15 женщин, перекрёстный дизайн. Реферат. <a href="https://doi.org/10.26603/001c.127464">doi:10.26603/001c.127464</a></li>
+    <li id="s14">Ross et al. J Strength Cond Res 2023, 15 тренированных мужчин, гиря 56 кг, три высоты. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000004568">doi:10.1519/JSC.0000000000004568</a></li>
+    <li id="s15">Beerse et al. Sports Biomech 2025, 12 новичков, обучение по видео. Реферат. <a href="https://doi.org/10.1080/14763141.2022.2161409">doi:10.1080/14763141.2022.2161409</a></li>
+    <li id="s16">Gulgosteren et al. BMC Sports Sci Med Rehabil 2025, 42 футболиста, поперечное сравнение. Реферат. <a href="https://doi.org/10.1186/s13102-025-01435-5">doi:10.1186/s13102-025-01435-5</a></li>
+    <li id="s17">Свод знаний «Физкультура», раздел 6.1 (Бойл) и 2.6; конспект Йовановича, раздел 6. Файлы проекта.</li>
+    <li id="s18">Santos Junior et al. Cureus 2024, 28 мужчин и 25 женщин, 12 недель, без контрольной группы. Реферат. <a href="https://doi.org/10.7759/cureus.70551">doi:10.7759/cureus.70551</a></li>
+    <li id="s19">Junior et al. Int J Exerc Sci 2022, 28 практиков, 6 недель, контроль 6 человек. Реферат. <a href="https://doi.org/10.70252/PAQB8351">doi:10.70252/PAQB8351</a></li>
+    <li id="s20">Andersen et al. J Strength Cond Res 2016, 16 мужчин, ЭМГ корпуса, махи одной и двумя руками. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000001240">doi:10.1519/JSC.0000000000001240</a></li>
+    <li id="s21">Andersen et al. Sports Med Int Open 2019, 15 тренированных мужчин, американские махи. Реферат. <a href="https://doi.org/10.1055/a-0869-7228">doi:10.1055/a-0869-7228</a></li>
+    <li id="s22">Larsen et al. J Sports Sci 2025. <a href="https://doi.org/10.1080/02640414.2024.2444713">doi:10.1080/02640414.2024.2444713</a> (для вопроса на повторение, из статьи 22)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".copy"), function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.dataset.target);
+      var done = function () { btn.textContent = "Скопировано"; setTimeout(function () { btn.textContent = "Копировать"; }, 1800); };
+      var fallback = function () {
+        try { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Выделено, скопируй вручную"; } catch (e) {}
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(el.textContent).then(done, fallback); } else { fallback(); }
+      } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Чем, по модели МакГилла, сдвиговая нагрузка на L4/L5 в махах отличается от обычного подъёма груза?",
+      a: ["Сдвига в махах нет вообще", "Сдвиг в ту же сторону, но втрое больше", "Сдвиг назад, а при обычном подъёме вперёд", "Сдвиг только боковой"],
+      c: 2, why: "McGill 2012: в махах L4 сдвигается относительно L5 назад, это противоположно обычному подъёму. Авторы связывают это с тем, что одним махи помогают, а у других раздражают спину." },
+    { q: "Бегун хочет заменить одну лёгкую аэробную пробежку на 15 минут махов, ведь пульс там 85–90 % от максимума. Что ответишь?",
+      a: ["Пульс высокий, но кислорода потребляется около 65 % МПК, а в РКИ аэробная форма от гирь не выросла: пробежку оставляем, махи идут в силовую", "Отличная замена, пульс выше, чем на пробежке", "Подходит, если делать махи над головой", "Подходит, если взять гирю 8 кг и делать больше повторов"],
+      c: 0, why: "Farrar 2010: 86,8 % от максимального пульса при 65,3 % МПК. Jay 2011: за 8 недель аэробная форма не изменилась." },
+    { q: "Клиент уверенно машет 24 кг до уровня груди, гири тяжелее пока нет. Какой следующий шаг лучше всего опирается на данные?",
+      a: ["Перейти на махи над головой: там больше момент в бедре", "Перейти на 16 кг и вдвое больше повторов", "Убрать махи и делать только прыжки", "Менять высоту маха и короткие подходы до появления гири тяжелее"],
+      c: 3, why: "Пиковый момент в бедре над головой не больше (Bullock 2017), авторы советуют сначала прибавлять вес (Murphy 2025). Высота маха меняет импульс и работу при той же гире (Ross 2023)." },
+    { q: "Повторение, статья 22. В каком положении разгибание голени сильнее растило прямую мышцу бедра у таза?",
+      a: ["Сидя прямо, бедро 90°", "Полулёжа, бедро около 40°", "Стоя на одной ноге", "Разницы не было"],
+      c: 1, why: "Larsen 2025: у таза 12,4 % полулёжа против 4,6 % сидя прямо. Сила сидя выше, стимул для роста ниже [22]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

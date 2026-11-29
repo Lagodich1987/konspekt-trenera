@@ -1,0 +1,349 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 7. Статическая растяжка перед нагрузкой</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .ground { stroke: var(--muted); stroke-width: 2; fill: none; opacity: .55; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* три книги */
+.books { display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; margin: 0; }
+.books dt, .books dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.books dt { color: var(--muted); padding-right: 12px; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 7 · вс, 8 ноября · миф или спорный вопрос · 7 минут</p>
+  <h1>Статическая растяжка перед нагрузкой</h1>
+  <p class="deck">«Растяжка перед тренировкой убивает силу» верно для одного случая: изолированное максимальное усилие после удержаний дольше минуты. Прыжок и спринт от неё не страдают, травмы она не предотвращает, а гибкость растёт в основном за счёт терпимости к растяжению.</p>
+</header>
+
+<section>
+  <h2>Три книги из базы говорят три разных вещи</h2>
+  <dl class="books">
+    <dt>Анатомия профилактики травм</dt><dd>Статическая растяжка показала «резкое снижение производства мощности», делать её лучше после тренировки <a class="ref" href="#s10">[10]</a></dd>
+    <dt>Landow</dt><dd>Динамическая разминка лучше статической, потому что снижает риск травмы и повышает мощность <a class="ref" href="#s11">[11]</a></dd>
+    <dt>NSCA Essentials</dt><dd>Данные неоднозначны. Удержания короче 60&nbsp;с, по Kay и Blazevich, не вредят. Решай через оценку пользы и риска <a class="ref" href="#s12">[12]</a></dd>
+  </dl>
+  <p>Ближе всех к данным NSCA. В опросе, который приводит свежий мета-анализ, 85&nbsp;% практиков считают, что статика ухудшает последующую силу и скорость <a class="ref" href="#s3">[3]</a>. Разберём, что из этого подтверждается.</p>
+</section>
+
+<section>
+  <h2>Сила падает, а прыжок нет</h2>
+  <p>Kay и Blazevich в 2012 году собрали 106 работ. Удержание короче 30&nbsp;с дало в среднем <span class="num">−1,1&nbsp;%</span> максимальной силы, 30–45&nbsp;с <span class="num">−1,9&nbsp;%</span>, оба эффекта незначимы. Зависимость от дозы сигмоидная: значимое падение вероятно с 60&nbsp;с и дольше, независимо от задачи, режима сокращения и группы мышц <a class="ref" href="#s1">[1]</a>.</p>
+  <p>Behm с соавторами в 2016 году посчитали так: статика <span class="num">−3,7&nbsp;%</span>, ПНФ <span class="num">−4,4&nbsp;%</span>, динамическая растяжка <span class="num">+1,3&nbsp;%</span>. Меньше 60&nbsp;с на группу мышц дало <span class="num">−1,1&nbsp;%</span>, 60&nbsp;с и больше <span class="num">−4,6&nbsp;%</span>. Тестировали в среднем через 3–5 минут после растяжки, и почти нигде между растяжкой и тестом не было динамической работы. Там, где она была, ясного эффекта не нашли <a class="ref" href="#s2">[2]</a>. Ещё деталь: на длинной мышце статика дала прибавку <span class="num">2,2&nbsp;%</span>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Размер эффекта статической растяжки по Warneke 2024. Максимальная сила, вся статика: минус 0,21. Максимальная сила при удержании 60 секунд и дольше: минус 0,84. Прыжок, спринт и бросок: плюс 0,13. Прыжок у взрослых: плюс 0,15.">
+          <text x="14" y="20" class="t-head">Размер эффекта (ES)</text>
+          <text x="14" y="38" class="t-mute">против пассивного контроля</text>
+          <line x1="230" y1="50" x2="230" y2="272" stroke="currentColor" stroke-opacity=".35"/>
+          <text x="14" y="70">Макс. сила, вся статика</text>
+          <path class="f-sol" d="M230 78 H192 a4 4 0 0 0 -4 4 v6 a4 4 0 0 0 4 4 H230 Z"><title>−0,21</title></path>
+          <text x="182" y="90" text-anchor="end">−0,21</text>
+          <text x="14" y="122" style="font-weight:600">Макс. сила, 60 с и дольше</text>
+          <path class="f-sol" d="M230 130 H66 a4 4 0 0 0 -4 4 v6 a4 4 0 0 0 4 4 H230 Z"><title>−0,84</title></path>
+          <text x="56" y="142" text-anchor="end" style="font-weight:600">−0,84</text>
+          <text x="14" y="174">Прыжок, спринт, бросок</text>
+          <path class="f-gas" d="M230 182 H252 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H230 Z"><title>+0,13</title></path>
+          <text x="264" y="194">+0,13</text>
+          <text x="14" y="226">Прыжок, взрослые</text>
+          <path class="f-gas" d="M230 234 H256 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H230 Z"><title>+0,15</title></path>
+          <text x="268" y="246">+0,15</text>
+          <line x1="30" y1="272" x2="330" y2="272" class="axis"/>
+          <path class="axis" d="M30 272 v5 M130 272 v5 M230 272 v5 M330 272 v5"/>
+          <text x="30" y="292" text-anchor="middle" class="t-mute">−1</text>
+          <text x="130" y="292" text-anchor="middle" class="t-mute">−0,5</text>
+          <text x="230" y="292" text-anchor="middle" class="t-mute">0</text>
+          <text x="326" y="292" text-anchor="end" class="t-mute">+0,5</text>
+          <text x="14" y="318" class="t-mute">хуже ←</text>
+          <text x="326" y="318" text-anchor="end" class="t-mute">→ лучше</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Потеря максимальной силы сразу после статической растяжки в процентах. Kay 2012: до 30 секунд 1,1, от 30 до 45 секунд 1,9. Behm 2016: меньше 60 секунд на группу мышц 1,1, 60 секунд и больше 4,6.">
+          <text x="14" y="20" class="t-head">Потеря силы сразу после, %</text>
+          <text x="14" y="38" class="t-mute">по длительности удержания</text>
+          <text x="14" y="70">Kay 2012, до 30 с</text>
+          <path class="f-sol" d="M14 78 H65 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>−1,1 %</title></path>
+          <text x="79" y="90">1,1</text>
+          <text x="14" y="122">Kay 2012, 30–45 с</text>
+          <path class="f-sol" d="M14 130 H105 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>−1,9 %</title></path>
+          <text x="119" y="142">1,9</text>
+          <text x="14" y="174">Behm 2016, меньше 60 с</text>
+          <path class="f-sol" d="M14 182 H65 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>−1,1 %</title></path>
+          <text x="79" y="194">1,1</text>
+          <text x="14" y="226" style="font-weight:600">Behm 2016, 60 с и больше</text>
+          <path class="f-sol" d="M14 234 H240 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>−4,6 %</title></path>
+          <text x="254" y="246" style="font-weight:600">4,6</text>
+          <line x1="14" y1="272" x2="314" y2="272" class="axis"/>
+          <path class="axis" d="M14 272 v5 M64 272 v5 M114 272 v5 M164 272 v5 M214 272 v5 M264 272 v5"/>
+          <text x="14" y="292" text-anchor="middle" class="t-mute">0</text>
+          <text x="64" y="292" text-anchor="middle" class="t-mute">1</text>
+          <text x="114" y="292" text-anchor="middle" class="t-mute">2</text>
+          <text x="164" y="292" text-anchor="middle" class="t-mute">3</text>
+          <text x="214" y="292" text-anchor="middle" class="t-mute">4</text>
+          <text x="264" y="292" text-anchor="middle" class="t-mute">5</text>
+          <text x="14" y="318" class="t-mute">у Kay время на подход, у Behm на мышцу</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Значения в масштабе. Слева Warneke 2024: только контролируемые работы с замером до и после, красным потеря, синим прибавка. Скорость нарастания силы (RFD) не изменилась ни в одной подгруппе, поэтому полосы нет. Справа средние потери из двух обзоров, оба без разделения на работы с контролем и без.</figcaption>
+  </figure>
+  <p>Главная свежая работа здесь Warneke и Lohmann 2024 года <a class="ref" href="#s3">[3]</a>. Они взяли только исследования с контрольной группой и замером до и после: 83 работы, 2012 участников. Прошлые обзоры такие ограничения не ставили, и при отборе выпало 120 работ. Итог: максимальная сила после статики снижается, эффект малый (ES <span class="num">−0,21</span>), а при удержании 60&nbsp;с и дольше за подход большой (<span class="num">−0,84</span>, всего 8 работ). Прыжок, спринт и бросок не ухудшились, у взрослых прыжок даже чуть улучшился (<span class="num">+0,15</span>). Против активного контроля, то есть другой разминки, сила после статики всё равно ниже (ES от −0,17 до −0,28), а различий в скорости нет.</p>
+  <p>Ограничения серьёзные. Средний балл качества по шкале PEDro 3,95 из 10, это плохо. Уверенность в эффекте на силу авторы оценили как низкую. Из 83 работ 56 сделаны на нетренированных или любителях, на тренированных только 18. Атлетические тесты почти не проверяли после удержаний дольше 90&nbsp;с.</p>
+  <p>Почему сила падает, а прыжок нет? Стабильно подтверждается только снижение ЭМГ после растяжки. Рефлекторные механизмы затухают за секунды, а снижение жёсткости и ЭМГ бывает и после утомляющей работы, так что это не специфика растяжки <a class="ref" href="#s3">[3]</a>. Растягивали чаще одну мышцу, например икроножную, а прыжок зависит от всей цепи и нейрального управления. Сила икр, по данным авторов, объясняет меньше 30&nbsp;% разброса в высоте прыжка.</p>
+  <p class="note"><b>Где книга расходится с данными.</b> «Резкое снижение мощности» из «Анатомии профилактики травм» опирается на лабораторные тесты изолированных мышц. Для прыжка и спринта это не подтвердилось. Рекомендация NSCA про удержания короче 60&nbsp;с с данными совпадает.</p>
+</section>
+
+<section>
+  <h2>Травмы растяжка не предотвращает</h2>
+  <p>Самое крупное РКИ на эту тему провели в австралийской армии. 1538 новобранцев 12 недель разминались перед каждой тренировкой, половина добавляла по одному удержанию 20&nbsp;с на шесть групп мышц ног. Травм получили 158 человек в группе растяжки и 175 в контроле. Отношение рисков для всех травм 0,95 (95&nbsp;% ДИ 0,77–1,18), для мягких тканей 0,83 (0,63–1,09), оба незначимы. Риск предсказывала физическая форма по челночному тесту, а также возраст <a class="ref" href="#s4">[4]</a>.</p>
+  <p>Мета-анализ 25 РКИ (26&nbsp;610 участников, 3464 травмы) дал для растяжки RR <span class="num">0,96</span> (0,85–1,10), то есть ничего. Для сравнения: проприоцептивная тренировка 0,55, силовая <span class="num">0,32</span>, меньше трети травм <a class="ref" href="#s5">[5]</a>. Behm 2016 тоже не нашёл ясного эффекта статики и ПНФ ни на все травмы, ни на перегрузочные, а по динамической растяжке данных о травмах нет совсем <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Значит, утверждение Landow, что динамическая разминка снижает риск травмы, данными не подкреплено. Единственная серая зона: мышечные надрывы в видах спорта со спринтом. McHugh и Cosgrave пишут, что есть данные о снижении их частоты после растяжки, но нужны новые исследования <a class="ref" href="#s6">[6]</a>. Behm 2016 советует растяжку в разминке «для снижения мышечных травм», хотя по их же сводке на все травмы эффекта нет. Сильного довода здесь пока нет.</p>
+</section>
+
+<section>
+  <h2>От крепатуры тоже нет</h2>
+  <p>Кокрейновский обзор, 12 исследований. Растяжка до нагрузки снизила боль через сутки в среднем на 0,5 балла по шкале из 100, после нагрузки на 1 балл. В самом большом полевом РКИ (2377 человек) растяжка до и после снизила пик боли за неделю на 3,8 балла: значимо, но клинически ничтожно <a class="ref" href="#s7">[7]</a>.</p>
+</section>
+
+<section>
+  <h2>Гибкость растёт в основном в голове</h2>
+  <p>Magnusson с соавторами 3 недели растягивали заднюю поверхность бедра у 7 человек и мерили пассивный момент при разгибании колена <a class="ref" href="#s8">[8]</a>. При доведении до того же угла, что и до тренировок, жёсткость, энергия и пиковый момент не изменились. При растяжении до боли угол заметно вырос, а вместе с ним и момент, который человек выдерживал. ЭМГ во время медленного растяжения была малой и с тренировкой не менялась.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Человек лежит на спине и поднимает прямую ногу. Задняя поверхность бедра идёт от седалищного бугра до голени ниже колена. После трёх недель растяжки нога поднимается выше, чем до.">
+          <text x="14" y="20" class="t-head">Подъём прямой ноги</text>
+          <path class="ground" d="M0 268 H340"/>
+          <rect x="0" y="228" width="92" height="26" rx="8" class="f-bone" opacity=".45"/>
+          <ellipse cx="104" cy="244" rx="20" ry="14" class="f-bone"/>
+          <path class="bone" stroke-width="12" d="M110 244 H215 L312 248" opacity=".45"/>
+          <path class="bone" stroke-width="10" d="M110 240 L144 146 L177 57" stroke-dasharray="3 6" opacity=".9"/>
+          <path class="s-gas" stroke-width="10" d="M106 226 L120 176 L126 152"/>
+          <path class="bone" stroke-width="12" d="M110 240 L127 142"/>
+          <path class="bone" stroke-width="10" d="M127 142 L144 48"/>
+          <path class="f-sol" d="M114 248 C142 228 146 180 135 142 L130 141 C128 176 124 218 108 246 Z"/>
+          <path class="s-ten" stroke-width="5" d="M110 258 L114 248 M133 142 L138 128"/>
+          <circle class="joint" cx="110" cy="240" r="9"/>
+          <circle class="joint" cx="127" cy="142" r="7"/>
+          <circle class="joint" cx="144" cy="48" r="5"/>
+          <path class="s-fg" stroke-width="2" d="M170 76 Q158 70 146 68 M152 64 L146 68 L152 73"/>
+          <path class="lead" d="M178 58 L208 58"/>
+          <text x="212" y="54">До: стоп</text>
+          <text x="212" y="70" class="t-mute">по ощущению</text>
+          <path class="lead" d="M148 46 L208 30"/>
+          <text x="212" y="34" style="font-weight:600">После 3 недель</text>
+          <path class="lead" d="M140 190 L208 176"/>
+          <text x="212" y="166">Задняя</text>
+          <text x="212" y="182">поверхность</text>
+          <text x="212" y="198">бедра</text>
+          <path class="lead" d="M114 192 L60 158"/>
+          <text x="14" y="150">Квадрицепс</text>
+          <path class="lead" d="M110 259 L120 296"/>
+          <text x="14" y="312">Седалищный бугор</text>
+          <path class="lead" d="M139 128 L208 118"/>
+          <text x="212" y="114">Голень</text>
+          <text x="212" y="130" class="t-mute">ниже колена</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Схема пассивного момента против угла. До и после тренировок кривая одна и та же, то есть жёсткость не изменилась. После тренировок человек останавливается дальше по той же кривой и выдерживает больший момент.">
+          <text x="14" y="20" class="t-head">Сопротивление растяжению</text>
+          <line x1="50" y1="40" x2="50" y2="290" class="axis"/>
+          <line x1="50" y1="290" x2="318" y2="290" class="axis"/>
+          <polyline fill="none" stroke="var(--soleus)" stroke-width="2.5" stroke-linejoin="round" points="50,290 63,288 76,286 88,283 101,280 114,277 126,272 139,268 152,262 165,256 178,248 190,239 203,229 216,217 228,204 241,188 254,169 267,148 280,123"/>
+          <path d="M178 248 V290" class="lead" stroke-dasharray="3 4"/>
+          <circle cx="178" cy="248" r="5" fill="var(--soleus)" stroke="var(--panel)" stroke-width="2"/>
+          <text x="186" y="268" class="t-mute">тот же угол:</text>
+          <text x="186" y="284" class="t-mute">момент тот же</text>
+          <circle cx="234" cy="198" r="6" fill="var(--panel)" stroke="var(--fg)" stroke-width="2"/>
+          <path class="lead" d="M228 194 L120 150"/>
+          <text x="58" y="130">До: стоп</text>
+          <text x="58" y="146" class="t-mute">здесь</text>
+          <circle cx="280" cy="123" r="6" fill="var(--fg)" stroke="var(--panel)" stroke-width="2"/>
+          <path class="lead" d="M274 118 L190 76"/>
+          <text x="58" y="62" style="font-weight:600">После: та же кривая,</text>
+          <text x="58" y="78" style="font-weight:600">но терпит дольше</text>
+          <text x="318" y="310" text-anchor="end" class="t-mute">угол →</text>
+          <text x="44" y="50" text-anchor="end" class="t-mute">↑</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Схема без масштаба. Слева вид сбоку, нога лежащего человека: красная задняя поверхность бедра, охристые сухожилия, синий квадрицепс, серые кости, пунктиром положение до. Справа логика Magnusson 1996: при одинаковом угле сопротивление ткани не изменилось, выросла только переносимость. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Hamstring">задняя поверхность бедра в Википедии</a>.</figcaption>
+  </figure>
+  <p>Вывод авторов: прирост амплитуды за 3 недели объясняется ростом толерантности к растяжению, свойства мышцы при этом не изменились. Выборка крошечная и срок короткий, но вывод совпадает с обзором Behm: амплитуда после разовой растяжки растёт за счёт снижения жёсткости мышцы и сухожилия или за счёт переносимости, и держится обычно меньше 30 минут <a class="ref" href="#s2">[2]</a>. Разовая растяжка в начале дня программиста на вечернюю амплитуду не влияет.</p>
+</section>
+
+<section>
+  <h2>Бегуну гибкость не обязательно на пользу</h2>
+  <p>У 34 бегунов международного уровня (МПК 72,8 мл/кг/мин) потребление кислорода на <span class="num">16 км/ч</span> (<span class="num">4,44 м/с</span>, 3:45 на км) коррелировало с результатом теста «сидя, наклон вперёд»: r = 0,68 <a class="ref" href="#s9">[9]</a>. Самые негибкие оказались самыми экономичными. Автор предполагает, что жёсткие мышечно-сухожильные структуры лучше возвращают упругую энергию. Это корреляция, только мужчины и грубый тест, причинность не доказана. Но и повода гнаться за гибкостью у бегуна нет (мой вывод).</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейлраннеры.</b> Статика перед бегом не нужна и при коротких удержаниях не вредит. Основа разминки: лёгкий бег, динамика, ускорения. Для профилактики травм ставь силовую, растяжка этой задачи не решает.</li>
+    <li><b>Танцоры, йога, единоборцы с высокими ударами.</b> Если амплитуда нужна сразу, статика перед тренировкой оправдана: до 60&nbsp;с на мышцу, потом динамика и специфика движения. Эффект держится меньше получаса, поэтому ставь её ближе к выходу.</li>
+    <li><b>Гипертрофия и силовые.</b> Перед тестом 1ПМ или максимальной работой в изоляции длинные удержания убери, именно там потеря силы реальна. Короткие удержания и растяжка между подходами на других мышцах не мешают.</li>
+    <li><b>Лыжники и игровики.</b> Перед спринтом и прыжками короткая статика допустима, если после неё идёт динамическая часть разминки.</li>
+    <li><b>Программисты.</b> Растяжка как перерыв в сидении приятна и безопасна. Не обещай, что она снимет крепатуру или защитит от травм.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Kay, Blazevich. Med Sci Sports Exerc 2012, систематический обзор. Реферат. <a href="https://doi.org/10.1249/MSS.0b013e318225cb27">doi:10.1249/MSS.0b013e318225cb27</a></li>
+    <li id="s2">Behm et al. Appl Physiol Nutr Metab 2016, систематический обзор. Реферат. <a href="https://doi.org/10.1139/apnm-2015-0235">doi:10.1139/apnm-2015-0235</a></li>
+    <li id="s3">Warneke, Lohmann. J Sport Health Sci 2024, мета-анализ. <a href="https://doi.org/10.1016/j.jshs.2024.05.002">doi:10.1016/j.jshs.2024.05.002</a></li>
+    <li id="s4">Pope et al. Med Sci Sports Exerc 2000, РКИ. Реферат. <a href="https://doi.org/10.1097/00005768-200002000-00004">doi:10.1097/00005768-200002000-00004</a></li>
+    <li id="s5">Lauersen et al. Br J Sports Med 2014, мета-анализ РКИ. Реферат. <a href="https://doi.org/10.1136/bjsports-2013-092538">doi:10.1136/bjsports-2013-092538</a></li>
+    <li id="s6">McHugh, Cosgrave. Scand J Med Sci Sports 2010, обзор. Реферат. <a href="https://doi.org/10.1111/j.1600-0838.2009.01058.x">doi:10.1111/j.1600-0838.2009.01058.x</a></li>
+    <li id="s7">Herbert et al. Cochrane Database Syst Rev 2011. Реферат. <a href="https://doi.org/10.1002/14651858.CD004577.pub3">doi:10.1002/14651858.CD004577.pub3</a></li>
+    <li id="s8">Magnusson et al. J Physiol 1996. Реферат. <a href="https://doi.org/10.1113/jphysiol.1996.sp021768">doi:10.1113/jphysiol.1996.sp021768</a></li>
+    <li id="s9">Jones. Int J Sports Med 2002. Реферат. <a href="https://doi.org/10.1055/s-2002-19271">doi:10.1055/s-2002-19271</a></li>
+    <li id="s10">Анатомия профилактики травм в спорте (2022), стр. 18 и 177. Файл проекта.</li>
+    <li id="s11">Landow. Fighting Combat, стр. 4. Файл проекта.</li>
+    <li id="s12">Essentials of Strength Training and Conditioning, 5-е изд., гл. 15, стр. 863 и 880. Файл проекта.</li>
+    <li id="s13">Beyer et al. Am J Sports Med 2015. <a href="https://doi.org/10.1177/0363546515584760">doi:10.1177/0363546515584760</a> (для вопроса на повторение, из статьи 1)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. Клиент пришёл на плиометрическую тренировку. Какая разминка лучше всего соответствует рекомендациям NSCA?",
+      a: ["Статическая растяжка по 2 минуты на каждую мышцу ног", "Только раскатка на ролле лёжа", "Сразу рабочие прыжки, разминка отнимает силы", "Общая аэробная часть, затем динамическая растяжка в движениях, похожих на предстоящие"],
+      c: 3, why: "NSCA строит разминку по схеме RAMP: поднять температуру, затем активировать и мобилизовать через динамические движения, близкие к предстоящей работе. Динамическая растяжка названа предпочтительным способом увеличить амплитуду в разминке [12]." },
+    { q: "Что показал мета-анализ Warneke 2024 для прыжка, спринта и броска после статической растяжки?",
+      a: ["Умеренное ухудшение, как и у максимальной силы", "Ухудшения нет, у взрослых прыжок даже чуть улучшился", "Ухудшение только у тренированных", "Ухудшение только при удержаниях короче 30 с"],
+      c: 1, why: "ES +0,13 для атлетических тестов и +0,15 для прыжка у взрослых. Сила изолированной мышцы падает (−0,21, а при 60 с и дольше −0,84), в сложное движение это не переносится." },
+    { q: "Почему, по Magnusson 1996, после трёх недель растяжки задней поверхности бедра выросла амплитуда?",
+      a: ["Мышца удлинилась за счёт новых саркомеров", "Снизилась пассивная жёсткость мышцы", "Выросла переносимость растяжения", "Пропал миотатический рефлекс"],
+      c: 2, why: "При том же угле жёсткость и момент не изменились, ЭМГ была малой и до тренировок. Человек просто выдерживал больший момент и уходил дальше по той же кривой." },
+    { q: "Повторение, статья 1. Чем тяжёлая медленная работа отличалась от эксцентрического протокола Алфредсона при ахилловой тендинопатии через год?",
+      a: ["Результат такой же, а посещаемость выше: 92 % против 78 %", "Результат вдвое лучше", "Результат хуже, но меньше боли", "Разницы ни в чём"],
+      c: 0, why: "По Beyer 2015 клинический результат через год не различался, а тренировки с тяжёлой медленной нагрузкой посещали лучше [13]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

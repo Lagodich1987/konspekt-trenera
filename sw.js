@@ -9,7 +9,11 @@ self.addEventListener('install', function (e) {
         return fetch('content/index.json').then(function (r) { return r.json(); }).then(function (idx) {
           var files = [];
           idx.sections.forEach(function (s) { s.modules.forEach(function (m) { files.push('content/' + m + '.md'); }); });
-          return c.addAll(files);
+          return c.addAll(files).then(function () {
+            return fetch('content/articles.json').then(function (r) { return r.json(); }).then(function (arts) {
+              return c.addAll(['content/articles.json'].concat(arts.map(function (a) { return 'articles/' + a.n + '.html'; })));
+            }).catch(function () {});
+          });
         }).catch(function () {});
       });
     }).then(function () { return self.skipWaiting(); })

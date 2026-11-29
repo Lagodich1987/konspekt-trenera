@@ -1,0 +1,404 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 13. Каденс</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .ground { stroke: var(--muted); stroke-width: 2; fill: none; opacity: .55; }
+svg .dash { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+svg .dot { stroke: var(--panel); stroke-width: 2; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-main { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 13 · сб, 14 ноября · бег и выносливость · 7 минут</p>
+  <h1>Каденс</h1>
+  <p class="deck">Цифра 180 шагов в минуту пришла из подсчёта олимпийцев в 1984 году. Энергетический оптимум у обычных бегунов ниже, каденс растёт со скоростью, а прибавка 5–10&nbsp;% к своему каденсу заметно разгружает колено. Что это защищает от травм, пока не показано.</p>
+</header>
+
+<section>
+  <h2>180 описывает олимпийцев, и он не постоянен</h2>
+  <p>Дэниелс с женой провели Олимпиаду 1984 года, считая шаги бегунов от 800&nbsp;м до марафона. Вывод в книге: почти все элитные стайеры бегут с частотой 180 шагов в минуту или чуть больше, и этот ритм «практически не изменяется при изменении скорости», быстрее они бегут за счёт длины шага <a class="ref" href="#s1">[1]</a>. Отсюда совет начинающим подтягиваться к 180.</p>
+  <p>Измерения на обычных бегунах выглядят иначе. Тридцать опытных бегунов (от 24&nbsp;км в неделю) пробежали на беговой дорожке серию скоростей: на <span class="num">2,68 м/с</span> (6:13 на км) средний каденс был 169, на <span class="num">3,83 м/с</span> (4:21 на км) уже 178 <a class="ref" href="#s8">[8]</a>. Обзор 2026 года собрал данные по многим работам: у стайеров каденс лежит примерно от 150 до 210, растёт со скоростью, причём на медленных и средних скоростях прибавка идёт в основном через длину шага, а на высоких всё больше через частоту <a class="ref" href="#s9">[9]</a>. Наблюдение Дэниелса про длину шага, таким образом, отчасти верно, а вывод про постоянный ритм нет.</p>
+  <p>Ещё каденс зависит от тела. У 138 юных стайеров длина ноги и скорость вместе объясняли около половины разброса каденса: чем длиннее нога, тем он ниже <a class="ref" href="#s21">[21]</a>. Студенты-легкоатлеты бежали с каденсом 177, школьники 171, но и скорость у студентов была выше: <span class="num">4,6 м/с</span> (3:37 на км) против <span class="num">3,8 м/с</span> (4:23 на км) <a class="ref" href="#s16">[16]</a>. Босиком каденс выше на 4–6&nbsp;%, на траве и песке на 5–10&nbsp;% <a class="ref" href="#s9">[9]</a>.</p>
+  <p class="note"><b>Где книга расходится с данными.</b> Олимпийцы бегут на гоночной скорости, и у них действительно около 180. Переносить эту цифру на любителя на лёгком беге значит сравнивать разные скорости и разные ноги. Для экзамена запомни единицы: в NSCA один stride равен двум шагам, а скорость равна длине шага, умноженной на частоту <a class="ref" href="#s2">[2]</a>. В старых работах частоту считают в strides/min, поэтому «90» там это те же 180 шагов.</p>
+</section>
+
+<section>
+  <h2>Энергетический оптимум свой у каждого и обычно ниже 180</h2>
+  <p>Де Рёйтер посадил на дорожку 10 нетренированных мужчин и 10 бегунов. Скорость 80&nbsp;% от вентиляционного порога, семь частот шагов от −18 до +18&nbsp;% от своей, частоту задавал метроном, оптимум находили по минимуму потребления кислорода <a class="ref" href="#s6">[6]</a>. Новички сами выбирали 156 шагов в минуту при оптимуме 170, тренированные 169 при оптимуме 174. То есть у новичков разрыв около 9&nbsp;%, у бегунов около 3&nbsp;%. Оптимум, найденный по пульсу, не отличался от найденного по кислороду.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 232" role="img" aria-label="Каденс, выбранный самостоятельно, и энергетический оптимум. Новички: 156 и 170. Тренированные: 169 и 174. Либерман, 3,0 метра в секунду: оптимум 170. Отметка 180 правее всех оптимумов.">
+        <text x="14" y="20" class="t-head">Свой каденс и оптимум по кислороду</text>
+        <circle cx="20" cy="38" r="6" fill="var(--panel)" stroke="var(--fg)" stroke-width="2"/><text x="32" y="43">выбран сам</text>
+        <circle cx="130" cy="38" r="6" class="f-sol dot"/><text x="142" y="43">оптимум по O₂</text>
+        <line x1="310" y1="62" x2="310" y2="190" class="dash"/>
+        <text x="306" y="74" text-anchor="end" class="t-mute">180</text>
+        <text x="120" y="90" text-anchor="end">Новички</text>
+        <text x="120" y="106" text-anchor="end" class="t-mute">де Рёйтер</text>
+        <line x1="163.6" y1="92" x2="248.8" y2="92" class="axis"/>
+        <circle cx="163.6" cy="92" r="6" fill="var(--panel)" stroke="var(--fg)" stroke-width="2"><title>Выбран сам: 155,6</title></circle>
+        <circle cx="248.8" cy="92" r="7" class="f-sol dot"><title>Оптимум: 169,8</title></circle>
+        <text x="163.6" y="116" text-anchor="middle" class="t-mute">156</text>
+        <text x="248.8" y="116" text-anchor="middle">170</text>
+        <text x="120" y="138" text-anchor="end">Бегуны</text>
+        <text x="120" y="154" text-anchor="end" class="t-mute">де Рёйтер</text>
+        <line x1="242.8" y1="140" x2="275.2" y2="140" class="axis"/>
+        <circle cx="242.8" cy="140" r="6" fill="var(--panel)" stroke="var(--fg)" stroke-width="2"><title>Выбран сам: 168,8</title></circle>
+        <circle cx="275.2" cy="140" r="7" class="f-sol dot"><title>Оптимум: 174,2</title></circle>
+        <text x="236" y="164" text-anchor="middle" class="t-mute">169</text>
+        <text x="280" y="164" text-anchor="middle">174</text>
+        <text x="120" y="182" text-anchor="end">Либерман,</text>
+        <text x="120" y="198" text-anchor="end" class="t-mute">3,0 м/с</text>
+        <circle cx="247.6" cy="184" r="7" class="f-sol dot"><title>Оптимум: 169,6</title></circle>
+        <text x="266" y="189">170</text>
+        <line x1="130" y1="208" x2="340" y2="208" class="axis"/>
+        <path class="axis" d="M130 208 v5 M190 208 v5 M250 208 v5 M310 208 v5"/>
+        <text x="130" y="226" text-anchor="middle" class="t-mute">150</text>
+        <text x="190" y="226" text-anchor="middle" class="t-mute">160</text>
+        <text x="250" y="226" text-anchor="middle" class="t-mute">170</text>
+        <text x="310" y="226" text-anchor="middle" class="t-mute">180</text>
+        <text x="14" y="226" class="t-mute">шагов/мин</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Значения в масштабе, шаги в минуту. В работах частота дана в strides/min, я умножил на 2. Де Рёйтер: 10 + 10 мужчин, 80&nbsp;% от вентиляционного порога. Либерман: 14 бегунов разного роста и веса, только оптимум, выбранный каденс в реферате не указан.</figcaption>
+  </figure>
+  <p>Либерман проверил то же на 14 бегунах на <span class="num">3,0 м/с</span> (5:33 на км), задавая 150–190 шагов в минуту. Средний оптимум получился около 170 <a class="ref" href="#s7">[7]</a>. Механизм он описал как компромисс. Короткий шаг ставит стопу ближе к тазу и уменьшает торможение в опоре, но каждые +10 шагов в минуту увеличивают пиковый момент сгибателей бедра в фазе переноса на 5,8&nbsp;%. Этот компромисс объяснил половину индивидуального разброса оптимума.</p>
+  <p>Кривая расхода около оптимума пологая, U-образная <a class="ref" href="#s9">[9]</a>. Ограничения: выборки по 10–14 человек, дорожка, короткие отрезки. Мета-анализ Андерсон нашёл лишь очень слабые доказательства того, что прибавка каденса поднимает расход энергии и воспринимаемое усилие <a class="ref" href="#s10">[10]</a>. У Хайдершайта RPE вырос только на +10&nbsp;%, на +5&nbsp;% нет <a class="ref" href="#s3">[3]</a>.</p>
+</section>
+
+<section>
+  <h2>Короче шаг, меньше торможение и работа колена</h2>
+  <p>Классическая работа Хайдершайта: 45 любителей бежали на дорожке со своей скоростью <span class="num">2,9 м/с</span> (5:45 на км) и своим каденсом (в среднем 172,6), затем с ним же ±5 и ±10&nbsp;% под метроном <a class="ref" href="#s3">[3]</a>. При росте каденса шаг укорачивался, пятка вставала ближе к центру масс, падали тормозной импульс, вертикальные колебания центра масс и пиковое сгибание колена в опоре.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 312" role="img" aria-label="Бегун в момент касания при своём каденсе: стопа далеко впереди проекции центра масс, голень наклонена вперёд, тормозящая сила большая.">
+          <text x="14" y="20" class="t-head">Свой каденс</text>
+          <path class="ground" d="M6 262 H334"/>
+          <circle cx="160" cy="46" r="12" class="fig-man"/>
+          <path class="fig-man" d="M158 58 L151 128"/>
+          <path class="fig-man" d="M156 72 L176 100 L192 86 M156 72 L140 102 L126 118"/>
+          <path class="fig-man" d="M151 128 L126 184 L98 196"/>
+          <path class="fig-man" d="M151 128 L178 192 L210 250"/>
+          <path class="fig-man" d="M202 258 L230 252"/>
+          <circle cx="178" cy="192" r="5" class="f-sol"/>
+          <circle cx="151" cy="128" r="5" fill="var(--fg)"/>
+          <path class="dash" d="M151 136 V262"/>
+          <path class="s-sol" stroke-width="3" d="M200 252 H156 M164 246 L156 252 L164 258"/>
+          <path class="lead" d="M151 280 H206 M151 274 V286 M206 274 V286"/>
+          <text x="178" y="302" text-anchor="middle">далеко</text>
+          <path class="lead" d="M156 128 L238 104"/>
+          <text x="242" y="96">Центр</text>
+          <text x="242" y="112">масс</text>
+          <path class="lead" d="M196 222 L238 196"/>
+          <text x="242" y="186">Голень</text>
+          <text x="242" y="202">наклонена</text>
+          <text x="242" y="218">вперёд</text>
+          <text x="242" y="246" style="font-weight:600">Торможение</text>
+          <text x="242" y="262" style="font-weight:600">больше</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 312" role="img" aria-label="Тот же бегун при каденсе плюс 10 процентов: стопа ближе к проекции центра масс, голень вертикальнее, колено поглощает на 34 процента меньше энергии.">
+          <text x="14" y="20" class="t-head">Каденс +10 %</text>
+          <path class="ground" d="M6 262 H334"/>
+          <circle cx="160" cy="46" r="12" class="fig-man"/>
+          <path class="fig-man" d="M158 58 L151 128"/>
+          <path class="fig-man" d="M156 72 L172 98 L186 86 M156 72 L142 100 L130 114"/>
+          <path class="fig-man" d="M151 128 L132 182 L108 196"/>
+          <path class="fig-man" d="M151 128 L170 192 L184 250"/>
+          <path class="fig-man" d="M178 258 L204 254"/>
+          <circle cx="170" cy="192" r="5" class="f-sol"/>
+          <circle cx="151" cy="128" r="5" fill="var(--fg)"/>
+          <path class="dash" d="M151 136 V262"/>
+          <path class="s-sol" stroke-width="3" d="M178 252 H160 M168 246 L160 252 L168 258"/>
+          <path class="lead" d="M151 280 H180 M151 274 V286 M180 274 V286"/>
+          <text x="166" y="302" text-anchor="middle">ближе</text>
+          <path class="lead" d="M176 196 L238 170"/>
+          <text x="242" y="152">Колено</text>
+          <text x="242" y="168" style="font-weight:600">−34 %</text>
+          <text x="242" y="184">энергии</text>
+          <text x="242" y="246" style="font-weight:600">Торможение</text>
+          <text x="242" y="262" style="font-weight:600">меньше</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Вид сбоку в момент касания, схема без масштаба. Чёрная точка центр масс, пунктир его проекция на землю, красная стрелка тормозящая составляющая опорной реакции, красная точка колено. Скорость одна и та же, поэтому чаще значит короче. Цифра −34&nbsp;% из Хайдершайта: энергия, поглощённая коленом от касания до пикового сгибания. Фазы бегового шага: <a href="https://en.wikipedia.org/wiki/Running">Running в Википедии</a>.</figcaption>
+  </figure>
+  <p>Главный результат: колено поглощало на 20&nbsp;% меньше энергии при +5&nbsp;% и на 34&nbsp;% меньше при +10&nbsp;%. Тазобедренный сустав разгружался только при +10&nbsp;%, там же падали пиковое приведение бедра и моменты приведения и внутренней ротации. Снижение каденса на 10&nbsp;% нагружало все суставы. Колено оказалось самым чувствительным к каденсу. Систематический обзор 10 работ пришёл к тому же: с ростом частоты шагов падают колебания центра масс, опорная реакция и энергия, поглощаемая тазобедренным, коленным и голеностопным суставами. Выборки там в основном маленькие и мужские <a class="ref" href="#s4">[4]</a>.</p>
+  <p>Модель коленного сустава на 22 бегунах дала при +10&nbsp;% снижение среднего давления на хрящ надколенника на 10,4&nbsp;% <a class="ref" href="#s5">[5]</a>. Мета-анализ Андерсон по 36 биомеханическим работам: сильные доказательства уменьшения пикового сгибания колена, умеренные для момента разгибателей колена и приведения бедра, ограниченные для нагрузки на сустав надколенника и тормозного импульса <a class="ref" href="#s10">[10]</a>. Свежий мета-анализ 32 работ о беговой технике ставит прибавку каденса в ряд с укорочением шага и наклоном корпуса вперёд среди приёмов, снижающих силу и напряжение в суставе надколенника <a class="ref" href="#s19">[19]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 258" role="img" aria-label="Снижение нагрузки при прибавке каденса. Энергия, поглощённая коленом: минус 20 процентов при плюс 5, минус 34 процента при плюс 10. Давление на хрящ надколенника в модели: минус 10,4 процента при плюс 10. Пиковая сила под стопой на улице: минус 5,6 процента при плюс 7.">
+        <text x="14" y="20" class="t-head">На сколько падает нагрузка</text>
+        <text x="14" y="48">Энергия, поглощённая коленом · +5 %</text>
+        <path class="f-sol" d="M14 56 H153 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>−20 %, Хайдершайт 2011</title></path>
+        <text x="165" y="68">−20 %</text>
+        <text x="14" y="98">Энергия, поглощённая коленом · +10 %</text>
+        <path class="f-sol" d="M14 106 H253.1 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>−34 %, Хайдершайт 2011</title></path>
+        <text x="265" y="118">−34 %</text>
+        <text x="14" y="148">Давление на хрящ надколенника · +10 %</text>
+        <path class="f-sol" d="M14 156 H84.4 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>−10,4 %, модель, Ленхарт 2015</title></path>
+        <text x="100" y="168">−10,4 %</text>
+        <text x="14" y="198">Пиковая сила под стопой, улица · +7 %</text>
+        <path class="f-sol" d="M14 206 H50 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H14 Z"><title>−5,6 %, Мусгьерд 2021</title></path>
+        <text x="66" y="218">−5,6 %</text>
+        <line x1="14" y1="230" x2="300" y2="230" class="axis"/>
+        <path class="axis" d="M14 230 v5 M85.5 230 v5 M157 230 v5 M228.5 230 v5 M300 230 v5"/>
+        <text x="14" y="250" text-anchor="middle" class="t-mute">0</text>
+        <text x="85.5" y="250" text-anchor="middle" class="t-mute">10</text>
+        <text x="157" y="250" text-anchor="middle" class="t-mute">20</text>
+        <text x="228.5" y="250" text-anchor="middle" class="t-mute">30</text>
+        <text x="300" y="250" text-anchor="middle" class="t-mute">40 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Значения в масштабе, снижение от своего каденса. Это разные величины из разных работ, сравнивай их только по смыслу: одна и та же прибавка выглядит большой или маленькой в зависимости от того, что меряют. Последняя полоса: 15 бегунов на улице, метроном, каденс вырос на 7,3&nbsp;%, сила по датчикам в стельках <a class="ref" href="#s15">[15]</a>.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Шагов больше, но суммарная нагрузка всё равно ниже</h2>
+  <p>Очевидное возражение есть и у самого Хайдершайта: на ту же дистанцию приходится больше шагов, и выигрыш на каждом шаге может съесться числом циклов <a class="ref" href="#s3">[3]</a>. Это проверили. Тридцать один бегун 30 минут бежал на <span class="num">3,27 м/с</span> (5:06 на км) со своим каденсом и с +10&nbsp;%. Пиковые силы в суставе надколенника и в бедренно-большеберцовом суставе были ниже, и суммарная нагрузка за пробежку тоже, несмотря на лишние циклы. Пиковые силы квадрицепса, задней поверхности бедра и икроножной тоже снизились <a class="ref" href="#s13">[13]</a>. Ван Хорен на 19 бегунах посчитал накопленное повреждение с учётом того, что большие пики вредят непропорционально: прибавка каденса снижала его для сустава надколенника, большеберцовой кости и ахиллова сухожилия <a class="ref" href="#s14">[14]</a>.</p>
+  <p>Обе работы используют модели: внутренние силы рассчитаны, а не измерены. Нагрузка при этом перераспределяется, а не исчезает: сгибатели бедра работают больше <a class="ref" href="#s7">[7]</a>. И ещё одна оговорка из обзора 2026 года. Вместе с каденсом обычно растёт доля опоры в цикле шага, и часть эффекта, которую приписывают каденсу, может идти через неё <a class="ref" href="#s9">[9]</a>.</p>
+</section>
+
+<section>
+  <h2>Что это защищает от травм, пока не показано</h2>
+  <p>Систематический обзор Андерсон 2022 года нашёл по травмам только две работы <a class="ref" href="#s10">[10]</a>. По ним есть очень слабые доказательства уменьшения боли и улучшения функции у любителей с болью в передней поверхности колена. Почти все работы смотрели немедленный эффект, долгосрочный неизвестен. Мета-анализ РКИ по переобучению бега: тренировка каденса с умеренной уверенностью повышает каденс и снижает среднюю скорость нарастания вертикальной нагрузки (SMD −0,57), а на результат в беге не влияет. Данных по боли недостаточно <a class="ref" href="#s11">[11]</a>.</p>
+  <p>Наблюдательные данные тоже неубедительны. У 29 студентов-легкоатлетов каденс травмированных за сезон был 174,5, нетравмированных 178,9, разница незначима (p = 0,10) <a class="ref" href="#s16">[16]</a>. У школьников низкий каденс связывали с травмами голени, но каденс там же коррелировал со стажем (r = 0,44–0,45) <a class="ref" href="#s17">[17]</a>. Мой вывод: низкий каденс может быть просто признаком неопытного бегуна, а неопытность сама по себе фактор риска. Корреляция причину не доказывает.</p>
+  <p class="note"><b>Вывод для тренера.</b> Прибавка каденса это рабочий рычаг, чтобы снять нагрузку с колена и бедра при той же скорости. Цифры 180 он не требует, и обещать клиенту меньше травм на его основании нельзя.</p>
+</section>
+
+<section>
+  <h2>Как менять, если есть зачем</h2>
+  <p>Мета-анализ 20 работ (483 бегуна): за одно занятие каденс поднимается в среднем на 16 шагов в минуту, за курс из нескольких занятий примерно на 12. Метроном, обратная связь с часов или другие способы работали одинаково, величина и длительность вмешательства на итог не влияли <a class="ref" href="#s12">[12]</a>. В РКИ на 70 любителях 10 недель бега под метроном +10&nbsp;% три раза в неделю, от 15 до 40 минут, изменили кинематику: колено и бедро в момент касания стали более согнутыми <a class="ref" href="#s18">[18]</a>. Ниже моя сборка из этих данных.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Метроном с маятником">
+        <path class="f-bone" d="M36 136 L52 30 H68 L84 136 Z"/>
+        <path class="fig-man" d="M60 120 L78 44"/>
+        <rect x="70" y="60" width="12" height="9" rx="2" fill="var(--soleus)" transform="rotate(14 76 64)"/>
+        <path class="fig-arrow" d="M30 40 Q20 60 30 80 M90 40 Q100 60 90 80"/>
+      </svg>
+      <div>
+        <h3>Метроном +5&nbsp;% к своему</h3>
+        <p class="dose">лёгкий бег · отрезки 5–10 мин · 2–3 раза в неделю</p>
+        <p>Сначала измерь свой каденс на обычной лёгкой скорости. Ставь +5&nbsp;%, при боли в колене до +10&nbsp;%, скорость не меняй. Метроном в часах или в наушниках. По данным выше, способ подачи сигнала роли не играет.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Бегущая фигурка, стопа ставится под таз">
+        <path class="ground" d="M4 140 H116" style="stroke-width:2"/>
+        <circle cx="62" cy="16" r="8" class="fig-man"/>
+        <path class="fig-man" d="M61 25 L58 70 M60 36 L72 54 L80 46 M60 36 L48 56"/>
+        <path class="fig-man" d="M58 70 L44 104 L26 110"/>
+        <path class="fig-main" d="M58 70 L66 106"/>
+        <path class="fig-man" d="M66 106 L70 136 L84 136"/>
+        <path class="dash" d="M58 76 V140"/>
+      </svg>
+      <div>
+        <h3>Подсказка вместо цифры</h3>
+        <p class="dose">«короче и чаще» · «ставь стопу ближе под себя»</p>
+        <p>Для клиента без часов. Подсказка работает через ту же механику: стопа ближе к центру масс, меньше торможения. Проверяй по часам, что скорость не выросла, иначе это уже другой эксперимент.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Пологая U-образная кривая пульса от каденса с минимумом">
+        <path class="axis" d="M16 130 H108 M16 130 V24"/>
+        <path class="s-fg" stroke-width="3" d="M22 46 Q60 150 104 58"/>
+        <circle cx="64" cy="98" r="6" class="f-sol"/>
+        <text x="60" y="146" text-anchor="middle" class="t-mute" style="font-size:12px">каденс</text>
+      </svg>
+      <div>
+        <h3>Поиск оптимума по пульсу</h3>
+        <p class="dose">3–5 каденсов · по 5–8 мин на одной скорости</p>
+        <p>У де Рёйтера оптимум по пульсу совпадал с оптимумом по кислороду. В зале это можно приблизить: одна скорость, несколько каденсов под метроном, сравниваешь установившийся пульс. Это моя адаптация, в работе было семь частот и лабораторный протокол.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны с болью в передней поверхности колена.</b> +5–10&nbsp;% к своему каденсу при той же скорости, чтобы снять нагрузку с колена и продолжать бегать. Обещай разгрузку, снижение боли не гарантируй: доказательства очень слабые. Силовую это не заменяет.</li>
+    <li><b>Новички, в том числе программисты, начинающие бегать.</b> У них, скорее всего, каденс ниже своего оптимума примерно на 9&nbsp;%. Ориентир +5&nbsp;% к своему, а не 180.</li>
+    <li><b>Опытные бегуны и трейлраннеры без жалоб.</b> Их каденс близок к оптимуму, перестраивать его ради цифры смысла нет. На мягком грунте он и так вырастет на 5–10&nbsp;%.</li>
+    <li><b>Высокие клиенты.</b> Низкий каденс у них может быть следствием длинных ног. Сравнивай человека с ним самим на той же скорости.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Дэниелс Дж. От 800 метров до марафона, раздел «Частота шагов: шаг в правильном направлении». Файл проекта.</li>
+    <li id="s2">Essentials of Strength and Conditioning, 5-е изд., гл. 20, рис. 20.5, раздел Running Speed; раздел Exercise Economy. Файл проекта.</li>
+    <li id="s3">Heiderscheit et al. Med Sci Sports Exerc 2011, 45 бегунов. Полный текст. <a href="https://doi.org/10.1249/MSS.0b013e3181ebedf4">doi:10.1249/MSS.0b013e3181ebedf4</a></li>
+    <li id="s4">Schubert et al. Sports Health 2014, систематический обзор. Реферат. <a href="https://doi.org/10.1177/1941738113508544">doi:10.1177/1941738113508544</a></li>
+    <li id="s5">Lenhart et al. J Biomech 2015, модель, 22 человека. Реферат. <a href="https://doi.org/10.1016/j.jbiomech.2015.04.036">doi:10.1016/j.jbiomech.2015.04.036</a></li>
+    <li id="s6">de Ruiter et al. Eur J Sport Sci 2014, 10 + 10 мужчин. Реферат. <a href="https://doi.org/10.1080/17461391.2013.783627">doi:10.1080/17461391.2013.783627</a></li>
+    <li id="s7">Lieberman et al. J Exp Biol 2015, 14 бегунов. Реферат. <a href="https://doi.org/10.1242/jeb.125500">doi:10.1242/jeb.125500</a></li>
+    <li id="s8">Leacox et al. Int J Sports Phys Ther 2025, поперечное исследование, 30 бегунов. Реферат. <a href="https://doi.org/10.26603/001c.140544">doi:10.26603/001c.140544</a></li>
+    <li id="s9">Patoz et al. Sports Med Open 2026, нарративный обзор. Полный текст. <a href="https://doi.org/10.1186/s40798-026-01120-y">doi:10.1186/s40798-026-01120-y</a></li>
+    <li id="s10">Anderson et al. Sports Med Open 2022, систематический обзор и мета-анализ, 37 работ. Реферат. <a href="https://doi.org/10.1186/s40798-022-00504-0">doi:10.1186/s40798-022-00504-0</a></li>
+    <li id="s11">Doyle et al. J Orthop Sports Phys Ther 2022, мета-анализ 19 РКИ. Реферат. <a href="https://doi.org/10.2519/jospt.2022.10585">doi:10.2519/jospt.2022.10585</a></li>
+    <li id="s12">Goss et al. Gait Posture 2025, мета-анализ 20 работ. Реферат. <a href="https://doi.org/10.1016/j.gaitpost.2025.110009">doi:10.1016/j.gaitpost.2025.110009</a></li>
+    <li id="s13">Evans et al. J Biomech 2026, 31 бегун, модель. Реферат. <a href="https://doi.org/10.1016/j.jbiomech.2026.113304">doi:10.1016/j.jbiomech.2026.113304</a></li>
+    <li id="s14">Van Hooren et al. Scand J Med Sci Sports 2024, 19 бегунов, модель. Реферат. <a href="https://doi.org/10.1111/sms.14570">doi:10.1111/sms.14570</a></li>
+    <li id="s15">Musgjerd et al. Int J Sports Phys Ther 2021, 15 бегунов. Реферат. <a href="https://doi.org/10.26603/001c.25166">doi:10.26603/001c.25166</a></li>
+    <li id="s16">Luedke, Rauh. Front Sports Act Living 2021, проспективное наблюдение, 29 студентов. Реферат. <a href="https://doi.org/10.3389/fspor.2020.628348">doi:10.3389/fspor.2020.628348</a></li>
+    <li id="s17">Luedke et al. J Strength Cond Res 2021, 68 школьников. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000002891">doi:10.1519/JSC.0000000000002891</a></li>
+    <li id="s18">Molina-Molina et al. J Sports Sci 2024, РКИ, 70 бегунов. Реферат. <a href="https://doi.org/10.1080/02640414.2024.2330818">doi:10.1080/02640414.2024.2330818</a></li>
+    <li id="s19">Yu et al. Gait Posture 2025, мета-анализ 32 работ. Реферат. <a href="https://doi.org/10.1016/j.gaitpost.2025.110025">doi:10.1016/j.gaitpost.2025.110025</a></li>
+    <li id="s20">Blazevich, Babault. Front Physiol 2019. <a href="https://doi.org/10.3389/fphys.2019.01359">doi:10.3389/fphys.2019.01359</a> (для вопроса на повторение, из статьи 9)</li>
+    <li id="s21">Taylor-Haas et al. Gait Posture 2022, 138 юных бегунов. Реферат. <a href="https://doi.org/10.1016/j.gaitpost.2022.09.085">doi:10.1016/j.gaitpost.2022.09.085</a></li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. Какие две переменные определяют скорость бега?",
+      a: ["Длина шага и время полёта", "Длина шага и частота шагов", "Частота шагов и время опоры", "Вертикальные колебания центра масс и частота шагов"],
+      c: 1, why: "Скорость равна длине шага, умноженной на частоту. В терминологии NSCA один stride это два шага, правой и левой ногой." },
+    { q: "На сколько меньше энергии поглощало колено у Хайдершайта при каденсе +10 % на той же скорости?",
+      a: ["Около 5 %", "Около 10 %", "Около 20 %", "Около 34 %"],
+      c: 3, why: "−34 % при +10 % и −20 % при +5 %. Тазобедренный сустав разгружался только при +10 %. Цифра про энергию в колене, сила под стопой меняется гораздо меньше." },
+    { q: "Что показала работа де Рёйтера о выбранном каденсе?",
+      a: ["У новичков он ниже энергетического оптимума сильнее, чем у тренированных", "У всех он совпадает с оптимумом", "У тренированных он выше оптимума", "Оптимум у всех равен 180"],
+      c: 0, why: "Новички: 156 при оптимуме 170 шагов в минуту, тренированные: 169 при оптимуме 174. Оптимум, найденный по пульсу, совпадал с найденным по кислороду." },
+    { q: "Повторение, статья 9. Когда в большинстве работ наступает пик улучшения прыжка после тяжёлого вызывающего упражнения (PAPE)?",
+      a: ["Сразу, в первую минуту", "Через 2–3 минуты", "Через 6–10 минут", "Через 20–30 минут"],
+      c: 2, why: "Электрически вызванная PAP падает вдвое за 28 с, а пик PAPE приходится на 6–10 минут. Поэтому лёгкая цепь миозина вряд ли главный механизм PAPE [20]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

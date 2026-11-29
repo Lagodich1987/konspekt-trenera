@@ -1,0 +1,355 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 6. Бег под гору</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .ground { stroke: var(--muted); stroke-width: 2; fill: none; opacity: .55; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 6 · сб, 7 ноября · бег и выносливость · 7 минут</p>
+  <h1>Бег под гору</h1>
+  <p class="deck">На спуске пульс падает, а квадрицепс получает больше всего повреждений за весь забег. Одна тренировка спуска защищает примерно на шесть недель, а самый бережный шаг на спуске хуже всего готовит к следующему.</p>
+</header>
+
+<section>
+  <h2>Сердцу спуск дешёвый, бедру дорогой</h2>
+  <p>Минетти измерил энергозатраты бега у 10 бегунов на уклонах от −45 до +45&nbsp;%. На ровном бег стоит <span class="num">3,40 Дж/кг/м</span> независимо от скорости. Минимум приходится на уклон −20&nbsp;%: <span class="num">1,73 Дж/кг/м</span>, почти вдвое дешевле. Круче цена снова растёт и на −45&nbsp;% доходит до <span class="num">3,92</span>. Ниже −15&nbsp;% КПД соответствует эксцентрической работе мышц <a class="ref" href="#s1">[1]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 200" role="img" aria-label="Энергозатраты бега на метр пути. Уклон минус 45 процентов: 3,92 джоуля на килограмм на метр. Минус 20 процентов: 1,73. Ровно: 3,40.">
+        <text x="14" y="20" class="t-head">Цена метра бега, Дж/кг/м</text>
+        <line x1="104" y1="34" x2="104" y2="160" stroke="currentColor" stroke-opacity=".3"/>
+        <text x="96" y="62" text-anchor="end">−45&nbsp;%</text>
+        <path class="f-gas" d="M104 48 H300 a4 4 0 0 1 4 4 v12 a4 4 0 0 1 -4 4 H104 Z"><title>3,92 Дж/кг/м</title></path>
+        <text x="312" y="62">3,92</text>
+        <text x="96" y="102" text-anchor="end" style="font-weight:600">−20&nbsp;%</text>
+        <path class="f-sol" d="M104 88 H188.5 a4 4 0 0 1 4 4 v12 a4 4 0 0 1 -4 4 H104 Z"><title>1,73 Дж/кг/м</title></path>
+        <text x="200" y="102" style="font-weight:600">1,73 минимум</text>
+        <text x="96" y="142" text-anchor="end">ровно</text>
+        <path class="f-gas" d="M104 128 H274 a4 4 0 0 1 4 4 v12 a4 4 0 0 1 -4 4 H104 Z"><title>3,40 Дж/кг/м</title></path>
+        <text x="286" y="142">3,40</text>
+        <line x1="104" y1="160" x2="304" y2="160" class="axis"/>
+        <path class="axis" d="M104 160 v5 M155 160 v5 M206 160 v5 M257 160 v5"/>
+        <text x="104" y="180" text-anchor="middle" class="t-mute">0</text><text x="155" y="180" text-anchor="middle" class="t-mute">1</text><text x="206" y="180" text-anchor="middle" class="t-mute">2</text><text x="257" y="180" text-anchor="middle" class="t-mute">3</text>
+        <text x="14" y="198" class="t-mute">Для сравнения +45&nbsp;%: 18,93</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Minetti 2002, 10 бегунов, дорожка, значения в масштабе. Красным минимум. Подъём +45&nbsp;% не нарисован: полоса была бы в пять раз длиннее шкалы.</figcaption>
+  </figure>
+  <p>Механическая цена растёт в обратную сторону. В Калгари 19 человек бежали на инструментальной дорожке. На −10° (это около −18&nbsp;%) и <span class="num">4,17 м/с</span> (4:00 на км) тормозной импульс вдоль поверхности вырос на 166&nbsp;% относительно ровного, скорость нарастания нормальной нагрузки на 52&nbsp;%, а толкающий импульс упал на 75&nbsp;% <a class="ref" href="#s2">[2]</a>. Тело почти перестаёт толкаться и в основном тормозит.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Нога сбоку в опоре на ровном: колено согнуто умеренно, квадрицепс спереди бедра, сухожилие надколенника к голени, тормозная сила небольшая.">
+          <text x="14" y="20" class="t-head">Ровно</text>
+          <path class="ground" d="M0 292 H340"/>
+          <path class="bone" stroke-width="15" d="M150 70 L175 175"/>
+          <path class="bone" stroke-width="11" d="M175 175 L150 282"/>
+          <path class="bone" stroke-width="8" d="M140 289 H198"/>
+          <path class="s-gas" stroke-width="9" d="M138 92 L158 168 L163 190"/>
+          <path class="s-sol" stroke-width="14" d="M161 80 L184 158"/>
+          <ellipse cx="190" cy="172" rx="5" ry="8" class="f-bone"/>
+          <path class="s-ten" stroke-width="5" d="M190 180 L182 198"/>
+          <circle class="joint" cx="150" cy="70" r="10"/>
+          <circle class="joint" cx="175" cy="175" r="8"/>
+          <circle class="joint" cx="150" cy="282" r="6"/>
+          <path class="s-fg" stroke-width="2.5" d="M172 300 H122 M130 294 L122 300 L130 306"/>
+          <text x="118" y="322" class="t-mute">торможение</text>
+          <path class="lead" d="M182 120 L222 108"/>
+          <text x="226" y="104">Квадрицепс</text>
+          <text x="226" y="120" class="t-mute">тормозит</text>
+          <text x="226" y="136" class="t-mute">коротко</text>
+          <path class="lead" d="M187 190 L222 208"/>
+          <text x="226" y="206">Сухожилие</text>
+          <text x="226" y="222">надколенника</text>
+          <path class="lead" d="M140 130 L120 130"/>
+          <text x="116" y="126" text-anchor="end">Задняя</text>
+          <text x="116" y="142" text-anchor="end">поверхность</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Нога сбоку в опоре на спуске: стопа ставится ниже и впереди, колено согнуто сильнее, квадрицепс удлиняется под нагрузкой, тормозная сила вдоль склона больше.">
+          <text x="14" y="20" class="t-head">Спуск</text>
+          <path class="ground" d="M0 250 L340 330"/>
+          <path class="bone" stroke-width="15" d="M135 72 L195 170"/>
+          <path class="bone" stroke-width="11" d="M195 170 L195 286"/>
+          <path class="bone" stroke-width="8" d="M178 291 L232 304"/>
+          <path class="s-gas" stroke-width="9" d="M128 95 L182 174 L186 192"/>
+          <path class="s-sol" stroke-width="14" d="M153 78 L199 150"/>
+          <ellipse cx="208" cy="170" rx="5" ry="8" class="f-bone"/>
+          <path class="s-ten" stroke-width="5" d="M208 178 L203 196"/>
+          <circle class="joint" cx="135" cy="72" r="10"/>
+          <circle class="joint" cx="195" cy="170" r="8"/>
+          <circle class="joint" cx="195" cy="286" r="6"/>
+          <path class="s-fg" stroke-width="3.5" d="M208 312 L118 291 M128 289 L118 291 L126 298"/>
+          <path class="lead" d="M190 118 L226 100"/>
+          <text x="230" y="96" style="font-weight:600">Квадрицепс</text>
+          <text x="230" y="112">удлиняется</text>
+          <text x="230" y="128">под нагрузкой</text>
+          <path class="lead" d="M206 188 L228 200"/>
+          <text x="232" y="198">Сухожилие</text>
+          <text x="232" y="214">надколенника</text>
+          <text x="14" y="296" style="font-weight:600">Тормозной</text>
+          <text x="14" y="312" style="font-weight:600">импульс +166&nbsp;%</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Вид сбоку, схема без масштаба, бег вправо. Красный квадрицепс, синяя задняя поверхность бедра, охра сухожилие, серые кости. Стрелка внизу показывает тормозную силу опоры, на спуске она длиннее. Цифра +166&nbsp;% из работы Vernillo 2020 для −10° и 4,17 м/с. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Quadriceps_femoris_muscle">квадрицепс в Википедии</a>; про спуск как торможение квадрицепсом стр. 13 «Анатомии профилактики травм» <a class="ref" href="#s10">[10]</a>.</figcaption>
+  </figure>
+  <p>Отсюда главный парадокс для тренера: по пульсу и лактату спуск выглядит восстановлением, по мышце он ближе к тяжёлой эксцентрической силовой. У тренированных бегуний на −15&nbsp;% потребление O<sub>2</sub>, пульс и лактат были ниже, чем на ровном <a class="ref" href="#s5">[5]</a>. Пульсовые зоны дозу спуска не показывают (мой вывод).</p>
+</section>
+
+<section>
+  <h2>Одна тренировка защищает до шести недель</h2>
+  <p>Классика 1985 года. Три группы пробежали 30 минут под уклон −10° и повторили ту же пробежку через 3, 6 или 9 недель <a class="ref" href="#s3">[3]</a>. Через 3 и 6 недель боль была меньше, а креатинкиназа выросла на 63 и 62&nbsp;% вместо 340 и 272&nbsp;% в первый раз. Через 9 недель разницы с первой пробежкой уже не было.</p>
+  <p>В 2021 году группа Милле в Калгари повторила схему с силовыми замерами: 10 любителей, 30 минут на −20&nbsp;% и <span class="num">2,8 м/с</span> (5:57 на км), две сессии с промежутком 3 недели <a class="ref" href="#s4">[4]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 300" role="img" aria-label="Рост креатинкиназы после первой и второй пробежки под гору. Перерыв 3 недели: 340 и 63 процента. 6 недель: 272 и 62. 9 недель: 286, а вторая пробежка не отличалась от первой.">
+          <text x="14" y="20" class="t-head">Рост КК после спуска, %</text>
+          <rect x="14" y="31" width="12" height="12" rx="2" class="f-gas"/><text x="31" y="42">первый</text>
+          <rect x="100" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="117" y="42">повторный</text>
+          <line x1="96" y1="56" x2="96" y2="254" stroke="currentColor" stroke-opacity=".3"/>
+          <text x="88" y="92" text-anchor="end">3 нед.</text>
+          <path class="f-gas" d="M96 66 H272 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H96 Z"><title>340 %</title></path>
+          <text x="284" y="80">340</text>
+          <path class="f-sol" d="M96 86 H125.4 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H96 Z"><title>63 %</title></path>
+          <text x="137" y="100">63</text>
+          <text x="88" y="160" text-anchor="end">6 нед.</text>
+          <path class="f-gas" d="M96 134 H236 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H96 Z"><title>272 %</title></path>
+          <text x="248" y="148">272</text>
+          <path class="f-sol" d="M96 154 H124.8 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H96 Z"><title>62 %</title></path>
+          <text x="137" y="168">62</text>
+          <text x="88" y="228" text-anchor="end">9 нед.</text>
+          <path class="f-gas" d="M96 202 H243.4 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H96 Z"><title>286 %</title></path>
+          <text x="256" y="216">286</text>
+          <text x="104" y="238" class="t-mute">как в первый раз</text>
+          <line x1="96" y1="254" x2="276" y2="254" class="axis"/>
+          <path class="axis" d="M96 254 v5 M148 254 v5 M200 254 v5 M252 254 v5"/>
+          <text x="96" y="274" text-anchor="middle" class="t-mute">0</text><text x="148" y="274" text-anchor="middle" class="t-mute">100</text><text x="200" y="274" text-anchor="middle" class="t-mute">200</text><text x="252" y="274" text-anchor="middle" class="t-mute">300</text>
+          <text x="14" y="294" class="t-mute">Byrnes 1985, уклон −10°, 30 минут</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 300" role="img" aria-label="Первая и вторая пробежка под гору с перерывом 3 недели. Падение максимальной силы квадрицепса сразу после: 16,5 и 8,4 процента. Болезненность по шкале CR10: 2,73 и 0,72.">
+          <text x="14" y="20" class="t-head">Через 3 недели вдвое легче</text>
+          <rect x="14" y="31" width="12" height="12" rx="2" class="f-gas"/><text x="31" y="42">первая</text>
+          <rect x="100" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="117" y="42">вторая</text>
+          <text x="14" y="78">Потеря силы сразу после, %</text>
+          <path class="f-gas" d="M14 88 H190 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H14 Z"><title>−16,5 %</title></path>
+          <text x="206" y="102">16,5</text>
+          <path class="f-sol" d="M14 108 H99.6 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H14 Z"><title>−8,4 %</title></path>
+          <text x="115" y="122">8,4</text>
+          <text x="14" y="164">Боль в квадрицепсе, CR10</text>
+          <path class="f-gas" d="M14 174 H190 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H14 Z"><title>2,73</title></path>
+          <text x="206" y="188">2,73</text>
+          <path class="f-sol" d="M14 194 H56.4 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H14 Z"><title>0,72</title></path>
+          <text x="72" y="208">0,72</text>
+          <text x="14" y="248">Сила вернулась</text>
+          <text x="14" y="266" class="t-mute">после 48 ч против 24 ч</text>
+          <text x="14" y="294" class="t-mute">Khassetarash 2021, −20&nbsp;%, 2,8 м/с</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 3. Первая панель Byrnes 1985: для 9 недель цифры второй пробежки в реферате нет, есть только вывод «без разницы», поэтому полосы нет. Справа Khassetarash 2021, 10 мужчин; у силы и боли разные единицы, сравнивай полосы только внутри своей пары. Значения в масштабе.</figcaption>
+  </figure>
+  <p>После первой сессии креатинкиназа поднялась с 232 до 522 Ед/л к 48 часам, после второй значимо не выросла. Боль после первой держалась до 96 часов, после второй до 24 <a class="ref" href="#s4">[4]</a>. То же получили на 10 тренированных бегуньях с МПК около 53 мл/кг/мин, раньше спуски не бегавших: −15&nbsp;%, 3 недели между сессиями, вторая дала меньше боли и меньше лактата <a class="ref" href="#s5">[5]</a>. Высокий аэробный уровень от болезненной первой сессии спуска не избавляет.</p>
+  <p>Ограничения: выборки по 10–20 человек, в основном мужчины, дорожка с постоянным уклоном. Кривая угасания защиты известна по трём точкам из одной работы 1985 года.</p>
+</section>
+
+<section>
+  <h2>Защита сидит в нервной системе и в матриксе</h2>
+  <p>В работе Калгари периферическое утомление (ответ мышцы на стимуляцию нерва) после обеих сессий падало одинаково. Различалась произвольная активация: после первой сессии она упала на 8,6&nbsp;%, после второй не изменилась <a class="ref" href="#s4">[4]</a>. Авторы считают нейральную адаптацию важной частью защиты. Обзор называет ещё перестройку мышечно-сухожильного комплекса, внеклеточного матрикса и воспалительного ответа <a class="ref" href="#s6">[6]</a>.</p>
+  <p>Важная деталь по срокам. В другой работе сессии разделяли 5 дней, и защиты по силе не нашли. Авторы объясняют это тем, что укрепление матрикса начинается позже двух суток после нагрузки и, видимо, ещё не успело <a class="ref" href="#s4">[4]</a>. Это гипотеза. Практически: два тяжёлых спуска на одной неделе ещё не дают защиты второго.</p>
+  <p>Ещё один результат против интуиции: экономичность бега на ровном после спуска значимо не изменилась ни после первой, ни после второй сессии, хотя сила падала, а шаг становился чаще и «шаркающим» <a class="ref" href="#s4">[4]</a>. Обзор приводит работу, где экономичность ухудшалась <a class="ref" href="#s6">[6]</a>, так что ответ зависит от дозы повреждения.</p>
+</section>
+
+<section>
+  <h2>Доза: исследования бегут круче, чем советуют книги</h2>
+  <p>Дэниелс советует под уклон на дорожке не больше 6–8&nbsp;%: круче бег становится слишком быстрым, а квадрицепсы восстанавливаются долго <a class="ref" href="#s9">[9]</a>. Медиана протоколов в обзоре Бонтампса: −12&nbsp;%, 40 минут, <span class="num">11,3 км/ч</span> (5:19 на км) <a class="ref" href="#s6">[6]</a>. Совет Дэниелса разумен для обычного бегуна, но для защиты нужна именно повреждающая доза. В обзоре прямо сказано, что сильнее повреждение в первой сессии даёт и сильнее защиту, хотя данных о дозе мало.</p>
+  <p>Что известно о тренировке спуском из того же обзора <a class="ref" href="#s6">[6]</a>:</p>
+  <ul class="plain">
+    <li><b>Короткий блок.</b> Пять сессий за неделю по 5–15 минут на −10&nbsp;% уменьшили боль после последующего 45-минутного спуска. Десять сессий за две недели защитили лучше.</li>
+    <li><b>Сила.</b> Пять недель по три сессии на −10&nbsp;% подняли силу разгибателей колена на 9–24&nbsp;%, на МПК и экономичность не повлияли.</li>
+    <li><b>Пологий спуск у тренированных.</b> Восемь недель по две сессии на −5&nbsp;% не изменили экономичность и параметры шага.</li>
+    <li><b>Предварительная подготовка без спуска.</b> Сто медленных эксцентрических сокращений квадрицепса на изокинетике за 14 дней до спуска уменьшили рост КК через 48 часов на 79&nbsp;%. Десять максимальных изометрий на длинной мышце за 2 дня до спуска ускорили возврат силы и на 25&nbsp;% снизили боль, но не повлияли на КК и экономичность.</li>
+  </ul>
+  <p class="note"><b>Вывод для тренера.</b> Цель спусковой работы: перенести повреждение с гонки на тренировку, за 2–6 недель до старта. Пологий спуск на −5&nbsp;% как средство развития у тренированных себя не показал. Изометрию на длинной мышце можно ставить ближе к старту, когда повреждать уже нельзя, но защищает она слабее.</p>
+</section>
+
+<section>
+  <h2>Короткий шаг бережёт сейчас и хуже готовит потом</h2>
+  <p>Роулендс разделил 18 мужчин на три группы на первом спуске: шаг 92&nbsp;% от привычной длины, привычный и 108&nbsp;%. Через две недели все бежали привычным шагом <a class="ref" href="#s7">[7]</a>. По пересказу в обзоре, сразу после первой сессии сила упала на 8,8&nbsp;% при коротком шаге против 14,7 и 15,5&nbsp;% при длинном и привычном <a class="ref" href="#s6">[6]</a>. Зато на второй сессии меньше всего защиты от боли получила именно группа короткого шага. По силе защита появилась у всех.</p>
+  <p>Выводы авторов осторожные, выборка по 6 человек в группе. Логика понятна: меньше повреждения сегодня, меньше адаптации завтра. Отсюда моя схема: на гонке укорачивай шаг на крутых спусках, на тренировке за несколько недель до неё дай бегуну спуск в привычном шаге. Энергозатраты на спуске минимальны при привычной частоте, а сдвиг на ±5&nbsp;% их не ухудшает <a class="ref" href="#s6">[6]</a>.</p>
+</section>
+
+<section>
+  <h2>На гонке ущерб определяет темп на спуске</h2>
+  <p>После Tor des Géants (330 км, 24&nbsp;000 м набора и сброса) у 15 финишёров сила разгибателей колена упала на 24&nbsp;%, сгибателей стопы на 26&nbsp;% <a class="ref" href="#s8">[8]</a>. Авторы отмечают, что повреждений и утомления было меньше, чем после более коротких горных ультра, и объясняют это осторожным темпом в первой половине и недосыпом во второй. Это наблюдение без контроля над темпом. Связь с беговой механикой подтверждает лабораторная работа: пиковые силы опоры на спуске растут со скоростью <a class="ref" href="#s2">[2]</a>.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Трейлраннеры.</b> Первая повреждающая спусковая сессия: 20–30 минут на −10…−15&nbsp;% в умеренном темпе, потом 2–3 дня без интенсивной работы. Повтор не реже чем раз в 4–6 недель, последняя тяжёлая за 2–3 недели до старта. Ближе к старту только изометрия квадрицепса на длинной мышце и короткие спуски. Сборка моя, из сроков выше.</li>
+    <li><b>Шоссейники с перепадами.</b> Одна-две спусковые сессии в блоке. Обычный пульсовой контроль здесь не работает, планируй по уклону и времени.</li>
+    <li><b>Лыжники и танцоры.</b> Тот же механизм у любой новой эксцентрики. Первую тяжёлую эксцентрическую сессию сезона не ставь на неделю соревнований или выступлений.</li>
+    <li><b>Новички в беге.</b> Длинный спуск в первый раз даёт боль 2–4 дня. Предупреди и не ставь на следующий день интервалы.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Minetti et al. J Appl Physiol 2002. Реферат. <a href="https://doi.org/10.1152/japplphysiol.01177.2001">doi:10.1152/japplphysiol.01177.2001</a></li>
+    <li id="s2">Vernillo et al. Scand J Med Sci Sports 2020 (Part I). Реферат. <a href="https://doi.org/10.1111/sms.13708">doi:10.1111/sms.13708</a></li>
+    <li id="s3">Byrnes et al. J Appl Physiol 1985. Реферат. <a href="https://doi.org/10.1152/jappl.1985.59.3.710">doi:10.1152/jappl.1985.59.3.710</a></li>
+    <li id="s4">Khassetarash et al. J Sport Health Sci 2021. <a href="https://doi.org/10.1016/j.jshs.2021.06.001">doi:10.1016/j.jshs.2021.06.001</a></li>
+    <li id="s5">Tallis et al. Sports (Basel) 2024. Реферат. <a href="https://doi.org/10.3390/sports12060169">doi:10.3390/sports12060169</a></li>
+    <li id="s6">Bontemps et al. Sports Med 2020, обзор. <a href="https://doi.org/10.1007/s40279-020-01355-z">doi:10.1007/s40279-020-01355-z</a></li>
+    <li id="s7">Rowlands et al. J Sports Sci 2001. Реферат. <a href="https://doi.org/10.1080/02640410152006108">doi:10.1080/02640410152006108</a></li>
+    <li id="s8">Saugy et al. PLoS One 2013. Реферат. <a href="https://doi.org/10.1371/journal.pone.0065596">doi:10.1371/journal.pone.0065596</a></li>
+    <li id="s9">Дэниелс. От 800 метров до марафона, раздел о тренировке на беговой дорожке. Файл проекта.</li>
+    <li id="s10">Анатомия профилактики травм в спорте (2022), стр. 13. Файл проекта.</li>
+    <li id="s11">Essentials of Strength Training and Conditioning, 5-е изд., гл. 19 (плиометрика, восстановление до 72 ч). Файл проекта.</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. Клиент впервые пробежал длинный спуск, через два дня болит передняя поверхность бедра. Какой тип мышечного действия главным образом вызывает отсроченную болезненность?",
+      a: ["Концентрическое", "Изометрическое", "Эксцентрическое", "Концентрическое на высокой скорости"],
+      c: 2, why: "Отсроченную болезненность вызывает в первую очередь эксцентрика: мышца создаёт силу, удлиняясь. На спуске так тормозит квадрицепс. NSCA отмечает, что после эксцентрически нагруженной плиометрики болезненность и снижение мощности держатся до 72 часов [11]." },
+    { q: "Сколько, по Byrnes 1985, держится защита после одной 30-минутной пробежки под гору?",
+      a: ["Около недели", "Только три недели", "Без ограничения", "До шести недель, к девятой исчезает"],
+      c: 3, why: "Через 3 и 6 недель рост КК был около 60 % вместо 270–340 %, через 9 недель вторая пробежка не отличалась от первой." },
+    { q: "Что показала работа Khassetarash с двумя спусками через 3 недели?",
+      a: ["Потеря силы вдвое меньше, произвольная активация не упала, экономичность на ровном не изменилась", "Экономичность на ровном улучшилась примерно на 5 %", "Сила падала так же, только болело меньше", "Защиты не было, мешал высокий уклон"],
+      c: 0, why: "−16,5 % против −8,4 % силы, активация после второй сессии без изменений, экономичность значимо не менялась ни разу. Периферическое утомление было одинаковым." },
+    { q: "Повторение, статья 1. Что в реестре австралийского футбола предсказывало повторную травму икры в течение двух сезонов?",
+      a: ["Отёк на МРТ", "Прошлая травма икры", "Повреждение апоневроза", "Возраст старше 30 лет"],
+      c: 1, why: "Прошлая травма дала отношение рисков 6,7, а данные МРТ повтор не предсказывали. Для прогноза история травм важнее снимка." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

@@ -25,7 +25,7 @@ jobs:
       - name: Собрать сайт
         run: |
           mkdir -p _site
-          cp -r index.html style.css app.js sw.js manifest.webmanifest icon.svg content _site/
+          cp -r index.html style.css app.js sw.js manifest.webmanifest icon.svg content articles _site/
           base64 -d assets/icon-180.b64 > _site/icon-180.png
           base64 -d assets/icon-512.b64 > _site/icon-512.png
           sed -i "s/konspekt-v1/konspekt-${GITHUB_SHA::8}/" _site/sw.js

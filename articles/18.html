@@ -1,0 +1,393 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 18. Колено прыгуна</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-panel { fill: var(--panel); }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-bad { stroke: var(--bad); fill: none; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-quad { stroke: var(--soleus); stroke-width: 7; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 18 · чт, 19 ноября · травма · 8 минут</p>
+  <h1>Колено прыгуна</h1>
+  <p class="deck">Тендинопатия собственной связки надколенника. Почти половина элитных волейболистов, почти ноль у ориентировщиков. Знаменитая «обезболивающая изометрия» в независимых проверках дала в разы меньше, чем в первой работе на шести игроках, а выигрывает в итоге постепенная лестница нагрузки с прыжками в конце.</p>
+</header>
+
+<section>
+  <h2>Болеют те, кто прыгает и тормозит</h2>
+  <p>Норвежцы осмотрели 613 спортсменов национального уровня из девяти видов <a class="ref" href="#s1">[1]</a>. Симптомы на момент осмотра были у <span class="num">14,2&nbsp;%</span>. В волейболе <span class="num">44,6&nbsp;%</span>, в баскетболе <span class="num">31,9&nbsp;%</span>, а у велосипедистов и ориентировщиков ни одного случая. У мужчин чаще, чем у женщин: <span class="num">13,5&nbsp;%</span> против <span class="num">5,6&nbsp;%</span>. Болело в среднем 32 месяца. Это поперечное исследование, причину оно не устанавливает, но картина совпадает с механикой: страдает тот, у кого разгибатели колена много работают быстро и с большой силой.</p>
+  <p>Бег по ровному в этот список почти не попадает. Типичная жалоба описана в «Анатомии профилактики травм»: боль при приземлении, на спуске по лестнице и при беге под гору <a class="ref" href="#s2">[2]</a>.</p>
+</section>
+
+<section>
+  <h2>Где болит и почему наклонная доска грузит связку сильнее</h2>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Колено сбоку, перед справа. Четырёхглавая мышца через сухожилие тянет надколенник, от его нижнего полюса собственная связка идёт к бугристости большеберцовой кости. Боль обычно у нижнего полюса.">
+          <text x="14" y="20" class="t-head">Колено сбоку</text>
+          <rect x="96" y="30" width="30" height="140" rx="6" class="f-bone"/>
+          <circle cx="114" cy="186" r="32" class="f-bone"/>
+          <path class="f-sol" d="M128 34 C160 40 176 70 174 104 C172 128 166 140 160 150 L150 150 C150 120 142 80 128 60 Z"/>
+          <path class="s-ten" stroke-width="7" d="M156 140 L161 156"/>
+          <ellipse cx="160" cy="178" rx="11" ry="22" class="f-bone"/>
+          <path class="s-ten" stroke-width="8" d="M157 200 L144 254"/>
+          <rect x="76" y="218" width="78" height="20" rx="5" class="f-bone"/>
+          <rect x="98" y="236" width="30" height="86" rx="6" class="f-bone"/>
+          <path class="f-bone" d="M126 244 Q148 248 146 262 L126 266 Z"/>
+          <circle cx="156" cy="204" r="10" class="s-bad" stroke-width="2" stroke-dasharray="3 3"/>
+          <path class="lead" d="M172 80 L202 72"/>
+          <text x="206" y="68">Четырёхглавая</text>
+          <text x="206" y="84">мышца</text>
+          <path class="lead" d="M172 176 L202 168"/>
+          <text x="206" y="172">Надколенник</text>
+          <path class="lead" d="M166 204 L202 204"/>
+          <text x="206" y="200">Боль: нижний</text>
+          <text x="206" y="216">полюс</text>
+          <path class="lead" d="M151 232 L202 244"/>
+          <text x="206" y="244">Собственная связка</text>
+          <text x="206" y="260">надколенника</text>
+          <path class="lead" d="M146 258 L202 288"/>
+          <text x="206" y="288">Бугристость</text>
+          <text x="206" y="304">большеберцовой</text>
+          <text x="14" y="120" class="t-mute">Бедренная</text>
+          <text x="14" y="300" class="t-mute">Большеберцовая</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Присед на одной ноге на доске с наклоном 25 градусов. Колено уходит вперёд от линии реакции опоры, плечо силы относительно колена растёт, момент в колене примерно на 40 процентов больше, чем на ровном полу.">
+          <text x="14" y="20" class="t-head">Присед на доске 25°</text>
+          <path class="f-bone" d="M40 214 L270 321 L40 321 Z"/>
+          <circle cx="156" cy="50" r="11" class="fig-man"/>
+          <path class="fig-man" d="M154 62 L138 140"/>
+          <path class="fig-man" d="M150 78 L200 104"/>
+          <path class="fig-quad" d="M146 134 L212 176"/>
+          <path class="fig-man" d="M138 140 L222 190 L165 262 L160 270 L205 291"/>
+          <circle cx="222" cy="190" r="6" class="joint"/>
+          <path class="lead" d="M182 282 V72" stroke-dasharray="5 4"/>
+          <text x="188" y="66" class="t-mute">реакция опоры</text>
+          <path class="s-fg" stroke-width="2" d="M184 214 H214 M188 210 L184 214 L188 218 M210 210 L214 214 L210 218"/>
+          <text x="232" y="206">плечо</text>
+          <text x="232" y="222">силы</text>
+          <text x="216" y="120" style="font-weight:600">Момент</text>
+          <text x="216" y="136" style="font-weight:600">в колене +40&#160;%</text>
+          <text x="216" y="152" class="t-mute">против пола</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Схема без масштаба. Слева анатомия: связка идёт от нижнего полюса надколенника к бугристости большеберцовой кости, боль чаще всего у полюса. Справа механизм доски: колено уходит вперёд от вертикали реакции опоры, плечо растёт, растёт и момент. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Patellar_ligament">Patellar ligament в Википедии</a> и раздел о боли в передней части колена на стр. 127 в «Анатомии профилактики травм».</figcaption>
+  </figure>
+  <p>Цифра справа из биомеханики приседа на одной ноге у пяти человек: при наклоне доски от 15° и больше момент в колене вырос на 40&nbsp;%, а моменты в тазобедренном и голеностопе упали <a class="ref" href="#s12">[12]</a>. Рюкзак 10&nbsp;кг на доске 25° добавил ещё 23&nbsp;%. Важная деталь из той же работы: глубже 60° сгибания сила в пателлофеморальном суставе растёт круче, чем в связке. Для связки глубина не главное, а суставу под надколенником она обходится дорого.</p>
+</section>
+
+<section>
+  <h2>Воспаления там нет, хотя учебник NSCA пишет «тендинит»</h2>
+  <p>В учебнике NSCA повторяющиеся большие силы на связку надколенника ведут к «тендиниту с болезненностью и отёком», и там же важная мысль: сам по себе силовой тренинг риска не несёт, проблема в объёме и интенсивности без постепенной прогрессии <a class="ref" href="#s3">[3]</a>. Со второй частью исследования согласны. С термином нет. В гистологии хронической тендинопатии воспалительных клеток минимум, главная находка это дегенеративные изменения структуры, поэтому противовоспалительное лечение не рекомендуется и не работает <a class="ref" href="#s11">[11]</a>. «Анатомия профилактики травм» пишет так же: при хроническом течении активного воспаления, скорее всего, нет <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Практический смысл: укол кортикостероида снимает боль на время. В РКИ на 39 мужчинах он дал хороший результат к 12 неделям, а к полугоду состояние ухудшилось. Эксцентрика и тяжёлая медленная работа результат удержали <a class="ref" href="#s9">[9]</a>.</p>
+</section>
+
+<section>
+  <h2>Изометрия обезболивает слабее, чем обещала первая работа</h2>
+  <p>В 2015 году шесть волейболистов делали либо 5 удержаний по 45&nbsp;с в разгибании ноги, либо динамические повторы. Боль в одноногом приседе на наклонной доске после изометрии упала с 7,0 почти до нуля и держалась 45 минут. Авторы зафиксировали снижение коркового торможения и рост максимальной силы на 18,7&nbsp;% <a class="ref" href="#s4">[4]</a>. Отсюда пошла мода на «изометрию перед игрой».</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 232" role="img" aria-label="Снижение боли сразу после упражнения, баллы из 10. Rio 2015, 6 человек: изометрия 6,8, изотоника 2,6. Holden 2020, 21 человек: в среднем 0,9, без разницы между видами.">
+        <text x="14" y="20" class="t-head">Насколько упала боль, баллы из 10</text>
+        <rect x="14" y="32" width="12" height="12" rx="2" class="f-sol"/><text x="31" y="43">изометрия</text>
+        <rect x="118" y="32" width="12" height="12" rx="2" class="f-gas"/><text x="135" y="43">динамика</text>
+        <path class="grid" d="M180 58 V182 M230 58 V182 M280 58 V182 M330 58 V182"/>
+        <text x="122" y="82" text-anchor="end">Rio 2015</text>
+        <text x="122" y="98" text-anchor="end" class="t-mute">6 человек</text>
+        <path class="f-sol" d="M130 66 H296 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Изометрия: −6,8</title></path>
+        <text x="306" y="78" style="font-weight:600">6,8</text>
+        <path class="f-gas" d="M130 84 H191 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Динамика: −2,6</title></path>
+        <text x="202" y="96">2,6</text>
+        <text x="122" y="136" text-anchor="end">Holden 2020</text>
+        <text x="122" y="152" text-anchor="end" class="t-mute">21 человек</text>
+        <path class="f-sol" d="M130 124 H148.5 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Оба вида вместе: −0,9</title></path>
+        <path class="f-gas" d="M130 140 H148.5 a4 4 0 0 1 4 4 v6 a4 4 0 0 1 -4 4 H130 Z"><title>Оба вида вместе: −0,9</title></path>
+        <text x="162" y="142">0,9, разницы нет</text>
+        <line x1="130" y1="182" x2="330" y2="182" class="axis"/>
+        <path class="axis" d="M130 182 v5 M180 182 v5 M230 182 v5 M280 182 v5 M330 182 v5"/>
+        <text x="130" y="202" text-anchor="middle" class="t-mute">0</text>
+        <text x="180" y="202" text-anchor="middle" class="t-mute">2</text>
+        <text x="230" y="202" text-anchor="middle" class="t-mute">4</text>
+        <text x="280" y="202" text-anchor="middle" class="t-mute">6</text>
+        <text x="330" y="202" text-anchor="middle" class="t-mute">8</text>
+        <text x="14" y="224" class="t-mute">Боль в одноногом приседе на доске</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Значения в масштабе. У Holden опубликовано общее снижение 0,9 при отсутствии разницы между видами упражнений, поэтому обе полосы одной длины.</figcaption>
+  </figure>
+  <p>Независимая датская группа повторила дизайн на 21 человеке, участники не знали гипотезы. Боль снизилась на 0,9 балла, одинаково после изометрии и после динамики, и к 45-й минуте эффект исчез <a class="ref" href="#s7">[7]</a>. Мета-анализ трёх РКИ: изометрия против изотоники, разница −1,03 балла, 95&nbsp;% ДИ от −2,6 до 0,5, незначимо <a class="ref" href="#s8">[8]</a>.</p>
+  <p>Картина не однородна. В сезонном РКИ группы Рио (20 игроков, 4 недели) изометрия снова давала больше немедленного обезболивания <a class="ref" href="#s5">[5]</a>, а в параллельной работе на 29 игроках за 4 недели боль одинаково снизилась в обеих группах <a class="ref" href="#s6">[6]</a>. Мой вывод: сильный эффект изометрии виден в основном в работах её авторов, независимые проверки дают малый и общий для любой силовой работы эффект. Сокращение тяжело грузит связку и немного обезболивает, конкретный режим вторичен.</p>
+  <p class="note"><b>Где книга из базы расходится с данными.</b> В Jumper's Knee Protocol изометрия первой стадии подаётся как способ «восстановить нормальную работу мозга», а ускорить это предлагают метрономом на 60 ударов, движениями глаз и рукой на квадрицепсе <a class="ref" href="#s13">[13]</a>. Корковый механизм опирается на одну работу с шестью участниками. Данных о метрономе и движениях глаз при тендинопатии я не нашёл. Сама лестница стадий в протоколе разумная и совпадает с той, что выиграла РКИ ниже.</p>
+</section>
+
+<section>
+  <h2>Эксцентрика на доске проиграла лестнице нагрузки</h2>
+  <p>Классика лечения: эксцентрический присед на доске 25°, дважды в день, через боль. В сезоне она не сработала: волейболисты, которые продолжали играть, 12 недель делали 3 × 15 дважды в день, и балл VISA-P не изменился, как и у контрольной группы <a class="ref" href="#s10">[10]</a>. Выполнили они при этом только 59&nbsp;% назначенного объёма.</p>
+  <p>Самое крупное РКИ по этой травме, JUMPER, сравнило эксцентрику с прогрессивной нагрузкой связки на 76 пациентах <a class="ref" href="#s11">[11]</a>. Это были в основном хронические случаи: медиана симптомов 2 года, 82&nbsp;% уже лечились безуспешно. Прогрессивная программа шла по четырём стадиям: изометрия, динамика, прыжки, спорт. Переход дальше разрешался, если боль в одноногом приседе была не выше 3 из 10 и стадия длилась не меньше недели.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 250" role="img" aria-label="VISA-P по неделям. Лестница нагрузки: 56, 72, 84. Эксцентрика: 57, 71, 75. До 12 недели линии идут вместе, к 24 неделе расходятся на 9 баллов.">
+        <text x="14" y="20" class="t-head">VISA-P, баллы из 100</text>
+        <rect x="14" y="32" width="12" height="12" rx="2" class="f-sol"/><text x="31" y="43">лестница нагрузки</text>
+        <rect x="170" y="32" width="12" height="12" rx="2" class="f-gas"/><text x="187" y="43">эксцентрика</text>
+        <path class="grid" d="M50 77.5 H300 M50 115 H300 M50 152.5 H300"/>
+        <line x1="50" y1="190" x2="300" y2="190" class="axis"/>
+        <text x="42" y="81.5" text-anchor="end" class="t-mute">80</text>
+        <text x="42" y="119" text-anchor="end" class="t-mute">70</text>
+        <text x="42" y="156.5" text-anchor="end" class="t-mute">60</text>
+        <text x="42" y="194" text-anchor="end" class="t-mute">50</text>
+        <polyline class="s-gas" stroke-width="2" points="60,163.8 175,112.4 290,95.5"/>
+        <polyline class="s-sol" stroke-width="2" points="60,167.5 175,108.6 290,62.5"/>
+        <circle cx="60" cy="163.8" r="4.5" class="f-gas" stroke="var(--panel)" stroke-width="2"><title>Эксцентрика, старт: 57</title></circle>
+        <circle cx="175" cy="112.4" r="4.5" class="f-gas" stroke="var(--panel)" stroke-width="2"><title>Эксцентрика, 12 недель: 70,7</title></circle>
+        <circle cx="290" cy="95.5" r="4.5" class="f-gas" stroke="var(--panel)" stroke-width="2"><title>Эксцентрика, 24 недели: 75,2</title></circle>
+        <circle cx="60" cy="167.5" r="4.5" class="f-sol" stroke="var(--panel)" stroke-width="2"><title>Лестница, старт: 56</title></circle>
+        <circle cx="175" cy="108.6" r="4.5" class="f-sol" stroke="var(--panel)" stroke-width="2"><title>Лестница, 12 недель: 72,1</title></circle>
+        <circle cx="290" cy="62.5" r="4.5" class="f-sol" stroke="var(--panel)" stroke-width="2"><title>Лестница, 24 недели: 84,0</title></circle>
+        <text x="306" y="67" style="font-weight:600">84</text>
+        <text x="306" y="100">75</text>
+        <text x="60" y="210" text-anchor="middle" class="t-mute">0</text>
+        <text x="175" y="210" text-anchor="middle" class="t-mute">12</text>
+        <text x="290" y="210" text-anchor="middle" class="t-mute">24</text>
+        <text x="175" y="232" text-anchor="middle" class="t-mute">недели</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Breda 2021, оценённые средние с поправками, в масштабе. Шкала VISA-P начинается с 50. Минимальная клинически важная разница 13 баллов.</figcaption>
+  </figure>
+  <p>К 12 неделям разницы не было: 1 балл. К 24 неделям 9 баллов (95&nbsp;% ДИ 1–16) в пользу лестницы. Возврат в свой спорт на прежний уровень <span class="num">43&nbsp;%</span> против <span class="num">27&nbsp;%</span>, но это незначимо. Упражнения лестницы болели меньше: 2 из 10 против 4. Авторы сами отмечают, что разница появилась во второй половине программы, когда начались прыжки, и что ожидаемого обезболивания от изометрии свежие работы не подтвердили.</p>
+  <p>Честные ограничения. Интервал широкий, его нижний край 1 балл. Пациентов не курировали, программу выполняли без тренера, и приверженность была низкой: 40&nbsp;% и 49&nbsp;% назначенных занятий. Меньше половины вернулись на прежний уровень даже в лучшей группе. А сетевой мета-анализ 37 РКИ 2021 года всё ещё называет эксцентрику первой линией, оговаривая, что доказательства для всех вариантов низкого качества <a class="ref" href="#s8">[8]</a>. Прямое сравнение одного крупного РКИ я ставлю выше, но вопрос не закрыт.</p>
+  <p>Тяжёлая медленная работа (HSR) стоит рядом с лестницей. В датском РКИ она дала такой же устойчивый эффект, как эксцентрика, лучшую удовлетворённость к полугоду и ускорение обновления коллагена <a class="ref" href="#s9">[9]</a>. Механические свойства сухожилия при этом не изменились ни в одной группе.</p>
+</section>
+
+<section>
+  <h2>Как это выглядит в зале</h2>
+  <p>Ниже стадии JUMPER с дозировками из статьи <a class="ref" href="#s11">[11]</a>. Выбор упражнений внутри стадии мой, по двигательным паттернам: доминанта колена в изометрии, затем в динамике, затем эластичная работа.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек сидит в тренажёре для разгибания ног, колено согнуто примерно на 60 градусов, удержание">
+        <rect x="18" y="82" width="54" height="10" rx="2" class="f-bone"/>
+        <rect x="14" y="40" width="10" height="52" rx="2" class="f-bone"/>
+        <circle cx="34" cy="26" r="9" class="fig-man"/>
+        <path class="fig-man" d="M32 36 L36 80 L80 80 L100 116"/>
+        <path class="fig-quad" d="M44 74 L74 74"/>
+        <rect x="95" y="112" width="16" height="10" rx="2" fill="var(--fg)"/>
+        <path class="fig-man" d="M34 48 L52 70"/>
+      </svg>
+      <div>
+        <h3>Стадия 1. Изометрия</h3>
+        <p class="dose">5 × 45 с · колено 60° · 70&nbsp;% от максимума · каждый день</p>
+        <p>Разгибание ноги или жим ногой одной ногой. Цель: вернуть связке нагрузку без всплеска боли. Обезболивание после подхода считай бонусом, по данным выше он у разных людей разный.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Присед на одной ноге на наклонной доске, колено выходит вперёд">
+        <path class="f-bone" d="M10 120 L100 142 L10 142 Z"/>
+        <circle cx="52" cy="16" r="9" class="fig-man"/>
+        <path class="fig-man" d="M51 26 L44 66 L80 84 L58 120 L80 126"/>
+        <path class="fig-quad" d="M50 68 L74 80"/>
+        <path class="fig-man" d="M50 36 L74 50"/>
+        <path class="fig-arrow" d="M104 70 V100 M98 93 L104 100 L110 93"/>
+      </svg>
+      <div>
+        <h3>Стадия 2. Динамика</h3>
+        <p class="dose">4 × 15 → 4 × 6 · через день · амплитуда 10–60° → 0–90°</p>
+        <p>Жим ногой, разгибание, затем присед на доске и сплит-присед с весом. Медленно в обе стороны. Вес растёт, повторы падают, амплитуда расширяется по мере того, как боль держится на 3 и ниже.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Прыжок на тумбу: человек в полёте с согнутыми коленями над тумбой">
+        <rect x="62" y="100" width="48" height="44" rx="2" class="f-bone"/>
+        <rect x="4" y="138" width="56" height="6" rx="2" class="f-bone"/>
+        <circle cx="46" cy="22" r="9" class="fig-man"/>
+        <path class="fig-man" d="M46 32 L44 66 L66 80 L58 98 M44 66 L56 88 L48 104"/>
+        <path class="fig-quad" d="M48 68 L62 78"/>
+        <path class="fig-man" d="M45 42 L28 30"/>
+        <path class="fig-arrow" d="M20 120 Q30 90 54 84"/>
+      </svg>
+      <div>
+        <h3>Стадия 3. Прыжки и смена направления</h3>
+        <p class="dose">3 × 10 на двух → 6 × 10 на одной · каждый третий день</p>
+        <p>Прыжки из приседа, на тумбу, резкие смены направления. Именно на этой стадии группы разошлись, поэтому её не пропускай даже у клиента, которому «уже не больно». Затем стадия 4: специфика спорта раз в 2–3 дня, изометрия в остальные дни, стадии 1–2 дважды в неделю для поддержки.</p>
+      </div>
+    </article>
+  </div>
+  <p>Самый быстрый возврат в спорт по этой программе занимал 4 недели. Реальный срок у хронических случаев ближе к полугоду.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Игровики, танцоры, единоборцы с прыжками и ударами ногами.</b> Главная группа риска. Боль у нижнего полюса при приземлении: силовую не отменяй, перестрой её в лестницу из четырёх стадий, а прыжковый объём в спорте сократи на первые недели. Критерий перехода: боль в одноногом приседе не выше 3 из 10.</li>
+    <li><b>Если клиент в сезоне и бросить игры не может.</b> Эксцентрика через боль на фоне полного игрового объёма не помогла. Тяжёлая изометрия или медленная динамика 4 раза в неделю снижали боль за 4 недели, режим можно выбрать по удобству клиента.</li>
+    <li><b>Лыжники и трейлраннеры.</b> Длинные спуски грузят разгибатели колена эксцентрически, и именно спуск провоцирует боль. Наклонная доска с весом для них полезна и как тест, и как упражнение. Это мой перенос, отдельных данных по этим видам я не нашёл.</li>
+    <li><b>Бегуны по ровному и гипертрофия.</b> Колено прыгуна у них редкость. Глубокие приседы связке не враг, риск в резком росте объёма и интенсивности, как пишет и NSCA. Боль спереди под надколенником при глубоком приседе чаще говорит о пателлофеморальном суставе, его нагрузка за 60° растёт быстрее.</li>
+    <li><b>Всем с хронической болью.</b> Укол кортикостероида и противовоспалительные таблетки не решают задачу, воспаления там почти нет. Ставь срок в полгода и учитывай, что без контроля клиент выполнит меньше половины программы.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Lian et al. Am J Sports Med 2005, поперечное исследование, 613 спортсменов. Реферат. <a href="https://doi.org/10.1177/0363546504270454">doi:10.1177/0363546504270454</a></li>
+    <li id="s2">Анатомия профилактики травм в спорте (2022), стр. 4 и 127. Файл проекта.</li>
+    <li id="s3">Essentials of Strength Training and Conditioning, 5-е изд., гл. 2, стр. 167. Файл проекта.</li>
+    <li id="s4">Rio et al. Br J Sports Med 2015, рандомизированное перекрёстное, 6 волейболистов. Реферат. <a href="https://doi.org/10.1136/bjsports-2014-094386">doi:10.1136/bjsports-2014-094386</a></li>
+    <li id="s5">Rio et al. Clin J Sport Med 2017, РКИ в сезоне, 20 спортсменов. Реферат. <a href="https://doi.org/10.1097/JSM.0000000000000364">doi:10.1097/JSM.0000000000000364</a></li>
+    <li id="s6">van Ark et al. J Sci Med Sport 2016, РКИ в сезоне, 29 спортсменов. Реферат. <a href="https://doi.org/10.1016/j.jsams.2015.11.006">doi:10.1016/j.jsams.2015.11.006</a></li>
+    <li id="s7">Holden et al. J Sci Med Sport 2020, рандомизированное перекрёстное, 21 человек. Реферат. <a href="https://doi.org/10.1016/j.jsams.2019.09.015">doi:10.1016/j.jsams.2019.09.015</a></li>
+    <li id="s8">Challoumas et al. BMJ Open Sport Exerc Med 2021, систематический обзор и сетевой мета-анализ 37 РКИ. Реферат. <a href="https://doi.org/10.1136/bmjsem-2021-001110">doi:10.1136/bmjsem-2021-001110</a></li>
+    <li id="s9">Kongsgaard et al. Scand J Med Sci Sports 2009, РКИ, 39 мужчин. Реферат. <a href="https://doi.org/10.1111/j.1600-0838.2009.00949.x">doi:10.1111/j.1600-0838.2009.00949.x</a></li>
+    <li id="s10">Visnes et al. Clin J Sport Med 2005, РКИ в сезоне, 29 волейболистов. Реферат. <a href="https://doi.org/10.1097/01.jsm.0000168073.82121.20">doi:10.1097/01.jsm.0000168073.82121.20</a></li>
+    <li id="s11">Breda et al. Br J Sports Med 2021, РКИ JUMPER, 76 пациентов. Полный текст. <a href="https://doi.org/10.1136/bjsports-2020-103403">doi:10.1136/bjsports-2020-103403</a></li>
+    <li id="s12">Zwerver et al. Br J Sports Med 2007, биомеханика, 5 человек. Реферат. <a href="https://doi.org/10.1136/bjsm.2006.032482">doi:10.1136/bjsm.2006.032482</a></li>
+    <li id="s13">Jumper's Knee Protocol, разделы The Protocol и Stage 1 Isometrics. Файл проекта.</li>
+    <li id="s14">Miller et al. Med Sci Sports Exerc 2014. <a href="https://doi.org/10.1249/MSS.0000000000000135">doi:10.1249/MSS.0000000000000135</a> (для вопроса на повторение, из статьи 14)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Вопрос NSCA. Какова главная механическая функция надколенника?",
+      a: ["Уменьшать трение четырёхглавой мышцы о бедренную кость", "Отодвигать сухожилие четырёхглавой от оси вращения колена и увеличивать её плечо силы", "Стабилизировать колено во фронтальной плоскости", "Гасить ударную нагрузку при приземлении"],
+      c: 1, why: "Учебник NSCA: надколенник держит сухожилие квадрицепса дальше от оси коленного сустава, увеличивая плечо силы и механическое преимущество. Там же: повторяющиеся большие силы без постепенной прогрессии перегружают связку надколенника." },
+    { q: "Что показала независимая проверка изометрии (Holden 2020, 21 человек)?",
+      a: ["Боль ушла почти полностью и держалась 45 минут", "Изометрия обезболила втрое сильнее динамики", "Боль выросла после изометрии", "Боль снизилась на 0,9 балла одинаково после изометрии и динамики, к 45-й минуте эффект пропал"],
+      c: 3, why: "Почти полное обезболивание было в работе Rio 2015 на шести игроках. Мета-анализ трёх РКИ тоже не нашёл значимой разницы между изометрией и изотоникой." },
+    { q: "Когда в РКИ JUMPER прогрессивная нагрузка обогнала эксцентрику?",
+      a: ["К 24-й неделе, во второй половине программы, когда пошли прыжки", "Уже к 12-й неделе", "Только по доле вернувшихся в спорт", "Обогнала только по удовлетворённости"],
+      c: 0, why: "К 12 неделям разница 1 балл VISA-P, к 24 неделям 9 баллов. Возврат в спорт 43\u00a0% против 27\u00a0% и общая удовлетворённость значимо не различались." },
+    { q: "Повторение, статья 14. Что показал Miller 2014 о нагрузке на колено в беге и ходьбе?",
+      a: ["На метр пути в беге нагрузка втрое выше", "На метр пути в беге нагрузка вдвое ниже", "Пик в беге втрое выше, а нагрузка на метр почти та же: 0,80 против 0,75 веса тела", "Пиковая сила в беге и ходьбе одинакова"],
+      c: 2, why: "8,02 веса тела в беге против 2,72 в ходьбе, но шаг длиннее, а опора короче. Статья 14 показала, почему этот расчёт сам по себе безопасность бега не объясняет [14]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

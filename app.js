@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.1.0';
   var STORE_KEY = 'bcs:v1';
   var DAY = 86400000;
   var INTERVALS = [0, 1, 3, 7, 16, 35, 90]; // дни по «коробкам» Лейтнера
@@ -14,7 +14,7 @@
   var $back = document.getElementById('backBtn');
   var $dueDot = document.getElementById('dueDot');
 
-  var DATA = { sections: [], modules: {}, order: [] };
+  var DATA = { sections: [], modules: {}, order: [], articles: [] };
   var session = null; // текущая сессия карточек или теста
 
   /* ---------- Хранилище прогресса ---------- */
@@ -207,12 +207,14 @@
       var ids = [];
       idx.sections.forEach(function (s) { s.modules.forEach(function (m) { ids.push(m); }); });
       DATA.order = ids;
-      return Promise.all(ids.map(function (id) {
+      var arts = fetch('content/articles.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (a) { DATA.articles = a.slice().sort(function (x, y) { return y.n - x.n; }); }).catch(function () {});
+      return Promise.all([arts].concat(ids.map(function (id) {
         return fetch('content/' + id + '.md', { cache: 'no-cache' }).then(function (r) {
           if (!r.ok) throw new Error(id);
           return r.text();
         }).then(function (t) { DATA.modules[id] = parseModule(id, t); }).catch(function () { /* пропускаем битый файл */ });
-      }));
+      })));
     });
   }
 
@@ -273,6 +275,7 @@
     if (parts[0] === 'mistakes') return viewMistakes();
     if (parts[0] === 'search') return viewSearch(decodeURIComponent((h.split('?q=')[1] || '')));
     if (parts[0] === 'about') return viewAbout();
+    if (parts[0] === 'articles') return viewArticles(decodeURIComponent((h.split('?k=')[1] || '')));
     return viewHome();
   }
 
@@ -294,6 +297,11 @@
       (due ? '<a class="btn" href="#/review">Повторить ' + due + ' ' + plural(due, 'карточку', 'карточки', 'карточек') + '</a>'
            : '<a class="btn secondary" href="#/review">Учить новые карточки</a>') +
       '</section>';
+    if (DATA.articles.length) {
+      var last = DATA.articles[0];
+      html += '<a class="card artcard" href="#/articles"><span class="kicker">Статьи · ' + DATA.articles.length + '</span>' +
+        '<b>Разборы с рисунками и исследованиями</b><span class="muted small">Новая: ' + esc(last.t) + '</span></a>';
+    }
     DATA.sections.forEach(function (s) {
       html += '<h2 class="section">' + esc(s.title) + '</h2><ul class="modlist">';
       s.modules.forEach(function (id) {
@@ -306,7 +314,7 @@
       });
       html += '</ul>';
     });
-    html += '<p class="muted small" style="text-align:center;margin-top:28px">Неофициальный конспект однокурсников. Не заменяет лекции.</p>';
+    html += '<p class="muted small" style="text-align:center;margin-top:28px">Неофициальный конспект однокурсников. Не заменяет лекции.<br><a href="#/about">Как установить на телефон и как учиться</a></p>';
     $app.innerHTML = html;
   }
 
@@ -503,6 +511,23 @@
     startQuiz(document.getElementById('qz'), wrong, { scope: null, showModule: true });
   }
 
+  function viewArticles(k) {
+    setHeader('Статьи'); setNav('articles');
+    var cats = [];
+    DATA.articles.forEach(function (a) { if (a.k && cats.indexOf(a.k) < 0) cats.push(a.k); });
+    var list = DATA.articles.filter(function (a) { return !k || a.k === k; });
+    var html = '<p class="muted small">Разборы одной темы на 5–8 минут: механизмы, исследования, рисунки и вопросы для самопроверки. Новые сверху.</p>' +
+      '<div class="chips"><a href="#/articles" class="' + (!k ? 'on' : '') + '">Все</a>' +
+      cats.map(function (c) { return '<a href="#/articles?k=' + encodeURIComponent(c) + '" class="' + (k === c ? 'on' : '') + '">' + esc(c) + '</a>'; }).join('') + '</div>';
+    if (!list.length) html += '<div class="empty">Статей пока нет</div>';
+    else html += '<ul class="modlist">' + list.map(function (a) {
+      return '<li><a href="articles/' + a.n + '.html"><span class="num">' + a.n + '</span><span class="t"><b>' + esc(a.t) + '</b>' +
+        '<span>' + esc(a.k) + (a.min ? ' · ' + a.min + ' мин' : '') + (a.d ? ' · ' + esc(a.d) : '') + '</span>' +
+        (a.desc ? '<span class="desc">' + esc(a.desc) + '</span>' : '') + '</span><span class="chev">›</span></a></li>';
+    }).join('') + '</ul>';
+    $app.innerHTML = html;
+  }
+
   function viewSearch(q) {
     setHeader('Поиск'); setNav('search');
     $app.innerHTML = '<div class="search"><input id="sq" type="search" placeholder="Например: тропонин, ротаторная манжета, RIR" autocomplete="off" value="' + esc(q) + '"></div><div id="res" style="margin-top:14px"></div>';
@@ -534,6 +559,10 @@
         var s2 = snippet(c.q + ' — ' + c.a);
         if (s2) hits.push({ href: '#/m/' + id + '/cards', t: m.title + ' · карточка', s: s2 });
       });
+    });
+    DATA.articles.forEach(function (a) {
+      var sn = snippet(a.t + ' — ' + (a.desc || ''));
+      if (sn) hits.push({ href: 'articles/' + a.n + '.html', t: 'Статья ' + a.n + ' · ' + a.t, s: sn });
     });
     if (!hits.length) { res.innerHTML = '<div class="empty">Ничего не нашлось</div>'; return; }
     res.innerHTML = '<div class="card" style="padding:0">' + hits.slice(0, 60).map(function (h) {

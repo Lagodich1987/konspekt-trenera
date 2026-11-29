@@ -1,0 +1,348 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 20. Полярная модель</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .zero { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-fg { fill: var(--fg); } .f-mute { fill: var(--muted); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 20 · сб, 21 ноября · бег · 8 минут</p>
+  <h1>Полярная модель</h1>
+  <p class="deck">Правило 80/20 стало лозунгом, но в экспериментах полярная модель почти не обгоняет пирамиду. Быстрые марафонцы тренируются пирамидой, марафонский темп любителя лежит как раз в зоне, которую полярная модель советует избегать, а сами «80&nbsp;%» сильно зависят от того, как считать.</p>
+</header>
+
+<section>
+  <h2>Три зоны и две пирамиды</h2>
+  <p>Трёхзонная модель делит интенсивность двумя порогами. Зона 1 ниже первого вентиляционного или лактатного порога, зона 2 между порогами, зона 3 выше второго порога или критической скорости. В пирамиде время убывает от зоны 1 к зоне 3 (Z1 &gt; Z2 &gt; Z3), в полярной модели середины меньше всего (Z1 &gt; Z3 &gt; Z2). В обеих моделях основная часть работы лёгкая <a class="ref" href="#s9">[9]</a>. Пороговая модель, наоборот, делает упор на зону 2.</p>
+  <p>Число 80/20 пришло из описания того, как тренируются элитные лыжники, гребцы, велосипедисты и бегуны: около 80&nbsp;% времени ниже первого порога, около 20&nbsp;% высокой интенсивности. Там же Зайлер расставил приоритеты: сначала общий объём, потом объём интенсивной работы, и только потом точное распределение <a class="ref" href="#s1">[1]</a>. Учебник NSCA приводит его пятизонную шкалу норвежской федерации, где «середина» соответствует лактату 2,5–4,0 ммоль/л <a class="ref" href="#s2">[2]</a>. Описание устойчиво. Вопрос в другом: делает ли именно полярное распределение результат лучше.</p>
+</section>
+
+<section>
+  <h2>Марафонский темп любителя лежит в «запрещённой» зоне</h2>
+  <p>Смит и Мунис-Пумарес посчитали критическую скорость по тренировочным записям более 25&nbsp;000 любителей перед крупными марафонами. Средняя критическая скорость оказалась <span class="num">3,74 м/с</span> (4:27 на км), а марафон бежали на <span class="num">84,8&nbsp;%</span> от неё. Быстрые бежали ближе к ней: <span class="num">93&nbsp;%</span> при результате 2:30 и <span class="num">78,9&nbsp;%</span> при 6:00 <a class="ref" href="#s12">[12]</a>. В большой работе 2025 года та же группа провела границу между зонами 1 и 2 на <span class="num">82,3&nbsp;%</span> критической скорости <a class="ref" href="#s11">[11]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 250" role="img" aria-label="Шкала скорости в процентах от критической. Зона 1 ниже 82,3 процента, зона 2 от 82,3 до 100, зона 3 выше 100. Марафон на 6 часов бегут на 78,9 процента, в среднем на 84,8, на 2:30 на 93 процента. Средний любитель и быстрые бегут марафон в зоне 2.">
+        <text x="14" y="20" class="t-head">Марафон в % от критической скорости</text>
+        <rect x="20" y="118" width="110.5" height="36" rx="3" class="f-gas" opacity=".28"/>
+        <rect x="134.5" y="118" width="157.8" height="36" class="f-sol" opacity=".28"/>
+        <rect x="296.3" y="118" width="43.7" height="36" rx="3" class="f-ten" opacity=".35"/>
+        <text x="75" y="141" text-anchor="middle" class="t-b">Z1</text>
+        <text x="213" y="141" text-anchor="middle" class="t-b">Z2</text>
+        <text x="318" y="141" text-anchor="middle" class="t-b">Z3</text>
+        <path class="s-sol" stroke-width="2.5" d="M101.4 72 V154 M155.3 52 V154 M230.3 72 V154"/>
+        <circle cx="101.4" cy="72" r="6" class="f-sol"><title>6:00 — 78,9 % КС</title></circle>
+        <circle cx="155.3" cy="52" r="6" class="f-sol"><title>в среднем 84,8 % КС</title></circle>
+        <circle cx="230.3" cy="72" r="6" class="f-sol"><title>2:30 — 93 % КС</title></circle>
+        <text x="94" y="96" text-anchor="end">6:00</text>
+        <text x="94" y="112" text-anchor="end" class="t-mute">78,9 %</text>
+        <text x="165" y="48">в среднем 84,8 %</text>
+        <text x="238" y="96">2:30</text>
+        <text x="238" y="112" class="t-mute">93 %</text>
+        <line x1="20" y1="162" x2="340" y2="162" class="axis"/>
+        <path class="axis" d="M20 162 v5 M65.7 162 v5 M111.4 162 v5 M157.1 162 v5 M202.9 162 v5 M248.6 162 v5 M294.3 162 v5 M340 162 v5"/>
+        <text x="20" y="182" text-anchor="start" class="t-mute">70</text>
+        <text x="111.4" y="182" text-anchor="middle" class="t-mute">80</text>
+        <text x="202.9" y="182" text-anchor="middle" class="t-mute">90</text>
+        <text x="294.3" y="182" text-anchor="middle" class="t-mute">100</text>
+        <text x="340" y="182" text-anchor="end" class="t-mute">%</text>
+        <text x="14" y="212" class="t-mute">При КС 3,74 м/с:</text>
+        <text x="132.5" y="236" text-anchor="middle">5:25</text>
+        <text x="294.3" y="236" text-anchor="middle">4:27 на км</text>
+        <path class="lead" d="M132.5 190 V222 M294.3 190 V222"/>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. В масштабе. Проценты марафонской скорости из Smyth 2020 <a class="ref" href="#s12">[12]</a>, граница Z1/Z2 из Muniz-Pumares 2025 <a class="ref" href="#s11">[11]</a>; темп на км пересчитал я для средней КС этой выборки. В работе 2025 года граница 82,3&nbsp;% принята авторами, у конкретного человека первый порог может лежать иначе. Как связаны лактат и пороги: <a href="https://en.wikipedia.org/wiki/Lactate_threshold">Lactate threshold в Википедии</a> и рис. 3.5 на стр. 194 в NSCA Essentials из базы.</figcaption>
+  </figure>
+  <p>Значит, у среднего любителя марафонский темп, около <span class="num">3,17 м/с</span> (5:15 на км), попадает в зону 2. Это мой вывод из двух работ одной группы, и он зависит от принятой границы. Если же понять полярную модель буквально и «середину» почти убрать, из подготовки уходит работа в соревновательном темпе. Учебник NSCA, напротив, советует темповую работу на уровне максимального лактатного стационара по 20–30 минут как способ привыкнуть к соревновательной скорости <a class="ref" href="#s2">[2]</a>.</p>
+</section>
+
+<section>
+  <h2>Как тренируются быстрые: пирамида и много лёгкого</h2>
+  <p>Мунис-Пумарес с коллегами разобрали 16 недель перед <span class="num">151&nbsp;813</span> марафонами <span class="num">119&nbsp;452</span> бегунов. Средний объём <span class="num">45,1 км</span> в неделю, а у самых быстрых (2:00–2:30) больше чем втрое выше, чем у медленных. Время в зонах 2 и 3 было почти одинаковым на всех уровнях, росла только доля зоны 1. Больше <span class="num">80&nbsp;%</span> самых быстрых тренировались пирамидой <a class="ref" href="#s11">[11]</a>. Это корреляция по данным часов, без контроля здоровья, генетики и стажа, но масштаб огромный.</p>
+  <p>Систематический обзор Касадо по высококвалифицированным и элитным бегунам говорит то же: пирамида в подготовительном периоде, сдвиг к полярности в соревновательном. Марафонцы больше тяготеют к пирамиде, бегуны на 1500 м к полярности <a class="ref" href="#s10">[10]</a>. Получается, быстрые бегуны прибавляют лёгкий объём, а интенсивную работу держат примерно на том же уровне, что и все.</p>
+</section>
+
+<section>
+  <h2>«80&nbsp;%» зависит от способа счёта</h2>
+  <p>Сильта, Тённессен и Зайлер взяли 570 тренировок 29 элитных лыжников за двухнедельный сбор в горах и посчитали распределение тремя способами <a class="ref" href="#s3">[3]</a>. По времени в пульсовой зоне вышло <span class="num">96,1&nbsp;%</span> зоны 1. По цели тренировки, когда интервальная сессия целиком считается интенсивной, только <span class="num">86,6&nbsp;%</span> сессий оказались лёгкими.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 228" role="img" aria-label="Одни и те же 570 тренировок. По времени в пульсовой зоне: зона 1 96,1 процента, зона 2 2,9, зона 3 1,1. По цели тренировки: зона 1 86,6, зона 2 11,1, зона 3 2,4.">
+        <text x="14" y="20" class="t-head">Одни и те же 570 тренировок</text>
+        <rect x="14" y="32" width="12" height="12" rx="2" class="f-gas"/><text x="31" y="43">Z1</text>
+        <rect x="64" y="32" width="12" height="12" rx="2" class="f-sol"/><text x="81" y="43">Z2</text>
+        <rect x="114" y="32" width="12" height="12" rx="2" class="f-ten"/><text x="131" y="43">Z3</text>
+        <text x="14" y="76" class="t-b">По времени в зоне пульса</text>
+        <rect x="14" y="86" width="303.7" height="26" rx="3" class="f-gas"><title>Z1 96,1 %</title></rect>
+        <rect x="319.7" y="86" width="9.2" height="26" class="f-sol"><title>Z2 2,9 %</title></rect>
+        <rect x="330.9" y="86" width="3.5" height="26" class="f-ten"><title>Z3 1,1 %</title></rect>
+        <text x="14" y="132">96,1 · 2,9 · 1,1 %</text>
+        <text x="14" y="164" class="t-b">По цели тренировки</text>
+        <rect x="14" y="174" width="273.7" height="26" rx="3" class="f-gas"><title>Z1 86,6 %</title></rect>
+        <rect x="289.7" y="174" width="35.1" height="26" class="f-sol"><title>Z2 11,1 %</title></rect>
+        <rect x="326.8" y="174" width="7.6" height="26" class="f-ten"><title>Z3 2,4 %</title></rect>
+        <text x="14" y="220">86,6 · 11,1 · 2,4 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Sylta 2014, в масштабе: полоса целиком равна 100&nbsp;%. Верхняя полоса показывает доли времени, нижняя доли сессий. Между зонами оставлен зазор 2&nbsp;px.</figcaption>
+  </figure>
+  <p>Механизм простой: в интервальной сессии есть разминка, заминка и отдых между отрезками, а пульс в начале каждого отрезка догоняет нагрузку с задержкой. Всё это время засчитывается в зону 1. Авторы получили коэффициент пересчёта около 3 для высокой интенсивности: 1&nbsp;% времени по пульсу примерно соответствует 3&nbsp;% сессий <a class="ref" href="#s3">[3]</a>. Ограничения: лыжники, высота, две недели. Но вывод общий: «80/20 по сессиям» и «80/20 по минутам» это разные тренировки, и сравнивать часы клиента с цифрой из статьи без пересчёта нельзя.</p>
+</section>
+
+<section>
+  <h2>Классическое доказательство на деле про пирамиду</h2>
+  <p>Чаще всего в пользу 80/20 приводят работу Эстеве-Ланао 2007 года. Двенадцать субэлитных бегунов 5 месяцев тренировались по пульсу. Одна группа держала <span class="num">80,5 · 11,8 · 8,3&nbsp;%</span> по зонам, другая <span class="num">66,8 · 24,7 · 8,5&nbsp;%</span>. На контрольном кроссе 10,4 км первая улучшилась на <span class="num">157 с</span>, вторая на <span class="num">121,5 с</span> (p = 0,03) <a class="ref" href="#s4">[4]</a>.</p>
+  <p>Посмотри на цифры выигравшей группы: зоны 2 в ней больше, чем зоны 3. По определению это пирамида. Доля интенсивной работы в группах была одинаковой, разница только в том, сколько середины заменили лёгким бегом. Так что работа показывает пользу большого лёгкого объёма при достаточной интенсивности, а превосходство полярной модели не показывает. Это моё прочтение, авторы так не формулируют.</p>
+</section>
+
+<section>
+  <h2>Мета-анализы: выигрыш только в МПК и только у подготовленных</h2>
+  <p>Первый мета-анализ (Розенблат 2019) нашёл умеренный эффект в пользу полярной модели против пороговой по времени гонки, ES −0,66. В нём было 3 РКИ, качество по шкале PEDro 4–5 из 10 <a class="ref" href="#s5">[5]</a>. Сравнивали с пороговой моделью, где упор на середину, а с пирамидой нет.</p>
+  <p>Мета-анализ Силвы Оливейры 2024 года включил 17 работ и 437 человек и сравнил полярную модель со всеми остальными <a class="ref" href="#s6">[6]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 300" role="img" aria-label="Стандартизованная разница средних, полярная модель против других. МПК 0,24 от 0,01 до 0,48. Подгруппа короче 12 недель 0,40 от 0,08 до 0,71. Высокотренированные 0,46 от 0,10 до 0,82. Время гонки минус 0,01 от минус 0,28 до 0,25. Время до отказа 0,30 от минус 0,20 до 0,79. Скорость на втором пороге 0,04 от минус 0,21 до 0,29.">
+        <text x="14" y="20" class="t-head">Полярная против других, SMD и 95% ДИ</text>
+        <path class="grid" d="M150 40 V250 M217.9 40 V250 M285.7 40 V250"/>
+        <line x1="204.3" y1="40" x2="204.3" y2="250" class="zero"/>
+        <text x="14" y="58" class="t-b">МПК</text>
+        <text x="14" y="74" class="t-mute">0,24</text>
+        <path class="s-sol" stroke-width="2" d="M205.7 62 H269.4"/>
+        <circle cx="236.9" cy="62" r="6" class="f-sol"><title>МПК 0,24 [0,01; 0,48]</title></circle>
+        <text x="26" y="94" class="t-mute">&lt; 12 недель</text>
+        <text x="26" y="110" class="t-mute">0,40</text>
+        <path class="s-sol" stroke-width="2" d="M215.1 98 H300.6"/>
+        <circle cx="258.6" cy="98" r="5" class="f-sol" opacity=".7"><title>&lt; 12 недель 0,40 [0,08; 0,71]</title></circle>
+        <text x="26" y="130" class="t-mute">подготовленные</text>
+        <text x="26" y="146" class="t-mute">0,46</text>
+        <path class="s-sol" stroke-width="2" d="M217.9 134 H315.6"/>
+        <circle cx="266.7" cy="134" r="5" class="f-sol" opacity=".7"><title>Высокотренированные 0,46 [0,10; 0,82]</title></circle>
+        <text x="14" y="170" class="t-b">Время гонки</text>
+        <text x="14" y="186" class="t-mute">−0,01</text>
+        <path class="s-fg" stroke-width="2" d="M166.3 174 H242.2"/>
+        <circle cx="202.9" cy="174" r="6" class="f-gas"><title>Время гонки −0,01 [−0,28; 0,25]</title></circle>
+        <text x="14" y="206" class="t-b">До отказа</text>
+        <text x="14" y="222" class="t-mute">0,30</text>
+        <path class="s-fg" stroke-width="2" d="M177.1 210 H311.5"/>
+        <circle cx="245" cy="210" r="6" class="f-gas"><title>Время до отказа 0,30 [−0,20; 0,79]</title></circle>
+        <text x="14" y="242" class="t-b">Скорость ПАНО</text>
+        <path class="s-fg" stroke-width="2" d="M175.8 238 H243.7"/>
+        <circle cx="209.7" cy="238" r="6" class="f-gas"><title>Скорость на втором пороге 0,04 [−0,21; 0,29]</title></circle>
+        <line x1="150" y1="254" x2="340" y2="254" class="axis"/>
+        <path class="axis" d="M150 254 v5 M204.3 254 v5 M272.1 254 v5 M340 254 v5"/>
+        <text x="150" y="274" text-anchor="middle" class="t-mute">−0,4</text>
+        <text x="204.3" y="274" text-anchor="middle" class="t-mute">0</text>
+        <text x="272.1" y="274" text-anchor="middle" class="t-mute">0,5</text>
+        <text x="340" y="274" text-anchor="end" class="t-mute">1,0</text>
+        <text x="245" y="294" text-anchor="middle" class="t-mute">правее нуля: лучше полярная</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Silva Oliveira 2024, в масштабе. Красным показатели, где интервал не пересекает ноль, синим где пересекает. Скорость ПАНО: скорость или мощность на втором пороге, SMD 0,04. Две строки с отступом это подгруппы для МПК.</figcaption>
+  </figure>
+  <p>Полярная модель лучше подняла МПК, SMD <span class="num">0,24</span>, и только в коротких вмешательствах до 12 недель и у высокотренированных. По времени гонки, времени до отказа и скорости на втором пороге разницы нет <a class="ref" href="#s6">[6]</a>. Риск систематической ошибки авторы оценили как «есть опасения».</p>
+  <p>Сетевой мета-анализ индивидуальных данных Розенблата 2025 года, среди авторов которого сам Зайлер, сравнил полярную модель с пирамидой на 13 работах и 348 спортсменах: МПК SMD <span class="num">−0,06</span>, время гонки <span class="num">−0,05</span>, обе разницы незначимы. Но ответ зависел от уровня: у соревнующихся МПК больше рос от полярной модели, у любителей от пирамиды, разница между подгруппами SMD <span class="num">−0,63</span> <a class="ref" href="#s7">[7]</a>. Байесовский сетевой мета-анализ 2026 года тоже не нашёл модели с явным преимуществом перед полярной: все интервалы пересекали ноль <a class="ref" href="#s8">[8]</a>.</p>
+</section>
+
+<section>
+  <h2>Между моделями разница в одну тренировку</h2>
+  <p>Филипас 2022 года показывает, насколько тонко это различие. Шестьдесят хорошо подготовленных бегунов (МПК 68 мл/кг/мин) 16 недель тренировались в четырёх группах с одинаковой нагрузкой по TRIMP: пирамида, полярная, пирамида затем полярная, полярная затем пирамида <a class="ref" href="#s9">[9]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 236" role="img" aria-label="Первая неделя плана, минуты. Пирамида: зона 1 300, зона 2 67, зона 3 24, всего 391. Полярная: зона 1 300, зона 2 24, зона 3 52, всего 376.">
+        <text x="14" y="20" class="t-head">Неделя плана, минут в зоне</text>
+        <rect x="14" y="32" width="12" height="12" rx="2" class="f-gas"/><text x="31" y="43">Z1</text>
+        <rect x="64" y="32" width="12" height="12" rx="2" class="f-sol"/><text x="81" y="43">Z2</text>
+        <rect x="114" y="32" width="12" height="12" rx="2" class="f-ten"/><text x="131" y="43">Z3</text>
+        <text x="14" y="76" class="t-b">Пирамида</text>
+        <rect x="14" y="86" width="211.5" height="26" rx="3" class="f-gas"><title>Z1 300 мин</title></rect>
+        <rect x="227.5" y="86" width="47.2" height="26" class="f-sol"><title>Z2 67 мин</title></rect>
+        <rect x="276.7" y="86" width="16.9" height="26" class="f-ten"><title>Z3 24 мин</title></rect>
+        <text x="14" y="132">300 · 67 · 24 мин</text>
+        <text x="340" y="132" text-anchor="end" class="t-mute">всего 391</text>
+        <text x="14" y="164" class="t-b">Полярная</text>
+        <rect x="14" y="174" width="211.5" height="26" rx="3" class="f-gas"><title>Z1 300 мин</title></rect>
+        <rect x="227.5" y="174" width="16.9" height="26" class="f-sol"><title>Z2 24 мин</title></rect>
+        <rect x="246.4" y="174" width="36.7" height="26" class="f-ten"><title>Z3 52 мин</title></rect>
+        <text x="14" y="220">300 · 24 · 52 мин</text>
+        <text x="340" y="220" text-anchor="end" class="t-mute">всего 376</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 4. Filipas 2022, таблица 1, неделя 1, в масштабе (1 мин = 0,705 px, между зонами зазор 2&nbsp;px). Лёгкий объём одинаков; полярная неделя заменяет одну темповую сессию (20 мин Z1 + 55 мин Z2) на интервалы 4 × 7 мин в Z3.</figcaption>
+  </figure>
+  <p>Все группы улучшились. Лучше всех сработал переход от пирамиды к полярной: 5 км быстрее на <span class="num">1,5&nbsp;%</span> против <span class="num">0,6&nbsp;%</span> в чистой пирамиде, <span class="num">1,1&nbsp;%</span> в чистой полярной и <span class="num">0,9&nbsp;%</span> в обратной последовательности <a class="ref" href="#s9">[9]</a>. Сами авторы честно пишут, что большинство значимых изменений меньше минимального обнаружимого: для 5 км это <span class="num">3,2&nbsp;%</span>. Улучшение объясняли ростом скорости на 2 и 4 ммоль/л, абсолютный МПК не изменился. Ограничения: только мужчины, зоны по пульсу, участники знали свою группу.</p>
+  <p class="note"><b>Вывод для тренера.</b> Пирамида и полярная модель у любителя отличаются заменой одной тренировки в неделю. Порядок важнее выбора: сначала больше работы у порога и в соревновательном темпе, ближе к старту больше Z3. Это совпадает с тем, как тренируется элита по обзору Касадо <a class="ref" href="#s10">[10]</a>.</p>
+</section>
+
+<section>
+  <h2>Где база расходится с данными</h2>
+  <p>Обзор в базе проекта называет правило 80/20 «well established» <a class="ref" href="#s1">[1]</a>. Это верно для описания того, как тренируются сильные спортсмены. Для рецепта «полярно значит лучше» данных нет: у любителей пирамида не хуже, а по подгруппам Розенблата 2025 года, возможно, и лучше <a class="ref" href="#s7">[7]</a>. Тот же обзор, к его чести, пишет, что победителя между полярной моделью и пирамидой нет. NSCA моделей не сравнивает, но темповую работу у лактатного стационара рекомендует как обычный метод <a class="ref" href="#s2">[2]</a>.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны-любители на 5–10 км и полумарафон.</b> Сначала объём в зоне 1 и регулярность, потом одна сессия у порога и одна в зоне 3 в неделю. Точная модель вторична. Тех, кто хочет «строго 80/20», останавливай: у любителей пирамида не хуже.</li>
+    <li><b>Марафонцы.</b> В базовом блоке пирамида с работой в марафонском темпе: у большинства любителей это зона 2. За 4–8 недель до старта можно заменить часть пороговой работы на зону 3, сохранив марафонские отрезки.</li>
+    <li><b>Трейлраннеры и лыжники.</b> Считай распределение по целям сессий, а пульсовые минуты используй как контроль лёгких дней. По минутам интервальная неделя выглядит почти целиком лёгкой.</li>
+    <li><b>Все, кто живёт по часам.</b> Если часы показывают 90&nbsp;% в Z1, это ещё не значит, что интенсивной работы мало. Посчитай, сколько сессий было с целью Z2 и Z3.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Training Methodology and Injury Prevention in Runners: A Structured Literature Review, раздел 1.1 и «Открытые вопросы». Файл проекта.</li>
+    <li id="s2">Essentials of Strength Training and Conditioning, 5-е изд., табл. 21.1 (стр. 1524 файла) и раздел Pace/Tempo Training (стр. 1539). Файл проекта.</li>
+    <li id="s3">Sylta et al. Int J Sports Physiol Perform 2014, 29 элитных лыжников, 570 тренировок. Реферат. <a href="https://doi.org/10.1123/IJSPP.2013-0298">doi:10.1123/IJSPP.2013-0298</a></li>
+    <li id="s4">Esteve-Lanao et al. J Strength Cond Res 2007, РКИ, 12 субэлитных бегунов, 5 месяцев. Реферат. <a href="https://doi.org/10.1519/R-19725.1">doi:10.1519/R-19725.1</a></li>
+    <li id="s5">Rosenblat et al. J Strength Cond Res 2019, мета-анализ 3 РКИ. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000002618">doi:10.1519/JSC.0000000000002618</a></li>
+    <li id="s6">Silva Oliveira et al. Sports Med 2024, мета-анализ 17 работ, 437 человек. Реферат. <a href="https://doi.org/10.1007/s40279-024-02034-z">doi:10.1007/s40279-024-02034-z</a></li>
+    <li id="s7">Rosenblat et al. Sports Med 2025, сетевой мета-анализ индивидуальных данных, 13 работ, 348 человек. Реферат. <a href="https://doi.org/10.1007/s40279-024-02149-3">doi:10.1007/s40279-024-02149-3</a></li>
+    <li id="s8">Li et al. J Strength Cond Res 2026, байесовский сетевой мета-анализ РКИ. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000005415">doi:10.1519/JSC.0000000000005415</a></li>
+    <li id="s9">Filipas et al. Scand J Med Sci Sports 2022, РКИ, 60 бегунов, 16 недель. Полный текст. <a href="https://doi.org/10.1111/sms.14101">doi:10.1111/sms.14101</a></li>
+    <li id="s10">Casado et al. Int J Sports Physiol Perform 2022, систематический обзор 10 работ. Реферат. <a href="https://doi.org/10.1123/ijspp.2021-0435">doi:10.1123/ijspp.2021-0435</a></li>
+    <li id="s11">Muniz-Pumares et al. Sports Med 2025, 151&nbsp;813 марафонов, наблюдательная работа. Реферат. <a href="https://doi.org/10.1007/s40279-024-02137-7">doi:10.1007/s40279-024-02137-7</a></li>
+    <li id="s12">Smyth, Muniz-Pumares. Med Sci Sports Exerc 2020, более 25&nbsp;000 любителей. Реферат. <a href="https://doi.org/10.1249/MSS.0000000000002412">doi:10.1249/MSS.0000000000002412</a></li>
+    <li id="s13">Hickson, Rosenkoetter. Med Sci Sports Exerc 1981. <a href="https://pubmed.ncbi.nlm.nih.gov/7219129/">PMID 7219129</a> (для вопроса на повторение, из статьи 16)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "В сборе 29 лыжников по времени в пульсовой зоне вышло 96 % зоны 1. Какая доля лёгких сессий получилась при подсчёте по цели тренировки?",
+      a: ["Около 99 %", "Те же 96 %", "Около 87 %", "Около 60 %"],
+      c: 2, why: "Sylta 2014: 86,6 % сессий были лёгкими. Разминка, отдых между отрезками и задержка пульса записывают часть интервальной сессии в зону 1." },
+    { q: "Клиентка готовится к марафону на 4:00, бегает 4 раза в неделю. Прочитала про 80/20 и хочет убрать все отрезки в марафонском темпе, оставив только лёгкий бег и интервалы. Что ответишь?",
+      a: ["Марафонский темп у любителя лежит между порогами, это соревновательная работа; убирать её не стоит, а пирамида у любителей не хуже полярной", "Соглашусь: полярная модель доказанно улучшает время гонки", "Уберу заодно и интервалы, оставлю только лёгкий бег", "Переведу на пороговую модель с упором на зону 2"],
+      c: 0, why: "Любители бегут марафон в среднем на 84,8 % критической скорости, выше принятой границы Z1/Z2 в 82,3 %. По времени гонки мета-анализы разницы между полярной моделью и другими не нашли, а у любителей МПК лучше рос от пирамиды." },
+    { q: "Где полярная модель выиграла в мета-анализе Silva Oliveira 2024?",
+      a: ["Время гонки", "Скорость на втором пороге", "Время до отказа", "МПК, особенно в коротких работах и у высокотренированных"],
+      c: 3, why: "SMD 0,24 для МПК, 0,40 до 12 недель и 0,46 у высокотренированных. По времени гонки −0,01, разницы нет." },
+    { q: "Повторение, статья 16. При каком условии МПК держался 15 недель, когда тренировки сократили с 6 до 2 раз в неделю (Хиксон 1981)?",
+      a: ["Снизили интенсивность", "Сохранили интенсивность и длительность занятия", "Добавили силовую", "Перешли на велосипед"],
+      c: 1, why: "Сокращали только частоту, интенсивность и длительность оставили прежними. Это тот же принцип, что в тейпере: интенсивность не трогают [13]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>

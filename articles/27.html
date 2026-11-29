@@ -1,0 +1,426 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 27. Тейпер</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .zero { stroke: var(--fg); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-fg { fill: var(--fg); } .f-mute { fill: var(--muted); } .f-panel { fill: var(--panel); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-mute { stroke: var(--muted); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* схемы тейпера */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 27 · сб, 28 ноября · бег · 8 минут</p>
+  <h1>Тейпер</h1>
+  <p class="deck">Перед стартом режут объём и оставляют интенсивность и частоту. Срезать больше 60&nbsp;% выходит хуже, чем срезать половину, день отдыха через два съедает прибавку, а две трети любителей портят тейпер одной лишней объёмной неделей посередине.</p>
+</header>
+
+<section aria-label="Коротко">
+  <dl class="passport">
+    <dt>Что это</dt><dd>управляемое снижение нагрузки перед главным стартом, чтобы снять накопленную усталость и сохранить адаптации</dd>
+    <dt>Ориентир</dt><dd>объём −41–60&nbsp;%, интенсивность и частота прежние, около 2 недель <a class="ref" href="#s1">[1]</a> <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Прибавка</dt><dd>в типичных работах 1–3&nbsp;%; у любителей-марафонцев медианная выгода строгого тейпера 2,6&nbsp;% <a class="ref" href="#s3">[3]</a></dd>
+    <dt>Что растёт</dt><dd>время до отказа и время на дистанции; МПК и экономичность в среднем не меняются <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Уровень данных</dt><dd>два мета-анализа малых работ на тренированных мужчинах плюс одна большая наблюдательная выборка любителей</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Усталость уходит быстрее, чем форма</h2>
+  <p>Объяснение тейпера идёт от модели «форма минус усталость»: после нагрузки растут оба следа, но усталость гаснет за дни, а аэробная форма держится неделями. Это та же логика остаточных эффектов, что в статье 16. Если убрать объём, усталость падает быстро, форма почти не теряется, и их разность в какой-то момент выходит на пик. Модель удобная, но это модель: константы у каждого человека свои, и рисунок ниже иллюстрирует только принцип.</p>
+  <p>Где именно прибавка, показывают прямые измерения. В мета-анализе Ванга 2023 года (14 работ, 174 спортсмена) время на дистанции после тейпера улучшилось (SMD <span class="num">−0,45</span>), время до отказа тоже (<span class="num">1,28</span>), а МПК и экономичность от исходных значений значимо не изменились <a class="ref" href="#s2">[2]</a>. В биопсиях семи бегунов университетской команды трёхнедельный тейпер ускорил кросс на 8&nbsp;км на <span class="num">3&nbsp;%</span>. Волокна IIa икроножной стали толще на <span class="num">7&nbsp;%</span>, их мощность выросла на <span class="num">9&nbsp;%</span>. Волокна I типа, цитратсинтаза и сердечно-сосудистые показатели не изменились <a class="ref" href="#s4">[4]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 260" role="img" aria-label="Схема модели форма минус усталость за 21 день тейпера. Форма медленно снижается, усталость быстро падает, готовность растёт и выходит на пик примерно на 12–13 день, потом медленно снижается.">
+          <text x="14" y="22" class="t-head">Модель: 21 день тейпера</text>
+          <line x1="44" y1="200" x2="330" y2="200" class="axis"/>
+          <path class="axis" d="M44 200 v5 M139.3 200 v5 M234.7 200 v5 M330 200 v5"/>
+          <text x="44" y="222" text-anchor="middle" class="t-mute">0</text>
+          <text x="139.3" y="222" text-anchor="middle" class="t-mute">7</text>
+          <text x="234.7" y="222" text-anchor="middle" class="t-mute">14</text>
+          <text x="330" y="222" text-anchor="end" class="t-mute">21 день</text>
+          <path class="s-gas" stroke-width="2" d="M44.0 53.1 L57.6 54.1 L71.2 55.0 L84.9 56.0 L98.5 56.9 L112.1 57.8 L125.7 58.7 L139.3 59.7 L153.0 60.6 L166.6 61.5 L180.2 62.4 L193.8 63.2 L207.4 64.1 L221.0 65.0 L234.7 65.9 L248.3 66.7 L261.9 67.6 L275.5 68.4 L289.1 69.3 L302.8 70.1 L316.4 71.0 L330.0 71.8"/>
+          <path class="s-mute" stroke-width="2" stroke-dasharray="5 4" d="M44.0 153.1 L57.6 159.7 L71.2 165.3 L84.9 170.0 L98.5 174.0 L112.1 177.4 L125.7 180.2 L139.3 182.7 L153.0 184.7 L166.6 186.4 L180.2 187.9 L193.8 189.1 L207.4 190.2 L221.0 191.1 L234.7 191.8 L248.3 192.5 L261.9 193.0 L275.5 193.5 L289.1 193.9 L302.8 194.2 L316.4 194.5 L330.0 194.7"/>
+          <path class="s-sol" stroke-width="2.5" d="M44.0 96.0 L57.6 90.4 L71.2 85.7 L84.9 82.0 L98.5 78.9 L112.1 76.5 L125.7 74.5 L139.3 73.0 L153.0 71.9 L166.6 71.0 L180.2 70.5 L193.8 70.1 L207.4 69.9 L221.0 69.9 L234.7 70.0 L248.3 70.3 L261.9 70.6 L275.5 71.0 L289.1 71.4 L302.8 71.9 L316.4 72.5 L330.0 73.1"/>
+          <circle cx="215.6" cy="69.9" r="5" class="f-sol"/>
+          <text x="250" y="46" class="t-mute">форма</text>
+          <text x="60" y="118" class="t-b">готовность</text>
+          <path class="lead" d="M215.6 76 L215.6 100 M215.6 100 H232"/>
+          <text x="236" y="104">пик</text>
+          <text x="60" y="146" class="t-mute">усталость</text>
+          <text x="14" y="248" class="t-mute">схема модели, не измерение</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 260" role="img" aria-label="Поперечный срез волокон до и после трёхнедельного тейпера. Волокно IIa стало толще на 7 процентов, волокно I типа не изменилось.">
+          <text x="14" y="22" class="t-head">Срез волокна, Luden 2010</text>
+          <text x="92" y="46" text-anchor="middle" class="t-mute">до тейпера</text>
+          <text x="248" y="46" text-anchor="middle" class="t-mute">через 3 недели</text>
+          <circle cx="92" cy="104" r="44" class="f-sol"/>
+          <circle cx="248" cy="104" r="47.1" class="f-sol"/>
+          <text x="92" y="109" text-anchor="middle" style="fill:#fff" class="t-b">IIa</text>
+          <text x="248" y="109" text-anchor="middle" style="fill:#fff" class="t-b">IIa</text>
+          <circle cx="92" cy="204" r="32" class="f-gas"/>
+          <circle cx="248" cy="204" r="32" class="f-gas"/>
+          <text x="92" y="209" text-anchor="middle" style="fill:#fff" class="t-b">I</text>
+          <text x="248" y="209" text-anchor="middle" style="fill:#fff" class="t-b">I</text>
+          <text x="170" y="100" text-anchor="middle" class="t-b">+7 %</text>
+          <text x="170" y="116" text-anchor="middle" class="t-mute">диаметр</text>
+          <text x="170" y="200" text-anchor="middle">без</text>
+          <text x="170" y="216" text-anchor="middle">изменений</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Слева модель «форма минус усталость» с условными константами, без масштаба: она показывает, почему пик наступает не в первый день отдыха. Справа диаметры в масштабе относительно друг друга: волокно IIa после тейпера нарисовано на 7&nbsp;% шире; по моему пересчёту это около 14&nbsp;% площади среза. Красным волокна IIa, синим волокна I типа. Как устроены типы волокон: <a href="https://en.wikipedia.org/wiki/Skeletal_muscle">Skeletal muscle в Википедии</a>; модель суперкомпенсации: <a href="https://en.wikipedia.org/wiki/Supercompensation">Supercompensation</a>.</figcaption>
+  </figure>
+  <p class="note"><b>Мой вывод.</b> Тейпер в первую очередь освобождает быстрые волокна и убирает усталость. Аэробный мотор за 2–3 недели не прибавляет и не теряет. Поэтому интенсивную работу в тейпере держат: она поддерживает именно то, что отдых даёт раскрыть.</p>
+</section>
+
+<section>
+  <h2>Режь объём наполовину: больше уже не помогает</h2>
+  <p>Классический мета-анализ Боске 2007 года собрал 27 работ на соревнующихся спортсменах: пловцы, бегуны, велосипедисты. Лучше всего сработал тейпер длиной 2 недели (ES <span class="num">0,59</span>) с экспоненциальным снижением объёма на 41–60&nbsp;% (ES <span class="num">0,72</span>), без снижения интенсивности (ES <span class="num">0,33</span>) и частоты (ES <span class="num">0,35</span>) <a class="ref" href="#s1">[1]</a>.</p>
+  <p>Ванг 2023 года повторил анализ только на выносливых видах. Картина по объёму похожая: снижение на 41–60&nbsp;% дало самый большой и надёжный эффект, а срез больше 60&nbsp;% оказался слабее и незначимым <a class="ref" href="#s2">[2]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 260" role="img" aria-label="Мета-анализ Wang 2023, эффект тейпера на время на дистанции по величине снижения объёма. До 20 процентов: минус 0,25, интервал от минус 1,27 до 0,77. 21–40 процентов: минус 0,45, от минус 0,90 до 0,00. 41–60 процентов: минус 0,77, от минус 1,23 до минус 0,30. Больше 60 процентов: минус 0,21, от минус 0,58 до 0,16.">
+        <text x="14" y="20" class="t-head">Срез объёма и время на дистанции</text>
+        <text x="14" y="38" class="t-mute">SMD и 95% ДИ, Wang 2023</text>
+        <path class="grid" d="M165 52 V196 M208.75 52 V196 M296.25 52 V196"/>
+        <line x1="252.5" y1="52" x2="252.5" y2="196" class="zero"/>
+        <text x="14" y="70" class="t-b">до 20 %</text>
+        <text x="14" y="86" class="t-mute">n = 8</text>
+        <path class="s-gas" stroke-width="2" d="M141.4 74 H319.9"/>
+        <circle cx="230.6" cy="74" r="6" class="f-gas"><title>≤20 %: −0,25 [−1,27; 0,77]</title></circle>
+        <text x="14" y="106" class="t-b">21–40 %</text>
+        <text x="14" y="122" class="t-mute">n = 40</text>
+        <path class="s-gas" stroke-width="2" d="M173.75 110 H252.5"/>
+        <circle cx="213.1" cy="110" r="6" class="f-gas"><title>21–40 %: −0,45 [−0,90; 0,00]</title></circle>
+        <text x="14" y="142" class="t-b">41–60 %</text>
+        <text x="14" y="158" class="t-mute">n = 54</text>
+        <path class="s-sol" stroke-width="2.5" d="M144.9 146 H226.25"/>
+        <circle cx="185.1" cy="146" r="7" class="f-sol"><title>41–60 %: −0,77 [−1,23; −0,30]</title></circle>
+        <text x="14" y="178" class="t-b">больше 60 %</text>
+        <text x="14" y="194" class="t-mute">n = 59</text>
+        <path class="s-gas" stroke-width="2" d="M201.75 182 H266.5"/>
+        <circle cx="234.1" cy="182" r="6" class="f-gas"><title>≥60 %: −0,21 [−0,58; 0,16]</title></circle>
+        <line x1="130" y1="204" x2="340" y2="204" class="axis"/>
+        <path class="axis" d="M165 204 v5 M208.75 204 v5 M252.5 204 v5 M296.25 204 v5 M340 204 v5"/>
+        <text x="165" y="224" text-anchor="middle" class="t-mute">−1</text>
+        <text x="208.75" y="224" text-anchor="middle" class="t-mute">−0,5</text>
+        <text x="252.5" y="224" text-anchor="middle" class="t-mute">0</text>
+        <text x="296.25" y="224" text-anchor="middle" class="t-mute">0,5</text>
+        <text x="340" y="224" text-anchor="end" class="t-mute">1</text>
+        <text x="252.5" y="248" text-anchor="end" class="t-mute">← левее нуля: быстрее</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Wang 2023, таблица 2, в масштабе. Красным подгруппа, где интервал целиком левее нуля; у 21–40&nbsp;% верхняя граница ровно на нуле (p = 0,05). n это число спортсменов в подгруппе.</figcaption>
+  </figure>
+  <p>Теперь важная оговорка, которую обычно пропускают. Разница <i>между</i> подгруппами по объёму незначима (p = 0,32), по интенсивности тоже (p = 0,10). Значимой оказалась только разница по длительности (p = 0,02): 8–14 дней дали SMD <span class="num">−1,47</span>, 15–21 день <span class="num">−0,78</span>, до 7 дней <span class="num">−0,36</span>, а 22 дня и дольше <span class="num">+0,69</span> без значимости <a class="ref" href="#s2">[2]</a>. В подгруппе 8–14 дней всего 18 человек, поэтому сама цифра −1,47 ненадёжна. Цифры «41–60&nbsp;%» и «2 недели» это лучшие ориентиры, какие есть; оптимумом они не доказаны. Почти все участники мужчины.</p>
+  <p>Почему слишком большой срез хуже, авторы объясняют потерей количества и качества тренировки <a class="ref" href="#s2">[2]</a>. Похоже на правду: при срезе 70–85&nbsp;% из недели выпадают и опорные лёгкие пробежки, и привычный ритм.</p>
+</section>
+
+<section>
+  <h2>Частоту не трогай: отдых через два дня съел прибавку</h2>
+  <p>Мухика с коллегами дали девяти бегунам на 800&nbsp;м шестидневный тейпер со снижением интервальной работы на 80&nbsp;%. Одна группа тренировалась каждый день, другая отдыхала каждый третий день. У первой время на 800&nbsp;м улучшилось с <span class="num">124,2</span> до <span class="num">121,8&nbsp;с</span>, у второй значимо не изменилось (<span class="num">127,1</span> и <span class="num">126,6&nbsp;с</span>) <a class="ref" href="#s5">[5]</a>. Групп по 5 и 4 человека, это скорее сигнал, чем закон. Мета-анализы показывают то же направление: сохранённая частота дала значимое улучшение, сниженная нет <a class="ref" href="#s1">[1]</a> <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Практический смысл: в тейпере становятся короче пробежки, а их число почти не меняется. Ванг приводит мнение, что в циклических видах с простой техникой частоту можно снизить примерно на 20&nbsp;% без потерь <a class="ref" href="#s2">[2]</a>; это ссылка на чужую работу, сам анализ этого не проверял.</p>
+</section>
+
+<section>
+  <h2>Две трети любителей ломают тейпер одной неделей</h2>
+  <p>Смит и Лоулор взяли записи Strava <span class="num">158&nbsp;117</span> любителей перед марафоном (средний результат 3:42 у мужчин и 4:10 у женщин, около 40&nbsp;км в неделю). Тейпер они считали строгим, если объём снижался каждую неделю подряд до самого старта. Нестрогий значит, что между неделями снижения была хотя бы одна неделя роста <a class="ref" href="#s3">[3]</a>.</p>
+  <p>Около 90&nbsp;% бегунов снижали объём 2–3 недели, но строгих тейперов было только около трети. Строгий трёхнедельный дал медианную выгоду <span class="num">5 мин 32 с</span>, или <span class="num">2,6&nbsp;%</span>, против минимального тейпера в одну неделю. В регрессии с поправкой на пол и уровень (по лучшему темпу на 10&nbsp;км в подготовке) картина такая:</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 270" role="img" aria-label="Минуты, выигранные на марафоне по сравнению с нестрогим тейпером в одну неделю, с поправкой на пол и уровень. Строгий 3 недели 4,16. Строгий 2 недели 3,68. Строгий 4 недели 3,67. Нестрогий 3 недели 2,97. Строгий 1 неделя 2,43. Нестрогий 2 недели 2,32.">
+        <text x="14" y="20" class="t-head">Выигрыш на марафоне, минут</text>
+        <rect x="14" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="31" y="42">строгий</text>
+        <rect x="100" y="31" width="12" height="12" rx="2" class="f-gas"/><text x="117" y="42">нестрогий</text>
+        <path class="grid" d="M180 54 V236 M220 54 V236 M260 54 V236 M300 54 V236"/>
+        <text x="132" y="72" text-anchor="end" class="t-b">3 недели</text>
+        <path class="f-sol" d="M140 60 H302.4 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H140 Z"><title>Строгий 3 недели: 4,16 мин</title></path>
+        <text x="312" y="74" class="t-b">4,16</text>
+        <text x="132" y="102" text-anchor="end">2 недели</text>
+        <path class="f-sol" d="M140 90 H283.2 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H140 Z"><title>Строгий 2 недели: 3,68 мин</title></path>
+        <text x="293" y="104">3,68</text>
+        <text x="132" y="132" text-anchor="end">4 недели</text>
+        <path class="f-sol" d="M140 120 H282.8 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H140 Z"><title>Строгий 4 недели: 3,67 мин</title></path>
+        <text x="293" y="134">3,67</text>
+        <text x="132" y="162" text-anchor="end">3 недели</text>
+        <path class="f-gas" d="M140 150 H254.8 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H140 Z"><title>Нестрогий 3 недели: 2,97 мин</title></path>
+        <text x="265" y="164">2,97</text>
+        <text x="132" y="192" text-anchor="end">1 неделя</text>
+        <path class="f-sol" d="M140 180 H233.2 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H140 Z"><title>Строгий 1 неделя: 2,43 мин</title></path>
+        <text x="244" y="194">2,43</text>
+        <text x="132" y="222" text-anchor="end">2 недели</text>
+        <path class="f-gas" d="M140 210 H228.8 a4 4 0 0 1 4 4 v10 a4 4 0 0 1 -4 4 H140 Z"><title>Нестрогий 2 недели: 2,32 мин</title></path>
+        <text x="240" y="224">2,32</text>
+        <line x1="140" y1="240" x2="340" y2="240" class="axis"/>
+        <path class="axis" d="M140 240 v5 M180 240 v5 M220 240 v5 M260 240 v5 M300 240 v5 M340 240 v5"/>
+        <text x="140" y="262" text-anchor="middle" class="t-mute">0</text>
+        <text x="180" y="262" text-anchor="middle" class="t-mute">1</text>
+        <text x="220" y="262" text-anchor="middle" class="t-mute">2</text>
+        <text x="260" y="262" text-anchor="middle" class="t-mute">3</text>
+        <text x="300" y="262" text-anchor="middle" class="t-mute">4</text>
+        <text x="340" y="262" text-anchor="end" class="t-mute">5</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Smyth, Lawlor 2021, таблица 5, коэффициенты регрессии, масштаб настоящий. Отсчёт от нестрогого тейпера в одну неделю. Красным строгие тейперы, синим нестрогие.</figcaption>
+  </figure>
+  <p>Строгий двухнедельный выигрывает у нестрогого трёхнедельного. Четыре недели не лучше трёх. У женщин выгода в процентах была больше, чем у мужчин, во всех вариантах до трёх недель (строгий трёхнедельный: <span class="num">3,19&nbsp;%</span> против <span class="num">2,38&nbsp;%</span>); авторы связывают это с более ровной раскладкой у женщин <a class="ref" href="#s3">[3]</a>.</p>
+  <p>Ограничения серьёзные. Это наблюдение, причину оно не доказывает: дисциплинированные бегуны могут быть дисциплинированными во всём. В выборку попал только самый быстрый марафон каждого бегуна за год, что может завышать эффект тейпера. Уровень оценивали по лучшему темпу на 10&nbsp;км в тренировках, а погода, трасса и травмы не учитывались.</p>
+</section>
+
+<section>
+  <h2>Перегрузка перед тейпером помогает, пока не стала перетренированностью</h2>
+  <p>По Вангу тейпер после блока перегрузки работал лучше обычного <a class="ref" href="#s2">[2]</a>. Где граница, показала работа Обри 2014 года. 33 триатлониста три недели тренировались в обычном режиме или с перегрузкой, потом четыре недели тейпера. Из 23 человек с перегрузкой у 11 результат упал при высокой усталости: это функциональная перегрузка. У остальных 12 была только острая усталость без падения результата <a class="ref" href="#s6">[6]</a>.</p>
+  <p>Пик после тейпера у группы с острой усталостью оказался выше, чем у перегруженных и у контроля, примерно на <span class="num">2,6&nbsp;%</span>. МПК вырос у контроля и у группы с острой усталостью, у перегруженных нет. Инфекции были у <span class="num">70&nbsp;%</span> перегруженных против <span class="num">20&nbsp;%</span> и <span class="num">10&nbsp;%</span>. Большинство пиков пришлось на первые две недели тейпера <a class="ref" href="#s6">[6]</a>.</p>
+  <p class="note"><b>Для тренера.</b> Тяжёлый блок перед тейпером оправдан, если результат в нём не падает. Если на последних тяжёлых неделях темп на тех же интервалах проседает, а клиент жалуется на сон и простуды, длинный тейпер это уже лечение, и пик может не наступить.</p>
+</section>
+
+<section>
+  <h2>Длина тейпера зависит от того, что именно отдыхает</h2>
+  <p>Сковгор с коллегами дали 11 бегунам (МПК около 57) шесть недель большого объёма спринтерских интервалов и потом 18 дней тейпера. Короткая работа на 90&nbsp;% скорости МПК до отказа выросла с <span class="num">5,6</span> до <span class="num">6,8&nbsp;мин</span>. 10&nbsp;км к середине тейпера стали быстрее на <span class="num">2,7&nbsp;%</span> относительно конца тяжёлого блока: с <span class="num">41,8</span> до <span class="num">40,7&nbsp;мин</span> (с 4:11 до 4:04 на км, с 3,99 до 4,10&nbsp;м/с), и дальше не улучшались <a class="ref" href="#s7">[7]</a>. По сравнению с исходным уровнем до блока 10&nbsp;км значимо не изменились.</p>
+  <p>Две мысли отсюда. Первая: «прибавка» после тейпера часто отсчитывается от уставшего состояния. До исходного уровня она может и не дотянуть. Вторая: на 10&nbsp;км улучшение пришло уже к девятому дню, и авторы сами пишут, что длину тейпера стоит подбирать под тип соревнования.</p>
+</section>
+
+<section>
+  <h2>Силовую в тейпере оставляют с прежним весом</h2>
+  <p>Прямых исследований силовой в тейпере у бегунов я не нашёл. Есть близкие данные: у велосипедистов одна тяжёлая силовая в неделю 13 недель соревновательного периода сохранила прирост поперечника бедра и силы, набранный в подготовительном периоде <a class="ref" href="#s8">[8]</a>. По 6 человек в группе и не тейпер, но принцип поддержания тот же, что в статье 16: интенсивность держит адаптацию, объём можно резать.</p>
+  <p>Здесь легко спутать тейпер с разгрузкой. В разгрузочной неделе блока мы снижаем рабочие веса на 10–15&nbsp;%. В тейпере логика обратная: вес прежний, подходов вдвое меньше, без отказа, без новых упражнений и новой плиометрики. Это моя сборка из общих данных о тейпере, проверенного протокола нет.</p>
+</section>
+
+<section>
+  <h2>Где книга из базы расходится с данными</h2>
+  <p>У Симмонса в «Сопряжённом методе» последняя фаза названа отсроченной трансформацией: спортсмен снижает интенсивность работы, отдыхает и восстанавливается 2–4 недели перед соревнованиями <a class="ref" href="#s9">[9]</a>. Для пауэрлифтинга это отдельный разговор, но для выносливости данные говорят иначе. В подгруппе Ванга со сниженной интенсивностью время на дистанции не улучшилось (SMD <span class="num">+0,25</span>, незначимо), с сохранённой улучшилось (<span class="num">−0,55</span>), а тейпер 22 дня и дольше эффекта не дал <a class="ref" href="#s2">[2]</a>. Для бегуна: интенсивность сохраняем, режем объём, а 3 недели это верхняя граница даже для марафона.</p>
+</section>
+
+<section>
+  <h2>Как собрать тейпер</h2>
+  <p>Ниже моя сборка из данных выше. Проценты считаются от среднего объёма последних двух тяжёлых недель.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Две недели тейпера перед 10 км: столбики объёма 100, 65 и 45 процентов">
+        <line x1="6" y1="104" x2="114" y2="104" class="axis"/>
+        <rect x="12" y="24" width="26" height="80" rx="3" class="f-mute" opacity=".45"/>
+        <rect x="47" y="52" width="26" height="52" rx="3" class="f-sol"/>
+        <rect x="82" y="68" width="26" height="36" rx="3" class="f-sol"/>
+        <text x="25" y="118" text-anchor="middle" class="t-mute" style="font-size:11px">пик</text>
+        <text x="60" y="118" text-anchor="middle" class="t-mute" style="font-size:11px">−2</text>
+        <text x="95" y="118" text-anchor="middle" class="t-mute" style="font-size:11px">−1</text>
+      </svg>
+      <div>
+        <h3>10 км и полумарафон: 10–14 дней</h3>
+        <p class="dose">объём −30–40 % → −50–60 % · число пробежек прежнее</p>
+        <p>Одна сессия в соревновательном темпе в каждой неделе, короче на треть или наполовину. За 2–4 дня до старта лёгкий бег с ускорениями. Длительную укорачивай первой.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Три недели строгого тейпера перед марафоном: столбики объёма 100, 80, 65 и 45 процентов, каждая неделя ниже предыдущей">
+        <line x1="6" y1="104" x2="114" y2="104" class="axis"/>
+        <rect x="8" y="24" width="20" height="80" rx="3" class="f-mute" opacity=".45"/>
+        <rect x="35" y="40" width="20" height="64" rx="3" class="f-sol"/>
+        <rect x="62" y="52" width="20" height="52" rx="3" class="f-sol"/>
+        <rect x="89" y="68" width="20" height="36" rx="3" class="f-sol"/>
+        <text x="18" y="118" text-anchor="middle" class="t-mute" style="font-size:11px">пик</text>
+        <text x="45" y="118" text-anchor="middle" class="t-mute" style="font-size:11px">−3</text>
+        <text x="72" y="118" text-anchor="middle" class="t-mute" style="font-size:11px">−2</text>
+        <text x="99" y="118" text-anchor="middle" class="t-mute" style="font-size:11px">−1</text>
+      </svg>
+      <div>
+        <h3>Марафон: строгие 2–3 недели</h3>
+        <p class="dose">−20 % → −35 % → −55 % · каждая неделя ниже предыдущей</p>
+        <p>Главное правило из данных любителей: ни одной недели роста внутри тейпера. Отрезки в марафонском темпе сохраняются, короче. Последняя длительная за 2–3 недели.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Штанга: прежний вес, вдвое меньше подходов">
+        <line x1="6" y1="104" x2="114" y2="104" class="axis"/>
+        <rect x="14" y="44" width="92" height="6" rx="2" class="f-fg"/>
+        <rect x="18" y="28" width="10" height="38" rx="2" class="f-sol"/>
+        <rect x="92" y="28" width="10" height="38" rx="2" class="f-sol"/>
+        <text x="60" y="88" text-anchor="middle" class="t-b">× ½</text>
+        <text x="60" y="118" text-anchor="middle" class="t-mute" style="font-size:11px">подходов</text>
+      </svg>
+      <div>
+        <h3>Силовая в тейпере</h3>
+        <p class="dose">1 раз в неделю · вес прежний · подходы × ½ · без отказа</p>
+        <p>Последняя тяжёлая сессия на ноги примерно за 7–10 дней до старта, дальше только мощность малым объёмом и мобильность. Новое не вводим.</p>
+      </div>
+    </article>
+  </div>
+  <p>Правило остановки при боли то же, что всегда: если что-то разболелось в тейпере, урезаем самую ударную часть (темп, спуски, прыжки), а лёгкий бег и частоту стараемся сохранить.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны на 10 км и полумарафон.</b> 10–14 дней, объём вдвое меньше к неделе старта, интервалы короче, но в соревновательном темпе. Клиентам, которые в последние дни «добирают объём», показывай рисунок 3.</li>
+    <li><b>Марафонцы.</b> Строгие 2–3 недели, каждая неделя ниже предыдущей. Если клиент в последнем тяжёлом блоке проседал в темпе и болел, не удлиняй тейпер ради пика, обсуди цель на старт.</li>
+    <li><b>Трейлраннеры.</b> Считай объём вместе с набором высоты и спусками: в тейпере режутся и километры, и метры спуска, интенсивность в подъёмы остаётся. Данные тейпера получены на ровной дистанции, это перенос по логике.</li>
+    <li><b>Лыжники и танцоры перед главным выступлением.</b> Частоту сохраняй: в технических видах она держит ощущение движения <a class="ref" href="#s2">[2]</a>. Объём режь, интенсивные фрагменты оставляй.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Bosquet et al. Med Sci Sports Exerc 2007, мета-анализ 27 работ на соревнующихся спортсменах. Реферат. <a href="https://doi.org/10.1249/mss.0b013e31806010e0">doi:10.1249/mss.0b013e31806010e0</a></li>
+    <li id="s2">Wang et al. PLoS One 2023, систематический обзор и мета-анализ 14 работ, 174 спортсмена выносливых видов. Полный текст. <a href="https://doi.org/10.1371/journal.pone.0282838">doi:10.1371/journal.pone.0282838</a></li>
+    <li id="s3">Smyth, Lawlor. Front Sports Act Living 2021, 158&nbsp;117 любителей, данные Strava, наблюдательная работа. Полный текст. <a href="https://doi.org/10.3389/fspor.2021.735220">doi:10.3389/fspor.2021.735220</a></li>
+    <li id="s4">Luden et al. J Appl Physiol 2010, 7 бегунов, биопсия икроножной, 3 недели тейпера. Реферат. <a href="https://doi.org/10.1152/japplphysiol.00045.2010">doi:10.1152/japplphysiol.00045.2010</a></li>
+    <li id="s5">Mujika et al. Int J Sports Med 2002, 9 бегунов на 800 м, 6 дней тейпера, частота. Реферат. <a href="https://doi.org/10.1055/s-2002-33146">doi:10.1055/s-2002-33146</a></li>
+    <li id="s6">Aubry et al. Med Sci Sports Exerc 2014, 33 триатлониста, перегрузка и 4 недели тейпера. Реферат. <a href="https://doi.org/10.1249/MSS.0000000000000301">doi:10.1249/MSS.0000000000000301</a></li>
+    <li id="s7">Skovgaard et al. J Appl Physiol 2018, 11 бегунов, спринтерские интервалы и 18 дней тейпера. Реферат. <a href="https://doi.org/10.1152/japplphysiol.00472.2017">doi:10.1152/japplphysiol.00472.2017</a></li>
+    <li id="s8">Rønnestad et al. Eur J Appl Physiol 2010, 12 велосипедистов, поддерживающая силовая 1 раз в неделю. Реферат. <a href="https://doi.org/10.1007/s00421-010-1622-4">doi:10.1007/s00421-010-1622-4</a></li>
+    <li id="s9">Симмонс Л. Сопряжённый метод Westside Barbell, раздел о периодах периодизации, стр. 28 файла. Файл проекта.</li>
+    <li id="s10">Esteve-Lanao et al. J Strength Cond Res 2007. <a href="https://doi.org/10.1519/R-19725.1">doi:10.1519/R-19725.1</a> (для вопроса на повторение, из статьи 20)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Что в мета-анализе Ванга 2023 года было с временем на дистанции, когда объём срезали больше чем на 60 %?",
+      a: ["Самое большое улучшение из всех подгрупп", "Эффект меньше, чем при 41–60 %, и незначимый", "Значимое ухудшение", "Такие тейперы не изучали"],
+      c: 1, why: "SMD −0,21 с интервалом от −0,58 до 0,16 против −0,77 при 41–60 %. Разница между подгруппами при этом незначима, так что «половина» это ориентир." },
+    { q: "Клиентка бежит 10 км через 12 дней, тренируется 4 раза в неделю. Хочет «отдохнуть как следует»: две пробежки в неделю, только лёгкие. Что предложишь?",
+      a: ["Согласиться: чем больше отдых, тем выше пик", "Оставить всё как есть до последних трёх дней", "Снизить интенсивность и оставить объём", "Оставить 4 пробежки, объём урезать примерно вдвое, одну короткую сессию в темпе гонки сохранить"],
+      c: 3, why: "Сохранённые частота и интенсивность дали улучшение в мета-анализах, сниженные нет. У Мухики отдых каждый третий день съел прибавку, а срез больше 60 % работал хуже." },
+    { q: "Что изменилось у бегунов после трёхнедельного тейпера в работе Лудена 2010 года?",
+      a: ["Волокна IIa стали толще и мощнее, волокна I типа и аэробные показатели не изменились", "Вырос МПК на 10 %", "Выросла цитратсинтаза", "Волокна I типа стали толще"],
+      c: 0, why: "Диаметр волокон IIa +7 %, мощность +9 %, результат на 8 км +3 %. Волокна I типа, цитратсинтаза и сердечно-сосудистые показатели без изменений." },
+    { q: "Повторение, статья 20. Как было устроено распределение интенсивности у выигравшей группы в работе Эстеве-Ланао 2007 года (80,5 · 11,8 · 8,3 %)?",
+      a: ["Полярно: зоны 3 больше, чем зоны 2", "Пороговая модель с упором на зону 2", "Пирамида: зоны 2 больше, чем зоны 3", "Поровну во всех зонах"],
+      c: 2, why: "11,8 % в зоне 2 больше 8,3 % в зоне 3, по определению это пирамида. Работа показывает пользу большого лёгкого объёма, а превосходство полярной модели не показывает [10]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>
