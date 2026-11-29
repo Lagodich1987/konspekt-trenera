@@ -1,0 +1,29 @@
+{
+  "sections": [
+    {
+      "id": "anatomy",
+      "title": "Анатомия",
+      "modules": ["osi", "kost", "plecho", "lokot", "taz", "koleno", "stopa", "pozvonochnik", "cherep", "myshca", "grud-zhivot", "spina", "delta-manzheta", "plecho-myshcy", "predplechye", "yagodichnye"]
+    },
+    {
+      "id": "physiology",
+      "title": "Физиология",
+      "modules": ["sistemy", "gomeostaz", "sokrashchenie", "energiya", "endokrinnaya", "krov", "krovoobrashchenie", "pishchevarenie", "dyhanie", "gormony-mzh"]
+    },
+    {
+      "id": "practice",
+      "title": "Тренерская практика",
+      "modules": ["start-klient", "trenirovochnyj-process", "mify-otkaz", "stress-perelomy"]
+    },
+    {
+      "id": "test",
+      "title": "Перед тестом",
+      "modules": ["lovushki"]
+    },
+    {
+      "id": "extra",
+      "title": "Сверх курса",
+      "modules": ["pitanie-sportsmena"]
+    }
+  ]
+}
