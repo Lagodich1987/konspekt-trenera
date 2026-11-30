@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.1.0';
+  var APP_VERSION = '1.2.0';
   var STORE_KEY = 'bcs:v1';
   var DAY = 86400000;
   var INTERVALS = [0, 1, 3, 7, 16, 35, 90]; // дни по «коробкам» Лейтнера
@@ -74,6 +74,15 @@
     while (i < lines.length) {
       var l = lines[i];
       if (/^\s*$/.test(l)) { i++; continue; }
+      if (/^```svg\s*$/.test(l)) {
+        var svg = []; i++;
+        while (i < lines.length && !/^```\s*$/.test(lines[i])) { svg.push(lines[i]); i++; }
+        i++;
+        var cap = '';
+        if (i < lines.length && /^\s*\^\s+/.test(lines[i])) { cap = '<figcaption>' + inline(lines[i].replace(/^\s*\^\s+/, '')) + '</figcaption>'; i++; }
+        out.push('<figure class="fig">' + svg.join('\n') + cap + '</figure>');
+        continue;
+      }
       var h = /^(#{2,4})\s+(.*)$/.exec(l);
       if (h) { var lvl = Math.min(h[1].length, 3); out.push('<h' + lvl + '>' + inline(h[2]) + '</h' + lvl + '>'); i++; continue; }
       if (/^\s*---+\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
@@ -542,7 +551,7 @@
     if (q.length < 2) { res.innerHTML = ''; return; }
     var hits = [];
     function snippet(text) {
-      var plain = text.replace(/[#*`>|]/g, ' ').replace(/\s+/g, ' ');
+      var plain = text.replace(/```svg[\s\S]*?```/g, ' ').replace(/^\s*\^\s+/gm, '').replace(/[#*`>|]/g, ' ').replace(/\s+/g, ' ');
       var i = plain.toLowerCase().indexOf(q);
       if (i < 0) return null;
       var s = Math.max(0, i - 60), e = Math.min(plain.length, i + q.length + 80);

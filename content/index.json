@@ -3,27 +3,93 @@
     {
       "id": "anatomy",
       "title": "Анатомия",
-      "modules": ["osi", "kost", "plecho", "lokot", "taz", "koleno", "stopa", "pozvonochnik", "cherep", "myshca", "grud-zhivot", "spina", "delta-manzheta", "plecho-myshcy", "predplechye", "yagodichnye"]
+      "modules": [
+        "osi",
+        "kost",
+        "plecho",
+        "lokot",
+        "taz",
+        "koleno",
+        "stopa",
+        "pozvonochnik",
+        "cherep",
+        "myshca",
+        "grud-zhivot",
+        "spina",
+        "delta-manzheta",
+        "plecho-myshcy",
+        "predplechye",
+        "yagodichnye"
+      ]
     },
     {
       "id": "physiology",
       "title": "Физиология",
-      "modules": ["sistemy", "gomeostaz", "sokrashchenie", "energiya", "endokrinnaya", "krov", "krovoobrashchenie", "pishchevarenie", "dyhanie", "gormony-mzh"]
+      "modules": [
+        "sistemy",
+        "gomeostaz",
+        "sokrashchenie",
+        "energiya",
+        "endokrinnaya",
+        "krov",
+        "krovoobrashchenie",
+        "pishchevarenie",
+        "dyhanie",
+        "gormony-mzh"
+      ]
+    },
+    {
+      "id": "biomech",
+      "title": "Биомеханика: основы",
+      "modules": [
+        "bm-vvedenie",
+        "bm-myshcy",
+        "bm-dvizheniya",
+        "bm-rychagi",
+        "bm-algoritm",
+        "bm-sily-sdviga",
+        "bm-tehnika",
+        "bm-luchshie"
+      ]
+    },
+    {
+      "id": "biomech-ex",
+      "title": "Биомеханика: разбор упражнений",
+      "modules": [
+        "bm-trizeps",
+        "bm-vypady",
+        "bm-gorizont-tyaga",
+        "bm-prised",
+        "bm-privedeniya",
+        "bm-hip-thrust",
+        "bm-ekstenziya",
+        "bm-vertik-tyaga",
+        "bm-razgib-goleni"
+      ]
     },
     {
       "id": "practice",
       "title": "Тренерская практика",
-      "modules": ["start-klient", "trenirovochnyj-process", "mify-otkaz", "stress-perelomy"]
+      "modules": [
+        "start-klient",
+        "trenirovochnyj-process",
+        "mify-otkaz",
+        "stress-perelomy"
+      ]
     },
     {
       "id": "test",
       "title": "Перед тестом",
-      "modules": ["lovushki"]
+      "modules": [
+        "lovushki"
+      ]
     },
     {
       "id": "extra",
       "title": "Сверх курса",
-      "modules": ["pitanie-sportsmena"]
+      "modules": [
+        "pitanie-sportsmena"
+      ]
     }
   ]
 }
