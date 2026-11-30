@@ -264,3 +264,7 @@ h2.section { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; 
 .fig text.ra { fill: var(--bad); }
 .fig .ha { fill: var(--accent); }
 .fig .hr { fill: var(--bad); }
+
+/* Подпись автора */
+.hero .sign { margin: -4px 0 10px auto; max-width: 78%; text-align: right; font-size: 12.5px; line-height: 1.35; color: var(--muted); font-style: italic; }
+.hero .sign a { color: var(--accent); font-style: normal; font-weight: 600; text-decoration: none; white-space: nowrap; }

@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.2.0';
+  var APP_VERSION = '1.2.1';
   var STORE_KEY = 'bcs:v1';
   var DAY = 86400000;
   var INTERVALS = [0, 1, 3, 7, 16, 35, 90]; // дни по «коробкам» Лейтнера
@@ -296,6 +296,8 @@
     var due = dueCount();
     var wrongN = Object.keys(store.wrong).length;
     var html = '<section class="card hero">' +
+      '<p class="sign">Лёша Лагодич сделал это во имя знаний и адекватного тренинга<br>' +
+      '<a href="https://www.instagram.com/britvalagodich/" target="_blank" rel="noopener">@britvalagodich</a></p>' +
       '<h2>Учимся вместе</h2>' +
       '<p class="muted small">Шпаргалки, карточки и тесты к лекциям Body Coach. Работает без интернета после первого открытия.</p>' +
       '<div class="stats">' +
