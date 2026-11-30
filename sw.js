@@ -1,15 +1,16 @@
-/* Офлайн-режим: сначала сеть (чтобы обновления приходили сразу), при её отсутствии — кэш. */
+/* Офлайн-режим: сначала сеть (чтобы обновления приходили сразу), при её отсутствии — кэш.
+   cache: 'no-cache' — не брать устаревшие файлы из HTTP-кэша браузера (GitHub Pages отдаёт max-age=600). */
 var CACHE = 'konspekt-v1';
 var SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png', 'content/index.json'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
-      return c.addAll(SHELL).then(function () {
+      return c.addAll(SHELL.map(function (u) { return new Request(u, { cache: 'reload' }); })).then(function () {
         return fetch('content/index.json').then(function (r) { return r.json(); }).then(function (idx) {
           var files = [];
           idx.sections.forEach(function (s) { s.modules.forEach(function (m) { files.push('content/' + m + '.md'); }); });
-          return c.addAll(files).then(function () {
+          return c.addAll(files.map(function (u) { return new Request(u, { cache: 'reload' }); })).then(function () {
             return fetch('content/articles.json').then(function (r) { return r.json(); }).then(function (arts) {
               return c.addAll(['content/articles.json'].concat(arts.map(function (a) { return 'articles/' + a.n + '.html'; })));
             }).catch(function () {});
@@ -37,7 +38,7 @@ self.addEventListener('fetch', function (e) {
       var timer = setTimeout(function () {
         caches.match(req, { ignoreSearch: true }).then(function (hit) { if (hit && !done) { done = true; resolve(hit); } });
       }, 3500);
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'no-cache' }).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) { c.put(req, copy); });
