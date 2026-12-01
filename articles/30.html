@@ -1,0 +1,399 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 30. Лактат</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .t-w { fill: #fff; font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .box { fill: var(--bg); stroke: var(--muted); stroke-width: 1; }
+svg .flow { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+svg .head { fill: var(--muted); }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-fg { fill: var(--fg); } .f-mute { fill: var(--muted); } .f-panel { fill: var(--panel); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 30 · вт, 1 декабря · физиология · 8 минут</p>
+  <h1>Лактат</h1>
+  <p class="deck">Его сто лет считали ядом усталости. Сейчас физиологи спорят, кто вообще поставляет кислоту в работающую мышцу, лактат оказался топливом, жжение возникает только из смеси трёх веществ, а активное выведение лактата между короткими отрезками стоит половины работы.</p>
+</header>
+
+<section aria-label="Коротко">
+  <dl class="passport">
+    <dt>Что это</dt><dd>анион, который фермент ЛДГ делает из пирувата; образуется постоянно, в том числе при достаточном кислороде <a class="ref" href="#s8">[8]</a></dd>
+    <dt>Три роли</dt><dd>топливо, главный материал для новой глюкозы в печени, сигнальная молекула <a class="ref" href="#s8">[8]</a></dd>
+    <dt>Главный спор</dt><dd>откуда берутся протоны при интенсивной работе; открытая полемика с 2004 года <a class="ref" href="#s1">[1]</a> <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Утомление</dt><dd>прямой вклад закисления в потерю силы при температуре тела мал, по крайней мере в волокнах животных <a class="ref" href="#s3">[3]</a> <a class="ref" href="#s4">[4]</a></dd>
+    <dt>Уровень данных</dt><dd>изолированные волокна мыши и крысы, малые выборки людей, обзоры с публичной перепиской сторон</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Кислоту в мышце может поставлять сокращение, а лактат её забирает</h2>
+  <p>Классическая схема простая: гликолиз делает молочную кислоту, она отдаёт протон, pH падает. В 2004 году Роберг с соавторами написали в обзоре, что биохимической опоры у этой схемы нет. Протон выделяется каждый раз, когда АТФ расщепляется до АДФ и фосфата. Пока АТФ ресинтезируют митохондрии, они же эти протоны и используют. Когда интенсивность выходит за устойчивое состояние и больше АТФ идёт из гликолиза и фосфагенной системы, протоны начинают копиться. Реакция пируват → лактат при этом протон <i>потребляет</i> и возвращает NAD⁺ для гликолиза. Вывод авторов: лактат замедляет закисление, и без него утомление наступало бы раньше <a class="ref" href="#s1">[1]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 340" role="img" aria-label="Схема по Робергу. Глюкоза идёт через гликолиз в пируват, затем фермент ЛДГ превращает пируват в лактат и при этом забирает протон. Протон выделяется при расщеплении АТФ во время сокращения. Лактат выходит из клетки через транспортёр MCT.">
+          <defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="head"/></marker></defs>
+          <text x="14" y="22" class="t-head">Где появляется H⁺</text>
+          <rect x="14" y="40" width="150" height="34" rx="5" class="box"/>
+          <text x="89" y="62" text-anchor="middle">Глюкоза</text>
+          <path class="flow" d="M89 74 V114" marker-end="url(#ah1)"/>
+          <text x="98" y="99" class="t-mute">гликолиз</text>
+          <rect x="14" y="118" width="150" height="34" rx="5" class="box"/>
+          <text x="89" y="140" text-anchor="middle">Пируват + NADH</text>
+          <path class="flow" d="M89 152 V210" marker-end="url(#ah1)"/>
+          <text x="98" y="178" class="t-mute">ЛДГ</text>
+          <circle cx="140" cy="184" r="13" class="f-gas"/>
+          <text x="140" y="189" text-anchor="middle" class="t-w">H⁺</text>
+          <path class="flow" d="M127 184 H96" marker-end="url(#ah1)"/>
+          <text x="140" y="216" text-anchor="middle" class="t-mute">забирает</text>
+          <rect x="14" y="232" width="150" height="34" rx="5" class="box"/>
+          <text x="89" y="254" text-anchor="middle">Лактат + NAD⁺</text>
+          <path class="flow" d="M89 266 V302" marker-end="url(#ah1)"/>
+          <text x="98" y="290" class="t-mute">MCT</text>
+          <text x="89" y="324" text-anchor="middle">в кровь</text>
+          <rect x="186" y="40" width="140" height="52" rx="5" class="box"/>
+          <text x="256" y="62" text-anchor="middle">АТФ → АДФ + Pi</text>
+          <text x="256" y="80" text-anchor="middle" class="t-mute">сокращение</text>
+          <path class="flow" d="M256 92 V128" marker-end="url(#ah1)"/>
+          <circle cx="256" cy="146" r="15" class="f-sol"/>
+          <text x="256" y="151" text-anchor="middle" class="t-w">H⁺</text>
+          <text x="256" y="184" text-anchor="middle" class="t-b">выделяется</text>
+          <text x="256" y="202" text-anchor="middle" class="t-mute">когда АТФ идёт</text>
+          <text x="256" y="218" text-anchor="middle" class="t-mute">не из митохондрий</text>
+          <path class="lead" d="M164 249 H200"/>
+          <text x="206" y="246" class="t-mute">NAD⁺ обратно</text>
+          <text x="206" y="262" class="t-mute">в гликолиз</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 340" role="img" aria-label="Лактатный челнок. Быстрое волокно выпускает лактат через транспортёр MCT4 в кровь. Из крови его забирают медленное волокно через MCT1, сердце как топливо и печень, которая делает из него глюкозу.">
+          <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="head"/></marker></defs>
+          <text x="14" y="22" class="t-head">Куда уходит лактат</text>
+          <rect x="14" y="40" width="112" height="58" rx="8" class="f-sol"/>
+          <text x="70" y="65" text-anchor="middle" class="t-w">Быстрое</text>
+          <text x="70" y="83" text-anchor="middle" class="t-w">волокно</text>
+          <rect x="214" y="40" width="112" height="58" rx="8" class="f-gas"/>
+          <text x="270" y="65" text-anchor="middle" class="t-w">Медленное</text>
+          <text x="270" y="83" text-anchor="middle" class="t-w">волокно</text>
+          <path class="flow" d="M130 69 H208" marker-end="url(#ah2)"/>
+          <text x="170" y="60" text-anchor="middle" class="t-mute">рядом</text>
+          <path class="flow" d="M70 98 V160" marker-end="url(#ah2)"/>
+          <text x="78" y="126" class="t-mute">MCT4</text>
+          <text x="78" y="142" class="t-mute">наружу</text>
+          <path class="flow" d="M270 160 V102" marker-end="url(#ah2)"/>
+          <text x="208" y="126" class="t-mute">MCT1</text>
+          <text x="208" y="142" class="t-mute">внутрь</text>
+          <rect x="14" y="164" width="312" height="36" rx="18" class="f-bone"/>
+          <text x="170" y="187" text-anchor="middle" class="t-b">кровь</text>
+          <path class="flow" d="M80 200 V244" marker-end="url(#ah2)"/>
+          <path class="flow" d="M260 200 V244" marker-end="url(#ah2)"/>
+          <rect x="14" y="248" width="132" height="56" rx="5" class="box"/>
+          <text x="80" y="272" text-anchor="middle">Сердце</text>
+          <text x="80" y="290" text-anchor="middle" class="t-mute">сжигает</text>
+          <rect x="194" y="248" width="132" height="56" rx="5" class="box"/>
+          <text x="260" y="272" text-anchor="middle">Печень</text>
+          <text x="260" y="290" text-anchor="middle" class="t-mute">делает глюкозу</text>
+          <text x="170" y="328" text-anchor="middle" class="t-mute">митохондрии окисляют лактат</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Схемы без масштаба. Слева логика Роберга: красный протон выделяется при расщеплении АТФ, синий забирает реакция ЛДГ. Справа лактатный челнок по Бруксу: красным волокно, которое производит лактат, синим волокно, которое его сжигает. Транспортёры по Дюбушо 2000 <a class="ref" href="#s11">[11]</a>. Подробнее: <a href="https://en.wikipedia.org/wiki/Lactate_shuttle_hypothesis">Lactate shuttle hypothesis</a> и <a href="https://en.wikipedia.org/wiki/Cori_cycle">цикл Кори</a> в Википедии.</figcaption>
+  </figure>
+  <p>Спор на этом не закончился. Бёнинг с коллегами ответили письмом с заголовком «Молочная кислота остаётся настоящей причиной метаболического ацидоза» <a class="ref" href="#s2">[2]</a>. В 2008 году журнал устроил дебаты: Бёнинг и Маассен защищали тезис, что молочная кислота единственный физико-химический источник закисления при нагрузке, Линдингер и Хайгенхаузер возражали, что не единственный <a class="ref" href="#s2">[2]</a>. Полные тексты этих писем я не читал, сужу по заголовкам и обзору Роберга.</p>
+  <p>Моё прочтение: стороны спорят о бухгалтерии, о том, на чей счёт записать протон. Практический вывод у обеих сторон совпадает. Даже Роберг пишет, что рост лактата совпадает с закислением и остаётся хорошим косвенным маркером условий, которые его вызывают <a class="ref" href="#s1">[1]</a>. Значит, лактат в крови стоит читать как показатель метаболической нагрузки. Отравляющим веществом его считать нет оснований.</p>
+  <p class="note"><b>Где книга из базы расходится с данными.</b> В учебнике Покровского сказано, что при интенсивной работе в кровь поступает до 90 г молочной кислоты и без буферов концентрация H⁺ выросла бы в 40&nbsp;000 раз <a class="ref" href="#s16">[16]</a>. Для понимания буферов пример хороший. Как описание того, откуда берётся кислота, он устарел: это ровно та «лактатная» схема, с которой спорит Роберг, а позиция Бёнинга её защищает. Учебник подаёт вопрос как решённый, хотя он открыт.</p>
+</section>
+
+<section>
+  <h2>При температуре тела закисление мало мешает силе</h2>
+  <p>Почему вообще думали, что кислота валит силу? Классические опыты шли на холодных препаратах. Вестерблад с коллегами взяли одиночные волокна мыши и закислили их примерно на 0,5 единицы pH через CO₂ при трёх температурах <a class="ref" href="#s3">[3]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 180" role="img" aria-label="Потеря тетанической силы при закислении волокна на 0,5 pH. При 12 градусах сила падает на 28 процентов, при 32 градусах на 10 процентов.">
+        <text x="14" y="20" class="t-head">Потеря силы при закислении</text>
+        <text x="14" y="38" class="t-mute">одиночные волокна мыши, −0,5 pH</text>
+        <path class="grid" d="M184 50 V128 M244 50 V128 M304 50 V128"/>
+        <text x="116" y="70" text-anchor="end" class="t-b">12 °C</text>
+        <text x="116" y="86" text-anchor="end" class="t-mute">холодно</text>
+        <path class="f-bone" d="M124 58 H288 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 H124 Z"><title>12 °C: −28 %</title></path>
+        <text x="300" y="75" class="t-b">−28 %</text>
+        <text x="116" y="112" text-anchor="end" class="t-b">32 °C</text>
+        <text x="116" y="128" text-anchor="end" class="t-mute">почти тело</text>
+        <path class="f-sol" d="M124 100 H180 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 H124 Z"><title>32 °C: −10 %</title></path>
+        <text x="192" y="117" class="t-b">−10 %</text>
+        <line x1="124" y1="136" x2="304" y2="136" class="axis"/>
+        <path class="axis" d="M124 136 v5 M184 136 v5 M244 136 v5 M304 136 v5"/>
+        <text x="124" y="156" text-anchor="middle" class="t-mute">0</text>
+        <text x="184" y="156" text-anchor="middle" class="t-mute">10</text>
+        <text x="244" y="156" text-anchor="middle" class="t-mute">20</text>
+        <text x="304" y="156" text-anchor="middle" class="t-mute">30 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Westerblad 1997, масштаб настоящий. Скорость укорочения при закислении падала почти на 20&nbsp;% при 12&nbsp;°C, а при 32&nbsp;°C значимо не менялась <a class="ref" href="#s3">[3]</a>.</figcaption>
+  </figure>
+  <p>Авторы заключили, что прямое торможение силы кислотой при физиологической температуре не главный фактор утомления. В обзоре 2002 года та же группа называет главным кандидатом неорганический фосфат, который копится при распаде креатинфосфата <a class="ref" href="#s4">[4]</a>.</p>
+  <p>Есть и данные, где кислота работает на мышцу. Нильсен с коллегами подняли калий снаружи изолированной камбаловидной мышцы крысы до 11&nbsp;ммоль/л, как бывает при интенсивной работе, и сила упала на <span class="num">75&nbsp;%</span>. Добавление 20&nbsp;ммоль/л молочной кислоты вернуло силу почти полностью, через восстановление возбудимости мембраны <a class="ref" href="#s5">[5]</a>. Это изолированная мышца крысы, на человека напрямую не переносится.</p>
+  <p>Теперь честная оговорка с другой стороны. Бикарбонат натрия, который связывает протоны, улучшает результат в интенсивной работе длительностью от 30&nbsp;с до 12&nbsp;минут; это позиция ISSN по большому массиву данных <a class="ref" href="#s15">[15]</a>. Значит, протоны всё-таки как-то ограничивают работу в живом человеке. Как именно, сейчас точно не известно. Одна из версий в следующем разделе, но это моё предположение.</p>
+</section>
+
+<section>
+  <h2>Жжение собирается из трёх веществ сразу</h2>
+  <p>Поллак с коллегами вводили десяти добровольцам под фасцию короткой отводящей мышцы большого пальца 0,2&nbsp;мл растворов: протоны, лактат и АТФ в концентрациях, как в мышце при разной нагрузке <a class="ref" href="#s6">[6]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 236" role="img" aria-label="Оценка боли по шкале от 0 до 100 после инфузии в мышцу. Только протоны при pH 6,6: 0. Только АТФ: 0,25. Только лактат: 0,5. Все три вещества вместе: 16,9.">
+        <text x="14" y="20" class="t-head">Боль после инфузии в мышцу</text>
+        <text x="14" y="38" class="t-mute">шкала 0–100, Pollak 2014</text>
+        <path class="grid" d="M192.5 50 V200 M235 50 V200 M277.5 50 V200 M320 50 V200"/>
+        <text x="140" y="71" text-anchor="end">Только H⁺</text>
+        <line x1="150" y1="56" x2="150" y2="80" class="s-gas" stroke-width="2"/>
+        <text x="158" y="71">0</text>
+        <text x="140" y="109" text-anchor="end">Только АТФ</text>
+        <rect x="150" y="94" width="2.1" height="22" class="f-gas"><title>Только АТФ: 0,25</title></rect>
+        <text x="160" y="109">0,25</text>
+        <text x="140" y="147" text-anchor="end">Только лактат</text>
+        <rect x="150" y="132" width="4.3" height="22" class="f-gas"><title>Только лактат: 0,5</title></rect>
+        <text x="162" y="147">0,5</text>
+        <text x="140" y="191" text-anchor="end" class="t-b">Все три вместе</text>
+        <path class="f-sol" d="M150 176 H289.7 a4 4 0 0 1 4 4 v14 a4 4 0 0 1 -4 4 H150 Z"><title>Все три вместе, pH 6,6: 16,9</title></path>
+        <text x="302" y="191" class="t-b">16,9</text>
+        <line x1="150" y1="208" x2="320" y2="208" class="axis"/>
+        <path class="axis" d="M150 208 v5 M192.5 208 v5 M235 208 v5 M277.5 208 v5 M320 208 v5"/>
+        <text x="150" y="228" text-anchor="middle" class="t-mute">0</text>
+        <text x="192.5" y="228" text-anchor="middle" class="t-mute">5</text>
+        <text x="235" y="228" text-anchor="middle" class="t-mute">10</text>
+        <text x="277.5" y="228" text-anchor="middle" class="t-mute">15</text>
+        <text x="320" y="228" text-anchor="middle" class="t-mute">20</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Pollak 2014, масштаб настоящий. Синим отдельные вещества в максимальной концентрации (4 человека), красным смесь при pH 6,6 (10 человек). Ощущения «ноет» и «горячо» учтены как боль.</figcaption>
+  </figure>
+  <p>Каждое вещество по отдельности, даже в максимальной дозе, почти ничего не давало. Смесь в концентрациях, как при умеренной нагрузке, вызывала ощущение усталости: «тяжесть», «давление», «тепло». Смесь как при тяжёлой работе давала усталость и боль, а дальше росла только боль <a class="ref" href="#s6">[6]</a>. Авторы считают, что метаболиты действуют на чувствительные окончания групп III и IV через рецепторы ASIC, P2X и TRPV1, и что сигналы усталости и боли несут две разные группы нейронов.</p>
+  <p>Ограничения: без ослепления и рандомизации, растворы шли по возрастанию, мышца большого пальца особая. Но вывод для тренера ясный. Жжение в подходе это сенсорный сигнал о накоплении метаболитов. О повреждении мышцы оно не говорит. Мой вывод отсюда: протоны могут ограничивать работу через этот сигнал в мозг, и бикарбонат, возможно, действует частично через него.</p>
+</section>
+
+<section>
+  <h2>Крепатура приходит без лактата</h2>
+  <p>Шване с коллегами ещё в 1983 году дали людям 45 минут бега на дорожке два раза: по ровному и под уклон −10&nbsp;%. На ровном лактат в крови вырос, а значимой крепатуры потом не было. Под уклон лактат не поднимался ни разу, а крепатура была выраженной <a class="ref" href="#s7">[7]</a>. Работа маленькая и старая, но разделение чистое: болезненность через сутки идёт от эксцентрической нагрузки. Лактат к ней отношения не имеет.</p>
+  <p>Отсюда простая вещь для общения с клиентом. Заминка «чтобы вывести молочную кислоту и завтра не болело» обещает то, чего не делает. Заминка полезна по другим причинам, а от крепатуры защищает постепенное привыкание к эксцентрике, о котором шла речь в статье про бег под гору.</p>
+</section>
+
+<section>
+  <h2>Лактат топливо, и тренировка учит его сжигать</h2>
+  <p>Брукс в обзоре 2018 года называет три роли лактата: крупный источник энергии, главный предшественник глюкозы в печени и сигнальная молекула. Он образуется постоянно и при достаточном кислороде, а между клетками-производителями и клетками-потребителями работает челнок <a class="ref" href="#s8">[8]</a>. В работе на мышах с мечеными нутриентами оборот лактата в крови оказался самым большим из всех метаболитов: выше, чем у глюкозы, в 1,1 раза у сытых и в 2,5 раза у голодных животных <a class="ref" href="#s9">[9]</a>. Это мыши в покое, но масштаб показательный.</p>
+  <p>У людей это видно в тренировочном исследовании. Девять мужчин 9 недель крутили велоэргометр 5 раз в неделю на <span class="num">75&nbsp;%</span> пикового VO₂. До тренировки при 65&nbsp;% лактат в артерии был <span class="num">4,75&nbsp;ммоль/л</span>. После тренировки на той же абсолютной мощности он стал ниже на <span class="num">41&nbsp;%</span>, а на тех же 65&nbsp;% от нового максимума ниже на <span class="num">21&nbsp;%</span>. На той же мощности мышцы меньше производили лактата, а на той же относительной интенсивности организм быстрее его убирал <a class="ref" href="#s10">[10]</a>. В похожем исследовании той же лаборатории (9 недель, 75&nbsp;%) транспортёра MCT1 в мышце стало больше на <span class="num">90&nbsp;%</span>, а цитратсинтазы, маркера митохондрий, на <span class="num">75&nbsp;%</span> <a class="ref" href="#s11">[11]</a>.</p>
+  <p class="note"><b>Мой вывод.</b> «Сдвиг лактатной кривой» после аэробного блока складывается из двух процессов: мышца меньше выпускает лактат на той же скорости и лучше его забирает обратно. Оба требуют объёма и времени, поэтому быстрых изменений порога за 2–3 недели ждать не стоит. Выборка в этих работах маленькая, все участники мужчины.</p>
+</section>
+
+<section>
+  <h2>Быстро убрать лактат не значит быстро восстановиться</h2>
+  <p>Раз лактат служит маркером, скорость его выведения сама по себе ничего не гарантирует. Две работы показывают это вместе.</p>
+  <p>Мензис с коллегами дали десяти мужчинам 5 минут бега на 90&nbsp;% МПК: лактат вырос с <span class="num">1,0</span> до <span class="num">3,9&nbsp;ммоль/л</span>. Быстрее всего он уходил при активном восстановлении на 80–100&nbsp;% от скорости лактатного порога, пассивный отдых был медленнее всего <a class="ref" href="#s13">[13]</a>.</p>
+  <p>Дюпон с коллегами проверили, что это даёт для работы. Двенадцать мужчин бегали отрезки по 15&nbsp;с с отдыхом 15&nbsp;с до отказа: один раз отдых стоя, другой раз в движении на 40&nbsp;% МПК <a class="ref" href="#s14">[14]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 170" role="img" aria-label="Время до отказа в работе 15 секунд через 15 секунд. С пассивным отдыхом 962 секунды, с активным отдыхом на 40 процентах МПК 427 секунд.">
+        <text x="14" y="20" class="t-head">Время до отказа</text>
+        <text x="14" y="38" class="t-mute">секунды, 15 с работы / 15 с отдыха</text>
+        <path class="grid" d="M195 50 V124 M240 50 V124 M285 50 V124 M330 50 V124"/>
+        <text x="140" y="75" text-anchor="end" class="t-b">Отдых стоя</text>
+        <path class="f-sol" d="M150 58 H319.2 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 H150 Z"><title>Пассивный отдых: 962 с</title></path>
+        <text x="315" y="75" text-anchor="end" class="t-w">962 с</text>
+        <text x="140" y="109" text-anchor="end">В движении</text>
+        <text x="140" y="125" text-anchor="end" class="t-mute">40 % МПК</text>
+        <path class="f-gas" d="M150 96 H222.9 a4 4 0 0 1 4 4 v16 a4 4 0 0 1 -4 4 H150 Z"><title>Активный отдых: 427 с</title></path>
+        <text x="219" y="113" text-anchor="end" class="t-w">427 с</text>
+        <line x1="150" y1="134" x2="330" y2="134" class="axis"/>
+        <path class="axis" d="M150 134 v5 M195 134 v5 M240 134 v5 M285 134 v5 M330 134 v5"/>
+        <text x="150" y="154" text-anchor="middle" class="t-mute">0</text>
+        <text x="195" y="154" text-anchor="middle" class="t-mute">250</text>
+        <text x="240" y="154" text-anchor="middle" class="t-mute">500</text>
+        <text x="285" y="154" text-anchor="middle" class="t-mute">750</text>
+        <text x="334" y="154" text-anchor="end" class="t-mute">1000</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 4. Dupont 2004, средние значения, масштаб настоящий. Красным пассивный отдых, синим активный.</figcaption>
+  </figure>
+  <p>С пассивным отдыхом люди продержались больше чем вдвое дольше. Авторы объясняют это тем, что за 15&nbsp;с покоя лучше насыщается кислородом миоглобин и быстрее восстанавливается креатинфосфат. Это то же, что по NSCA определяет отдых между тяжёлыми подходами: креатинфосфат восстанавливается в основном за 3–5 минут <a class="ref" href="#s17">[17]</a>. Ограничения: 12 мужчин, один формат интервалов, активный отдых только на одной интенсивности.</p>
+  <p>Мой вывод: на коротких отрезках с короткой паузой отдыхать лучше стоя или медленным шагом. Активная заминка после всей тренировки уместна, особенно перед следующим стартом в тот же день, но «вымывать лактат» между отрезками незачем.</p>
+</section>
+
+<section>
+  <h2>Лактатный порог: одно слово, 25 определений</h2>
+  <p>Фауде с коллегами в обзоре 2009 года насчитали 25 разных концепций лактатного порога и разделили их на три группы: фиксированная концентрация (например, 4&nbsp;ммоль/л), первый подъём над исходным уровнем и попытки поймать максимальное устойчивое состояние лактата (MLSS) или излом кривой. В 32 работах пороги сильно коррелировали с результатом, особенно в беге, и некоторые концепции неплохо оценивают MLSS. При этом индивидуальный разброс между порогом и MLSS публикуют редко <a class="ref" href="#s12">[12]</a>.</p>
+  <p>Практический смысл: цифра «порог на 4:30 на км» (3,70&nbsp;м/с) без названия метода мало что говорит. Сравнивать два теста одного человека можно только при одном протоколе ступеней и одной концепции порога.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейлраннеры.</b> На коротких отрезках вроде 15/15 или 30/30 с пауза стоя или шагом. Заминку после сессии оставляй, но крепатуру после спусков ею не лечи: от неё защищает постепенная эксцентрика. Лактатные зоны из разных лабораторий между собой не сравнивай.</li>
+    <li><b>Единоборцы и игровики.</b> Между короткими взрывными отрезками отдых пассивный. Если спортсмен хочет бикарбонат, ориентир ISSN 0,3&nbsp;г/кг за 60–180 минут до старта; проверять только на тренировке, у многих бывают проблемы с желудком <a class="ref" href="#s15">[15]</a>.</li>
+    <li><b>Гипертрофия и ягодицы.</b> Жжение в подходе показывает накопление метаболитов. Ни о повреждении, ни сам по себе о росте оно не говорит, так что «гнать до жжения» не критерий хорошего подхода. Это моя интерпретация.</li>
+    <li><b>Программисты и новички.</b> Объясни, что жжение безопасно и проходит за минуты, а боль через сутки идёт от непривычной эксцентрики. Дозируй негативы и спуски в первые недели.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Robergs et al. Am J Physiol Regul Integr Comp Physiol 2004, обзор. Реферат. <a href="https://doi.org/10.1152/ajpregu.00114.2004">doi:10.1152/ajpregu.00114.2004</a></li>
+    <li id="s2">Böning et al. Am J Physiol Regul Integr Comp Physiol 2005, письмо «Lactic acid still remains the real cause of exercise-induced metabolic acidosis» <a href="https://doi.org/10.1152/ajpregu.00069.2005">doi:10.1152/ajpregu.00069.2005</a>; Böning, Maassen. J Appl Physiol 2008, Point <a href="https://doi.org/10.1152/japplphysiol.00162.2008">doi:10.1152/japplphysiol.00162.2008</a>; Lindinger, Heigenhauser. J Appl Physiol 2008, Last word on point:counterpoint <a href="https://doi.org/10.1152/japplphysiol.90585.2008">doi:10.1152/japplphysiol.90585.2008</a>. Только заголовки.</li>
+    <li id="s3">Westerblad et al. J Physiol 1997, одиночные волокна мыши, 12–32 °C. Реферат. <a href="https://doi.org/10.1113/jphysiol.1997.sp022009">doi:10.1113/jphysiol.1997.sp022009</a></li>
+    <li id="s4">Westerblad et al. News Physiol Sci 2002, обзор: лактат или фосфат. Реферат. <a href="https://doi.org/10.1152/physiologyonline.2002.17.1.17">doi:10.1152/physiologyonline.2002.17.1.17</a></li>
+    <li id="s5">Nielsen et al. J Physiol 2001, изолированная камбаловидная мышца крысы. Реферат. <a href="https://doi.org/10.1111/j.1469-7793.2001.t01-1-00161.x">doi:10.1111/j.1469-7793.2001.t01-1-00161.x</a></li>
+    <li id="s6">Pollak et al. Exp Physiol 2014, 10 добровольцев, инфузии метаболитов. Полный текст. <a href="https://doi.org/10.1113/expphysiol.2013.075812">doi:10.1113/expphysiol.2013.075812</a></li>
+    <li id="s7">Schwane et al. Phys Sportsmed 1983, бег по ровному и под уклон. Реферат. <a href="https://doi.org/10.1080/00913847.1983.11708485">doi:10.1080/00913847.1983.11708485</a></li>
+    <li id="s8">Brooks. Cell Metab 2018, обзор теории лактатного челнока. Реферат. <a href="https://doi.org/10.1016/j.cmet.2018.03.008">doi:10.1016/j.cmet.2018.03.008</a></li>
+    <li id="s9">Hui et al. Nature 2017, мыши, меченые нутриенты. Реферат. <a href="https://doi.org/10.1038/nature24057">doi:10.1038/nature24057</a></li>
+    <li id="s10">Bergman et al. J Appl Physiol 1999, 9 мужчин, 9 недель тренировки. Реферат. <a href="https://doi.org/10.1152/jappl.1999.87.5.1684">doi:10.1152/jappl.1999.87.5.1684</a></li>
+    <li id="s11">Dubouchaud et al. Am J Physiol Endocrinol Metab 2000, MCT1 и MCT4 после тренировки. Реферат. <a href="https://doi.org/10.1152/ajpendo.2000.278.4.E571">doi:10.1152/ajpendo.2000.278.4.E571</a></li>
+    <li id="s12">Faude et al. Sports Med 2009, обзор концепций лактатного порога. Реферат. <a href="https://doi.org/10.2165/00007256-200939060-00003">doi:10.2165/00007256-200939060-00003</a></li>
+    <li id="s13">Menzies et al. J Sports Sci 2010, 10 мужчин, интенсивность активного восстановления. Реферат. <a href="https://doi.org/10.1080/02640414.2010.481721">doi:10.1080/02640414.2010.481721</a></li>
+    <li id="s14">Dupont et al. Med Sci Sports Exerc 2004, 12 мужчин, 15/15 с. Реферат. <a href="https://doi.org/10.1249/01.MSS.0000113477.11431.59">doi:10.1249/01.MSS.0000113477.11431.59</a></li>
+    <li id="s15">Grgic et al. J Int Soc Sports Nutr 2021, позиция ISSN по бикарбонату натрия. Реферат. <a href="https://doi.org/10.1186/s12970-021-00458-w">doi:10.1186/s12970-021-00458-w</a></li>
+    <li id="s16">Покровский В. М. Физиология человека, т. 1, стр. 282. Файл проекта.</li>
+    <li id="s17">NSCA. Основы силовой и кондиционной подготовки, гл. 3, биоэнергетика. Конспект в файлах проекта.</li>
+    <li id="s18">Smyth, Lawlor. Front Sports Act Living 2021. <a href="https://doi.org/10.3389/fspor.2021.735220">doi:10.3389/fspor.2021.735220</a> (для вопроса на повторение, из статьи 27)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Что, по Робергу, делает с протонами сама реакция пируват → лактат?",
+      a: ["Выделяет протон и запускает ацидоз", "Потребляет протон и замедляет закисление", "Не участвует в обмене протонов", "Выделяет два протона на молекулу"],
+      c: 1, why: "По Робергу протоны выделяются при расщеплении АТФ, а реакция ЛДГ протон забирает. Бёнинг и Маассен с этим спорят, но маркером метаболической нагрузки лактат признают обе стороны." },
+    { q: "Боксёр делает на мешке 15 с работы через 15 с отдыха. Между отрезками он подпрыгивает и боксирует с тенью, «чтобы разгонять лактат». Что предложишь?",
+      a: ["Так и оставить: активный отдых лучше выводит лактат", "Удлинить паузы до 3 минут", "Отдыхать стоя или шагом: так в похожем формате держались больше чем вдвое дольше", "Принять бикарбонат прямо перед раундом"],
+      c: 2, why: "У Дюпона 15/15 с пассивным отдыхом дали 962 с до отказа против 427 с при отдыхе на 40 % МПК. Активный отдых выводит лактат быстрее, но работу на коротких паузах держит хуже. Бикарбонат принимают за 60–180 минут." },
+    { q: "Что показал опыт Вестерблада с закислением волокон на 0,5 pH?",
+      a: ["При 32 °C сила упала примерно на 10 %, при 12 °C на 28 %", "При любой температуре сила падала одинаково, на треть", "Закисление увеличило силу", "Сила падала сильнее в тёплом волокне"],
+      c: 0, why: "Эффект кислоты сильно зависит от температуры. При температуре, близкой к телу, прямое торможение силы небольшое, поэтому авторы не считают его главным фактором утомления." },
+    { q: "Повторение, статья 27. Какой тейпер в данных Strava у 158 тысяч любителей назвали строгим?",
+      a: ["Любой тейпер длиннее трёх недель", "Тейпер со сниженной интенсивностью", "Неделя отдыха перед стартом", "Объём снижается каждую неделю подряд до старта, без недели роста посередине"],
+      c: 3, why: "Строгим считали тейпер, где объём падал каждую неделю. Строгий двухнедельный выигрывал у нестрогого трёхнедельного, а строгих было только около трети [18]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>
