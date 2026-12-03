@@ -1,0 +1,419 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 32. ПКС у горнолыжника</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--soleus); }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.s-acl { stroke: var(--soleus); fill: none; stroke-linecap: round; }
+.s-boot { stroke: var(--muted); fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.s-snow { stroke: var(--muted); stroke-width: 2; fill: none; }
+.mk { fill: var(--muted); }
+
+/* выноска */
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-calf { stroke: var(--soleus); stroke-width: 7; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 32 · чт, 3 декабря · травма · 8 минут</p>
+  <h1>ПКС у горнолыжника</h1>
+  <p class="deck">Лыжа превращает неловкое движение в длинный рычаг на колено, а крепление защищает голень, но не связку. Рвут её чаще в первые два дня поездки и на пологих склонах, усталость здесь почти ни при чём. Лучше всего риск снизили видеоуроки о том, как падать.</p>
+</header>
+
+<section>
+  <h2>Крепление спасает голень, связку оно не видит</h2>
+  <p>Передняя крестообразная связка начинается в глубине межмыщелковой ямки бедра, на внутренней поверхности латерального мыщелка, и крепится впереди межмыщелкового возвышения большеберцовой кости. В ней два пучка, переднемедиальный и заднелатеральный. Её работа: не пускать голень вперёд относительно бедра и сдерживать внутреннюю ротацию голени <a class="ref" href="#s1">[1]</a> <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Стандарты ботинок и креплений резко сократили переломы голени, но разрабатывали их именно под голень. На колено может прийтись нагрузка, достаточная для разрыва, а исправное крепление при этом не отстегнётся <a class="ref" href="#s3">[3]</a>. У любителей получается около <span class="num">0,23</span> разрыва на 1000 лыжных дней. Для сравнения: у футболисток 0,2 на 1000 тренировок и игр, у футболистов 0,09 <a class="ref" href="#s3">[3]</a>. В мета-анализе 89 работ женский профессиональный горнолыжный спорт оказался в тройке самых опасных для ПКС видов вместе с гандболом и баскетболом: <span class="num">0,025</span> разрыва на спортсменку в год <a class="ref" href="#s4">[4]</a>.</p>
+</section>
+
+<section>
+  <h2>Связку рвёт кант, столкновения дают 2 %</h2>
+  <p>У любителей на столкновения с людьми и предметами приходится всего 2 % разрывов ПКС <a class="ref" href="#s3">[3]</a>. Остальное делает сама лыжа. Бере с коллегами разобрали видео 20 разрывов на Кубке мира <a class="ref" href="#s5">[5]</a>. Половина случаев (10) получила название slip-catch. В повороте внешняя лыжа теряет давление, лыжник разгибает колено, чтобы вернуть сцепление, и внутренний кант внешней лыжи резко врезается в снег. Колено уходит в вальгус, голень в внутреннюю ротацию. Тот же рисунок нагрузки дал «динамический плуг» (3 случая). Ещё 4 случая пришлись на приземление после прыжка в посадке назад на почти прямые ноги.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Лыжник сзади в повороте налево. Внешняя правая нога почти прямая, внешняя лыжа разгружена и почти не давит на снег.">
+          <text x="14" y="22" class="t-head">1. Лыжа разгрузилась</text>
+          <path class="s-snow" d="M10 284 H330"/>
+          <circle class="fig-man" cx="140" cy="48" r="13"/>
+          <path class="fig-man" d="M146 61 L170 142"/>
+          <path class="fig-man" d="M153 82 L112 114 M153 82 L206 100"/>
+          <path class="fig-man" d="M162 146 L136 206 L134 262"/>
+          <path class="fig-man" d="M180 146 L212 210 L238 262"/>
+          <circle class="f-sol" cx="212" cy="210" r="6"/>
+          <rect x="117" y="264" width="34" height="8" rx="2" fill="var(--fg)" transform="rotate(-20 134 268)"/>
+          <rect x="221" y="262" width="34" height="8" rx="2" fill="var(--fg)" transform="rotate(-4 238 266)"/>
+          <path class="lead" d="M222 196 L246 188"/>
+          <text x="250" y="186">почти</text>
+          <text x="250" y="202">прямая</text>
+          <path class="lead" d="M252 262 L262 252"/>
+          <text x="262" y="232">лыжа без</text>
+          <text x="262" y="248">давления</text>
+          <text x="14" y="306">Внешняя нога разгибается,</text>
+          <text x="14" y="322">чтобы вернуть сцепление</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Тот же лыжник через мгновение. Внутренний кант внешней лыжи зацепил снег, колено ушло внутрь от линии бедро-стопа, голень повернулась внутрь.">
+          <defs><marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mk"/></marker></defs>
+          <text x="14" y="22" class="t-head">2. Кант зацепил снег</text>
+          <path class="s-snow" d="M10 284 H330"/>
+          <circle class="fig-man" cx="140" cy="48" r="13"/>
+          <path class="fig-man" d="M146 61 L170 142"/>
+          <path class="fig-man" d="M153 82 L112 114 M153 82 L206 100"/>
+          <path class="fig-man" d="M162 146 L136 206 L134 262"/>
+          <path class="lead" stroke-dasharray="4 4" d="M180 146 L238 262"/>
+          <path class="fig-man" d="M180 146 L194 214 L238 262"/>
+          <circle class="f-sol" cx="194" cy="214" r="6"/>
+          <path class="fig-arrow" marker-end="url(#arrR)" d="M232 232 A17 7 0 1 1 204 246"/>
+          <rect x="117" y="264" width="34" height="8" rx="2" fill="var(--fg)" transform="rotate(-20 134 268)"/>
+          <rect x="221" y="268" width="34" height="8" rx="2" fill="var(--fg)" transform="rotate(-24 238 272)"/>
+          <path class="fig-arrow" d="M222 282 l-8 -8 M222 282 l-12 1 M222 282 l-3 -11"/>
+          <path class="lead" d="M200 210 L228 196"/>
+          <text x="232" y="196">вальгус</text>
+          <text x="256" y="226">ротация</text>
+          <text x="256" y="242">голени</text>
+          <text x="256" y="258">внутрь</text>
+          <text x="14" y="306">Внутренний кант внешней лыжи</text>
+          <text x="14" y="322">цепляет снег, лыжа рулит ногой</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Механизм slip-catch, вид сзади, лыжник поворачивает налево, схема без масштаба. Красная точка: колено внешней ноги. Пунктир на правой панели соединяет тазобедренный сустав и стопу: колено ушло внутрь от этой линии. По описанию Бере 2011 и разбору Бере 2013. Анатомия связки: <a href="https://en.wikipedia.org/wiki/Anterior_cruciate_ligament">Anterior cruciate ligament в Википедии</a>, рисунок «Right knee joint, from the front, showing interior ligaments».</figcaption>
+  </figure>
+  <p>Насколько это быстро, показал покадровый разбор двух таких случаев с подгонкой модели скелета под видео: за 60 мс сгибание колена выросло с 26° до 63° в одном случае и с 39° до 69° в другом, внутренняя ротация голени дошла до 12° и 9° <a class="ref" href="#s6">[6]</a>. Это два случая, описание, а не статистика. Мой вывод из этих цифр: исправить такое мгновение по ходу вряд ли получится, профилактика работает раньше, через стойку и выбор ситуаций.</p>
+  <p>У любителей механизмы другие. В опросе пациентов вальгус с наружной ротацией назвали 32,9 %, «фантомную стопу» 22,5 %, переразгибание 19,0 %, механизм от ботинка 7,8 % <a class="ref" href="#s3">[3]</a>. Фантомная стопа выглядит так: лыжник завален назад, таз ниже колен, верхняя рука отведена назад, весь вес на внутреннем канте задника нижней лыжи. Рвётся связка нижней ноги через внутреннюю ротацию голени <a class="ref" href="#s3">[3]</a>. С карвинговыми лыжами чаще всего пострадавшие описывают падение вперёд с поворотом корпуса: 54 % в опросе 220 человек <a class="ref" href="#s7">[7]</a> и 63 % в выборке 392 <a class="ref" href="#s8">[8]</a>. В 75 % таких падений причиной был зацеп кантом <a class="ref" href="#s8">[8]</a>. Всё это воспоминания пострадавших, точность у таких данных низкая.</p>
+  <p>Почему ротация так опасна, проверили на 37 коленях трупов. Внутренний крутящий момент в 10 Н·м на любом угле нагружал ПКС сильнее наружного такой же величины. Самым опасным оказалось сочетание внутренней ротации с полностью разогнутым или предельно согнутым коленом, а на 90° сгибания сила в связке была относительно низкой <a class="ref" href="#s9">[9]</a>. Это объясняет, почему фантомная стопа с глубоко согнутым коленом и переразгибание оказались в списке механизмов.</p>
+</section>
+
+<section>
+  <h2>В посадке назад ботинок и квадрицепс тянут голень вперёд</h2>
+  <p>Для приземления на задники Бере описывают три компонента нагрузки: сжатие сустава, «передний выдвижной ящик» от ботинка и такой же «ящик» от квадрицепса <a class="ref" href="#s5">[5]</a>. Жёсткий задник ботинка упирается в икру и толкает голень вперёд. Квадрицепс при почти прямом колене тянет её туда же через связку надколенника. Удерживает голень одна ПКС.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 334" role="img" aria-label="Правое колено сбоку, почти разогнуто. Задник ботинка давит на икру сзади, квадрицепс тянет голень вперёд через связку надколенника, передняя крестообразная связка натягивается.">
+        <defs><marker id="arrK" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mk"/></marker></defs>
+        <text x="14" y="22" class="t-head">Приземление в посадке назад</text>
+        <path class="bone" stroke-width="22" d="M128 40 L166 138"/>
+        <path class="f-gas" d="M140 48 C168 60 196 96 202 130 L191 133 C182 104 160 74 134 60 Z"/>
+        <ellipse cx="168" cy="150" rx="24" ry="15" class="f-bone"/>
+        <rect x="146" y="166" width="50" height="12" rx="3" class="f-bone"/>
+        <path class="bone" stroke-width="18" d="M172 178 L168 300"/>
+        <ellipse cx="203" cy="146" rx="7" ry="11" class="f-bone"/>
+        <path class="s-ten" stroke-width="6" d="M204 157 L192 190"/>
+        <path class="s-acl" stroke-width="7" d="M156 150 L186 170"/>
+        <path class="s-boot" d="M146 236 H200 L206 302 H262 Q270 302 270 310 V316 H138 Z"/>
+        <path stroke="var(--fg)" stroke-width="4" stroke-linecap="round" d="M28 324 H332"/>
+        <text x="64" y="76" class="t-mute">Бедро</text>
+        <path class="lead" d="M155 151 L106 150"/>
+        <text x="100" y="146" text-anchor="end" class="t-head">ПКС</text>
+        <text x="100" y="162" text-anchor="end">натянута</text>
+        <path class="lead" d="M196 100 L234 92"/>
+        <text x="238" y="96">Квадрицепс</text>
+        <path class="lead" d="M199 170 L234 154"/>
+        <text x="238" y="150">Связка</text>
+        <text x="238" y="166">надколенника</text>
+        <path class="fig-arrow" marker-end="url(#arrK)" d="M196 202 H230"/>
+        <text x="238" y="202">Голень</text>
+        <text x="238" y="218">уходит вперёд</text>
+        <text x="14" y="222" class="t-mute">Большеберцовая</text>
+        <text x="14" y="252">Задник</text>
+        <text x="14" y="268">давит на икру</text>
+        <path class="fig-arrow" marker-end="url(#arrK)" d="M100 284 H140"/>
+        <text x="206" y="294" class="t-mute">ботинок</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Правое колено сбоку, перёд справа, схема без масштаба: ПКС красная, квадрицепс синий, связка надколенника охристая, кости серые. Обе силы, задник и квадрицепс, сдвигают голень вперёд, и этому сопротивляется только ПКС. Компоненты нагрузки по Бере 2011.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Колено рвут в первый день и на пологом склоне</h2>
+  <p>Привычная картина: колено рвут вечером, на последнем спуске, когда ноги забиты. Проспективный опрос 588 пострадавших в двух австрийских клиниках за пять сезонов этого не подтвердил. Около трети порвали ПКС в первый день поездки, около 57 % за первые два дня. Женщины заметно чаще травмировались в первый час катания: 28 % против 17 % у мужчин. Около 81 % пострадавших не чувствовали усталости в ногах или чувствовали лишь лёгкую <a class="ref" href="#s10">[10]</a>.</p>
+  <p>Ограничение серьёзное: в работе нет данных о том, сколько часов люди катались. Если поездки короткие, первые дни просто составляют большую долю всего катания. Но версия «рвут от усталости» в этих данных не подтвердилась.</p>
+  <p>Склон тоже ведёт себя против интуиции. Та же группа сравнила 392 пострадавших с 392 здоровыми лыжниками того же пола и уровня <a class="ref" href="#s11">[11]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 236" role="img" aria-label="Отношение шансов разрыва ПКС у любителей. Лёд 12,4. Свежий снег 10,5. Липкий снег 7,8. Пологий склон 6,9. Холодно 1,6.">
+        <text x="14" y="20" class="t-head">Отношение шансов разрыва ПКС</text>
+        <line x1="148.9" y1="42" x2="148.9" y2="206" stroke="var(--muted)" stroke-dasharray="3 3"/>
+        <text x="148.9" y="38" text-anchor="middle" class="t-mute">1</text>
+        <line x1="136" y1="206" x2="320" y2="206" stroke="var(--muted)" stroke-opacity=".5"/>
+        <text x="136" y="224" text-anchor="middle" class="t-mute">0</text>
+        <text x="200.3" y="224" text-anchor="middle" class="t-mute">5</text>
+        <text x="264.6" y="224" text-anchor="middle" class="t-mute">10</text>
+        <text x="128" y="57" text-anchor="end">Лёд</text>
+        <path class="f-sol" d="M136 45 H291.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H136 Z"><title>Лёд: 12,4</title></path>
+        <text x="302" y="57">12,4</text>
+        <text x="128" y="91" text-anchor="end">Свежий снег</text>
+        <path class="f-sol" d="M136 79 H267 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H136 Z"><title>Свежий снег: 10,5</title></path>
+        <text x="278" y="91">10,5</text>
+        <text x="128" y="125" text-anchor="end">Липкий снег</text>
+        <path class="f-sol" d="M136 113 H232.3 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H136 Z"><title>Липкий снег: 7,8</title></path>
+        <text x="243" y="125">7,8</text>
+        <text x="128" y="159" text-anchor="end" style="font-weight:600">Пологий склон</text>
+        <path class="f-sol" d="M136 147 H220.7 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H136 Z"><title>Пологий склон: 6,9</title></path>
+        <text x="231" y="159" style="font-weight:600">6,9</text>
+        <text x="128" y="193" text-anchor="end">Холодно</text>
+        <path class="f-sol" d="M136 181 H152.6 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H136 Z"><title>Холодно: 1,6</title></path>
+        <text x="163" y="193">1,6</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Посх 2023, случай-контроль, 392 + 392 лыжника, многофакторная модель с поправкой на возраст. Пунктир: отношение шансов 1, то есть связи нет. Шкала линейная, по настоящим числам.</figcaption>
+  </figure>
+  <p>Пологий склон дал отношение шансов 6,9, лёд, свежий и липкий снег ещё больше. Дизайн слабый: пострадавших спрашивали про момент падения, контрольную группу про текущий день, и вспоминают эти вещи по-разному. Почему именно пологие склоны, авторы не доказывают. Моя версия: там катаются расслабленно, сидя назад и медленно, где лыжа легко ловит кант. Это догадка, её никто не проверял.</p>
+</section>
+
+<section>
+  <h2>Прокат, стёртые подошвы и неотстегнувшееся крепление</h2>
+  <p>Среди 1780 лыжников те, кто катался на прокатных лыжах, рвали ПКС чаще: отношение шансов 3,2 <a class="ref" href="#s12">[12]</a>. Арендаторы при этом чаще оказывались женщинами, новичками и туристами, так что часть эффекта приходится на людей, а не на лыжи. У пострадавших подошвы ботинков были стёрты сильнее: у носка <span class="num">4,8 мм</span> против <span class="num">2,4 мм</span>, у пятки 5,4 против 3,3. В модели износ остался независимым фактором <a class="ref" href="#s13">[13]</a>, а в другой выборке средний износ у пострадавших выходил за допуски стандарта ISO <a class="ref" href="#s14">[14]</a>.</p>
+  <p>Короче лыжа, уже её носок и задняя часть крепления выше передней: всё это в выборке из 1817 человек было связано с меньшим риском <a class="ref" href="#s15">[15]</a>. Везде это наблюдательные работы одной австрийской группы. А в компьютерной модели 2026 года изменение «агрессивности» лыжи мало снижало нагрузку на ПКС в slip-catch. Авторы советуют менять движение лыжника: не выпрямлять колено и распределять давление по лыжам ровнее <a class="ref" href="#s16">[16]</a>.</p>
+</section>
+
+<section>
+  <h2>Женщины рвут чаще, кроме Кубка мира</h2>
+  <p>Среди любителей риск разрыва ПКС у женщин примерно втрое выше <a class="ref" href="#s7">[7]</a>. У юных австрийских гонщиков 14–19 лет отношение рисков было 2,3 <a class="ref" href="#s17">[17]</a>. А на высшем уровне, по обзору травм в горнолыжном спорте, женщины явно больше мужчин не рискуют <a class="ref" href="#s18">[18]</a>. Причину никто не установил. Одна деталь: среди пострадавших любителей о том, что крепление не отстегнулось, сообщили 86 % женщин и 44 % мужчин <a class="ref" href="#s14">[14]</a>. Мой вывод: часть разницы у любителей может сидеть в снаряжении и уровне катания, а это можно изменить.</p>
+</section>
+
+<section>
+  <h2>Что снижало риск на практике</h2>
+  <p><b>Видео про опасные позиции.</b> В Вермонте в сезоне 1993–1994 патрульные и инструкторы 20 курортов смотрели записи реальных разрывов и учились узнавать опасные ситуации, правильно падать и останавливаться после падения. Тяжёлые растяжения колена упали на 62 % относительно двух прошлых сезонов, а на 22 курортах без обучения снижения не было. Всего разобрали 179 случаев <a class="ref" href="#s19">[19]</a>. Это не рандомизация, участники работали на склоне каждый день, на обычных туристах метод не проверяли <a class="ref" href="#s3">[3]</a>.</p>
+  <p><b>Шведские лыжные гимназии.</b> Видео плюс три упражнения в зале (прыжок на одной ноге в длину, квадратный прыжок, приседание на одной ноге) и три на снегу. Главная цель: выполнять всё одинаково на обеих ногах. Разрывов было 3,9 % против 8,1 % в прошлые сезоны, частота снизилась на 45 % <a class="ref" href="#s20">[20]</a>. Теперь оговорки. Контроль исторический. Отношение рисков 0,56 с доверительным интервалом 0,29–1,08, то есть он включает отсутствие эффекта. Анкету о выполнении вернули только 42 % участников.</p>
+  <p><b>Сила корпуса.</b> 370 юных гонщиков 10 лет проходили ежегодные тесты, разрывов было 57 (15 %). У юношей с разрывом были связаны относительная сила ног, соотношение силы сгибателей и разгибателей корпуса, сила корпуса и индекс реактивной силы. У девушек соотношение сгибателей и разгибателей корпуса и абсолютная сила корпуса <a class="ref" href="#s17">[17]</a>. Все эти показатели, кроме относительной силы ног, были выше у тех, кто не травмировался. Данные обработаны задним числом, это связь, а не доказанная причина.</p>
+  <p><b>Программы из командных видов.</b> Сводный анализ восьми мета-анализов: нейромышечные программы снижают риск разрыва ПКС вдвое (отношение шансов 0,5), а бесконтактных разрывов у женщин на две трети (0,33). Почти все данные получены на женщинах, для мужчин данных мало <a class="ref" href="#s21">[21]</a>. На горнолыжниках-любителях такие программы в РКИ не проверяли, перенос на лыжи моё допущение.</p>
+  <p class="note"><b>Где курс расходится с данными.</b> В лекции по колену против вальгуса предлагают ракушку и монстр-вок на среднюю ягодичную <a class="ref" href="#s1">[1]</a>. В slip-catch вальгус создаёт кант через длинный рычаг лыжи, и данных о том, что сила отводящих его предотвращает, я не нашёл. А в статье 29 ракушка оказалась слабым упражнением даже для самой средней ягодичной.</p>
+</section>
+
+<section>
+  <h2>Как тренировать лыжника</h2>
+  <p>Ниже моя сборка из данных выше, проверенного протокола для любителей нет. Основа взята из шведской программы и теста Рашнера. Нейромышечные программы стоит вести минимум три месяца, иначе эффект не проявляется <a class="ref" href="#s22">[22]</a>, поэтому начинать лучше осенью.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек приседает на одной ноге, вторая нога вытянута вперёд, руки вперёд">
+        <rect x="8" y="130" width="104" height="16" rx="2" class="f-bone"/>
+        <circle cx="58" cy="18" r="9" class="fig-man"/>
+        <path class="fig-man" d="M57 28 L52 66"/>
+        <path class="fig-man" d="M56 38 L88 50"/>
+        <path class="fig-man" d="M52 66 L76 96 L62 128 L78 130"/>
+        <path class="fig-man" d="M52 66 L88 80 L106 92"/>
+        <circle class="f-sol" cx="76" cy="96" r="5"/>
+      </svg>
+      <div>
+        <h3>Приседание на одной ноге</h3>
+        <p class="dose">3 × 6–8 на ногу · 2 раза в неделю</p>
+        <p>Упражнение из шведской программы. Сравнивай ноги по глубине, контролю колена и числу чистых повторений, цель в одинаковой работе обеих <a class="ref" href="#s20">[20]</a>. Когда ноги сравнялись, добавляй вес или переходи к болгарскому сплит-приседу из статьи 19.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек приземляется на одну ногу после прыжка, колено мягко согнуто, стрелка показывает траекторию прыжка">
+        <rect x="8" y="130" width="104" height="16" rx="2" class="f-bone"/>
+        <path class="fig-arrow" stroke-dasharray="4 4" d="M10 120 Q24 40 44 22"/>
+        <circle cx="58" cy="22" r="9" class="fig-man"/>
+        <path class="fig-man" d="M58 32 L62 68"/>
+        <path class="fig-man" d="M60 42 L38 60 M60 42 L86 56"/>
+        <path class="fig-man" d="M62 68 L80 98 L68 128 L84 130"/>
+        <path class="fig-man" d="M62 68 L46 92 L54 108"/>
+        <circle class="f-sol" cx="80" cy="98" r="5"/>
+      </svg>
+      <div>
+        <h3>Прыжки на одной ноге с фиксацией</h3>
+        <p class="dose">3–4 × 3 на ногу · тест раз в 4–6 недель</p>
+        <p>Прыжок в длину и квадратный прыжок из той же программы. У шведских гонщиков, порвавших ПКС, разница между ногами в прыжке в длину была больше, чем у остальных <a class="ref" href="#s20">[20]</a>. Приземление на мягко согнутое колено, держи позу 2 с, записывай дальность каждой ноги.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек на коленях выкатывает ролик вперёд, корпус почти параллелен полу">
+        <rect x="8" y="130" width="104" height="16" rx="2" class="f-bone"/>
+        <path class="fig-man" d="M24 128 L40 108 L88 92"/>
+        <path class="fig-man" d="M86 93 L100 122"/>
+        <circle cx="98" cy="80" r="8" class="fig-man"/>
+        <circle cx="100" cy="124" r="5" class="fig-man"/>
+        <path class="fig-arrow" d="M72 116 H100 M94 110 L100 116 L94 122"/>
+      </svg>
+      <div>
+        <h3>Сила корпуса: ролик и разгибания</h3>
+        <p class="dose">3 × 6–10 каждого · 2 раза в неделю</p>
+        <p>Рашнер мерил максимальную силу сгибателей и разгибателей корпуса и их соотношение <a class="ref" href="#s17">[17]</a>. Какое упражнение растит её лучше для лыж, не проверяли. Беру ролик на сгибатели и гиперэкстензию на разгибатели, с ростом нагрузки, без работы до жжения.</p>
+      </div>
+    </article>
+  </div>
+  <p class="note"><b>Разбор позиций на снегу.</b> Покажи клиенту на видео slip-catch и фантомную стопу: таз ниже колен, рука назад, вес на заднике нижней лыжи. И вермонтская, и шведская программы строились на том, чтобы человек узнавал эти позиции заранее, умел падать и останавливаться после падения <a class="ref" href="#s19">[19]</a> <a class="ref" href="#s20">[20]</a>.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Лыжники.</b> С осени одноногая сила и прыжки с записью асимметрии, плюс сила корпуса, минимум три месяца до поездки. Перед поездкой предупреди: опаснее всего первые два дня и первый час, пологие склоны, лёд, свежий и липкий снег. Свои ботинки без стёртой подошвы и крепление, настроенное в мастерской.</li>
+    <li><b>Лыжницы-новички на прокате.</b> По совокупности факторов из статьи это, на мой взгляд, самая рискованная группа. Попроси проверить в прокате настройку крепления под вес и уровень, а катание начинать с разбора позиций.</li>
+    <li><b>Танцоры, игровики, единоборцы.</b> Нейромышечная разминка из командных видов с прыжками, приземлениями и сменой направления. Для них данные о снижении риска ПКС вдвое самые прямые.</li>
+    <li><b>Бегуны и трейлраннеры, которые едут на лыжи.</b> Усталость в данных о разрывах на склоне почти не фигурирует, опаснее первый час. Прыжки на одной ноге с фиксацией у бегунов часто проседают, проверь их тестом и добавь заранее.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Лекция 4.1 «Коленный сустав: анатомия, стабильность и профилактика травм», Body Coach. Файл проекта.</li>
+    <li id="s2">Anterior cruciate ligament. Википедия. <a href="https://en.wikipedia.org/wiki/Anterior_cruciate_ligament">en.wikipedia.org/wiki/Anterior_cruciate_ligament</a></li>
+    <li id="s3">Davey et al. Sports Health 2019, обзор. <a href="https://doi.org/10.1177/1941738118813051">doi:10.1177/1941738118813051</a></li>
+    <li id="s4">Norman et al. J Athl Train 2026, мета-анализ. <a href="https://doi.org/10.4085/1062-6050-0559.24">doi:10.4085/1062-6050-0559.24</a></li>
+    <li id="s5">Bere et al. Am J Sports Med 2011, видеоанализ 20 случаев. <a href="https://doi.org/10.1177/0363546511405147">doi:10.1177/0363546511405147</a></li>
+    <li id="s6">Bere et al. Am J Sports Med 2013, 2 случая. <a href="https://doi.org/10.1177/0363546513479341">doi:10.1177/0363546513479341</a></li>
+    <li id="s7">Ruedl et al. Int J Sports Med 2011. <a href="https://doi.org/10.1055/s-0031-1279719">doi:10.1055/s-0031-1279719</a></li>
+    <li id="s8">Posch et al. Knee Surg Sports Traumatol Arthrosc 2022. <a href="https://doi.org/10.1007/s00167-021-06852-w">doi:10.1007/s00167-021-06852-w</a></li>
+    <li id="s9">Hame et al. Am J Sports Med 2002, трупные колени. <a href="https://doi.org/10.1177/03635465020300041301">doi:10.1177/03635465020300041301</a></li>
+    <li id="s10">Ruedl et al. Sportverletz Sportschaden 2015, на немецком. <a href="https://doi.org/10.1055/s-0041-106948">doi:10.1055/s-0041-106948</a></li>
+    <li id="s11">Posch et al. Int J Sports Med 2023, случай-контроль. <a href="https://doi.org/10.1055/a-2134-3908">doi:10.1055/a-2134-3908</a></li>
+    <li id="s12">Ruedl et al. Int J Environ Res Public Health 2022. <a href="https://doi.org/10.3390/ijerph191711124">doi:10.3390/ijerph191711124</a></li>
+    <li id="s13">Posch et al. Scand J Med Sci Sports 2019. <a href="https://doi.org/10.1111/sms.13391">doi:10.1111/sms.13391</a></li>
+    <li id="s14">Posch et al. Sportverletz Sportschaden 2017, на немецком. <a href="https://doi.org/10.1055/s-0043-106973">doi:10.1055/s-0043-106973</a></li>
+    <li id="s15">Ruedl et al. Br J Sports Med 2022. <a href="https://doi.org/10.1136/bjsports-2021-105221">doi:10.1136/bjsports-2021-105221</a></li>
+    <li id="s16">Yoshioka et al. Comput Methods Biomech Biomed Engin 2026, модель. <a href="https://doi.org/10.1080/10255842.2025.2527390">doi:10.1080/10255842.2025.2527390</a></li>
+    <li id="s17">Raschner et al. Br J Sports Med 2012. <a href="https://doi.org/10.1136/bjsports-2012-091050">doi:10.1136/bjsports-2012-091050</a></li>
+    <li id="s18">Tarka et al. Sports Health 2019, обзор. <a href="https://doi.org/10.1177/1941738119825842">doi:10.1177/1941738119825842</a></li>
+    <li id="s19">Ettlinger et al. Am J Sports Med 1995. <a href="https://doi.org/10.1177/036354659502300503">doi:10.1177/036354659502300503</a></li>
+    <li id="s20">Westin et al. Front Sports Act Living 2020. <a href="https://doi.org/10.3389/fspor.2020.00011">doi:10.3389/fspor.2020.00011</a></li>
+    <li id="s21">Webster, Hewett. J Orthop Res 2018, мета-анализ мета-анализов. <a href="https://doi.org/10.1002/jor.24043">doi:10.1002/jor.24043</a></li>
+    <li id="s22">Prehab for Injury Risk Reduction: Evidence-Based Review for Coaches. Файл проекта.</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Что происходит с коленом в механизме slip-catch?",
+      a: ["Переразгибание при падении назад", "Вальгус и внутренняя ротация голени, когда внутренний кант внешней лыжи цепляет снег", "Наружная ротация от удара о древко ворот", "Прямой удар по колену при столкновении"],
+      c: 1, why: "Внешняя лыжа теряет давление, лыжник разгибает колено, кант врезается в снег и через длинный рычаг лыжи загоняет колено в вальгус и ротацию голени внутрь. Так было в 10 из 20 случаев на Кубке мира." },
+    { q: "Клиентка 34 лет, каталась два раза, едет в Андорру на 5 дней, лыжи и ботинки возьмёт в прокате. Что важнее всего сказать ей по данным статьи?",
+      a: ["Главный риск к вечеру от усталости, последние спуски лучше пропускать", "Колену ничего не грозит: исправное крепление отстегнётся при опасной нагрузке", "Пологие склоны безопасны, на них можно расслабиться", "Риск выше в первые дни и первый час, на пологих склонах, во льду и свежем снегу; в прокате проверить настройку крепления"],
+      c: 3, why: "57 % разрывов случились за первые два дня, у женщин 28 % в первый час, 81 % пострадавших не чувствовали усталости. Пологий склон дал отношение шансов 6,9, прокат 3,2. Крепление рассчитано на голень, при нагрузке на колено оно может не отстегнуться." },
+    { q: "Шведская программа для лыжных гимназий дала 3,9 % разрывов против 8,1 %. Как честно её оценить?",
+      a: ["Обнадёживает, но контроль исторический, отношение рисков 0,56 с интервалом до 1,08, а анкету о выполнении вернули 42 %", "Это рандомизированное исследование с доказанным снижением вдвое", "Эффекта нет, разница целиком случайна", "Сработали только упражнения на снегу, зал не нужен"],
+      c: 0, why: "Число разрывов снизилось значимо, но сравнивали с прошлыми сезонами, а интервал для отношения рисков включает единицу. Вывод: метод разумный и дешёвый, доказательства средней силы." },
+    { q: "Повторение, статья 29. Что показали проспективные работы о слабости отводящих бедра у людей с болью в колене?",
+      a: ["Слабые отводящие втрое повышают риск будущей боли", "Сила отводящих важна только у мужчин", "Слабость будущую боль не предсказывала, она появляется вместе с болью", "Укрепление отводящих полностью предотвращает боль"],
+      c: 2, why: "В проспективных работах слабость отводящих до появления боли её не предсказывала. Это ещё одна причина не обещать клиенту, что ракушка защитит колено, будь то бег или лыжи." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>
