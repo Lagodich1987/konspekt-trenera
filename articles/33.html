@@ -1,0 +1,461 @@
+<title>Статья 33. Присед со штангой</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .dash { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-mute { fill: var(--muted); } .f-fg { fill: var(--fg); } .f-panel { fill: var(--panel); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-main { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 33 · пт, 4 декабря · упражнение · 8 минут</p>
+  <h1>Присед со штангой</h1>
+  <p class="deck">Квадрицепсу хватает приседа до 90° в колене. Большая ягодичная и приводящие от полной глубины растут в 2–3 раза сильнее, а задняя поверхность бедра и прямая мышца от приседа не растут вовсе. И жалобы на колени в одном РКИ дали как раз полуприседы.</p>
+</header>
+
+<section aria-label="Карточка упражнения">
+  <dl class="passport">
+    <dt>Названия</dt><dd>back squat · присед со штангой на спине · sentadilla trasera; полный присед · sentadilla profunda; до параллели · sentadilla paralela</dd>
+    <dt>Паттерн</dt><dd>присед: колено и тазобедренный сустав сгибаются и разгибаются вместе</dd>
+    <dt>Растут</dt><dd>широкие мышцы бедра, большая ягодичная, приводящие <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Не растут</dt><dd>прямая мышца бедра и задняя поверхность бедра <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Глубина в работах</dt><dd>полный: 0–140° и 0–120° в колене; половинный: 0–90° и 0–60° <a class="ref" href="#s1">[1]</a> <a class="ref" href="#s2">[2]</a> <a class="ref" href="#s14">[14]</a></dd>
+    <dt>Что двигает акцент</dt><dd>положение грифа, наклон корпуса, ход колена вперёд <a class="ref" href="#s6">[6]</a> <a class="ref" href="#s9">[9]</a> <a class="ref" href="#s11">[11]</a></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Квадрицепсу хватает 90°, ягодичным нужна глубина</h2>
+  <p>Кубо с коллегами 10 недель давали 17 мужчинам присед дважды в неделю. Одна группа приседала полностью, до 140° в колене, другая наполовину, до 90°. Объём мышц мерили по МРТ <a class="ref" href="#s1">[1]</a>. Углы взяты из разбора работы <a class="ref" href="#s14">[14]</a>, в реферате их нет.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 304" role="img" aria-label="Прирост объёма мышц за 10 недель. Разгибатели колена: полный присед 4,9 процента, половинный 4,6. Приводящие: 6,2 и 2,7. Большая ягодичная: 6,7 и 2,2. Прямая мышца бедра и задняя поверхность бедра не изменились ни в одной группе.">
+        <text x="14" y="20" class="t-head">Прирост объёма за 10 недель</text>
+        <rect x="14" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="31" y="42">полный, 140°</text>
+        <rect x="128" y="31" width="12" height="12" rx="2" class="f-sol" opacity=".38"/><text x="145" y="42">половинный, 90°</text>
+        <path class="grid" d="M175.7 54 V266 M221.4 54 V266 M267.1 54 V266"/>
+        <line x1="130" y1="54" x2="130" y2="266" class="axis"/>
+        <text x="122" y="70" text-anchor="end">Разгибатели</text><text x="122" y="86" text-anchor="end">колена</text>
+        <path class="f-sol" d="M130 58 H238 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Полный присед: 4,9 %</title></path>
+        <text x="250" y="71">4,9 %</text>
+        <path class="f-sol" opacity=".38" d="M130 76 H231.1 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Половинный: 4,6 %</title></path>
+        <text x="243" y="89">4,6 %</text>
+        <text x="122" y="118" text-anchor="end" class="t-b">Приводящие</text>
+        <path class="f-sol" d="M130 106 H267.7 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Полный присед: 6,2 %</title></path>
+        <text x="280" y="119" class="t-b">6,2 %</text>
+        <path class="f-sol" opacity=".38" d="M130 124 H187.7 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Половинный: 2,7 %</title></path>
+        <text x="200" y="137">2,7 %</text>
+        <text x="122" y="166" text-anchor="end" class="t-b">Большая</text><text x="122" y="182" text-anchor="end" class="t-b">ягодичная</text>
+        <path class="f-sol" d="M130 154 H279.1 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Полный присед: 6,7 %</title></path>
+        <text x="291" y="167" class="t-b">6,7 %</text>
+        <path class="f-sol" opacity=".38" d="M130 172 H176.3 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H130 Z"><title>Половинный: 2,2 %</title></path>
+        <text x="189" y="185">2,2 %</text>
+        <text x="122" y="210" text-anchor="end">Прямая мышца</text><text x="122" y="226" text-anchor="end">бедра</text>
+        <text x="140" y="218" class="t-mute">0 в обеих группах</text>
+        <text x="122" y="244" text-anchor="end">Задняя</text><text x="122" y="260" text-anchor="end">поверхность</text>
+        <text x="140" y="252" class="t-mute">0 в обеих группах</text>
+        <line x1="130" y1="272" x2="300" y2="272" class="axis"/>
+        <path class="axis" d="M130 272 v5 M175.7 272 v5 M221.4 272 v5 M267.1 272 v5"/>
+        <text x="130" y="294" text-anchor="middle" class="t-mute">0</text>
+        <text x="175.7" y="294" text-anchor="middle" class="t-mute">2</text>
+        <text x="221.4" y="294" text-anchor="middle" class="t-mute">4</text>
+        <text x="267.1" y="294" text-anchor="middle" class="t-mute">6 %</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Kubo 2019, средние значения из реферата, масштаб настоящий. Для приводящих и ягодичной разница между группами значима (p = 0,026 и p = 0,008), для разгибателей колена нет.</figcaption>
+  </figure>
+  <p>Разгибатели колена выросли одинаково, на 4,9 и <span class="num">4,6&nbsp;%</span>. Приводящие и большая ягодичная в полном приседе прибавили <span class="num">6,2</span> и <span class="num">6,7&nbsp;%</span>, в половинном <span class="num">2,7</span> и <span class="num">2,2&nbsp;%</span>. Прямая мышца бедра и задняя поверхность не изменились ни в одной группе <a class="ref" href="#s1">[1]</a>.</p>
+  <p>Бломквист с коллегами сравнили присед до 120° и до 60° у 17 студентов за 12 недель. Здесь глубокий вариант дал больше прироста поперечника передней поверхности бедра, на 4–7&nbsp;% <a class="ref" href="#s2">[2]</a>. С Кубо это согласуется, если смотреть на углы: мелкий присед у Бломквиста заканчивался на 60°, у Кубо на 90°. Моё прочтение: квадрицепсу нужно опускаться хотя бы примерно до 90° в колене, а дальше глубина добавляет в основном мышцы таза. Мета-анализ 16 работ подтверждает общее направление: полная амплитуда дала больше силы (ES&nbsp;0,56) и больше гипертрофии ног (ES&nbsp;0,88), чем частичная <a class="ref" href="#s3">[3]</a>.</p>
+  <p>Ограничения: по 8–9 человек в группе, только мужчины, разные границы «мелкого» приседа в двух работах.</p>
+</section>
+
+<section>
+  <h2>Двусуставные мышцы в приседе почти не меняют длину</h2>
+  <p>Почему ягодичная растёт от глубины, а задняя поверхность нет? Большая ягодичная пересекает только тазобедренный сустав. Чем глубже присед, тем сильнее сгибание бедра и тем длиннее она внизу, под полной нагрузкой. Задняя поверхность пересекает и тазобедренный, и коленный. Сгибание бедра её растягивает, сгибание колена укорачивает, и в итоге длина меняется мало. С прямой мышцей бедра та же история в зеркальном виде.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 350" role="img" aria-label="Человек стоит, вид сбоку. Большая ягодичная идёт от таза к бедру позади тазобедренного сустава. Задняя поверхность бедра идёт от седалищного бугра к голени.">
+          <text x="14" y="22" class="t-head">Вверху</text>
+          <path class="f-bone" d="M108 318 L160 322 Q168 328 160 334 L104 334 Q98 332 102 324 Z"/>
+          <path class="bone" stroke-width="12" d="M120 318 V228"/>
+          <path class="bone" stroke-width="14" d="M120 228 V138"/>
+          <path class="bone" stroke-width="14" d="M120 138 V52"/>
+          <circle cx="120" cy="34" r="14" class="f-bone"/>
+          <path class="s-gas" stroke-width="9" d="M102 144 Q99 193 113 242"/>
+          <path class="s-sol" stroke-width="14" d="M93 129 Q94 140 111 170"/>
+          <circle class="joint" cx="120" cy="138" r="9"/>
+          <circle class="joint" cx="120" cy="228" r="8"/>
+          <circle class="joint" cx="120" cy="318" r="7"/>
+          <path class="lead" d="M96 124 L200 96"/>
+          <text x="204" y="94">Большая</text>
+          <text x="204" y="110">ягодичная</text>
+          <path class="lead" d="M104 200 L200 200"/>
+          <text x="204" y="196">Задняя</text>
+          <text x="204" y="212">поверхность</text>
+          <text x="204" y="244" class="t-mute">колено 0°</text>
+          <path class="lead" d="M130 228 L200 240"/>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 350" role="img" aria-label="Глубокий присед, вид сбоку, колено согнуто на 140 градусов. Ягодичная огибает тазобедренный сустав сзади и растянута. Задняя поверхность бедра почти той же длины, потому что колено тоже согнуто.">
+          <text x="14" y="22" class="t-head">Глубокий присед</text>
+          <path class="f-bone" d="M108 318 L160 322 Q168 328 160 334 L104 334 Q98 332 102 324 Z"/>
+          <path class="bone" stroke-width="12" d="M120 318 L171.6 244.3"/>
+          <path class="bone" stroke-width="14" d="M171.6 244.3 L84.7 267.6"/>
+          <path class="bone" stroke-width="14" d="M84.7 267.6 L130.3 194.7"/>
+          <circle cx="141" cy="176" r="14" class="f-bone"/>
+          <path class="s-gas" stroke-width="9" d="M66.2 263.2 Q114 274 157.9 251.8"/>
+          <path class="s-sol" stroke-width="14" d="M66.6 245.7 Q62 284 117.9 268"/>
+          <circle class="joint" cx="84.7" cy="267.6" r="9"/>
+          <circle class="joint" cx="171.6" cy="244.3" r="8"/>
+          <circle class="joint" cx="120" cy="318" r="7"/>
+          <path class="lead" d="M62 252 L44 196"/>
+          <text x="14" y="168">Ягодичная:</text>
+          <text x="14" y="184" class="t-b">растянута</text>
+          <path class="lead" d="M142 262 L200 290"/>
+          <text x="204" y="288">Задняя:</text>
+          <text x="204" y="304">длина почти</text>
+          <text x="204" y="320">та же</text>
+          <path class="lead" d="M180 240 L204 222"/>
+          <text x="208" y="218" class="t-mute">колено 140°</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Вид сбоку, схема без масштаба. Красным большая ягодичная, синим задняя поверхность бедра, серым кости. Ягодичная лежит позади тазобедренного сустава и растягивается при сгибании бедра. Задняя поверхность одновременно растягивается в тазу и укорачивается в колене. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Gluteus_maximus">большая ягодичная</a> и <a href="https://en.wikipedia.org/wiki/Hamstring">задняя поверхность бедра</a> в Википедии. Рисунка приседа с длинами мышц в книгах базы я не нашёл.</figcaption>
+  </figure>
+  <p>Это механическое объяснение, длину мышц в работе Кубо не измеряли. В своде по биомеханике из курса Body Coach оно записано так же <a class="ref" href="#s11">[11]</a>.</p>
+  <p class="note"><b>Вывод для тренера.</b> Присед закрывает широкие мышцы бедра, ягодичные и приводящие. Задней поверхности нужны нордические сгибания и сгибание голени (<a href="12.html">статья 12</a>), прямой мышце бедра разгибание голени, лучше полулёжа (<a href="22.html">статья 22</a>).</p>
+</section>
+
+<section>
+  <h2>Сила растёт в той глубине, которую тренируешь</h2>
+  <p>У Кубо 1ПМ полного приседа вырос на <span class="num">31,8&nbsp;%</span> в группе полного и на <span class="num">11,3&nbsp;%</span> в группе половинного. 1ПМ половинного вырос в обеих группах сопоставимо: <span class="num">24,2</span> и <span class="num">32,0&nbsp;%</span>, разница незначима <a class="ref" href="#s1">[1]</a>. У Бломквиста мелкий присед прибавил <span class="num">36&nbsp;%</span> в своей амплитуде и <span class="num">9&nbsp;%</span> в глубокой. Глубокий дал около <span class="num">20&nbsp;%</span> в обеих, а сверх того больше изометрической силы разгибания колена на 75° и 105° и прыжка из приседа, на <span class="num">15&nbsp;%</span> <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Палларес с коллегами проверили это на 53 тренированных мужчинах: полный присед, до параллели, половинный и контроль без тренировки. Десять недель, одинаковая относительная нагрузка от 60 до 80&nbsp;% 1ПМ, контроль скорости штанги. Только полный присед поднял 1ПМ и скорость во всех трёх вариантах и лучше всех улучшил прыжок, спринт на 20&nbsp;м и тест Вингейта. До параллели вышел на второе место. Половинный прироста не дал и единственный увеличил боль, скованность и ограничения в быту <a class="ref" href="#s4">[4]</a>. В реферате только размеры эффекта, и это одна лаборатория.</p>
+  <p>В тяжёлом половинном приседе нет «мёртвой точки», которая есть в полном и до параллели <a class="ref" href="#s5">[5]</a>. Поэтому в нём легко поднять вес, который в глубокой амплитуде не поднять вообще. Моя версия: отсюда и жалобы на колени, нагрузка растёт быстрее, чем способность тканей. С ней созвучен обзор Хартманна: полуприсед с непривычно большими весами, по мнению авторов, в долгую сильнее нагружает колени и позвоночник <a class="ref" href="#s8">[8]</a>.</p>
+</section>
+
+<section>
+  <h2>Запрет коленям выходить за носки перегружает таз</h2>
+  <p>Фрай с коллегами попросили 7 тренированных мужчин приседать до параллели с весом, равным массе тела. Один раз колени шли свободно, другой раз перед носками стоял деревянный барьер <a class="ref" href="#s6">[6]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 320" role="img" aria-label="Присед до параллели, колени свободно уходят за носки. Плечо силы в колене длинное, в тазобедренном умеренное. Статический момент: колено 150 ньютон-метров, таз 28.">
+          <text x="14" y="22" class="t-head">Колени свободно</text>
+          <line x1="10" y1="300" x2="330" y2="300" class="axis"/>
+          <path class="f-bone" d="M102 292 L150 296 Q156 300 150 300 L100 300 Q96 298 100 294 Z"/>
+          <path class="dash" d="M125 160 V300"/>
+          <path class="bone" stroke-width="10" d="M115 292 L166.4 230.7"/>
+          <path class="bone" stroke-width="12" d="M166.4 230.7 L86.4 230.7"/>
+          <path class="bone" stroke-width="11" d="M86.4 230.7 L125 156.1"/>
+          <circle cx="135.1" cy="136.5" r="12" class="f-bone"/>
+          <circle cx="125" cy="156.1" r="8" class="f-fg"/>
+          <circle class="joint" cx="86.4" cy="230.7" r="7"/>
+          <circle class="joint" cx="166.4" cy="230.7" r="7"/>
+          <path class="s-sol" stroke-width="3" d="M86.4 212 H125 M86.4 207 V217"/>
+          <path class="s-gas" stroke-width="3" d="M125 250 H166.4 M166.4 245 V255"/>
+          <text x="196" y="60" class="t-mute">Момент, Н·м</text>
+          <text x="196" y="86">Таз</text>
+          <rect x="196" y="93" width="10.4" height="12" rx="2" class="f-sol"><title>Таз: 28 Н·м</title></rect>
+          <text x="214" y="104" class="t-b">28</text>
+          <text x="196" y="130">Колено</text>
+          <rect x="196" y="137" width="55.5" height="12" rx="2" class="f-gas"><title>Колено: 150 Н·м</title></rect>
+          <text x="259" y="148" class="t-b">150</text>
+          <text x="196" y="184" class="t-mute">пунктир: линия</text>
+          <text x="196" y="200" class="t-mute">веса штанги</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 320" role="img" aria-label="Присед до параллели с барьером перед носками. Голень вертикальнее, таз уходит назад, корпус наклоняется сильнее. Плечо силы в тазобедренном растёт, в колене падает. Статический момент: колено 117 ньютон-метров, таз 303.">
+          <text x="14" y="22" class="t-head">Колени не дальше носков</text>
+          <line x1="10" y1="300" x2="330" y2="300" class="axis"/>
+          <path class="f-bone" d="M102 292 L150 296 Q156 300 150 300 L100 300 Q96 298 100 294 Z"/>
+          <rect x="156" y="196" width="7" height="104" rx="2" class="f-mute" opacity=".5"/>
+          <text x="168" y="292" class="t-mute">барьер</text>
+          <path class="dash" d="M125 160 V300"/>
+          <path class="bone" stroke-width="10" d="M115 292 L150 220"/>
+          <path class="bone" stroke-width="12" d="M150 220 L70 220"/>
+          <path class="bone" stroke-width="11" d="M70 220 L125 156.6"/>
+          <circle cx="139.4" cy="140" r="12" class="f-bone"/>
+          <circle cx="125" cy="156.6" r="8" class="f-fg"/>
+          <circle class="joint" cx="70" cy="220" r="7"/>
+          <circle class="joint" cx="150" cy="220" r="7"/>
+          <path class="s-sol" stroke-width="3" d="M70 202 H125 M70 197 V207"/>
+          <path class="s-gas" stroke-width="3" d="M125 238 H150 M150 233 V243"/>
+          <text x="196" y="60" class="t-mute">Момент, Н·м</text>
+          <text x="196" y="86">Таз</text>
+          <rect x="196" y="93" width="112" height="12" rx="2" class="f-sol"><title>Таз: 303 Н·м</title></rect>
+          <text x="196" y="122" class="t-b">303</text>
+          <text x="196" y="148">Колено</text>
+          <rect x="196" y="155" width="43.4" height="12" rx="2" class="f-gas"><title>Колено: 117 Н·м</title></rect>
+          <text x="247" y="166" class="t-b">117</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 3. Вид сбоку, фигуры схематичные. Красный отрезок показывает плечо силы веса штанги относительно тазобедренного сустава, синий относительно колена. Столбики справа: средние статические моменты из Fry 2003, масштаб настоящий и общий для обеих панелей. Фрай считал моменты с учётом сегментов тела, поэтому длины отрезков показывают только направление сдвига, а не точное соотношение чисел.</figcaption>
+  </figure>
+  <p>С барьером момент в колене упал на <span class="num">22&nbsp;%</span>, со 150 до 117&nbsp;Н·м, а в тазобедренном вырос больше чем в 10 раз, с 28 до 303&nbsp;Н·м. Корпус и голень наклонились сильнее <a class="ref" href="#s6">[6]</a>. Это статика по видео на 7 людях, и разброс огромный: в свободном приседе момент в тазобедренном был 28 ± 65&nbsp;Н·м. Направление всё равно понятное: барьер нагрузку не убирает, он переносит её на таз и поясницу. Курс Body Coach разбирает это так же: колено-доминантный присед требует, чтобы колени шли вперёд <a class="ref" href="#s11">[11]</a>.</p>
+  <p>Положение грифа работает тем же рычагом. Обзор Глассбрука: при высоком грифе больше сгибание колена, корпус вертикальнее, присед глубже, ЭМГ квадрицепса выше. При низком грифе больше сгибание бедра и наклон, выше ЭМГ разгибателей спины, приводящих и ягодичных. Вертикальная реакция опоры почти одинаковая <a class="ref" href="#s9">[9]</a>. Здесь есть неочевидная деталь. По ЭМГ ягодичным ближе низкий гриф, а по МРТ ягодичная растёт от глубины, и глубже обычно получается с высоким. Прямого сравнения двух вариантов по гипертрофии я не нашёл.</p>
+</section>
+
+<section>
+  <h2>Глубина и колено: два обзора делают противоположные выводы</h2>
+  <p>Эскамилья в обзоре 2001 года пишет, что сжатие за надколенником и силы в большеберцово-бедренном суставе растут по мере сгибания и достигают пика у максимального сгибания. Присед до параллели, 0–100° в колене, он считает безопасным для здорового колена, а глубокий не советует: риск для менисков и связок может расти <a class="ref" href="#s7">[7]</a>.</p>
+  <p>Хартманн с коллегами в обзоре 2013 года, больше 164 работ, приходят к обратному. Пик сжатия за надколенником, по расчётам и опытам на коленях умерших, приходится на 90°. При дальнейшем сгибании сухожилие четырёхглавой ложится на бедро и берёт часть нагрузки на себя, площадь контакта надколенника растёт, и давление на хрящ падает. Опасения насчёт глубокого приседа они называют необоснованными <a class="ref" href="#s8">[8]</a>.</p>
+  <p class="note"><b>Что известно на самом деле.</b> Прямых измерений у живых людей в глубоком приседе нет ни у одной стороны. Хартманн сам пишет, что реалистичных оценок сил в колене при сгибании больше 50° не существует <a class="ref" href="#s8">[8]</a>. Модуль курса про колено ставит глубину индивидуально: до сохранения нейтрали поясницы и без болевого пика в передней части колена <a class="ref" href="#s12">[12]</a>. В рамке «нагрузка против способности» глубина остаётся переменной дозировки. Опасность создаёт нагрузка выше того, что ткань выдерживает сейчас.</p>
+  <p>С поясницей похожая картина. В работе со спицами в остистых отростках у 5 мужчин подъём груза приседом тоже заметно деформировал диски L4–L5, хотя и меньше, чем подъём с наклоном <a class="ref" href="#s13">[13]</a>. Идеально нейтральной спины в приседе не бывает. Это аргумент дозировать глубину по реакции клиента, а не по одному правилу на всех.</p>
+</section>
+
+<section>
+  <h2>Бегуну хватит тяжёлого полуприседа</h2>
+  <p>Стёрен с коллегами добавили 8 хорошо тренированным бегунам, четырём мужчинам и четырём женщинам, полуприсед 4 × 4ПМ три раза в неделю на 8 недель. Контроль продолжал обычный бег. 1ПМ вырос на <span class="num">33,2&nbsp;%</span>, скорость развития силы на <span class="num">26,0&nbsp;%</span>, экономичность бега на <span class="num">5,0&nbsp;%</span>, время до отказа на максимальной аэробной скорости на <span class="num">21,3&nbsp;%</span>. МПК и масса тела не изменились <a class="ref" href="#s10">[10]</a>.</p>
+  <p>На первый взгляд Стёрен спорит с Палларесом. Мой вывод: они решают разные задачи. Бегуну нужна сила и скорость её нарастания, а прирост массы ему не нужен, и тут хватает угла до 90°. Для гипертрофии и силы во всей амплитуде нужна глубина. Ограничения Стёрена: 8 человек в группе, экономичность мерили на одной интенсивности, 70&nbsp;% МПК.</p>
+</section>
+
+<section>
+  <h2>Как давать</h2>
+  <p>Ниже моя сборка из данных выше, это не проверенный протокол.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Полный присед: бёдра ниже колен, штанга на спине">
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <path class="fig-man" d="M52 144 L80 116 L36 124 L60 82"/>
+        <path class="fig-man" d="M50 144 H72"/>
+        <circle cx="66" cy="70" r="8" class="fig-man"/>
+        <circle cx="58" cy="86" r="5" fill="var(--fg)"/>
+        <path class="fig-main" d="M30 116 Q28 130 44 130"/>
+        <path class="fig-arrow" d="M100 130 V100 M94 107 L100 100 L106 107"/>
+      </svg>
+      <div>
+        <h3>Полный присед с высоким грифом</h3>
+        <p class="dose">3–5 × 6–10 · опускание 2–3 с · 2 раза в неделю</p>
+        <p>Для роста ягодичных, приводящих и квадрицепса. Глубина такая, какую позволяют тазобедренный и голеностоп без срыва таза внизу. Подпятник помогает колену уйти вперёд <a class="ref" href="#s11">[11]</a>. Если ради глубины приходится снизить вес, снижай.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Присед до 90 градусов в колене со штангой, стрелка вверх: быстрый подъём">
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <path class="fig-man" d="M50 144 L74 110 L40 110 L60 72"/>
+        <path class="fig-man" d="M48 144 H70"/>
+        <circle cx="66" cy="60" r="8" class="fig-man"/>
+        <circle cx="58" cy="76" r="5" fill="var(--fg)"/>
+        <path class="fig-main" d="M44 112 H70"/>
+        <path class="fig-arrow" d="M100 130 V90 M94 97 L100 90 L106 97 M94 110 L100 103 L106 110"/>
+      </svg>
+      <div>
+        <h3>Тяжёлый присед для бегуна</h3>
+        <p class="dose">4 × 4 · вес на 4ПМ · 2–3 раза в неделю · 8 недель</p>
+        <p>Схема Стёрена: до 90° в колене, подъём с максимальным намерением скорости. Ставь отдельно от интервалов или после лёгкого бега в тот же день. В последние недели перед стартом новый тяжёлый блок не начинай.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Присед на бокс: человек садится на ящик, высоту ящика можно менять">
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <rect x="14" y="112" width="30" height="34" rx="2" class="f-bone"/>
+        <path class="fig-man" d="M58 144 L78 112 L40 108 L56 70"/>
+        <path class="fig-man" d="M56 144 H76"/>
+        <circle cx="61" cy="58" r="8" class="fig-man"/>
+        <circle cx="54" cy="74" r="5" fill="var(--fg)"/>
+        <path class="fig-arrow" d="M8 130 V104 M4 110 L8 104 L12 110"/>
+      </svg>
+      <div>
+        <h3>Присед на бокс с подбором глубины</h3>
+        <p class="dose">3 × 8–12 · бокс на высоте без боли · опускай бокс постепенно</p>
+        <p>Для клиента с болью в переднем колене. Глубину задаёт симптом: боль до 3 из 10, которая проходит за 1–2 суток, допустима; 5 из 10 и дольше значит откатиться назад <a class="ref" href="#s12">[12]</a>. Цель вернуться к полной амплитуде, а не остаться на боксе навсегда.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Кому давать и кому нет</h2>
+  <ul class="plain">
+    <li><b>Давать.</b> Всем, кому нужна сила и масса ног. Полный присед тем, кто хочет ягодицы и приводящие: разница с половинным здесь в 2–3 раза.</li>
+    <li><b>Осторожно.</b> При боли в переднем колене и при пояснице, которая раздражается на сгибание под весом: глубину ведём по реакции на следующие сутки, а не по правилу «до параллели».</li>
+    <li><b>Не давать как замену.</b> Ни для задней поверхности бедра вместо нордических сгибаний, ни для прямой мышцы бедра вместо разгибания голени.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейлраннеры.</b> Тяжёлый присед до 90° по схеме 4 × 4 вне пиковых недель. Глубину ради бега не гонять, рост массы им не нужен.</li>
+    <li><b>Лыжники.</b> Высокий гриф и полная глубина: у Бломквиста только глубокий присед прибавил изометрическую силу разгибания колена на 75° и 105°, так что сила в глубоком сгибании колена берётся из глубины.</li>
+    <li><b>Единоборцы и игровики.</b> Полный присед или до параллели. У тренированных мужчин именно полный лучше всех улучшил прыжок и спринт на 20&nbsp;м.</li>
+    <li><b>Танцоры.</b> Полный присед для силы во всей амплитуде, которую они потом используют в плие и прыжках.</li>
+    <li><b>Гипертрофия и ягодицы.</b> Полная глубина вместо лишних килограммов. Заднюю поверхность и прямую мышцу бедра добирать отдельными упражнениями.</li>
+    <li><b>Программисты и новички.</b> Колени за носки разрешены. Начинать с приседа на бокс и опускать его по мере того, как глубина даётся без боли.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Kubo et al. Eur J Appl Physiol 2019, 17 мужчин, 10 недель, полный против половинного приседа, МРТ. Реферат. <a href="https://doi.org/10.1007/s00421-019-04181-y">doi:10.1007/s00421-019-04181-y</a></li>
+    <li id="s2">Bloomquist et al. Eur J Appl Physiol 2013, РКИ, 17 студентов, 12 недель, 0–120° против 0–60°. Реферат. <a href="https://doi.org/10.1007/s00421-013-2642-7">doi:10.1007/s00421-013-2642-7</a></li>
+    <li id="s3">Pallarés et al. Scand J Med Sci Sports 2021, систематический обзор и мета-анализ, 16 работ. Реферат. <a href="https://doi.org/10.1111/sms.14006">doi:10.1111/sms.14006</a></li>
+    <li id="s4">Pallarés et al. Eur J Sport Sci 2020, РКИ, 53 тренированных мужчины, 10 недель, три глубины и контроль. Реферат. <a href="https://doi.org/10.1080/17461391.2019.1612952">doi:10.1080/17461391.2019.1612952</a></li>
+    <li id="s5">Martínez-Cava et al. J Sports Sci 2019, 52 тренированных мужчины, скорость и мощность в трёх глубинах. Реферат. <a href="https://doi.org/10.1080/02640414.2018.1544187">doi:10.1080/02640414.2018.1544187</a></li>
+    <li id="s6">Fry et al. J Strength Cond Res 2003, 7 тренированных мужчин, статика по видео. Реферат. <a href="https://doi.org/10.1519/1533-4287(2003)017%3C0629:eokpoh%3E2.0.co;2">doi:10.1519/1533-4287(2003)017&lt;0629:EOKPOH&gt;2.0.CO;2</a></li>
+    <li id="s7">Escamilla. Med Sci Sports Exerc 2001, обзор биомеханики колена в приседе. Реферат. <a href="https://doi.org/10.1097/00005768-200101000-00020">doi:10.1097/00005768-200101000-00020</a></li>
+    <li id="s8">Hartmann et al. Sports Med 2013, обзор нагрузки на колено и позвоночник при разной глубине. Реферат. <a href="https://doi.org/10.1007/s40279-013-0073-6">doi:10.1007/s40279-013-0073-6</a></li>
+    <li id="s9">Glassbrook et al. J Strength Cond Res 2017, обзор: высокий и низкий гриф. Реферат. <a href="https://doi.org/10.1519/JSC.0000000000002007">doi:10.1519/JSC.0000000000002007</a></li>
+    <li id="s10">Støren et al. Med Sci Sports Exerc 2008, РКИ, 17 тренированных бегунов, 8 недель. Реферат. <a href="https://doi.org/10.1249/MSS.0b013e318168da2f">doi:10.1249/MSS.0b013e318168da2f</a></li>
+    <li id="s11">Свод по биомеханике: разбор лекций 8 «Приседания со штангой» и 12 «Приседания в Смите», Body Coach. Файл проекта.</li>
+    <li id="s12">Body Coach, модули 4.1 «Коленный сустав» и 4.2 «Стопа». Файлы проекта.</li>
+    <li id="s13">Schmid et al. J Biomech 2024, 5 мужчин, спицы в позвонках, подъём груза приседом и с наклоном. Реферат. <a href="https://doi.org/10.1016/j.jbiomech.2024.112352">doi:10.1016/j.jbiomech.2024.112352</a></li>
+    <li id="s14">Stronger by Science, разбор работы Kubo 2019: углы в колене 140° и 90°. <a href="https://www.strongerbyscience.com/squats-adductors/">strongerbyscience.com/squats-adductors</a></li>
+    <li id="s15">Schwane et al. Phys Sportsmed 1983. <a href="https://doi.org/10.1080/00913847.1983.11708485">doi:10.1080/00913847.1983.11708485</a> (для вопроса на повторение, из статьи 30)</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Что в работе Кубо выросло от полного приседа заметно сильнее, чем от половинного?",
+      a: ["Разгибатели колена", "Большая ягодичная и приводящие", "Задняя поверхность бедра", "Прямая мышца бедра"],
+      c: 1, why: "Ягодичная 6,7 % против 2,2 %, приводящие 6,2 % против 2,7 %. Разгибатели колена выросли одинаково, а задняя поверхность и прямая мышца бедра не выросли ни в одной группе." },
+    { q: "Клиентка хочет больше ягодиц. Она приседает тяжело, но только до 90° в колене. Что поменяешь в первую очередь?",
+      a: ["Добавлю вес, глубину оставлю", "Заменю присед на сгибание голени", "Опущу глубину до полного приседа, даже если вес придётся снизить", "Запрещу коленям выходить за носки, чтобы сместить нагрузку в таз"],
+      c: 2, why: "По МРТ ягодичная растёт от глубины в 2–3 раза сильнее. Барьер для колен переносит момент на таз и поясницу, но данных о росте ягодичных от него нет." },
+    { q: "Что случилось с моментами в суставах, когда Фрай не пускал колени за носки?",
+      a: ["Оба момента упали", "В колене вырос, в тазобедренном упал", "Ничего не изменилось", "В колене упал примерно на пятую часть, в тазобедренном вырос больше чем в 10 раз"],
+      c: 3, why: "150 → 117 Н·м в колене и 28 → 303 Н·м в тазобедренном. Нагрузка не исчезает, она переезжает в таз и поясницу." },
+    { q: "Повторение, статья 30. Почему крепатура после бега под гору не связана с лактатом?",
+      a: ["Под уклон лактат не рос, а крепатура была сильной; на ровном было наоборот", "Лактат после спуска остаётся в мышце двое суток", "Под уклон лактата больше, но он не доходит до крови", "Крепатуру вызывает лактат, который кристаллизуется в волокнах"],
+      c: 0, why: "Шване 1983: 45 минут бега по ровному подняли лактат без крепатуры, под уклон −10 % лактат не рос, а крепатура была выраженной. Болезненность идёт от эксцентрической нагрузки [15]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
