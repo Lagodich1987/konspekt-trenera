@@ -1,0 +1,343 @@
+<title>Статья 34. Углеводы на дистанции</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист атласа: одна колонка для чтения с планшета.
+   Красный = основной путь (глюкоза, съеденное и сожжённое), синий = второй путь (фруктоза),
+   охра = то, что застряло в кишке, серый = стенка кишки. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-bone { stroke: var(--bone); fill: none; }
+.s-axis { stroke: var(--muted); stroke-opacity: .55; stroke-width: 1; fill: none; }
+.s-grid { stroke: var(--muted); stroke-opacity: .18; stroke-width: 1; fill: none; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 34 · сб, 5 декабря · бег · 8 минут</p>
+  <h1>Углеводы на дистанции</h1>
+  <p class="deck">Сколько углеводов дойдёт до мышц, решает кишечник. Его пропускную способность можно поднять тренировкой за две недели. Элитные марафонцы на 120 г/ч сжигают больше, чем на 90, а любители на марафоне в среднем едят 35.</p>
+</header>
+
+<section aria-label="Коротко">
+  <dl class="passport">
+    <dt>Ориентир</dt><dd>около часа: полоскание рта или немного углеводов; 2–3 часа: до 60 г/ч; дольше: около 90 г/ч смесью глюкозы и фруктозы <a class="ref" href="#s1">[1]</a> <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Потолок</dt><dd>одна глюкоза окисляется не быстрее 0,5–1,1 г/мин, как её ни ешь <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Спор</dt><dd>120 г/ч сгорает лучше 90, а выгода для результата пока не доказана <a class="ref" href="#s3">[3]</a> <a class="ref" href="#s5">[5]</a> <a class="ref" href="#s16">[16]</a></dd>
+    <dt>Реальность</dt><dd>любители на марафоне едят в среднем 35 г/ч <a class="ref" href="#s11">[11]</a></dd>
+    <dt>Уровень данных</dt><dd>малые выборки тренированных мужчин, много работ на велосипеде; на беге и в горах их единицы</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Потолок ставит транспортёр в стенке кишки</h2>
+  <p>Глюкоза проходит в клетку кишки через переносчик SGLT1. Он насыщается: при приёме больше 1–1,2 г/мин окисление одной глюкозы выходит на плато 0,5–1,1 г/мин, то есть примерно до 60 г/ч <a class="ref" href="#s2">[2]</a>. Фруктоза идёт через другой переносчик, GLUT5, и дополнительно нагружает только его. Поэтому смесь двух сахаров даёт второй вход, и потолок поднимается.</p>
+  <p>Если съесть больше, чем пропускают переносчики, излишек остаётся в просвете. Он тянет воду и бродит, отсюда вздутие и тошнота <a class="ref" href="#s2">[2]</a>. Эта логика стоит за правилом: до 60 г/ч хватит одного источника, выше нужна смесь <a class="ref" href="#s1">[1]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Стенка кишки. 90 граммов глюкозы в час: все молекулы стоят в очередь к одному переносчику SGLT1, излишек остаётся в кишке и уходит дальше, вызывая симптомы.">
+          <text x="12" y="22" class="t-head">90 г/ч одной глюкозы</text>
+          <text x="12" y="46" class="t-mute">просвет кишки</text>
+          <g class="f-sol">
+            <circle cx="40" cy="74" r="6"/><circle cx="62" cy="64" r="6"/><circle cx="58" cy="88" r="6"/><circle cx="82" cy="78" r="6"/><circle cx="104" cy="66" r="6"/><circle cx="100" cy="92" r="6"/><circle cx="124" cy="82" r="6"/><circle cx="146" cy="70" r="6"/><circle cx="150" cy="96" r="6"/>
+            <circle cx="214" cy="80" r="6"/><circle cx="236" cy="92" r="6"/><circle cx="238" cy="68" r="6"/><circle cx="260" cy="82" r="6"/>
+          </g>
+          <rect x="12" y="122" width="316" height="78" rx="6" class="f-bone" opacity=".45"/>
+          <path class="s-bone" stroke-width="2" d="M90 122 V200 M170 122 V200 M250 122 V200"/>
+          <text x="20" y="190" class="t-mute">клетки</text>
+          <rect x="112" y="112" width="34" height="20" rx="4" class="f-sol"/>
+          <path class="s-sol" stroke-width="3" d="M129 104 V214 M122 206 L129 214 L136 206"/>
+          <text x="152" y="160">SGLT1</text>
+          <text x="152" y="176" class="t-mute">≈ 1 г/мин</text>
+          <path class="s-ten" stroke-width="3" d="M276 82 H316 M308 75 L316 82 L308 89"/>
+          <text x="328" y="46" text-anchor="end">излишек</text>
+          <text x="328" y="62" text-anchor="end">дальше по кишке</text>
+          <rect x="12" y="232" width="316" height="34" rx="17" class="f-sol" opacity=".16"/>
+          <text x="24" y="254">кровь: ≈ 60 г/ч глюкозы</text>
+                    <text x="12" y="300" class="t-mute">вода и брожение в просвете:</text>
+          <text x="12" y="318" class="t-mute">вздутие, тошнота, понос</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Стенка кишки. 90 граммов в час смеси: глюкоза идёт через SGLT1, фруктоза через отдельный переносчик GLUT5 и затем через печень. В просвете почти ничего не остаётся.">
+          <text x="12" y="22" class="t-head">90 г/ч глюкозы с фруктозой</text>
+          <text x="12" y="46" class="t-mute">просвет кишки</text>
+          <g class="f-sol">
+            <circle cx="40" cy="74" r="6"/><circle cx="62" cy="64" r="6"/><circle cx="58" cy="88" r="6"/><circle cx="82" cy="78" r="6"/><circle cx="104" cy="66" r="6"/><circle cx="100" cy="92" r="6"/><circle cx="124" cy="82" r="6"/>
+          </g>
+          <g class="f-gas">
+            <circle cx="210" cy="72" r="6"/><circle cx="232" cy="88" r="6"/><circle cx="252" cy="68" r="6"/><circle cx="270" cy="90" r="6"/><circle cx="292" cy="74" r="6"/><circle cx="246" cy="98" r="6"/>
+          </g>
+          <rect x="12" y="122" width="316" height="78" rx="6" class="f-bone" opacity=".45"/>
+          <path class="s-bone" stroke-width="2" d="M90 122 V200 M170 122 V200 M250 122 V200"/>
+          <rect x="62" y="112" width="34" height="20" rx="4" class="f-sol"/>
+          <path class="s-sol" stroke-width="3" d="M79 104 V214 M72 206 L79 214 L86 206"/>
+          <text x="20" y="160">SGLT1</text>
+          <rect x="226" y="112" width="34" height="20" rx="4" class="f-gas"/>
+          <path class="s-gas" stroke-width="3" d="M243 104 V214 M236 206 L243 214 L250 206"/>
+          <text x="180" y="160">GLUT5</text>
+          <rect x="12" y="232" width="316" height="34" rx="17" class="f-sol" opacity=".16"/>
+          <text x="24" y="254">кровь</text>
+          <path class="s-gas" stroke-width="2" stroke-dasharray="4 4" d="M243 266 V286"/>
+          <text x="12" y="300" class="t-mute">фруктоза сначала идёт в печень</text>
+          <text x="12" y="318" class="t-mute">и там становится глюкозой и лактатом</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Схема без масштаба, число точек условное. Красным глюкоза и её переносчик, синим фруктоза и её переносчик, охрой путь излишка. Плато окисления одной глюкозы по обзору Morton 2026 <a class="ref" href="#s2">[2]</a>. Как устроены переносчики: <a href="https://en.wikipedia.org/wiki/Sodium/glucose_cotransporter_1">SGLT1</a> и <a href="https://en.wikipedia.org/wiki/GLUT5">GLUT5</a> в Википедии.</figcaption>
+  </figure>
+  <p>На беге это проверили прямо. Тренированные бегуны бежали 2 часа на 60&nbsp;% МПК и пили 90 г/ч; с одной глюкозой сравнение прошли семеро. К концу одна глюкоза окислялась со скоростью 0,9 г/мин, смесь мальтодекстрина с фруктозой 1,1 г/мин <a class="ref" href="#s7">[7]</a>. Прибавка около 12 г в час. Фруктоза медленнее всасывается и требует переработки в печени, поэтому в смеси она работает как добавочный канал. Сама по себе она слабое топливо <a class="ref" href="#s2">[2]</a>.</p>
+</section>
+
+<section>
+  <h2>Элитные марафонцы на 120 г/ч сожгли больше, но мучились сильнее</h2>
+  <p>Самая свежая беговая работа сделана на восьми элитных мужчинах с личным рекордом в среднем 2:22:54 (4,92 м/с, 3:23 на км). Они бежали 2 часа, из них 90 минут чуть ниже второго лактатного порога, и пили меченые углеводы: 60 г/ч одного мальтодекстрина, 90 г/ч в отношении 2:1 и 120 г/ч в отношении 1:1 <a class="ref" href="#s3">[3]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 236" role="img" aria-label="Съедено и окислено во второй час бега. 60 граммов в час: окислено 53. 90: окислено 79. 120: окислено 101.">
+        <text x="14" y="20" class="t-head">Съедено и сожжено во второй час, г/ч</text>
+        <rect x="14" y="32" width="12" height="12" rx="2" class="f-sol" opacity=".38"/><text x="31" y="43">съедено</text>
+        <rect x="104" y="32" width="12" height="12" rx="2" class="f-sol"/><text x="121" y="43">окислено</text>
+        <path class="s-grid" d="M66 58 V206 M123.5 58 V206 M181 58 V206 M238.5 58 V206 M296 58 V206"/>
+        <text x="58" y="94" text-anchor="end">60</text>
+        <path class="f-sol" opacity=".38" d="M66 72 H177 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H66 Z"><title>Съедено 60 г/ч</title></path>
+        <path class="f-sol" d="M66 90 H164.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H66 Z"><title>Окислено 53 г/ч (0,89 г/мин)</title></path>
+        <text x="174" y="103">53</text>
+        <text x="58" y="142" text-anchor="end">90</text>
+        <path class="f-sol" opacity=".38" d="M66 120 H234.5 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H66 Z"><title>Съедено 90 г/ч</title></path>
+        <path class="f-sol" d="M66 138 H214.7 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H66 Z"><title>Окислено 79 г/ч (1,31 г/мин)</title></path>
+        <text x="224" y="151">79</text>
+        <text x="58" y="190" text-anchor="end">120</text>
+        <path class="f-sol" opacity=".38" d="M66 168 H292 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H66 Z"><title>Съедено 120 г/ч</title></path>
+        <path class="f-sol" d="M66 186 H253.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H66 Z"><title>Окислено 101 г/ч (1,68 г/мин)</title></path>
+        <text x="263" y="199">101</text>
+        <path class="s-axis" d="M66 58 V206"/>
+        <text x="66" y="224" text-anchor="middle" class="t-mute">0</text>
+        <text x="181" y="224" text-anchor="middle" class="t-mute">60</text>
+        <text x="296" y="224" text-anchor="middle" class="t-mute">120</text>
+        <text x="14" y="224" class="t-mute">доза</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Ravikanti 2025, масштаб настоящий. Окисление переведено из г/мин в г/ч (0,89, 1,31 и 1,68 г/мин). По моему пересчёту сгорает 89, 87 и 84&nbsp;% съеденного.</figcaption>
+  </figure>
+  <p>Окисление внешних углеводов росло на каждой ступени, общее окисление углеводов тоже: 2,09, 2,46 и 3,07 г/мин. На 120 г/ч кислородная стоимость бега оказалась на 8,1 мл/кг на км ниже, чем на 60 <a class="ref" href="#s3">[3]</a>; в обзоре той же группы это около 3&nbsp;% экономичности <a class="ref" href="#s2">[2]</a>. Объяснение простое: углевод даёт больше энергии на литр кислорода, чем жир. Но умеренные и сильные симптомы со стороны ЖКТ были часты на всех дозах, а тошнота, тяжесть и спазмы сильнее всего на 120. Результат на дистанции не измеряли.</p>
+  <p class="note"><b>Где граница данных.</b> На велосипеде 120 г/ч в отношении 0,8:1 против 90 г/ч в отношении 1:2 подняли окисление внешних углеводов с 1,29 до 1,51 г/мин. Расход собственного гликогена при этом не изменился: 2,15 и 2,20 г/мин <a class="ref" href="#s5">[5]</a>. Больше сожгли съеденного, а запасы целее не стали. Обзор 2026 года формулирует итог так: устойчивой выгоды для результата сверх 90 г/ч в контролируемых работах пока нет <a class="ref" href="#s16">[16]</a>.</p>
+</section>
+
+<section>
+  <h2>Результат растёт до 78 г/ч, дальше лучше не становится</h2>
+  <p>Единственная большая работа «доза против результата» сделана на велосипеде. 51 велосипедист и триатлет в четырёх лабораториях 2 часа ехали ровно, потом гонку на 20 км. Каждый попробовал плацебо и три дозы из двенадцати, от 10 до 120 г/ч <a class="ref" href="#s4">[4]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 240" role="img" aria-label="Прибавка результата от дозы углеводов: 1 процент при 9 граммах в час, 2 при 19, 3 при 31, 4 при 48, 4,7 при 78. Выше 78 граммов в час результат лучше не становится.">
+        <text x="14" y="20" class="t-head">Прибавка в гонке, % к плацебо</text>
+        <rect x="236.4" y="40" width="103.6" height="150" class="f-bone" opacity=".35"/>
+        <text x="288" y="112" text-anchor="middle" class="t-mute">выше 78 г/ч</text>
+        <text x="288" y="128" text-anchor="middle" class="t-mute">лучше</text>
+        <text x="288" y="144" text-anchor="middle" class="t-mute">не становится</text>
+        <path class="s-grid" d="M44 160 H340 M44 130 H340 M44 100 H340 M44 70 H340 M44 40 H340"/>
+        <path class="s-axis" d="M44 190 H340 M44 40 V190"/>
+        <text x="38" y="194" text-anchor="end" class="t-mute">0</text>
+        <text x="38" y="134" text-anchor="end" class="t-mute">2</text>
+        <text x="38" y="74" text-anchor="end" class="t-mute">4</text>
+        <polyline class="s-sol" stroke-width="2.5" points="44,190 66.2,160 90.9,130 120.5,100 162.4,70 236.4,49"/>
+        <g class="f-sol" stroke="var(--panel)" stroke-width="2">
+          <circle cx="66.2" cy="160" r="5"><title>9 г/ч: +1,0 %</title></circle>
+          <circle cx="90.9" cy="130" r="5"><title>19 г/ч: +2,0 %</title></circle>
+          <circle cx="120.5" cy="100" r="5"><title>31 г/ч: +3,0 %</title></circle>
+          <circle cx="162.4" cy="70" r="5"><title>48 г/ч: +4,0 %</title></circle>
+          <circle cx="236.4" cy="49" r="5"><title>78 г/ч: +4,7 %</title></circle>
+        </g>
+        <text x="228" y="40" text-anchor="end">4,7 % при 78 г/ч</text>
+        <text x="130" y="118" text-anchor="start">3 % при 31</text>
+        <path class="s-gas" stroke-width="2.5" d="M130.3 186 V194"/>
+        <text x="44" y="210" text-anchor="middle" class="t-mute">0</text>
+        <text x="192" y="210" text-anchor="middle" class="t-mute">60</text>
+        <text x="320" y="210" text-anchor="middle" class="t-mute">120 г/ч</text>
+        <text x="130.3" y="230" text-anchor="middle" style="fill:var(--gastroc)">35: любитель на марафоне</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Smith 2013, точки из модели авторов, масштаб настоящий. Синяя отметка на оси это среднее потребление на марафоне из другой работы, Pfeiffer 2012 <a class="ref" href="#s11">[11]</a>: оно показывает, где стоят любители по дозе, прибавку для бега из этого графика не выводи.</figcaption>
+  </figure>
+  <p>Кривая круто растёт в начале: первые 30 г/ч дают больше половины всей прибавки. Значит, главная ошибка любителя в том, что он почти не ест, а спор о 90 или 120 его пока не касается. Это мой вывод, и он опирается на велосипед: при беге кишке труднее, и цифры могут сдвинуться.</p>
+</section>
+
+<section>
+  <h2>Любители недоедают, и это стоит минут</h2>
+  <p>Опрос 221 спортсмена после стартов показал разброс от 6 до 136 г/ч. На марафоне ели в среднем 35 г/ч, на Айронмене 62–71. На Айронмене больше углеводов ели те, кто быстрее финишировал (r = −0,55), и у них же чаще были тошнота и газы <a class="ref" href="#s11">[11]</a>. Это корреляция по анкете, сильные могут просто лучше есть.</p>
+  <p>Прямую проверку сделали на Копенгагенском марафоне. Пары любителей с одинаковым временем на 10 км (около 45:40) разделили: одни ели как хотели, другие по плану, около 60 г/ч из гелей, 0,75 л воды и 90 мг кофеина в час. Плановая группа пробежала за 3:38:31 (3,22 м/с, 5:11 на км), свободная за 3:49:26 (3,07 м/с, 5:26 на км): на 10:55 быстрее, 4,7&nbsp;% <a class="ref" href="#s12">[12]</a>. Ограничения серьёзные: по 14 человек, без ослепления, кофеин смешан с углеводами, плановая группа в среднем на 8 лет старше.</p>
+</section>
+
+<section>
+  <h2>Кишку тренируют за две недели, а гидрогель не обязателен</h2>
+  <p>В лаборатории Косты бегуны две недели ежедневно бегали час на 60&nbsp;% МПК, принимая 90 г/ч углеводов или плацебо. Симптомы на повторной пробе упали только в углеводной группе, пик водорода в выдохе, признак невсосавшихся сахаров, снизился с 13 до 6 ppm, дистанция в часовом тесте выросла с 11,7 до 12,3 км <a class="ref" href="#s14">[14]</a>. В родственной работе той же группы симптомы снизились на 60&nbsp;% при тренировке гелями и на 63&nbsp;% при тренировке обычной едой, тест улучшился на 5,2 и 4,3&nbsp;%, в группе плацебо на −2,1&nbsp;% <a class="ref" href="#s13">[13]</a>. Окисление при этом не выросло. Тренировка улучшает всасывание и переносимость, а сдвига верхнего предела сжигания пока никто не показал <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Форма подачи почти не важна. На велосипеде 120 г/ч в виде напитка, геля, жевательных конфет или всего вместе дали одинаковое пиковое окисление, 1,56–1,66 г/мин, и мало симптомов <a class="ref" href="#s6">[6]</a>. С гидрогелями из альгината и пектина данные спорят. Две работы на беге не нашли прибавки окисления ни при 90 г/ч <a class="ref" href="#s7">[7]</a>, ни при 70 г/ч <a class="ref" href="#s8">[8]</a>. Третья нашла: гонка на 5 км после двух часов бега на 2,1&nbsp;% быстрее и меньше симптомов, чем с обычным раствором <a class="ref" href="#s9">[9]</a>. Систематический обзор 2026 года (9 РКИ) заключает, что гидрогель меняет обмен, а результат улучшает непостоянно <a class="ref" href="#s10">[10]</a>.</p>
+</section>
+
+<section>
+  <h2>В горах 120 г/ч дали меньше повреждений при том же времени</h2>
+  <p>Испанская группа рандомизировала 26 элитных трейлраннеров на 60, 90 или 120 г/ч на горном марафоне с перепадом около 2000 м вверх и столько же вниз. Все до этого месяц тренировали кишку до 90 г/ч. Гели 2:1, вода по желанию. Финишировали 20, трое сошли из-за проблем с ЖКТ, трое из-за травм <a class="ref" href="#s15">[15]</a>.</p>
+  <p>Через сутки креатинкиназа выросла на 156&nbsp;% в группе 120 против 976 и 963&nbsp;% в группах 60 и 90. Время на финише при этом не различалось: 4:31 в группе 120, 4:38 и 4:44 в группах 60 и 90 (p = 0,87). Внутренняя нагрузка (время × RPE) на 120 г/ч была ниже, хотя по отдельности ни время, ни RPE значимо не различались. Групп по 6–7 человек, без плацебо и ослепления, гликоген не мерили.</p>
+  <p class="note"><b>Мой вывод.</b> Для бегуна в горах аргумент за высокую дозу пока в восстановлении: меньше маркеров повреждения на следующий день. Быстрее гонку это не сделало. На сложенных в несколько дней горных стартах и на плотном блоке это может значить больше, чем секунды на финише.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>10 км и всё до часа.</b> Есть на дистанции не нужно; достаточно нормального завтрака. Допустимо полоскание рта или немного напитка <a class="ref" href="#s1">[1]</a>.</li>
+    <li><b>Полумарафон и марафон любителя (2–4 часа).</b> Цель 60–90 г/ч смесью глюкозы и фруктозы, приёмы каждые 15–20 минут с самого начала. Для 3:30 (3,35 м/с, 4:59 на км) это 210–315 г, 8–13 гелей по 25 г. Начни с учёта: сколько клиент реально ест сейчас. Если 30 г/ч, уже переход к 60 даёт основную часть прибавки.</li>
+    <li><b>Трейлраннеры, горный марафон, ультра.</b> База 90 г/ч. 120 г/ч только после нескольких недель кишечной тренировки и с честным ожиданием: восстановление лучше, время не обязательно.</li>
+    <li><b>Все бегуны.</b> Кишечную тренировку ставь в длинные пробежки за 2–4 недели до старта тем же продуктом, что будет на гонке. На гонке ничего нового.</li>
+    <li><b>Женщины.</b> Почти все цифры получены на мужчинах. Прямых сравнений с женщинами пять, и они расходятся: в двух разница меньше 0,1 г/мин, в трёх у женщин окисление было или могло быть выше <a class="ref" href="#s2">[2]</a>. Ориентиры те же, подбор по переносимости.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Jeukendrup. Sports Med 2014, обзор. <a href="https://doi.org/10.1007/s40279-014-0148-z">doi:10.1007/s40279-014-0148-z</a></li>
+    <li id="s2">Morton et al. J Nutr 2026, обзор. <a href="https://doi.org/10.1016/j.tjnut.2026.101442">doi:10.1016/j.tjnut.2026.101442</a></li>
+    <li id="s3">Ravikanti et al. J Appl Physiol 2025, 8 элитных марафонцев, перекрёстный дизайн. <a href="https://doi.org/10.1152/japplphysiol.00665.2025">doi:10.1152/japplphysiol.00665.2025</a></li>
+    <li id="s4">Smith et al. Med Sci Sports Exerc 2013, 51 участник, 4 центра. <a href="https://doi.org/10.1249/MSS.0b013e31827205d1">doi:10.1249/MSS.0b013e31827205d1</a></li>
+    <li id="s5">Podlogar et al. Eur J Appl Physiol 2022, 11 велосипедистов. <a href="https://doi.org/10.1007/s00421-022-05019-w">doi:10.1007/s00421-022-05019-w</a></li>
+    <li id="s6">Hearris et al. J Appl Physiol 2022, РКИ, 9 велосипедистов. <a href="https://doi.org/10.1152/japplphysiol.00091.2022">doi:10.1152/japplphysiol.00091.2022</a></li>
+    <li id="s7">Barber et al. Med Sci Sports Exerc 2020, РКИ, 9 бегунов. <a href="https://doi.org/10.1249/MSS.0000000000002262">doi:10.1249/MSS.0000000000002262</a></li>
+    <li id="s8">Sutehall et al. Front Nutr 2022, 8 бегунов. <a href="https://doi.org/10.3389/fnut.2021.810041">doi:10.3389/fnut.2021.810041</a></li>
+    <li id="s9">Rowe et al. Med Sci Sports Exerc 2022, РКИ, 11 бегунов. <a href="https://doi.org/10.1249/MSS.0000000000002764">doi:10.1249/MSS.0000000000002764</a></li>
+    <li id="s10">Li et al. Front Nutr 2026, систематический обзор. <a href="https://doi.org/10.3389/fnut.2026.1774380">doi:10.3389/fnut.2026.1774380</a></li>
+    <li id="s11">Pfeiffer et al. Med Sci Sports Exerc 2012, 221 спортсмен, анкета. <a href="https://doi.org/10.1249/MSS.0b013e31822dc809">doi:10.1249/MSS.0b013e31822dc809</a></li>
+    <li id="s12">Hansen et al. Int J Sport Nutr Exerc Metab 2014, 28 любителей. <a href="https://doi.org/10.1123/ijsnem.2013-0130">doi:10.1123/ijsnem.2013-0130</a></li>
+    <li id="s13">Costa et al. Appl Physiol Nutr Metab 2017, РКИ, 25 бегунов. <a href="https://doi.org/10.1139/apnm-2016-0453">doi:10.1139/apnm-2016-0453</a></li>
+    <li id="s14">Miall et al. Scand J Med Sci Sports 2018, РКИ, 18 бегунов. <a href="https://doi.org/10.1111/sms.12912">doi:10.1111/sms.12912</a></li>
+    <li id="s15">Viribay et al. Nutrients 2020, рандомизированное, 20 трейлраннеров. <a href="https://doi.org/10.3390/nu12051367">doi:10.3390/nu12051367</a></li>
+    <li id="s16">Meininger. Sports Health 2026, обзор. <a href="https://doi.org/10.1177/19417381261499157">doi:10.1177/19417381261499157</a></li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Почему одной глюкозой не получается усвоить намного больше 60 г/ч?",
+      a: ["Печень не успевает превращать её в гликоген", "Переносчик SGLT1 в кишке насыщается, а фруктоза идёт через отдельный GLUT5", "Работающие мышцы перестают принимать глюкозу", "Инсулин во время бега падает до нуля"],
+      c: 1, why: "Окисление одной глюкозы выходит на плато 0,5–1,1 г/мин. Смесь с фруктозой открывает второй вход в клетку кишки и поднимает потолок." },
+    { q: "Клиент бежит марафон на 4:15. В прошлый раз съел два геля и «умер» на 32-м км. Прочитал про профи на 120 г/ч и хочет так же через 5 недель. Что предложишь?",
+      a: ["Пусть сразу пробует 120 г/ч на старте", "Есть на дистанции не нужно, хватит загрузки накануне", "120 г/ч, но только из гидрогеля", "На длительных поднимать до 60–90 г/ч смесью глюкозы и фруктозы и бежать гонку на отрепетированной дозе"],
+      c: 3, why: "Основная прибавка приходит на первых 30–80 г/ч, выгода сверх 90 не доказана, а кишку нужно тренировать: в работах Косты симптомы падали за две недели. Гидрогель стабильного преимущества не дал." },
+    { q: "Что показали элитные марафонцы на 120 г/ч по сравнению с 60 г/ч?",
+      a: ["Сжигали больше внешних углеводов, бег стоил меньше кислорода, но тошнота и тяжесть были сильнее всего", "Пробежали марафон быстрее на 5 %", "Желудок переносил эту дозу лучше всех", "Окисление внешних углеводов не изменилось"],
+      c: 0, why: "Окисление 1,68 против 0,89 г/мин, кислородная стоимость на 8,1 мл/кг на км ниже. Результат на дистанции не измеряли, симптомы были выше всего на 120 г/ч." },
+    { q: "Повторение, статья 30. Что вызывало ощущение усталости и боли в опыте Поллака с введением веществ в мышцу?",
+      a: ["Лактат в высокой концентрации", "Протоны при pH 6,6 сами по себе", "Смесь протонов, лактата и АТФ", "АТФ в максимальной дозе"],
+      c: 2, why: "По отдельности каждое вещество почти ничего не давало. Смесь в концентрациях, как при тяжёлой работе, давала усталость и боль через чувствительные окончания групп III и IV." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
