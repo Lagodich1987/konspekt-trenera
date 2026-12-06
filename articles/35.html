@@ -1,0 +1,396 @@
+<title>Статья 35. Роллер и фасция</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист атласа: одна колонка для чтения с планшета.
+   Красный = мышца, синий = данные «после нагрузки», охра = фасция, серый = кость и вес тела. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-calf { stroke: var(--soleus); stroke-width: 7; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.path-up { stroke: var(--gastroc); stroke-width: 2.2; fill: none; stroke-dasharray: 5 4; stroke-linecap: round; }
+.path-down { stroke: var(--fg); stroke-width: 2; fill: none; stroke-linecap: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 35 · вс, 6 декабря · миф · 7 минут</p>
+  <h1>Роллер и фасция</h1>
+  <p class="deck">Ролик правда добавляет амплитуду минут на двадцать и немного снимает боль после нагрузки. Фасцию он при этом не растягивает и не «разбивает»: чтобы сжать широкую фасцию бедра на 1&nbsp;%, по расчёту нужно около 925&nbsp;кг. Работает нервная система, поэтому иногда амплитуда растёт и в ноге, которую не катали.</p>
+</header>
+
+<section>
+  <h2>Чтобы сдвинуть широкую фасцию бедра, нужна почти тонна</h2>
+  <p>Откуда миф: в клубах ролик называют «МФР», самостоятельным миофасциальным релизом. Подразумевается, что давление разглаживает спайки и «зажимы» в фасции. Чаудри с соавторами проверили это на трёхмерной модели, построенной по тканям одного добровольца. Для 1&nbsp;% сжатия и 1&nbsp;% сдвига широкой фасции бедра понадобилась нормальная нагрузка <span class="num">9075 Н</span>, это около <span class="num">925 кг</span>, плюс касательная сила около <span class="num">460 кг</span>. Для подошвенной фасции <span class="num">852 кг</span>. Мягкую фасцию носа при ручной технике с силой около <span class="num">100 Н</span> удалось сжать на 9&nbsp;% <a class="ref" href="#s1">[1]</a>.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 270" role="img" aria-label="Схема слоёв бедра лёжа боком на ролике: снизу ролик, кожа и подкожный жир, широкая фасция, латеральная широкая мышца, бедренная кость. Ролик вдавливается в основном в жир.">
+          <text x="14" y="20" class="t-head">Лёжа боком на ролике</text>
+          <rect x="16" y="40" width="186" height="24" rx="12" class="f-bone"/>
+          <path class="f-sol" d="M16 64 H202 V160 C150 160 140 154 110 154 C80 154 70 160 16 160 Z"/>
+          <path fill="var(--muted)" opacity=".2" d="M16 160 C70 160 80 154 110 154 C140 154 150 160 202 160 V198 C160 198 150 186 110 186 C70 186 60 198 16 198 Z"/>
+          <path class="s-ten" stroke-width="6" d="M16 160 C70 160 80 154 110 154 C140 154 150 160 202 160"/>
+          <path stroke="var(--fg)" stroke-width="1.5" fill="none" d="M16 198 C60 198 70 186 110 186 C150 186 160 198 202 198"/>
+          <circle cx="110" cy="222" r="36" fill="var(--bg)" stroke="var(--bone)" stroke-width="3"/>
+          <circle cx="110" cy="222" r="5" class="f-bone"/>
+          <path class="lead" d="M202 52 H214"/><text x="218" y="56">Бедренная</text><text x="218" y="72">кость</text>
+          <path class="lead" d="M190 110 H214"/><text x="218" y="106">Латеральная</text><text x="218" y="122">широкая мышца</text>
+          <path class="lead" d="M196 160 H214"/><text x="218" y="156">Широкая фасция,</text><text x="218" y="172">ИТ-тракт</text>
+          <path class="lead" d="M184 190 L214 196"/><text x="218" y="200">Подкожный жир</text>
+          <path class="lead" d="M146 228 H214"/><text x="218" y="232">Ролик</text>
+          <path class="fig-arrow" d="M110 250 V262"/>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 270" role="img" aria-label="Полосы в масштабе: 10 кг сжимают мягкую фасцию носа на 9 процентов, вес тела 75 кг, 852 кг нужно для 1 процента сжатия подошвенной фасции, 925 кг для широкой фасции бедра.">
+          <text x="14" y="20" class="t-head">Нагрузка в масштабе, кг</text>
+          <text x="14" y="52">Фасция носа: ~10 кг → 9 % сжатия</text>
+          <rect x="14" y="60" width="3.3" height="18" rx="1.5" class="f-ten"/>
+          <text x="14" y="106">Весь вес тела, пример 75 кг</text>
+          <rect x="14" y="114" width="23.5" height="18" rx="3" class="f-bone"/>
+          <text x="14" y="160">Подошвенная фасция, 1 %: 852 кг</text>
+          <rect x="14" y="168" width="289" height="18" rx="3" class="f-ten"/>
+          <text x="14" y="214">Широкая фасция бедра, 1 %: 925 кг</text>
+          <rect x="14" y="222" width="312" height="18" rx="3" class="f-ten"/>
+          <text x="14" y="262" class="t-mute">длина полос пропорциональна кг</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 1. Слева схема без масштаба: под роликом сильнее всего сжимается подкожный жир, плотная фасция почти не меняется. Справа данные модели Chaudhry 2008 в масштабе, вес тела 75 кг взят для примера. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Fascia_lata">Fascia lata</a> и <a href="https://en.wikipedia.org/wiki/Iliotibial_tract">Iliotibial tract</a> в Википедии.</figcaption>
+  </figure>
+  <p>Даже весь вес тела в 75&nbsp;кг примерно в 12 раз меньше расчётной нагрузки, а на ролике лежит только часть веса. Это мой пересчёт. Ограничения серьёзные: это математическая модель, свойства тканей взяты из старых измерений, а площадь контакта для бедра в статье не указана. Но вывод совпадает с обзором Бема и Вильке: доказательств, что ролик освобождает «миофасциальные ограничения», нет, и сам термин «МФР» они называют вводящим в заблуждение <a class="ref" href="#s2">[2]</a>.</p>
+</section>
+
+<section>
+  <h2>Жёсткость ткани после ролика почти не меняется</h2>
+  <p>Если бы ролик перестраивал ткань, это было бы видно на эластографии. В РКИ на 30 людях один сеанс ролика и растяжки не изменил жёсткость ИТ-тракта ни в одной из трёх точек. Амплитуда приведения выросла на <span class="num">0,8°</span>, но во всех группах, включая контроль <a class="ref" href="#s3">[3]</a>. После повреждающей эксцентрики на задней поверхности бедра 2 минуты ролика на одной ноге не дали разницы с другой ногой ни по жёсткости, ни по болезненности, ни по амплитуде <a class="ref" href="#s4">[4]</a>.</p>
+  <p>Есть и обратный пример. В серии наблюдений у 20 человек, давно катающихся на ролике, жёсткость ИТ-тракта сразу после пяти подходов по 45&nbsp;с упала на <span class="num">13,2 %</span> и через 6&nbsp;часов была ниже на 12,1&nbsp;%. У 20 новичков она выросла на 6,2&nbsp;% (незначимо), мышцы под трактом не изменились ни у кого <a class="ref" href="#s5">[5]</a>. Контрольной группы здесь нет, так что считать это доказательством перестройки рано.</p>
+</section>
+
+<section>
+  <h2>Амплитуда растёт так же, как от растяжки</h2>
+  <p>Мета-анализ 26 работ: сразу после ролика амплитуда в суставе выше, чем без упражнений, эффект большой (<span class="num">SMD 0,74</span>). Против растяжки разницы нет (<span class="num">SMD −0,02</span>). Скорость и длительность катания результат не меняли, а у мужчин эффект, похоже, меньше <a class="ref" href="#s6">[6]</a>.</p>
+  <p>Если ткань не меняется, откуда амплитуда? Основная версия: давление раздражает рецепторы кожи, фасции и мышцы, и нервная система позволяет растянуть мышцу дальше, прежде чем станет неприятно <a class="ref" href="#s2">[2]</a>. Косвенный довод: эффект переходит на другую сторону.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Схема вида сзади: ролик давит на правую икру, сигнал идёт по пунктиру в спинной и головной мозг, обратно порог растяжения повышается в обеих ногах.">
+          <text x="14" y="20" class="t-head">Сигнал идёт через мозг</text>
+          <circle cx="170" cy="50" r="17" fill="none" stroke="var(--fg)" stroke-width="2.5"/>
+          <path class="bone" stroke-width="8" d="M170 70 V168"/>
+          <path class="bone" stroke-width="8" d="M146 176 Q170 166 194 176"/>
+          <path class="bone" stroke-width="9" d="M148 180 L138 246 L136 312"/>
+          <path class="bone" stroke-width="9" d="M192 180 L202 246 L204 312"/>
+          <ellipse cx="137" cy="276" rx="11" ry="25" class="f-sol"/>
+          <ellipse cx="203" cy="276" rx="11" ry="25" class="f-sol"/>
+          <rect x="214" y="268" width="70" height="20" rx="10" fill="var(--bg)" stroke="var(--bone)" stroke-width="2.5"/>
+          <path class="path-up" d="M216 262 C240 220 214 140 180 110 L176 70"/>
+          <path class="fig-arrow" d="M171 78 L176 68 L182 77" stroke="var(--gastroc)"/>
+          <path class="path-down" d="M162 92 C120 130 112 200 132 250"/>
+          <path class="fig-arrow" d="M126 244 L132 252 L137 243" stroke="var(--fg)"/>
+          <path class="path-down" d="M168 100 C176 170 196 210 200 248"/>
+          <path class="fig-arrow" d="M194 243 L200 251 L205 242" stroke="var(--fg)"/>
+          <text x="216" y="44">Мозг</text>
+          <text x="232" y="150">давление →</text>
+          <text x="232" y="166">рецепторы</text>
+          <text x="292" y="282">ролик</text>
+          <text x="14" y="150">терпимость</text>
+          <text x="14" y="166">к растяжению</text>
+          <text x="14" y="182">выше</text>
+          <text x="14" y="300">другая</text>
+          <text x="14" y="316">нога</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 330" role="img" aria-label="Время после трёх подходов по 30 секунд на икру. Катаемая нога: тыльное сгибание выше исходного на 0, 5, 10, 15 и 20 минуте. Другая нога: выше на 0, 5 и 10 минуте, на 15 и 20 уже нет.">
+          <text x="14" y="20" class="t-head">Сколько держится эффект</text>
+          <text x="14" y="38" class="t-mute">тыльное сгибание, Kelly 2016</text>
+          <circle cx="20" cy="62" r="6" class="f-sol"/><text x="32" y="67">выше исходного</text>
+          <circle cx="20" cy="86" r="5.5" fill="var(--panel)" stroke="var(--soleus)" stroke-width="2"/><text x="32" y="91">не отличается</text>
+          <text x="14" y="146">Катаемая</text><text x="14" y="162">нога</text>
+          <text x="14" y="226">Другая</text><text x="14" y="242">нога</text>
+          <line x1="120" y1="152" x2="320" y2="152" stroke="var(--soleus)" stroke-width="2"/>
+          <line x1="120" y1="232" x2="220" y2="232" stroke="var(--soleus)" stroke-width="2"/>
+          <g class="f-sol">
+            <circle cx="120" cy="152" r="7"/><circle cx="170" cy="152" r="7"/><circle cx="220" cy="152" r="7"/><circle cx="270" cy="152" r="7"/><circle cx="320" cy="152" r="7"/>
+            <circle cx="120" cy="232" r="7"/><circle cx="170" cy="232" r="7"/><circle cx="220" cy="232" r="7"/>
+          </g>
+          <circle cx="270" cy="232" r="6" fill="var(--panel)" stroke="var(--soleus)" stroke-width="2"/>
+          <circle cx="320" cy="232" r="6" fill="var(--panel)" stroke="var(--soleus)" stroke-width="2"/>
+          <line x1="110" y1="276" x2="330" y2="276" stroke="var(--rule)"/>
+          <text x="120" y="296" text-anchor="middle" class="t-mute">0</text>
+          <text x="170" y="296" text-anchor="middle" class="t-mute">5</text>
+          <text x="220" y="296" text-anchor="middle" class="t-mute">10</text>
+          <text x="270" y="296" text-anchor="middle" class="t-mute">15</text>
+          <text x="320" y="296" text-anchor="middle" class="t-mute">20</text>
+          <text x="220" y="318" text-anchor="middle" class="t-mute">минуты после ролика</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Слева схема механизма, это рабочая гипотеза. Справа 13 человек, три подхода по 30&nbsp;с на икру одной ноги. Сравнение каждой ноги с её исходным уровнем; с контрольной группой разница незначима.</figcaption>
+  </figure>
+  <p>В той работе после трёх подходов по 30&nbsp;с на икру тыльное сгибание в катаемой ноге было выше исходного все 20 минут наблюдения, в другой ноге 10 минут <a class="ref" href="#s7">[7]</a>. Но против контрольной группы разница незначима, а выборка 13 человек. Похожее с болью: 10 минут роллера на задней поверхности одного бедра снижали крепатуру в этой ноге, а во второй ноге ненадолго, к 30 минуте эффект пропал <a class="ref" href="#s8">[8]</a>.</p>
+  <p class="note"><b>Ловушка повторного замера.</b> В работе с катанием стопы второй исходный замер наклона сидя оказался на 6,6&nbsp;% лучше первого, без всякого ролика. Сам ролик ничего не изменил <a class="ref" href="#s9">[9]</a>. Когда клиент после ролика «дотянулся дальше», часть прибавки дала просто разминка от первой попытки.</p>
+</section>
+
+<section>
+  <h2>Перед тренировкой ролик не мешает, но почти не помогает</h2>
+  <p>Мета-анализ 21 работы разделил катание до нагрузки и после неё <a class="ref" href="#s10">[10]</a>. До нагрузки спринт стал лучше на 0,7&nbsp;%, гибкость на 4&nbsp;%, прыжок и сила почти не изменились. После нагрузки ролик немного смягчил падение спринта и силы и снизил ощущение боли на 6&nbsp;%, это самый крупный эффект в работе (<span class="num">g 0,47</span>).</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 340" role="img" aria-label="Изменения после ролика в процентах. До нагрузки: спринт плюс 0,7, гибкость плюс 4,0, прыжок минус 1,9, сила плюс 1,8. После нагрузки: спринт плюс 3,1, сила плюс 3,9, меньше боли плюс 6,0, прыжок минус 0,2.">
+        <text x="14" y="20" class="t-head">Эффект ролика, % к контролю</text>
+        <rect x="14" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="31" y="42">до нагрузки</text>
+        <rect x="124" y="31" width="12" height="12" rx="2" class="f-gas"/><text x="141" y="42">после, восстановление</text>
+        <line x1="164" y1="58" x2="164" y2="306" stroke="var(--muted)" stroke-opacity=".6"/>
+        <text x="112" y="80" text-anchor="end">Спринт</text>
+        <path class="f-sol" d="M164 68 H175.4 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H164 Z"><title>До нагрузки, спринт: +0,7 %, g 0,28</title></path>
+        <text x="186" y="81">+0,7 %</text>
+        <text x="112" y="110" text-anchor="end">Гибкость</text>
+        <path class="f-sol" d="M164 98 H248 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H164 Z"><title>До нагрузки, гибкость: +4,0 %, g 0,34</title></path>
+        <text x="258" y="111">+4,0 %</text>
+        <text x="112" y="140" text-anchor="end">Прыжок</text>
+        <path class="f-sol" d="M164 128 H126.2 a4 4 0 0 0 -4 4 v8 a4 4 0 0 0 4 4 H164 Z"><title>До нагрузки, прыжок: −1,9 %, g 0,09</title></path>
+        <text x="172" y="141">−1,9 %</text>
+        <text x="112" y="170" text-anchor="end">Сила</text>
+        <path class="f-sol" d="M164 158 H199.6 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H164 Z"><title>До нагрузки, сила: +1,8 %, g 0,12</title></path>
+        <text x="210" y="171">+1,8 %</text>
+        <line x1="20" y1="186" x2="340" y2="186" stroke="var(--rule)"/>
+        <text x="112" y="208" text-anchor="end">Спринт</text>
+        <path class="f-gas" d="M164 196 H228.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H164 Z"><title>После нагрузки, спринт: +3,1 %, g 0,34</title></path>
+        <text x="238" y="209">+3,1 %</text>
+        <text x="112" y="238" text-anchor="end">Сила</text>
+        <path class="f-gas" d="M164 226 H245.8 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H164 Z"><title>После нагрузки, сила: +3,9 %, g 0,21</title></path>
+        <text x="256" y="239">+3,9 %</text>
+        <text x="112" y="268" text-anchor="end" style="font-weight:600">Меньше боли</text>
+        <path class="f-gas" d="M164 256 H292 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H164 Z"><title>После нагрузки, боль: +6,0 %, g 0,47</title></path>
+        <text x="302" y="269" style="font-weight:600">+6,0 %</text>
+        <text x="112" y="298" text-anchor="end">Прыжок</text>
+        <rect x="159.6" y="286" width="4.4" height="16" rx="1.5" class="f-gas"><title>После нагрузки, прыжок: −0,2 %, g 0,06</title></rect>
+        <text x="172" y="299">−0,2 %</text>
+        <text x="120" y="328" text-anchor="middle" class="t-mute">−2</text>
+        <text x="164" y="328" text-anchor="middle" class="t-mute">0</text>
+        <text x="208" y="328" text-anchor="middle" class="t-mute">+2</text>
+        <text x="252" y="328" text-anchor="middle" class="t-mute">+4</text>
+        <text x="296" y="328" text-anchor="middle" class="t-mute">+6</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Wiewelhove 2019, 14 работ с катанием до нагрузки и 7 после. Все эффекты малые или ничтожные: g от 0,06 у прыжка после нагрузки до 0,47 у боли.</figcaption>
+  </figure>
+  <p>Главное отличие от статической растяжки из <a href="7.html">статьи 7</a>: ролик перед работой практически не снижает ни прыжок, ни силу, поэтому его можно ставить в разминку без страха. Авторы считают, что данные скорее оправдывают ролик как часть разминки, чем как средство восстановления <a class="ref" href="#s10">[10]</a>.</p>
+</section>
+
+<section>
+  <h2>После нагрузки он снимает боль, но мышца быстрее не восстанавливается</h2>
+  <p>Систематический обзор дозировки: в 7 из 8 работ ролик кратко снижал болезненность, и минимальной рабочей дозой выглядят <span class="num">90 с</span> на мышцу. Для производительности эффекта не нашли <a class="ref" href="#s11">[11]</a>. При этом 2 минуты ролика после повреждающей эксцентрики не ускорили ни возврат амплитуды, ни снижение жёсткости <a class="ref" href="#s4">[4]</a>. Похоже, ролик меняет ощущение, а сроки восстановления ткани остаются прежними. Это мой вывод из совокупности, прямо его никто не проверял.</p>
+</section>
+
+<section>
+  <h2>Неделями: амплитуда растёт после четырёх недель, производительность нет</h2>
+  <p>В мета-анализе 11 работ (290 человек) регулярный ролик увеличил амплитуду, эффект умеренный (<span class="num">ES 0,82</span>). Программы длиннее 4 недель работали лучше коротких. Для задней и передней поверхности бедра прирост был, а ролик на икрах тыльное сгибание не улучшил <a class="ref" href="#s12">[12]</a>. Против регулярной статической растяжки ролик в целом не проиграл, но за 4 недели и меньше растяжка дала заметный прирост, а ролик нет <a class="ref" href="#s13">[13]</a>. На прыжок, спринт и силу тренировка с роликом дольше двух недель не повлияла <a class="ref" href="#s14">[14]</a>.</p>
+  <p>Есть и противоречие. Свежий сетевой мета-анализ 41 РКИ по голеностопу поставил ролик среди лучших способов увеличить тыльное сгибание при программах дольше месяца (<span class="num">SMD 1,03</span> против контроля) <a class="ref" href="#s15">[15]</a>. Я прочитал обе работы только по аннотациям. Отбор исследований в них разный, поэтому почему они расходятся, пока сказать не могу.</p>
+</section>
+
+<section>
+  <h2>Как ставить ролик, если клиенту он нравится</h2>
+  <p>Ниже моя сборка из данных выше, а не проверенный протокол. Ролик решает две узкие задачи: временно добавить амплитуду перед работой и снять неприятные ощущения после неё.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек сидит на полу, опираясь на руки сзади, икра одной ноги лежит на ролике, вторая нога скрещена сверху">
+        <line x1="4" y1="140" x2="116" y2="140" stroke="var(--rule)" stroke-width="2"/>
+        <circle cx="26" cy="70" r="9" class="fig-man"/>
+        <path class="fig-man" d="M30 80 L44 116 M32 88 L16 138 M44 116 L112 112 M44 116 L106 102"/>
+        <circle cx="80" cy="126" r="11" class="f-bone"/>
+        <path class="fig-calf" d="M70 114.5 L96 113"/>
+        <path class="fig-arrow" d="M62 92 H96 M68 87 L62 92 L68 97 M90 87 L96 92 L90 97"/>
+      </svg>
+      <div>
+        <h3>Икры перед бегом или прыжками</h3>
+        <p class="dose">1–3 × 30–60 с на ногу · в начале разминки</p>
+        <p>Медленно, давление терпимое. Сразу после ролика переходи к динамической части разминки: эффект на амплитуду держится минуты, а не часы.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Человек лежит на предплечьях лицом вниз, бедро лежит на ролике, носки упираются в пол">
+        <line x1="4" y1="140" x2="116" y2="140" stroke="var(--rule)" stroke-width="2"/>
+        <circle cx="20" cy="100" r="8" class="fig-man"/>
+        <path class="fig-man" d="M28 108 L76 116 M32 110 L30 138 L14 138 M76 116 L116 132"/>
+        <circle cx="84" cy="128" r="11" class="f-bone"/>
+        <path class="fig-calf" d="M80 118.5 L104 127"/>
+        <path class="fig-arrow" d="M70 94 H104 M76 89 L70 94 L76 99 M98 89 L104 94 L98 99"/>
+      </svg>
+      <div>
+        <h3>Бёдра после тяжёлой работы</h3>
+        <p class="dose">от 90 с на группу · после тренировки, по ощущениям</p>
+        <p>Для крепатуры после эксцентрики или длинного спуска. Объясняй клиенту честно: это про ощущение, ткани быстрее не восстановятся.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Где база сходится с данными</h2>
+  <p>В лекции Body Coach по мышцам таза прямо сказано, что охота за «растяжкой ИТ-тракта» роллом бесполезна: тракт не растянется, работать надо с силой ягодичных и контролем <a class="ref" href="#s16">[16]</a>. Данные эластографии и модель Чаудри это поддерживают. Расхождение есть с практикой залов: там ролик часто продают как «разбивание фасции» и средство профилактики травм. Данных о профилактике травм роликом в найденных работах нет.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейлраннеры.</b> Ролик на икры и бёдра в начале разминки допустим, скорости он не отнимет. При боли по ИТ-тракту не катай тракт «до расслабления»: ткань не изменится, нагрузку и силу ягодичных никто не отменял. После длинного спуска 90&nbsp;с на квадрицепс снимут часть крепатуры.</li>
+    <li><b>Танцоры, единоборцы, лыжники.</b> Где нужна амплитуда сразу перед работой, ролик плюс динамика заменят долгую статику без потери силы. Если до выступления или сборов 3–4 недели и нужна долговременная гибкость, ставь регулярную растяжку: в короткие сроки она выигрывает.</li>
+    <li><b>Программисты и игровики.</b> Ролик подходит как приятная разгрузка спины и бёдер после сидения. Обещай ощущения, а «выправление осанки» и «разбивание зажимов» не обещай.</li>
+    <li><b>Гипертрофия и ягодицы.</b> Ролик перед ногами не снижает силу, поэтому мешать не будет. Но и пользы для роста мышц в данных нет. По-моему, эти минуты лучше отдать разминочным подходам.</li>
+    <li><b>Проверка амплитуды.</b> Делай два исходных замера, а не один, иначе запишешь на счёт ролика обычную разминку.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Chaudhry et al. J Am Osteopath Assoc 2008. Модель, один доброволец. <a href="https://doi.org/10.7556/jaoa.2008.108.8.379">doi:10.7556/jaoa.2008.108.8.379</a></li>
+    <li id="s2">Behm, Wilke. Sports Med 2019. Нарративный обзор. <a href="https://doi.org/10.1007/s40279-019-01149-y">doi:10.1007/s40279-019-01149-y</a></li>
+    <li id="s3">Pepper et al. Int J Sports Phys Ther 2021. РКИ, n = 30. <a href="https://doi.org/10.26603/001c.23606">doi:10.26603/001c.23606</a></li>
+    <li id="s4">Vatovec et al. Front Physiol 2024. n = 14, контроль другой ногой. <a href="https://doi.org/10.3389/fphys.2024.1396361">doi:10.3389/fphys.2024.1396361</a></li>
+    <li id="s5">Mayer et al. J Sport Rehabil 2020. Серия наблюдений, n = 40. <a href="https://doi.org/10.1123/jsr.2019-0172">doi:10.1123/jsr.2019-0172</a></li>
+    <li id="s6">Wilke et al. Sports Med 2020. Мета-анализ, 26 работ. <a href="https://doi.org/10.1007/s40279-019-01205-7">doi:10.1007/s40279-019-01205-7</a></li>
+    <li id="s7">Kelly, Beardsley. Int J Sports Phys Ther 2016. n = 26. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4970845/">PMC4970845</a></li>
+    <li id="s8">Jay et al. Int J Sports Phys Ther 2014. РКИ, n = 22, нетренированные мужчины. <a href="https://pubmed.ncbi.nlm.nih.gov/24567859/">PMID 24567859</a></li>
+    <li id="s9">Grabow et al. J Sports Sci Med 2017. n = 12. <a href="https://pubmed.ncbi.nlm.nih.gov/28630574/">PMID 28630574</a></li>
+    <li id="s10">Wiewelhove et al. Front Physiol 2019. Мета-анализ, 21 работа. <a href="https://doi.org/10.3389/fphys.2019.00376">doi:10.3389/fphys.2019.00376</a></li>
+    <li id="s11">Hughes, Ramer. Int J Sports Phys Ther 2019. Систематический обзор, 22 работы. <a href="https://pubmed.ncbi.nlm.nih.gov/31803517/">PMID 31803517</a></li>
+    <li id="s12">Konrad et al. Sports Med 2022. Мета-анализ, 11 работ. <a href="https://doi.org/10.1007/s40279-022-01699-8">doi:10.1007/s40279-022-01699-8</a></li>
+    <li id="s13">Konrad et al. Sports Med 2024. Мета-анализ, 85 работ. <a href="https://doi.org/10.1007/s40279-024-02041-0">doi:10.1007/s40279-024-02041-0</a></li>
+    <li id="s14">Konrad et al. Int J Environ Res Public Health 2022. Мета-анализ, 8 работ. <a href="https://doi.org/10.3390/ijerph191811638">doi:10.3390/ijerph191811638</a></li>
+    <li id="s15">Park et al. Int J Sports Med 2026. Сетевой мета-анализ, 41 РКИ. <a href="https://doi.org/10.1055/a-2876-9237">doi:10.1055/a-2876-9237</a></li>
+    <li id="s16">Body Coach, лекция 14 «Мышцы пояса нижней конечности». Файл проекта.</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Что показала модель Чаудри о широкой фасции бедра?",
+      a: ["Ролик сжимает её на 10–15 % за минуту", "Её сжатие зависит только от плотности ролика", "Для 1 % сжатия и сдвига нужна нагрузка около 925 кг", "Она деформируется легче, чем фасция носа"],
+      c: 2, why: "По расчёту нужно 9075 Н, около 925 кг, плюс касательная сила около 460 кг. Мягкую фасцию носа 100 Н сжимали на 9 %. Это модель по тканям одного человека, но порядок цифр далёк от того, что даёт ролик." },
+    { q: "Трейлраннер с болью по наружной стороне колена каждый вечер по 10 минут катает ИТ-тракт, «чтобы его растянуть». Что предложишь?",
+      a: ["Объяснить, что тракт роликом не меняется, ролик оставить по желанию ради ощущений, а основную работу вести через нагрузку и силу ягодичных", "Увеличить катание до 20 минут и взять ролик жёстче", "Заменить ролик статической растяжкой тракта перед каждым бегом", "Полностью запретить ролик как вредный"],
+      c: 0, why: "Эластография не показала изменений жёсткости ИТ-тракта после ролика в РКИ, а модель требует нагрузок, которых ролик не даёт. Вреда в ролике нет, но и лечения тракта тоже: решает управление нагрузкой и способность тканей её держать." },
+    { q: "Танцовщица просит за три недели до выступления добавить амплитуду в шпагате надолго. Что выбрать по данным статьи?",
+      a: ["Только ролик ежедневно", "Ролик перед каждой тренировкой, растяжку не нужно", "Ничего: за три недели амплитуда не меняется", "Регулярную статическую растяжку: в программах до 4 недель она дала прирост, а ролик нет"],
+      c: 3, why: "В мета-анализе Конрада 2024 за 4 недели и меньше растяжка дала заметный прирост амплитуды, ролик значимого эффекта не дал. Ролик можно оставить в разминке ради временной прибавки." },
+    { q: "Повторение, статья 30. Что в опыте Поллака вызывало боль при введении в мышцу?",
+      a: ["Только протоны", "Только смесь протонов, лактата и АТФ вместе", "Только лактат", "Любое из трёх веществ по отдельности"],
+      c: 1, why: "По отдельности протоны, лактат и АТФ давали боль около нуля по шкале 0–100. Вместе при pH 6,6 боль была 16,9. Жжение собирается из трёх веществ сразу." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
