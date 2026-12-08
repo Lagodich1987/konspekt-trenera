@@ -1,0 +1,390 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 37. VO₂max</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же.
+   Здесь красный = доставка (сердце и кровь), синий = мышца. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .t-w { fill: #fff; font-weight: 600; }
+svg .t-red { fill: var(--soleus); font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .flow { stroke: var(--muted); stroke-width: 1.6; fill: none; stroke-linecap: round; }
+svg .head { fill: var(--muted); }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-fg { fill: var(--fg); } .f-mute { fill: var(--muted); }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 37 · вт, 8 декабря · физиология · 8 минут</p>
+  <h1>VO₂max</h1>
+  <p class="deck">Её называют размером мотора. Потолок ей ставят сердце и кровь: за шесть недель митохондрий в мышцах становится на 43&nbsp;% больше, но если вернуть объём эритроцитов к исходному, весь прирост VO₂max исчезает. «Нон-респондеры» при этом оказались вопросом дозы, а результат в беге может расти, пока VO₂max падает.</p>
+</header>
+
+<section aria-label="Коротко">
+  <dl class="passport">
+    <dt>Что это</dt><dd>максимальная скорость потребления кислорода; по принципу Фика это сердечный выброс, умноженный на разницу кислорода в артерии и вене <a class="ref" href="#s1">[1]</a></dd>
+    <dt>Что ограничивает</dt><dd>на уровне моря в основном доставка: сердце и кислородная ёмкость крови <a class="ref" href="#s1">[1]</a> <a class="ref" href="#s2">[2]</a></dd>
+    <dt>Что растёт первым</dt><dd>объём эритроцитов, масса гемоглобина, пиковый сердечный выброс <a class="ref" href="#s4">[4]</a> <a class="ref" href="#s7">[7]</a></dd>
+    <dt>Главный спор</dt><dd>бывают ли люди, которые на тренировку выносливости не отвечают</dd>
+    <dt>Уровень данных</dt><dd>малые группы нетренированных мужчин, один большой семейный проект без контрольной группы, наблюдение за одной бегуньей, мета-анализы</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Мышца способна взять больше кислорода, чем ей привезут</h2>
+  <p>VO₂max складывается из двух множителей: сколько крови сердце выбрасывает в минуту и сколько кислорода мышцы из неё забирают. Бассетт и Хоули в обзоре 2000 года приводят три линии доказательств того, что на уровне моря потолок ставит первый множитель <a class="ref" href="#s1">[1]</a>. Когда меняют доставку (переливание крови, гипоксия, бета-блокаторы), VO₂max меняется следом. Прирост VO₂max от тренировки идёт в основном от сердечного выброса. А маленькая мышца, которой дали крови с избытком, потребляет кислород с огромной скоростью.</p>
+  <p>Последнее хорошо видно в опыте Андерсена и Сальтина. Пятеро мужчин разгибали колено одной ногой. Кровоток в разгибателях дошёл примерно до <span class="num">2,5&nbsp;л</span> на килограмм мышцы в минуту, потребление кислорода до <span class="num">0,35&nbsp;л/кг/мин</span> <a class="ref" href="#s3">[3]</a>. Дальше моя арифметика. С такой скоростью 10&nbsp;кг мышц забрали бы <span class="num">3,5&nbsp;л</span> кислорода в минуту, а это весь пиковый VO₂ нетренированных молодых мужчин из исследования ниже <a class="ref" href="#s4">[4]</a>. В беге работает больше 10&nbsp;кг мышц. Когда включается всё тело, сердце не может залить кровью все мышцы так, как одну.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 400" role="img" aria-label="Путь кислорода как труба переменной ширины. Лёгкие широкие, сердце и кровь узкие и выделены красным как узкое место, мышца с капиллярами и митохондриями снова широкая и выделена синим.">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="head"/></marker></defs>
+        <text x="14" y="22" class="t-head">Ширина трубы = пропускная способность</text>
+        <path class="flow" d="M110 34 V52" marker-end="url(#ar1)"/>
+        <text x="122" y="46" class="t-mute">воздух</text>
+        <rect x="60" y="56" width="100" height="56" rx="6" class="f-bone"/>
+        <path class="f-bone" d="M66 112 H154 L128 128 H92 Z"/>
+        <rect x="92" y="128" width="36" height="74" rx="3" class="f-sol"/>
+        <rect x="92" y="206" width="36" height="74" rx="3" class="f-sol" opacity=".78"/>
+        <path class="f-gas" d="M92 280 H128 L170 298 H50 Z" opacity=".7"/>
+        <rect x="50" y="298" width="120" height="60" rx="6" class="f-gas"/>
+        <path class="lead" d="M164 84 H186"/>
+        <text x="190" y="80">Лёгкие</text>
+        <text x="190" y="96" class="t-mute">обычно с запасом</text>
+        <path class="lead" d="M132 165 H186"/>
+        <text x="190" y="161">Сердце: выброс</text>
+        <text x="190" y="177" class="t-mute">ЧСС × ударный объём</text>
+        <path class="lead" d="M132 243 H186"/>
+        <text x="190" y="239">Кровь: гемоглобин</text>
+        <text x="190" y="255" class="t-mute">сколько O₂ в литре</text>
+        <path class="lead" d="M174 328 H186"/>
+        <text x="190" y="324">Мышца: капилляры</text>
+        <text x="190" y="340" class="t-mute">и митохондрии</text>
+        <path stroke="var(--soleus)" stroke-width="2" fill="none" d="M84 132 H78 V276 H84"/>
+        <text x="72" y="196" text-anchor="end" class="t-red">узкое</text>
+        <text x="72" y="212" text-anchor="end" class="t-red">место</text>
+        <text x="110" y="333" text-anchor="middle" class="t-w">забор O₂</text>
+        <text x="14" y="388" class="t-mute">одна мышца берёт 0,35 л O₂ на кг в минуту</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Схема без масштаба: серым лёгкие, красным доставка (сердце и кровь), синим мышца. Сколько кислорода дойдёт до митохондрий, решает самое узкое звено. Подробнее: <a href="https://en.wikipedia.org/wiki/Fick_principle">принцип Фика</a> и <a href="https://en.wikipedia.org/wiki/VO2_max">VO₂ max</a> в Википедии.</figcaption>
+  </figure>
+  <p>Вагнер смотрит на это шире: каждое звено от воздуха до митохондрий что-то вносит, на уровне моря главный вклад у сердечного выброса, а на высоте важнее становится диффузия в лёгких и мышцах <a class="ref" href="#s2">[2]</a>. У него есть и оговорка: у нетренированных VO₂max может отражать окислительную способность самих мышц, у спортсменов подачу кислорода. Следующий эксперимент проверял ровно это, на нетренированных.</p>
+</section>
+
+<section>
+  <h2>Шесть недель: мышцы перестроились, а прирост VO₂max сидел в крови</h2>
+  <p>Монтеро с коллегами взяли 16 нетренированных мужчин 25 лет с пиковым VO₂ около <span class="num">3,5&nbsp;л/мин</span> и 6 недель тренировали их на выносливость 3–4 раза в неделю под присмотром. После этого у них забрали кровь ровно настолько, чтобы объём эритроцитов вернулся к исходному, и измерили всё ещё раз <a class="ref" href="#s4">[4]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg id="fig2" viewBox="0 0 360 460" role="img" aria-label="Изменения за 6 недель: объём митохондрий плюс 43 процента, капилляры на волокно плюс 18, пиковый VO2 плюс 9, объём эритроцитов плюс 8, пиковый сердечный выброс плюс 7, масса гемоглобина плюс 6, объём плазмы плюс 4. После кровопускания пиковый VO2 минус 7, сердечный выброс минус 10.">
+        <text x="14" y="20" class="t-head">Изменение, % от предыдущего замера</text>
+        <rect x="14" y="31" width="12" height="12" rx="2" class="f-gas"/><text x="31" y="42">мышца</text>
+        <rect x="88" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="105" y="42">сердце и кровь</text>
+        <rect x="222" y="31" width="12" height="12" rx="2" class="f-fg"/><text x="239" y="42">VO₂</text>
+        <g id="g2"></g>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Montero 2015, средние значения, масштаб настоящий. Окислительная способность митохондрий (OXPHOS) при этом не изменилась. После кровопускания пиковый VO₂ и сердечный выброс вернулись к уровню до тренировки <a class="ref" href="#s4">[4]</a>.</figcaption>
+  </figure>
+  <p>Митохондрий в мышцах стало на 43&nbsp;% больше, капилляров на волокно на 18&nbsp;%. Но как только объём эритроцитов вернули к исходному, пиковый VO₂ упал на 7&nbsp;% и оказался там же, где был до тренировки. Вывод авторов: за шесть умеренных недель прирост VO₂max дали сердечный выброс и кислородная ёмкость крови. Ограничения: 16 молодых мужчин, велоэргометр, короткий срок; у тренированных годами картина может отличаться.</p>
+  <p class="note"><b>Зачем тогда митохондрии.</b> Они работают ниже потолка: больше жира в топке и меньше лактата при том же VO₂ <a class="ref" href="#s1">[1]</a>. Это тот самый сдвиг лактатной кривой из <a href="30.html">статьи 30</a>. Мой вывод: потолок и способность держать высокую долю потолка на дистанции растут через разные звенья, поэтому одна цифра VO₂max о готовности бегуна говорит мало.</p>
+</section>
+
+<section>
+  <h2>Нон-респондеры: сначала спроси про дозу</h2>
+  <p>Идея «на тренировку отвечают не все» пошла от проекта HERITAGE. 481 малоподвижного взрослого из 98 семей 20 недель тренировали по одной программе. VO₂max в среднем вырос примерно на 400&nbsp;мл/мин, но у одних почти не изменился, а у других прибавил больше литра в минуту. Разброс между семьями был в 2,5 раза больше, чем внутри семей, наследуемость ответа оценили в 47&nbsp;% <a class="ref" href="#s5">[5]</a>.</p>
+  <p>Уильямсон, Аткинсон и Баттерхэм в критическом обзоре 2017 года нашли у этого направления общую дыру: почти ни в одной работе нет контрольной группы без тренировки. Без неё нельзя отделить настоящий разброс ответа от обычного колебания VO₂max между двумя тестами. В единственной найденной работе с контролем разброс изменений у нетренирующихся оказался даже больше, чем у тренирующихся: ±5,6 против ±3,7&nbsp;мл/кг/мин <a class="ref" href="#s6">[6]</a>.</p>
+  <p>Монтеро и Лундби проверили дозу напрямую. 78 здоровых взрослых 6 недель занимались по одной программе 1, 2, 3, 4 или 5 раз в неделю по 60 минут. Ответ считали по максимальной мощности в ступенчатом тесте: изменение в пределах ошибки измерения (±3,96&nbsp;%) означало «нет ответа» <a class="ref" href="#s7">[7]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg id="fig3" viewBox="0 0 360 300" role="img" aria-label="Доля людей без прироста мощности через 6 недель. 60 минут в неделю: 69 процентов. 120 минут: 40. 180 минут: 29. 240 минут: 0. 300 минут: 0. После ещё 6 недель с двумя добавочными занятиями в неделю: 0.">
+        <text x="14" y="20" class="t-head">Без прироста через 6 недель</text>
+        <text x="14" y="38" class="t-mute">доля людей в группе, занятия по 60 минут</text>
+        <g id="g3"></g>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Montero, Lundby 2017, масштаб настоящий. Нижняя строка: те, кто не ответил, ещё 6 недель занимались на два раза в неделю больше <a class="ref" href="#s7">[7]</a>.</figcaption>
+  </figure>
+  <p>После второго блока не ответивших не осталось ни одного. Прирост мощности определялся приростом VO₂max, а тот сильнее всего зависел от массы гемоглобина <a class="ref" href="#s7">[7]</a>. Моё замечание к дизайну: во втором блоке добавились и занятия, и ещё шесть недель времени, поэтому разделить эффект дозы и срока нельзя. И «ответ» определяли по мощности, а не по самому VO₂max.</p>
+  <p>Третий кусок пазла дал Бонафилья: 21 человек прошёл по три недели обычной тренировки на выносливость и спринтерских интервалов с перерывом в три месяца. Кто плохо ответил на один стимул, не обязательно плохо отвечал на другой, и каждый ответил хотя бы по одному показателю из трёх <a class="ref" href="#s8">[8]</a>. Выборка маленькая и срок короткий, но практический ход ясный: при отсутствии прогресса сначала поднимай дозу, потом меняй стимул, и только потом ссылайся на генетику.</p>
+</section>
+
+<section>
+  <h2>Результат растёт, даже когда VO₂max падает</h2>
+  <p>Джонс пять лет тестировал одну бегунью мирового уровня по одинаковому протоколу <a class="ref" href="#s9">[9]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg id="fig4" viewBox="0 0 360 330" role="img" aria-label="Изменения у бегуньи за 1991–1995 годы. VO2max с 73 до 66 мл на кг в минуту, минус 9,6 процента. Цена бега на 16 км/ч с 53 до 48, минус 9,4 процента, бег стал дешевле. Скорость на лактатном пороге с 15 до 18 км/ч, плюс 20 процентов. Скорость на VO2max с 19,0 до 20,4 км/ч, плюс 7,4 процента. Результат на 3000 метров лучше на 8 процентов.">
+        <text x="14" y="20" class="t-head">Одна бегунья, 1991 → 1995</text>
+        <rect x="14" y="31" width="12" height="12" rx="2" class="f-fg"/><text x="31" y="42">потолок</text>
+        <rect x="104" y="31" width="12" height="12" rx="2" class="f-sol"/><text x="121" y="42">то, что под потолком</text>
+        <g id="g4"></g>
+      </svg>
+    </div>
+    <figcaption>Рисунок 4. Jones 1998, масштаб настоящий, изменения посчитаны мной из чисел реферата. VO₂max дан за 1991–1993, остальное за весь срок. Цена бега меньше означает лучше. Скорости: 15&nbsp;км/ч это 4,17&nbsp;м/с и 4:00 на км, 18&nbsp;км/ч это 5,0&nbsp;м/с и 3:20 на км, 20,4&nbsp;км/ч это 5,67&nbsp;м/с и 2:56 на км.</figcaption>
+  </figure>
+  <p>Результат на 3000&nbsp;м вырос на 8&nbsp;%, хотя VO₂max упал с 73 до 66&nbsp;мл/кг/мин. Выросли скорость на лактатном пороге (с 4:00 до 3:20 на км) и экономичность: кислородная цена бега на 16&nbsp;км/ч (4,44&nbsp;м/с, 3:45 на км) снизилась с 53 до 48&nbsp;мл/кг/мин. Это один человек, и автор допускает вклад взросления. Но картина совпадает с обзорами: лучший физиологический предиктор результата в беге на длинные дистанции это скорость на лактатном пороге, которая объединяет VO₂max, долю от него и экономичность <a class="ref" href="#s1">[1]</a>. VO₂max и порог вместе задают кислород, который можно держать на дистанции, а экономичность переводит его в скорость <a class="ref" href="#s10">[10]</a>.</p>
+</section>
+
+<section>
+  <h2>Интервалы прибавляют чуть больше, и разница маленькая</h2>
+  <p>Мета-анализ Милановича: 28 контролируемых исследований, 723 человека 18–45 лет, исходный VO₂max около 41&nbsp;мл/кг/мин. По сравнению с контролем непрерывная тренировка дала <span class="num">+4,9&nbsp;мл/кг/мин</span>, интервалы <span class="num">+5,5</span>. Интервалы против непрерывной работы напрямую: <span class="num">+1,2 ± 0,9</span>, авторы называют это «возможно, малым» преимуществом; больше выигрывали длинные отрезки и более долгие программы <a class="ref" href="#s11">[11]</a>.</p>
+  <p>Мой вывод: для VO₂max важнее суммарная доза и срок, чем тип занятия. Интервалы экономят время, но на фоне разницы в 1&nbsp;мл/кг/мин переходить на одни интервалы ради VO₂max смысла мало, особенно бегуну, которому нужен ещё и порог.</p>
+</section>
+
+<section>
+  <h2>Теряется за недели, но не до нуля</h2>
+  <p>Койл с коллегами остановили тренировки у семи хорошо тренированных людей и следили за ними 84 дня. VO₂max упал на 7&nbsp;% за первые 21 день и стабилизировался после 56 дней на 16&nbsp;% ниже исходного. Первое падение шло от ударного объёма, то есть от крови и сердца, позднее от снижения артериовенозной разницы. Через 84 дня VO₂max всё ещё был выше, чем у никогда не тренировавшихся: 50,8 против 43,3&nbsp;мл/кг/мин. Капилляризация мышц за всё время не снизилась и осталась на 50&nbsp;% выше, чем у нетренированных, а ферменты митохондрий падали с полупериодом 12 дней и тоже остановились на 50&nbsp;% выше <a class="ref" href="#s12">[12]</a>.</p>
+  <p class="note"><b>Где курс расходится с данными.</b> В лекции Body Coach «Тренировочный процесс как объект управления» сказано, что за срок до 24 дней капилляризация и диаметр волокон падают на 14–25&nbsp;% <a class="ref" href="#s16">[16]</a>. У Койла капилляризация не снизилась за 84 дня. Выборка у Койла крошечная, а источник цифры в лекции не указан, так что окончательно спор не решён. Но прямое измерение говорит, что быстрее всего уходит «кровяная» часть адаптации, а мышечная держится дольше. Это сходится со <a href="16.html">статьёй 16 про остаточные эффекты</a>.</p>
+</section>
+
+<section>
+  <h2>Цифра из часов точна в среднем и неточна для одного человека</h2>
+  <p>Мета-анализ 14 работ по оценке VO₂max носимыми устройствами. Алгоритмы по данным покоя завышали VO₂max в среднем на <span class="num">2,17&nbsp;мл/кг/мин</span>, границы согласия от −13,07 до +17,41. Алгоритмы по данным нагрузки почти не смещены (−0,09), но границы согласия всё равно от −9,92 до +9,74&nbsp;мл/кг/мин <a class="ref" href="#s13">[13]</a>. Авторы пишут прямо: для популяции оценка по нагрузке годится, для одного человека ошибка большая.</p>
+  <p>На практике: клиент с «45» в часах может иметь от 35 до 55. Это разница между нетренированным человеком и любителем-марафонцем. Сравнивать двух людей по часам бессмысленно. Следить за трендом одного человека на одних часах и в похожих условиях можно, но и для тренда валидных данных я не нашёл, так что это моя оценка.</p>
+</section>
+
+<section>
+  <h2>Железо: самый дешёвый способ срезать потолок</h2>
+  <p>Если главный рычаг VO₂max это масса гемоглобина, то железо из скучной темы становится тренерской. В мета-анализе 17 работ на выносливых спортсменах с дефицитом железа без анемии лечение железом умеренно подняло гемоглобин (g = 0,70) и VO₂max (g = 0,61) <a class="ref" href="#s14">[14]</a>. Читать анализы при этом сложнее, чем кажется: концентрация гемоглобина плавает вместе с объёмом плазмы, а ферритин растёт при воспалении, поэтому полезнее смотреть их в динамике, вместе с нагрузкой и самочувствием <a class="ref" href="#s15">[15]</a>. Диагноз и препараты остаются за врачом.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Бегуны и трейлраннеры.</b> VO₂max задаёт потолок, а темп на дистанции решают порог и экономичность. Поэтому прогресс оцениваем по темпу на пороге при том же пульсе и по результатам, а цифру в часах не обсуждаем. Для подъёма потолка нужны частота и недели: 4–5 часовых занятий в неделю убрали «нон-респондеров» уже за 6 недель.</li>
+    <li><b>Новички и программисты.</b> Одно занятие в неделю по часу оставило без прироста 69&nbsp;% людей. Минимум два, лучше три. Если через 6 недель прироста нет, сначала добавь занятие, потом смени стимул, и только потом говори о генетике.</li>
+    <li><b>Лыжники, игровики, единоборцы в межсезонье.</b> Полная пауза на три недели стоит около 7&nbsp;% VO₂max, и уходит прежде всего «кровяная» часть. Хотя бы поддерживающая работа на выносливость в межсезонье нужна, детали в статье 16.</li>
+    <li><b>Все на большом объёме, особенно женщины.</b> Усталость без причины и застой при хорошем плане это повод попросить у врача ферритин и гемоглобин и смотреть их в динамике.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Bassett, Howley. Med Sci Sports Exerc 2000, обзор. Реферат. <a href="https://doi.org/10.1097/00005768-200001000-00012">doi:10.1097/00005768-200001000-00012</a></li>
+    <li id="s2">Wagner. Exerc Sport Sci Rev 2000, обзор. Реферат. <a href="https://pubmed.ncbi.nlm.nih.gov/11131681/">PubMed 11131681</a></li>
+    <li id="s3">Andersen, Saltin. J Physiol 1985, 5 мужчин, разгибание колена одной ногой. Реферат. <a href="https://doi.org/10.1113/jphysiol.1985.sp015794">doi:10.1113/jphysiol.1985.sp015794</a></li>
+    <li id="s4">Montero et al. J Physiol 2015, 16 нетренированных мужчин, 6 недель, кровопускание. Реферат и ключевые выводы. <a href="https://doi.org/10.1113/JP270250">doi:10.1113/JP270250</a></li>
+    <li id="s5">Bouchard et al. J Appl Physiol 1999, HERITAGE, 481 человек, 20 недель, без контрольной группы. Реферат. <a href="https://doi.org/10.1152/jappl.1999.87.3.1003">doi:10.1152/jappl.1999.87.3.1003</a></li>
+    <li id="s6">Williamson, Atkinson, Batterham. Sports Med 2017, критический обзор. Реферат. <a href="https://doi.org/10.1007/s40279-017-0680-8">doi:10.1007/s40279-017-0680-8</a></li>
+    <li id="s7">Montero, Lundby. J Physiol 2017, РКИ, 78 человек, 5 доз. Реферат. <a href="https://doi.org/10.1113/JP273480">doi:10.1113/JP273480</a></li>
+    <li id="s8">Bonafiglia et al. PLoS One 2016, перекрёстное исследование, 21 человек. Реферат. <a href="https://doi.org/10.1371/journal.pone.0167790">doi:10.1371/journal.pone.0167790</a></li>
+    <li id="s9">Jones. Br J Sports Med 1998, наблюдение одной бегуньи 5 лет. Реферат. <a href="https://doi.org/10.1136/bjsm.32.1.39">doi:10.1136/bjsm.32.1.39</a></li>
+    <li id="s10">Joyner, Coyle. J Physiol 2008, обзор. Реферат. <a href="https://doi.org/10.1113/jphysiol.2007.143834">doi:10.1113/jphysiol.2007.143834</a></li>
+    <li id="s11">Milanović et al. Sports Med 2015, мета-анализ 28 работ. Реферат. <a href="https://doi.org/10.1007/s40279-015-0365-0">doi:10.1007/s40279-015-0365-0</a></li>
+    <li id="s12">Coyle et al. J Appl Physiol 1984, 7 тренированных, 84 дня без тренировок. Реферат. <a href="https://doi.org/10.1152/jappl.1984.57.6.1857">doi:10.1152/jappl.1984.57.6.1857</a></li>
+    <li id="s13">Molina-Garcia et al. Sports Med 2022, мета-анализ 14 работ. Реферат. <a href="https://doi.org/10.1007/s40279-021-01639-y">doi:10.1007/s40279-021-01639-y</a></li>
+    <li id="s14">Burden et al. Br J Sports Med 2015, мета-анализ 17 работ. Реферат. <a href="https://doi.org/10.1136/bjsports-2014-093624">doi:10.1136/bjsports-2014-093624</a></li>
+    <li id="s15">Pedlar et al. Eur J Sport Sci 2018, обзор. Реферат. <a href="https://doi.org/10.1080/17461391.2017.1416178">doi:10.1080/17461391.2017.1416178</a></li>
+    <li id="s16">Body Coach, лекция 4 «Тренировочный процесс как объект управления», раздел о деадаптации. Файл проекта.</li>
+    <li id="s17">Pollak et al. Exp Physiol 2014 (для вопроса на повторение, из статьи 30). <a href="https://doi.org/10.1113/expphysiol.2013.075812">doi:10.1113/expphysiol.2013.075812</a></li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function pct(v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + String(Math.abs(v)).replace(".", ",") + " %"; }
+  var CLS = { m: "f-gas", b: "f-sol", v: "f-fg" };
+
+  // Рисунок 2: Montero 2015
+  var g2 = document.getElementById("g2");
+  var blocks = [
+    { h: "За 6 недель тренировки", r: [["Объём митохондрий", 43, "m"], ["Капилляры на волокно", 18, "m"], ["Пиковый VO₂", 9, "v"], ["Объём эритроцитов", 8, "b"], ["Пиковый сердечный выброс", 7, "b"], ["Масса гемоглобина", 6, "b"], ["Объём плазмы", 4, "b"]] },
+    { h: "После кровопускания до прежних эритроцитов", r: [["Пиковый VO₂", -7, "v"], ["Пиковый сердечный выброс", -10, "b"]] }
+  ];
+  var base = 70, k = 5, y = 68;
+  blocks.forEach(function (bl) {
+    g2.appendChild(el("text", { x: 14, y: y, "class": "t-b" }, bl.h));
+    y += 8;
+    bl.r.forEach(function (r) {
+      var v = r[1], w = Math.abs(v) * k, x = v < 0 ? base - w : base;
+      g2.appendChild(el("text", { x: 14, y: y + 14, "class": r[2] === "v" ? "t-b" : "t-mute" }, r[0]));
+      var bar = el("rect", { x: x, y: y + 20, width: w, height: 12, rx: 3, "class": CLS[r[2]] });
+      bar.appendChild(el("title", {}, r[0] + ": " + pct(v)));
+      g2.appendChild(bar);
+      g2.appendChild(el("line", { x1: base, x2: base, y1: y + 17, y2: y + 35, stroke: "currentColor", "stroke-opacity": ".35" }));
+      g2.appendChild(el("text", { x: (v < 0 ? base : base + w) + 6, y: y + 31 }, pct(v)));
+      y += 38;
+    });
+    y += 26;
+  });
+  document.getElementById("fig2").setAttribute("viewBox", "0 0 360 " + (y - 18));
+
+  // Рисунок 3: Montero, Lundby 2017
+  var g3 = document.getElementById("g3");
+  var rows3 = [["1 × 60 мин в неделю", 69], ["2 × 60 мин", 40], ["3 × 60 мин", 29], ["4 × 60 мин", 0], ["5 × 60 мин", 0], ["+2 занятия, ещё 6 недель", 0, 1]];
+  var x0 = 14, k3 = 3.6, y3 = 52;
+  rows3.forEach(function (r) {
+    if (r[2]) { g3.appendChild(el("line", { x1: 14, x2: 346, y1: y3 + 2, y2: y3 + 2, "class": "grid" })); y3 += 8; }
+    g3.appendChild(el("text", { x: x0, y: y3 + 14, "class": r[2] ? "t-b" : "" }, r[0]));
+    var w = r[1] * k3;
+    if (w > 0) {
+      var bar = el("rect", { x: x0, y: y3 + 20, width: w, height: 12, rx: 3, "class": "f-sol" });
+      bar.appendChild(el("title", {}, r[0] + ": " + r[1] + " % без прироста"));
+      g3.appendChild(bar);
+    } else {
+      g3.appendChild(el("rect", { x: x0, y: y3 + 20, width: 2, height: 12, "class": "f-mute" }));
+    }
+    g3.appendChild(el("text", { x: x0 + Math.max(w, 2) + 6, y: y3 + 31, "class": "t-b" }, r[1] + " %"));
+    y3 += 38;
+  });
+  document.getElementById("fig3").setAttribute("viewBox", "0 0 360 " + (y3 + 6));
+
+  // Рисунок 4: Jones 1998
+  var g4 = document.getElementById("g4");
+  var rows4 = [["VO₂max", "73 → 66 мл/кг/мин", -9.6, "v"], ["Цена бега на 16 км/ч", "53 → 48 мл/кг/мин", -9.4, "b"], ["Скорость на пороге", "15,0 → 18,0 км/ч", 20, "b"], ["Скорость на VO₂max", "19,0 → 20,4 км/ч", 7.4, "b"], ["Результат на 3000 м", "лучше на 8 %", 8, "b"]];
+  var b4 = 110, k4 = 9.5, y4 = 62;
+  rows4.forEach(function (r) {
+    var t = el("text", { x: 14, y: y4 + 14, "class": "t-b" }, r[0]);
+    t.appendChild(el("tspan", { "class": "t-mute" }, " · " + r[1]));
+    g4.appendChild(t);
+    var v = r[2], w = Math.abs(v) * k4, x = v < 0 ? b4 - w : b4;
+    var bar = el("rect", { x: x, y: y4 + 22, width: w, height: 14, rx: 3, "class": CLS[r[3]] });
+    bar.appendChild(el("title", {}, r[0] + ": " + r[1] + " (" + pct(v) + ")"));
+    g4.appendChild(bar);
+    g4.appendChild(el("line", { x1: b4, x2: b4, y1: y4 + 19, y2: y4 + 39, stroke: "currentColor", "stroke-opacity": ".35" }));
+    g4.appendChild(el("text", { x: (v < 0 ? b4 : b4 + w) + 6, y: y4 + 34 }, pct(v)));
+    y4 += 50;
+  });
+  document.getElementById("fig4").setAttribute("viewBox", "0 0 360 " + (y4 + 4));
+
+  // Проверь себя
+  var questions = [
+    { q: "Клиентка 6 недель бегает раз в неделю по часу. VO₂max и темп не растут, она решила, что «генетически нон-респондер». Что предложишь по данным статьи?",
+      a: ["Согласиться: около половины людей не отвечают на тренировку", "Перейти только на интервалы: они дают вдвое больший прирост", "Добавить занятия до 3–4 в неделю: при одном занятии без прироста 69 %, при четырёх и пяти никого", "Сдать генетический тест на тренируемость"],
+      c: 2, why: "У Монтеро и Лундби доля без прироста падала с дозой: 69, 40, 29, 0 и 0 %. Разница между интервалами и непрерывной работой у Милановича около 1 мл/кг/мин, никакого «вдвое»." },
+    { q: "Что случилось в опыте Монтеро 2015 после того, как объём эритроцитов вернули к исходному?",
+      a: ["Пиковый VO₂ остался выше исходного благодаря митохондриям", "Пиковый VO₂ и сердечный выброс вернулись к уровню до тренировки, хотя митохондрий стало на 43 % больше", "Пиковый VO₂ упал ниже, чем был до тренировки", "Не изменилось ничего"],
+      c: 1, why: "Прирост VO₂ за 6 недель держался на крови и сердечном выбросе. Мышечные адаптации работают ниже потолка: больше жира в топке и меньше лактата." },
+    { q: "Как у бегуньи из наблюдения Джонса результат на 3000 м вырос на 8 %, если VO₂max упал с 73 до 66?",
+      a: ["Выросла масса гемоглобина", "Похудела на 10 %", "Измерения VO₂max были ошибочными", "Выросли скорость на пороге (15 → 18 км/ч) и экономичность, поэтому выросла и скорость на VO₂max"],
+      c: 3, why: "Цена бега на 16 км/ч упала с 53 до 48 мл/кг/мин, скорость на VO₂max выросла с 19,0 до 20,4 км/ч. Лучший предиктор результата это скорость на пороге." },
+    { q: "Повторение, статья 30. Что у Поллака вызвало боль при введении в мышцу?",
+      a: ["Только смесь протонов, лактата и АТФ; каждое вещество отдельно почти ничего не давало", "Только протоны при pH 6,6", "Только лактат в высокой концентрации", "Только АТФ"],
+      c: 0, why: "Отдельно протоны дали 0, АТФ 0,25, лактат 0,5 по шкале до 100, смесь при pH 6,6 дала 16,9 [17]. Жжение в подходе это сенсорный сигнал о метаболитах." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>
