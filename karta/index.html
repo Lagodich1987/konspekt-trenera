@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2160d6">
+<link rel="icon" href="../icon.svg">
+<title>Карта энергообеспечения мышцы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE: точный учебник биохимии без снисхождения, короткие тренерские выводы
+   IDEA: схема метро — линии это пути обмена, станции это молекулы, пересадки это узлы (Г-6-Ф, пируват, ацетил-КоА)
+   PICTURE: большая карта клетки: кровь/печень/жир слева, цитоплазма в центре, митохондрия справа
+   COLOUR: белый (ночью почти чёрный), цвета линий как в метро, одна заливка на отсек
+   TYPE: Golos Text (кириллический гротеск), LAYOUT: карта на всю ширину, ниже разделы-линии */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#14171d,#e8ebf1);--mut:light-dark(#5c6470,#9aa3b2);--line:light-dark(#e3e6ec,#262b35);--card:light-dark(#f5f7fa,#171b22);
+--ph:light-dark(#c98c00,#f0b429);--gl:light-dark(#d9342b,#ff6b5e);--kr:light-dark(#2160d6,#5b93ff);--et:light-dark(#7344cf,#a985ff);--la:light-dark(#cf3a80,#ff79b4);--gc:light-dark(#6b7280,#9aa3b2);--fa:light-dark(#e06d00,#ff9a3c);--ke:light-dark(#0b8a7e,#2fd3c1);--aa:light-dark(#8a5a2b,#c99462);--ok:light-dark(#137a3a,#4cd07d);--bad:light-dark(#c62828,#ff7070)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(30px,5vw,48px);font-weight:800}h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}h3{font-size:18px;margin-top:1.2em}
+p{max-width:70ch}a{color:var(--kr)}.mut{color:var(--mut)}.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);border-top:1px solid var(--line)}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+.h2s{margin-top:1.4em}.how{background:var(--card);border-radius:16px;padding:16px 18px;margin:14px 0}.how h2{font-size:22px}.how ul{padding-left:1.1em;margin:.4em 0}.how li{margin:.4em 0}.how p{margin:.4em 0 0}
+.routes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.rc{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:14px;background:var(--card);border-top:6px solid var(--c);text-decoration:none;color:var(--ink)}.rc b{font-size:17px}.rc span{font-size:14.5px;color:var(--mut)}.rc em{font-style:normal;font-weight:700;color:var(--ink);font-size:14px;margin-top:4px}
+.ix{margin:10px 0}.ix .tag{display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 6px;font-size:15px}.ix .tag i{width:26px;height:7px;border-radius:4px;background:var(--c)}
+.ix div{display:flex;flex-wrap:wrap;gap:6px}.sl{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;background:var(--card);border-left:5px solid var(--c);text-decoration:none;color:var(--ink);font-size:14.5px}
+#view{max-width:860px;margin:0 auto;padding:0 max(5vw,16px) 110px}
+.vbar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+.vbar a{min-height:48px;display:inline-flex;align-items:center;font-weight:700;font-size:16px;text-decoration:none}.vbar span{text-align:right}
+.vh{margin:16px 0 8px;padding:18px;border-radius:16px;background:color-mix(in srgb,var(--c) 13%,var(--bg));border-left:8px solid var(--c)}.vh h1{margin:6px 0 2px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.full{font-size:17px;margin:0;font-weight:600}.zone{color:var(--mut);margin:.4em 0 0;font-size:14.5px}
+.lines{display:flex;flex-wrap:wrap;gap:12px;margin:0;font-size:13.5px;font-weight:600}.lines span{display:inline-flex;align-items:center;gap:6px}.lines i{width:22px;height:6px;border-radius:3px;background:var(--c)}
+.minibox{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0}.mini{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}
+.mz{position:absolute;right:6px;top:6px;display:flex;flex-direction:row;gap:6px}.mz button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.mhint{margin:0;padding:6px 10px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}.mp .here{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:5 4}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:600px){.ft{grid-template-columns:minmax(0,1fr)}}
+.ft h3{margin:.4em 0 .3em;font-size:15px;color:var(--mut)}
+.go{display:block;padding:10px 12px;margin:6px 0;border-radius:10px;background:var(--card);border-left:6px solid var(--c);text-decoration:none;color:var(--ink);min-height:44px}.go b{display:block}.go span{font-size:14px;color:var(--mut)}
+.pb h2{font-size:22px;margin:1.3em 0 .4em}.pb ul,.pb ol{padding-left:1.2em}.pb li{margin:.4em 0}
+.bal{display:flex;flex-wrap:wrap;gap:8px}.bal span{padding:8px 12px;border-radius:10px;background:var(--card);font-weight:600;font-size:15px}.bal .p{color:var(--ok)}.bal .m{color:var(--bad)}
+.rnote{margin:12px 0;padding:12px 14px;border-radius:12px;border:2px dashed var(--c)}
+.course{border-left:6px solid var(--gc)}.trap{border-left:6px solid var(--bad)}
+.rnav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:8px max(4vw,12px)}
+.rnav a,.rnav span{display:flex;align-items:center;min-height:50px;padding:6px 12px;border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;line-height:1.25}
+.rnav .nx{justify-content:flex-end;text-align:right;background:var(--c);color:#fff}.rnav span{color:var(--mut);font-weight:500}
+.qs{display:flex;flex-wrap:wrap;gap:8px}.qs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;border:1px solid var(--line)}
+.xf a{display:block;padding:10px 12px;margin:6px 0;border-radius:10px;border:2px dashed var(--c);text-decoration:none;color:var(--ink)}.xf a span{color:var(--mut);font-size:14px}
+.pb .box p:first-child{margin-top:0}.pb .box p:last-child{margin-bottom:0}
+.gfig{margin:0;border:1px solid var(--line);border-radius:14px;padding:10px}.gfig figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.gly{display:block;width:100%;height:auto;font-family:inherit}.gly text{font-size:12.5px;fill:var(--ink)}.gly .cap{fill:var(--mut)}.gly .pt{fill:var(--bg);font-weight:700}
+.gly .bd{stroke:var(--mut);stroke-width:1.5}.gly .br{stroke:var(--ph);stroke-width:3.5}.gly .gg{fill:var(--card);stroke:var(--mut);stroke-width:1.5}.gly .ga{fill:var(--ph);stroke:var(--ph)}.gly .gt{fill:var(--ke);stroke:var(--ke)}
+.gly .gx{fill:none;stroke:var(--ke);stroke-width:1.2;stroke-dasharray:3 3}.gly .gxa{fill:none;stroke:var(--ph);stroke-width:1.2;stroke-dasharray:3 3}.gly .ep{fill:var(--gl)}.gly .ed{fill:var(--ke)}
+.box4 .b0,.box4 .b1,.box4 .b2{stroke-width:1.5}.box4 .b0{fill:var(--card);stroke:var(--line)}.box4 .b1{fill:color-mix(in srgb,var(--fa) 14%,var(--bg));stroke:var(--fa)}.box4 .b2{fill:color-mix(in srgb,var(--kr) 12%,var(--bg));stroke:var(--kr)}.box4 .bt{font-weight:700;font-size:13px}.box4 .bs{fill:var(--mut);font-size:12px}.box4 .ba{stroke:var(--mut);stroke-width:1.5}.box4 .bh{fill:var(--mut)}
+.gly .coa,.gly .coak{stroke-width:1.5}.gly .coa{fill:var(--card);stroke:var(--ink)}.gly .coak{fill:color-mix(in srgb,var(--kr) 15%,var(--bg));stroke:var(--kr)}.gly .ct{font-size:11.5px;font-weight:700}.gly .gk{fill:var(--kr);stroke:var(--kr)}
+.gly .ef{fill:var(--fa)}.gly .pr{fill:none;stroke:var(--et);stroke-width:1.5}.gly .prt{fill:var(--et);font-weight:700}.gly .tg{fill:var(--ph);font-weight:700;font-size:12px}.gly .db{stroke:var(--ink);stroke-width:2}.gly .nt{fill:none;stroke:var(--bad);stroke-width:2}
+.gly .ek2{fill:var(--kr)}.gly .pc{fill:none;stroke:var(--mut);stroke-width:1.5}.gly .pct{fill:var(--mut);font-weight:700}.gly .pg{fill:none;stroke:var(--ok);stroke-width:1.5}.gly .pgt{fill:var(--ok);font-weight:700}.gly .gx2{fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:3 3}.gly .prt{fill:var(--et);font-weight:700}
+.gly .php{fill:var(--ph)}.gly .pht{fill:var(--bg);font-size:10px;font-weight:700}.gly .nm{fill:var(--mut);font-size:11.5px}.gly .pl{fill:var(--mut);font-size:16px;font-weight:700}.gly .lbl{fill:var(--mut);font-size:11.5px}
+.gly .ar{stroke:var(--kr);stroke-width:2}.gly .arh{fill:var(--kr)}.gly .pm{fill:none;stroke:var(--bad);stroke-width:1.5}.gly .pmt{fill:var(--bad);font-weight:700}
+.gly .prb{fill:var(--bg);stroke:var(--et);stroke-width:1.5}.gly .prf{fill:color-mix(in srgb,var(--et) 25%,var(--bg));stroke:var(--et);stroke-width:1.5}
+.gly .mem{fill:color-mix(in srgb,var(--ph) 18%,var(--bg));stroke:var(--ph);stroke-width:1}.gly .cx{fill:var(--card);stroke:var(--mut);stroke-width:1.5}.gly .cxh{fill:var(--et);stroke:var(--et);stroke-width:2}.gly .ctx{font-weight:700;font-size:13px}.gly .cxh+.ctx{fill:var(--bg)}
+.gly .ep{fill:none;stroke:var(--et);stroke-width:1.8;stroke-dasharray:4 3}.gly .ept{fill:var(--et);font-size:11.5px;font-weight:600}.gly .hp{stroke:var(--gl);stroke-width:1.6}.gly .hph{fill:var(--gl)}.gly .hpt{fill:var(--gl);font-size:11.5px;font-weight:700}
+.gly .hh{fill:var(--et);font-size:11px;font-weight:700}
+.gly .mv{fill:none;stroke:var(--ke);stroke-width:1.8}.gly .mh{fill:var(--ke)}.gly .mva{stroke:var(--ph);stroke-width:1.8}.gly .mha{fill:var(--ph)}
+.endnav{display:flex;justify-content:space-between;gap:10px;margin:22px 0 8px}.endnav a{display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}.endnav.rt .nx{background:var(--c);color:#fff;border-color:var(--c)}
+.simnote{margin:6px 0 10px;padding:10px 14px;border-radius:12px;background:var(--card);font-size:14.5px;max-width:70ch}.sysc p{margin:0}.sysc .sysn{margin-top:6px;font-size:14px;color:var(--mut)}.sysc{margin:8px 0 0;padding:10px 14px;border-radius:12px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg));font-size:15px}
+.lockph{display:none;width:100%;margin:10px 0 0;padding:10px 14px;min-height:48px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--mut);font:inherit;font-size:15px;text-align:left;cursor:pointer;align-items:center;justify-content:space-between;gap:10px}.lockph b{color:var(--ink)}.lockph span{font-size:13.5px}
+body[data-lv="1"] .lvph2,body[data-lv="1"] .lvph3,body[data-lv="2"] .lvph3{display:flex}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+</style>
+</head>
+<body>
+<div id="home">
+
+<style>
+.backapp{margin:0 0 8px}.backapp a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+.top{padding:clamp(20px,3vw,40px) max(5vw,16px) 8px}.top p{font-size:17px;margin:.2em 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip i{width:22px;height:6px;border-radius:3px;background:var(--c)}.chip[aria-pressed=true]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.chip:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--kr);outline-offset:2px}
+.mapbox{overflow-x:auto;margin:0 calc(-1*max(5vw,16px));padding:0 max(5vw,16px);-webkit-overflow-scrolling:touch}
+#map{display:block;width:100%;min-width:900px;max-width:1240px;height:auto;margin:0 auto;font-family:"Golos Text",system-ui,sans-serif}
+.mp .z{stroke:var(--line);stroke-width:1.5}.mp .zl{font-size:12px;fill:var(--mut);font-weight:500}
+.mp .arw{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;transition:opacity .2s}
+.mp .ln{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+.mp .st{cursor:pointer;transition:opacity .2s}.mp .st circle:not(.hit){fill:var(--bg);stroke:var(--ink);stroke-width:2.5}
+.mp .st.big circle{stroke-width:3.5}.mp .st:hover circle:not(.hit),.mp .st.on circle:not(.hit){fill:var(--ink)}
+.mp .lb{font-size:12.5px;fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}.mp .hit{fill:transparent;stroke:none}
+.mp .lk{font-size:11.5px!important;font-weight:600!important}.mp .kc{font-size:10px;fill:var(--mut);pointer-events:none}
+.mp .big .lb{font-weight:700;font-size:13.5px}.mp .en{font-size:11px;fill:var(--mut);font-style:italic;paint-order:stroke;stroke:var(--bg);stroke-width:3px;pointer-events:none}
+.mp .dim{opacity:.12}
+.mp .sb1,.mp .sb2,.mp .sb3{stroke-width:1.6}.mp .sb1{fill:color-mix(in srgb,var(--ph) 16%,var(--bg));stroke:var(--ph)}.mp .sb2{fill:color-mix(in srgb,var(--gl) 12%,var(--bg));stroke:var(--gl)}.mp .sb3{fill:color-mix(in srgb,var(--kr) 12%,var(--bg));stroke:var(--kr)}
+.mp .sbt{font-size:12.5px;font-weight:700;fill:var(--ink)}.mp .sbs{font-size:11.5px;fill:var(--mut)}.mp .sbl{stroke:var(--ph);stroke-width:1.4;stroke-dasharray:3 3}
+.mp .txl{fill:none;stroke:var(--et);stroke-width:1.6;stroke-dasharray:5 4}.mp .txh{fill:var(--et)}.mp .txe{fill:none;stroke:var(--mut);stroke-width:1.4;stroke-dasharray:3 4}.mp .txeh{fill:var(--mut)}.mp .txt{font-size:11px;fill:var(--et);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:3px}.mp .txt2{font-size:11px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+body[data-lv="1"] .mp .ly-enz,body[data-lv="1"] .mp .ly-hint,body[data-lv="2"] .mp .ly-enz{display:none}body[data-lv="1"] .mp .ly-mid .lb{display:none}body[data-lv="1"] .mp .ly-mid circle:not(.hit){r:3.5}
+body[data-lv="1"] .lv2,body[data-lv="1"] .lv3,body[data-lv="2"] .lv3{display:none}
+.lvwrap{position:sticky;top:0;z-index:7;margin:12px calc(-1*max(5vw,16px)) 0;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+body[data-lv="1"]{--kc:light-dark(#6aa77c,#7fba8f)}body[data-lv="2"]{--kc:light-dark(#d8b44a,#d9bc63)}body[data-lv="3"]{--kc:light-dark(#cf7a6e,#d98d82)}
+.lvsw{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,460px);padding:5px;border-radius:999px;background:color-mix(in srgb,var(--kc) 10%,var(--bg));border:2.5px solid var(--kc);box-shadow:inset 0 3px 6px rgba(0,0,0,.18)}
+.lvsw .knob{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--kc);box-shadow:0 2px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.25);transition:transform .25s}
+body[data-lv="2"] .lvsw .knob{transform:translateX(100%)}body[data-lv="3"] .lvsw .knob{transform:translateX(200%)}
+.lvsw button{position:relative;z-index:1;min-height:56px;padding:4px 6px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:800;font-size:17px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1}
+.lvsw button i{font-style:normal;font-size:11px;letter-spacing:3px}.lvsw button[aria-pressed=true]{color:#1d1f24}
+.lvdesc{margin:8px 0 0;font-size:15px;color:var(--ink)}
+.vbar .lvsw{width:auto;flex:1 1 260px;max-width:340px;padding:4px;border-width:2px}.vbar .lvsw .knob{top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3)}.vbar .lvsw button{min-height:44px;font-size:15px}
+.vbar{flex-wrap:wrap}
+.mp .ehit{fill:transparent}.mp .enl .en{text-decoration:underline dotted;cursor:pointer}.mp .enl:hover .en{fill:var(--ink)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+#info{margin:12px 0 0;padding:14px 16px;border-radius:14px;background:var(--card);border-left:6px solid var(--c,var(--line));min-height:84px}
+#info b{font-size:17px}#info p{margin:.3em 0}
+.toc{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px}.toc a{flex:none;font-size:14px;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:10px;background:var(--card)}
+@media(min-width:900px){.toc{flex-wrap:wrap}}
+</style>
+<header class="top wrap">
+  <p class="backapp"><a href="../">← Конспект тренера</a></p>
+  <h1>Карта энергообеспечения мышцы</h1>
+  <p>Мышца тратит только АТФ, всё остальное на этой карте — способы её вернуть. Линии метро — пути обмена, станции — молекулы, пересадки — узлы, где пути встречаются.</p>
+  <div class="lvwrap"><div class="lvsw" role="group" aria-label="Уровень подробности"></div></div>
+  <p class="lvdesc" id="lvdesc"></p>
+  <p class="simnote">① ② ③ — три энергосистемы курса. Они работают <b>одновременно</b>, а не включаются по очереди: меняется только доля каждой. Таблицы «8–12 секунд, потом 1–2 минуты» показывают, какая система главная по скорости, а не расписание запуска.</p>
+  <div class="legend" id="legend"></div>
+
+  <div class="mapbox" id="karta"><svg id="map" class="mp" viewBox="0 0 1040 720" role="img" aria-label="Схема метро энергообмена мышечной клетки"></svg></div>
+  <p class="hint">На телефоне карту можно листать вбок. Каждая станция — ссылка на подробную страницу.</p>
+  <div class="how">
+    <h2>Главная идея</h2>
+    <figure class="gfig" id="bigfig"></figure>
+    <p>Вся карта — это способы аккуратно снять водороды с углеродного каркаса и сдать их «такси». Углерод в конце выбрасывается как CO₂, а водороды в дыхательной цепи отдают электроны — так получается почти вся АТФ. Кислород в самом конце забирает их и становится водой.</p>
+    <h2>Как читать карту</h2>
+    <ul>
+      <li><b>Три энергосистемы курса</b> подписаны на карте плашками: ① фосфагенная (жёлтая петля КрФ), ② анаэробный гликолиз (красная линия до пирувата и лактата), ③ аэробная — всё внутри митохондрии. Они работают одновременно, меняется только доля.</li>
+      <li><b>Цвет линии</b> — один путь обмена. Нажми на цвет в легенде над картой, и линия подсветится.</li>
+      <li><b>Кружок</b> — молекула. Большой кружок — пересадка, где сходятся несколько путей.</li>
+      <li><b>Белые стрелки</b> на линии — куда движется вещество.</li>
+      <li class="lv3"><b>Серые курсивные подписи</b> на перегонах — ферменты, «машинисты», которые перевозят молекулу от станции к станции.</li>
+      <li><b>Цветной фон</b> — где это происходит: кровь, печень, жировая ткань, цитоплазма волокна, митохондрия.</li>
+      <li><b>Переключатель уровня</b> над картой: «Тренер» — только главное, «Глубже» — механизмы и связи, «Наука» — всё, включая ферменты, регуляцию и цифры. Он есть и на каждой странице и меняет, сколько текста ты видишь.</li>
+      <li class="lv2"><b>Сиреневый пунктир</b> между Кребсом и дыхательной цепью — «такси»: загруженные НАДН и ФАДН₂ едут в цепь, пустые возвращаются в Кребс за новым водородом.</li>
+      <li><b>Нажми на станцию</b> — откроется страница: откуда молекула пришла, что с ней происходит, сколько энергии, кто регулирует, куда дальше, цифры и что из этого важно тренеру.</li>
+    </ul>
+    <p class="lv3"><b>Как читать названия ферментов.</b> «-аза» в конце — значит фермент. <b>Киназа</b> вешает фосфат за счёт АТФ. <b>Фосфатаза</b> снимает фосфат. <b>Фосфорилаза</b> режет, используя фосфат вместо воды. <b>Дегидрогеназа</b> снимает водород и отдаёт его на НАД⁺ или ФАД. <b>Изомераза, мутаза</b> переставляют части молекулы. <b>Синтаза, синтетаза</b> собирают. <b>Трансфераза, транслоказа</b> переносят. Подчёркнутые пунктиром подписи на карте — ссылки на ферменты.</p>
+    <p>Не знаешь, с чего начать, — садись на маршрут: он проведёт по станциям по порядку, как экскурсия.</p>
+  </div>
+  <h2 class="h2s">Войти через вопрос</h2>
+  <div class="qs" id="qs"></div>
+  <h2 id="marshruty" class="h2s">Маршруты</h2>
+  <div class="routes" id="routes"></div>
+  <h2 class="h2s">Все станции</h2>
+  <div id="idx"></div>
+  <div class="lv3"><h2 class="h2s">Ферменты на перегонах</h2>
+  <div class="qs" id="fes"></div></div>
+  <h2 class="h2s">Обзоры линий и вопросы</h2>
+  <nav class="toc" id="toc"></nav>
+</header>
+
+<style>
+.sec .tag{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:var(--mut);margin:0 0 8px}.sec .tag i{width:30px;height:8px;border-radius:4px;background:var(--c)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+ol.chain{list-style:none;margin:14px 0;padding:0;counter-reset:s}
+ol.chain li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid var(--line)}
+ol.chain li::before{content:counter(s);position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--bg)}
+ol.chain .r{font-weight:600}ol.chain .e{color:var(--mut);font-size:14.5px}ol.chain .y{float:right;font-weight:700;font-size:14px;white-space:nowrap;margin-left:8px}
+.y.p{color:var(--ok)}.y.m{color:var(--bad)}
+.box{background:var(--card);border-radius:14px;padding:14px 16px;margin:12px 0}.box h3{margin-top:0;font-size:16px}
+.box.gym{border-left:6px solid var(--c)}.box ul{margin:.3em 0;padding-left:1.1em}.box li{margin:.25em 0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}td.n{text-align:right;white-space:nowrap;font-weight:700}
+.bars .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 7.5em;gap:10px;align-items:center;margin:8px 0;font-size:14.5px}
+.bars .bar{height:14px;border-radius:7px;background:var(--c)}.bars .v{text-align:right;font-weight:700;white-space:nowrap}
+.stack3{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0 2px}.stack3 span{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12.5px}.stack td:empty{display:none}.bars .row{grid-template-columns:7em minmax(0,1fr) 6.2em}}
+.quiz{margin-top:18px}.q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;min-height:44px;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.q button b{display:inline-block;width:1.6em}.q button.ok{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}.q button.no{border-color:var(--bad);opacity:.8}
+.q .ex{display:none;font-size:14.5px;margin-top:8px}.q.done .ex{display:block}.q .ex strong{color:var(--ok)}.q .ex strong.no{color:var(--bad)}
+.score{font-weight:700}
+</style>
+<main id="secs"></main>
+
+<style>
+.foot{font-size:14.5px}.foot ol{padding-left:1.2em}.foot li{margin:.3em 0;overflow-wrap:anywhere}
+.reset{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+</style>
+<section class="band foot"><div class="wrap">
+  <div class="lv3"><h2>Источники</h2>
+  <p>Цифры курса Body Coach (8–12 с фосфагенов, 36–38 АТФ) оставлены там, где они нужны для теста. Рядом — современные оценки. Свои расчёты помечены «наш расчёт».</p>
+  <ol>
+    <li>Berg J. и др. Biochemistry, 8-е изд., гл. 16–22 — гликолиз, ПДГ, цикл Кребса, дыхательная цепь, ~30 АТФ на глюкозу.</li>
+    <li>Mookerjee S.A. и др. J Biol Chem, 2017 — P/O 2,73 (пируват+малат) и 1,64 (сукцинат), максимум 33,45 АТФ на глюкозу. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5409486">PMC5409486</a></li>
+    <li>Lark D.S. и др. Am J Physiol Cell Physiol, 2016 — ATP/O в пермеабилизованных волокнах 2,09 против 2,44 в изолированных митохондриях. <a href="https://pubmed.ncbi.nlm.nih.gov/27335172/">PubMed 27335172</a></li>
+    <li>Harris R.C. и др. Pflügers Arch, 1976 — ресинтез КрФ двухфазный, быстрая фаза ~21–22 с, при пережатом кровотоке ресинтеза нет. <a href="https://pubmed.ncbi.nlm.nih.gov/1034909/">PubMed 1034909</a></li>
+    <li>Bogdanis G.C. и др. J Physiol, 1995 — после 30-с спринта КрФ 20% от покоя, 65% через 1,5 мин, 85% через 6 мин, полупериод ~57 с. <a href="https://pubmed.ncbi.nlm.nih.gov/7714837/">PubMed 7714837</a></li>
+    <li>Robergs R.A. и др. Am J Physiol Regul Integr Comp Physiol, 2004 — ацидоз от гидролиза АТФ, лактат его тормозит. <a href="https://pubmed.ncbi.nlm.nih.gov/15308499/">PubMed 15308499</a></li>
+    <li>Brooks G.A. Cell Metab, 2018 — теория лактатного челнока. <a href="https://pubmed.ncbi.nlm.nih.gov/29617642/">PubMed 29617642</a></li>
+    <li>Gastin P.B. Sports Med, 2001 — взаимодействие энергосистем. <a href="https://pubmed.ncbi.nlm.nih.gov/11547894/">PubMed 11547894</a>; Gastin P.B., Suppiah H.T. Sports Med, 2026 — систематический обзор, равный вклад при ~78,6 с.</li>
+    <li>Serresse O. и др. Int J Sports Med, 1988 — 30-с тест: 23% фосфагены, 49% гликолиз, 28% аэробно.</li>
+    <li>Spencer M.R., Gastin P.B. Med Sci Sports Exerc, 2001 — аэробная доля 29/43/66/84% на 200/400/800/1500 м.</li>
+    <li>Achten J. и др. Med Sci Sports Exerc, 2002; Achten J., Jeukendrup A. Int J Sports Med, 2003 — Fatmax 64±4% и 62,5±9,8% VO₂max. <a href="https://pubmed.ncbi.nlm.nih.gov/14598198/">PubMed 14598198</a></li>
+    <li>Maunder E. и др. Front Physiol, 2018 — запасы жира и углеводов, роль карнитина и CPT1 на высокой интенсивности. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5974542">PMC5974542</a></li>
+    <li>Hargreaves M., Spriet L.L. Nat Metab, 2020 и Katz A. Eur J Appl Physiol, 2022 — гликоген и его регуляция. <a href="https://link.springer.com/10.1007/s00421-022-04935-1">doi 10.1007/s00421-022-04935-1</a></li>
+  </ol></div>
+  <p><button class="reset" id="reset">Сбросить ответы</button> <span class="mut" id="total"></span></p>
+  <p class="mut">Лёша Лагодич сделал это во имя знаний и адекватного тренинга · <a href="https://www.instagram.com/britvalagodich/" target="_blank" rel="noopener">@britvalagodich</a> · <a href="../">Конспект тренера</a></p>
+</div></section>
+
+</div>
+<div id="view" hidden></div>
+<script src="st.js"></script>
+<script src="fg.js"></script>
+<script>
+{
+const C={ph:'--ph',gl:'--gl',kr:'--kr',et:'--et',la:'--la',gc:'--gc',fa:'--fa',ke:'--ke',aa:'--aa'};
+const LINES=[['ph','Фосфагены'],['gl','Гликолиз'],['kr','ПДГ и цикл Кребса'],['et','Дыхательная цепь'],['la','Лактат и цикл Кори'],['gc','Глюкоза крови'],['fa','Жиры'],['ke','Кетоны'],['aa','Аминокислоты']];
+const v=k=>`var(${C[k]})`;
+// станции: id, x, y, подпись, положение подписи, линии, раздел, текст
+const S=[
+['atp',700,70,'АТФ','t','ph','atp','Единственная «валюта», которую тратят миозин, кальциевый насос SERCA и Na⁺/K⁺-насос. Запас в мышце крошечный, поэтому её непрерывно восстанавливают все остальные линии.',1],
+['adp',820,70,'АДФ + Фн','t','ph','atp','Продукт траты АТФ. Рост АДФ, АМФ и фосфата — главный сигнал «включить ресинтез».'],
+['amp',930,70,'АМФ','t','ph','fosfageny','Аденилаткиназа делает из 2 АДФ одну АТФ и АМФ. АМФ — сигнал тревоги: включает ФФК-1, фосфорилазу и AMPK.'],
+['imp',930,150,'ИМФ + NH₃','b','ph','fosfageny','АМФ-дезаминаза убирает АМФ, чтобы реакция аденилаткиназы шла дальше. Аммиак при тяжёлой работе — отсюда и от аминокислот.'],
+['cr',820,150,'Креатин','r','ph','fosfageny','Креатинкиназа: КрФ + АДФ → АТФ + креатин. Креатин возвращается к митохондрии за новым фосфатом.'],
+['pcr',700,150,'КрФ','l','ph et','fosfageny','Креатинфосфат: буфер АТФ на первые секунды и «челнок» фосфата от митохондрии к миофибриллам. Восстанавливается только аэробно.',1],
+['glycogen',330,50,'Гликоген','r','gl','glikogen','Мышечный гликоген: около 400 г у человека 70 кг. Главный углевод при интенсивной работе.'],
+['g1p',330,95,'Г-1-Ф','r','gl','glikogen','Глюкозо-1-фосфат: гликогенфосфорилаза отщепляет глюкозу сразу с фосфатом, без траты АТФ.'],
+['g6p',330,140,'Г-6-Ф','r','gl gc','glikoliz','Глюкозо-6-фосфат: пересадка, где сходятся глюкоза крови и гликоген. В мышце дальше путь только в гликолиз: фермента, который выпустил бы глюкозу в кровь, нет.',1],
+['f6p',330,185,'Ф-6-Ф','r','gl','glikoliz','Фруктозо-6-фосфат — субстрат главного крана гликолиза ФФК-1.'],
+['f16bp',330,230,'Ф-1,6-БФ','r','gl','glikoliz','Фруктозо-1,6-бисфосфат. Шаг ФФК-1 необратим: дальше молекула обязана пройти гликолиз.'],
+['gap',330,275,'ГА-3-Ф','l','gl','glikoliz','Глицеральдегид-3-фосфат. С этого места всё идёт в двух экземплярах. На следующем шаге нужен НАД⁺.'],
+['dhap',420,275,'ДГАФ','t','gl','glikoliz','Дигидроксиацетонфосфат превращается в ГА-3-Ф. Он же — мост к глицерину и жирам.'],
+['bpg',330,320,'1,3-БФГ','r','gl','glikoliz','1,3-бисфосфоглицерат: здесь образуется НАДН, а затем первая АТФ.'],
+['pg3',330,365,'3-ФГ','r','gl','glikoliz','3-фосфоглицерат.'],
+['pg2',330,410,'2-ФГ','r','gl','glikoliz','2-фосфоглицерат.'],
+['pep',330,455,'ФЕП','r','gl','glikoliz','Фосфоенолпируват: последний «заряженный» фосфат, пируваткиназа переносит его на АДФ.'],
+['pyr',330,500,'Пируват','pyr','gl kr la aa','laktat','Главная развилка. Пируват уходит в митохондрию (ПДГ), в лактат (ЛДГ) или в аланин (АЛТ). Куда больше — решают скорость гликолиза и мощность митохондрий, а не «нехватка кислорода».',1],
+['lac',330,560,'Лактат','r','la','laktat','ЛДГ превращает пируват в лактат и возвращает НАД⁺ для гликолиза. Лактат — топливо, а не отход.'],
+['ala',270,500,'Аланин','t','aa','belki','Аланинаминотрансфераза пересаживает азот на пируват. Аланин уносит азот и углерод в печень.'],
+['bglc',140,140,'Глюкоза крови','t','gc','pechen','В крови всего около 4 г глюкозы. Её держит печень, а мышца забирает через GLUT4.'],
+['lglyc',60,230,'Гликоген','t','gc','pechen','Гликоген печени, около 100 г. Его задача — сахар крови, в первую очередь для мозга.'],
+['lglc',140,230,'Глюкоза','r','gc','pechen','Печень, в отличие от мышцы, умеет отщепить фосфат и выпустить глюкозу в кровь.'],
+['gng',140,320,'Глюконеогенез','r','gc la aa','pechen','Печень собирает глюкозу из лактата, аланина и глицерина. Это стоит ей АТФ.',1],
+['kt',60,360,'Кетогенез','r','ke','ketony','При дефиците углеводов печень делает из ацетил-КоА кетоны и отправляет их мышцам и мозгу.'],
+['bala',90,500,'Аланин','b','aa','belki','Аланин в крови по пути в печень — глюкозо-аланиновый цикл.'],
+['blac',140,560,'Лактат','b','la','laktat','Лактат крови: его окисляют сердце и медленные волокна, а печень превращает в глюкозу (цикл Кори).'],
+['tg',60,655,'Триглицериды','b','fa','zhiry','Жировая ткань: даже у худого человека 70 кг при 10% жира это около 7 кг, примерно 68 000 ккал.'],
+['ffa',150,655,'СЖК','b','fa','zhiry','Свободные жирные кислоты везёт по крови альбумин. Выпуск жира тормозит инсулин и включает адреналин.'],
+['facoa',470,655,'Ацил-КоА','b','fa','zhiry','В цитоплазме жирная кислота активируется: стоит 2 «макроэргических» связи АТФ.'],
+['macoa',700,655,'Ацил-КоА','r','fa','zhiry','В матрикс жирная кислота попадает через карнитиновый челнок. Ворота — CPT1.'],
+['bo',700,560,'β-окисление','l','fa','zhiry','Каждый круг отрезает 2 углерода как ацетил-КоА и даёт 1 ФАДН₂ и 1 НАДН. Пальмитату нужно 7 кругов.'],
+['hub',700,380,'Ацетил-КоА','t','kr fa ke','krebs','Общая точка входа в цикл Кребса для углеводов, жиров, кетонов и части аминокислот.',1],
+['kmit',625,432,'Кетоны','t','ke','ketony','β-гидроксибутират → ацетоацетат → ацетил-КоА. В мышце нужен фермент SCOT, которого нет в печени.'],
+['nadh',640,240,'НАДН','b','et','cep','НАДН и ФАДН₂ из гликолиза, ПДГ, Кребса и β-окисления отдают электроны в цепь.'],
+['c1',690,240,'I','b','et','cep','Комплекс I: принимает электроны НАДН и откачивает 4 H⁺.'],
+['q',740,240,'Q','b','et','cep','Убихинон собирает электроны от комплексов I и II.'],
+['c3',790,240,'III','b','et','cep','Комплекс III: откачивает 4 H⁺, передаёт электроны цитохрому c.'],
+['cytc',840,240,'c','b','et','cep','Цитохром c — подвижный переносчик между комплексами III и IV.'],
+['c4',890,240,'IV','b','et','cep','Комплекс IV: здесь, в самом конце, кислород принимает электроны и становится водой. Откачивает 2 H⁺.'],
+['atps',950,240,'АТФ-синтаза','b','et','cep','Протоны возвращаются через турбину АТФ-синтазы: ~2,7 H⁺ на АТФ плюс ~1 H⁺ на доставку фосфата и обмен АДФ/АТФ.',1],
+];
+const KR=['Цитрат','Изоцитрат','α-кетоглутарат','Сукцинил-КоА','Сукцинат','Фумарат','Малат','ОАА'];
+const KT=['Ацетил-КоА + оксалоацетат → цитрат.','Аконитаза переставляет группу.','Изоцитратдегидрогеназа: НАДН + CO₂. Главный кран цикла.','α-кетоглутаратдегидрогеназа: НАДН + CO₂.','Сукцинил-КоА-синтетаза: ГТФ (равен АТФ).','Сукцинатдегидрогеназа = комплекс II: ФАДН₂.','Фумараза добавляет воду.','Малатдегидрогеназа: НАДН, и оксалоацетат готов к новому кругу.'];
+KR.forEach((n,i)=>{const a=(-135+i*45)*Math.PI/180;S.push(['k'+i,840+100*Math.cos(a),460+100*Math.sin(a),n,'in','kr','krebs',KT[i],i==0||i==7?1:0,a])});
+const P=Object.fromEntries(S.map(s=>[s[0],[s[1],s[2]]]));
+const pt=p=>typeof p=='string'?P[p]:p;
+const R=[ // линии: цвет, точки
+['ph',['atp','adp','cr','pcr','atp'],1],['ph',['adp','amp','imp']],
+['gl',['glycogen','g1p','g6p','f6p','f16bp','gap','bpg','pg3','pg2','pep','pyr']],['gl',['dhap','gap']],
+['gc',['lglyc','lglc','bglc','g6p']],['gc',['gng','lglc']],
+['la',['pyr','lac','blac','gng']],
+['aa',['pyr','ala','bala',[90,320],'gng']],
+['kr',['pyr',[580,500],'hub','k0']],
+['fa',['tg','ffa','facoa','macoa','bo','hub']],
+['ke',['kt',[60,432],'kmit',[671,386],'hub']],
+['et',['nadh','c1','q','c3','cytc','c4','atps',[950,190],[700,190],'pcr']],
+];
+const EN=[[318,76,'фосфорилаза','end','fe-fosforilaza'],[245,158,'GLUT4 → гексокиназа','middle','fe-glut'],[318,211,'ФФК-1','end','fe-ffk'],[318,479,'ПК','end','fe-pk'],[318,533,'ЛДГ','end','fe-ldg'],[245,552,'MCT4','middle','fe-mct'],[300,518,'АЛТ','middle','fe-alt'],[548,492,'ПДГ','middle','fe-pdg'],[245,647,'CD36','middle','fe-cd36'],[600,647,'CPT1','middle','fe-cpt1'],[600,674,'карнитин','middle','fe-karnitin'],[760,114,'КФК','middle','fe-kfk'],[598,450,'SCOT','middle','fe-scot'],[890,282,'O₂ → H₂O','middle','st-c4','hint'],[760,26,'тратят: миозин · SERCA · Na⁺/K⁺','middle','st-atp','hint']];
+const ZN=`<rect class="z" x="6" y="6" width="232" height="708" rx="16" style="fill:light-dark(#fdf0ef,#24161a)"/>
+<rect class="z" x="18" y="178" width="208" height="216" rx="12" style="fill:light-dark(#f8e3dc,#2e1c1c)"/>
+<rect class="z" x="18" y="598" width="208" height="108" rx="12" style="fill:light-dark(#fff4dc,#2b2414)"/>
+<rect class="z" x="246" y="6" width="788" height="708" rx="16" style="fill:light-dark(#f6f7f9,#151920)"/>
+<rect class="z" x="598" y="204" width="430" height="502" rx="60" style="fill:light-dark(#eaf1fe,#141d2e)"/>
+<rect class="z" x="612" y="270" width="402" height="424" rx="44" style="fill:light-dark(#dfe9fd,#18233a)"/>
+<text class="zl" x="18" y="26">Кровь</text><text class="zl" x="30" y="198">Печень</text><text class="zl" x="30" y="616">Жировая ткань</text>
+<text class="zl" x="258" y="26">Мышечное волокно: цитоплазма (саркоплазма)</text><text class="zl" x="614" y="222">Митохондрия</text><text class="zl ly-hint" x="700" y="222">· мембрана: дыхательная цепь</text><g class="ly-hint"><line x1="242" y1="20" x2="242" y2="706" style="stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4"/><text class="zl" transform="translate(246,300) rotate(-90)" text-anchor="middle" style="font-size:11px;paint-order:stroke;stroke:var(--bg);stroke-width:4px">мембрана волокна (сарколемма)</text></g><text class="zl" x="630" y="292">матрикс</text>
+<a href="#fe-bkrug" class="enl ly-enz"><circle cx="650" cy="606" r="34" style="fill:transparent"/><circle cx="650" cy="606" r="22" style="fill:none;stroke:var(--mut);stroke-width:1.2;stroke-dasharray:3 3"/><circle cx="650.0" cy="584.0" r="3.2" style="fill:var(--mut)"/><circle cx="672.0" cy="606.0" r="3.2" style="fill:var(--mut)"/><circle cx="650.0" cy="628.0" r="3.2" style="fill:var(--mut)"/><circle cx="628.0" cy="606.0" r="3.2" style="fill:var(--mut)"/><path d="M665.6,590.4 l-1,-6 m1,6 l-6,0" style="fill:none;stroke:var(--mut);stroke-width:1.2"/><text class="en" x="650" y="610" text-anchor="middle">4 шага</text><line x1="678" y1="592" x2="692" y2="567" style="stroke:var(--mut);stroke-width:1;stroke-dasharray:2 3"/></a><g class="sysb"><a href="#fosfageny"><rect class="sb1" x="470" y="58" width="196" height="46" rx="12"/><text class="sbt" x="482" y="77">① Фосфагенная система</text><text class="sbs" x="482" y="95">без O₂ · секунды · КрФ</text></a><line class="sbl" x1="666" y1="81" x2="690" y2="81"/>
+<a href="#glikoliz"><rect class="sb2" x="432" y="330" width="182" height="46" rx="12"/><text class="sbt" x="444" y="349">② Анаэробный гликолиз</text><text class="sbs" x="444" y="367">без O₂ · 1–2 мин · лактат</text></a>
+<a href="#krebs"><rect class="sb3" x="800" y="610" width="208" height="46" rx="12"/><text class="sbt" x="812" y="629">③ Аэробная (окислительная)</text><text class="sbs" x="812" y="647">с O₂ · углеводы и жиры · часами</text></a></g><a href="#st-nadh" class="ly-hint tx"><path class="txl" d="M904,377 C900,330 700,330 648,258"/><polygon class="txh" points="642,264 646,252 654,261"/><path class="txe" d="M694,252 C760,286 900,300 900,366"/><polygon class="txeh" points="895,363 900,374 905,363"/><text class="txt" x="676" y="322" text-anchor="end">НАДН, ФАДН₂</text><text class="txt2" x="778" y="282">пустые такси</text></a><a href="#fe-krebs" class="enl"><circle cx="840" cy="462" r="34" style="fill:transparent"/><text class="zl en" x="840" y="456" text-anchor="middle" style="font-style:normal;font-size:12.5px">Цикл</text><text class="zl en" x="840" y="472" text-anchor="middle" style="font-style:normal;font-size:12.5px">Кребса</text></a>`;
+const lab=s=>{const[,x,y,t,p]=s;let dx=0,dy=0,a='middle';
+ if(p=='t')dy=-13;else if(p=='b')dy=20;else if(p=='r'){dx=12;dy=4;a='start'}else if(p=='l'){dx=-12;dy=4;a='end'}else if(p=='pyr'){dx=10;dy=-9;a='start'}
+ else if(p=='in'){const g=s[9],c=Math.cos(g),n=Math.sin(g),cn=[6,6,5,4,4,4,4,4][+s[0].slice(1)];
+  const ix=x-24*c,iy=y-24*n+4,cnt=`<text class="kc ly-hint" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" text-anchor="middle">${cn}C</text>`;
+  if(s[0]=='k7')return cnt.replace('>4C<','>4C<')+`<text class="lb lk" x="${(x+14).toFixed(1)}" y="${(y-12).toFixed(1)}" text-anchor="start">ОАА</text>`;
+  if(s[0]=='k0'){dx=-10;dy=21;a='end'}else if(Math.abs(c)>.3){dx=c>0?13:-13;a=c>0?'start':'end';dy=n*12+4}else{dy=n<0?-14:22}
+  return cnt+`<text class="lb lk" x="${(x+dx).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${a}">${t}</text>`}
+ return `<text class="lb" x="${(x+dx).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${a}">${t}</text>`};
+const svg=document.getElementById('map');
+let h=ZN;
+h+=`<circle class="ln" data-l="kr" cx="840" cy="460" r="100" style="stroke:${v('kr')}"/>`;
+h+=R.map(([l,ps])=>`<polyline class="ln" data-l="${l}" style="stroke:${v(l)}" points="${ps.map(p=>pt(p).map(n=>n.toFixed(1)).join(',')).join(' ')}"/>`).join('');
+const ARW=[];
+R.forEach(([l,ps,no])=>{if(no)return;for(let i=1;i<ps.length;i++){const a=pt(ps[i-1]),b=pt(ps[i]);const dx=b[0]-a[0],dy=b[1]-a[1];if(Math.hypot(dx,dy)<40)continue;ARW.push([l,(a[0]+b[0])/2,(a[1]+b[1])/2,Math.atan2(dy,dx)*180/Math.PI])}});
+for(let i=0;i<8;i++){const g=-135+i*45+22.5,r=g*Math.PI/180;ARW.push(['kr',840+100*Math.cos(r),460+100*Math.sin(r),g+90])}
+h+=ARW.map(([l,x,y,r])=>`<path class="arw" data-l="${l}" d="M-3,-4.5 L3,0 L-3,4.5" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${r.toFixed(0)})"/>`).join('');
+h+=EN.map(([x,y,t,a,hr,ly])=>{const w=t.length*6.6+14,rx=a=='end'?x-w+6:a=='middle'?x-w/2:x-6;return `<a href="#${hr}" class="enl ly-${ly||'enz'}"><rect class="ehit" x="${rx.toFixed(0)}" y="${y-15}" width="${w.toFixed(0)}" height="22"/><text class="en" x="${x}" y="${y}" text-anchor="${a}">${t}</text></a>`}).join('');
+const MID=['amp','imp','g1p','f6p','f16bp','gap','dhap','bpg','pg3','pg2','pep','lglc','facoa','macoa','k1','k2','k3','k4','k5','k6','c1','q','c3','cytc','c4'];
+h+=S.map(s=>`<a href="#st-${s[0]}" class="st${s[8]?' big':''}${MID.includes(s[0])?' ly-mid':''}" data-l="${s[5]}" aria-label="${s[3]}"><circle class="hit" cx="${s[1].toFixed(1)}" cy="${s[2].toFixed(1)}" r="18"/><circle cx="${s[1].toFixed(1)}" cy="${s[2].toFixed(1)}" r="${s[8]?9:6}"/>${lab(s)}</a>`).join('');
+svg.innerHTML=h;
+const MAPH=h;
+const SECN={};
+const LVN=[['Тренер','●○○'],['Глубже','●●○'],['Наука','●●●']];
+const LVD=['Тренер: главное для работы и для теста курса — картинка, суть, тренерский вывод.','Глубже: плюс механизмы, баланс энергии, промежуточные молекулы и связи на карте.','Наука: всё — ферменты на карте, регуляция, цифры и источники.'];
+let LV=3;try{LV=+(localStorage.getItem('energomap-lv')||3)}catch(e){}
+const lvHTML=()=>'<span class="knob" aria-hidden="true"></span>'+LVN.map(([n,d],i)=>`<button data-lv="${i+1}" aria-pressed="${LV==i+1}"><i>${d}</i>${n}</button>`).join('');
+const applyLv=()=>{document.body.dataset.lv=LV;document.querySelectorAll('.lvsw').forEach(w=>w.innerHTML=lvHTML());const d=document.getElementById('lvdesc');if(d)d.textContent=LVD[LV-1]};applyLv();
+document.addEventListener('click',e=>{const b=e.target.closest('.lvsw button,[data-setlv]');if(!b)return;LV=+(b.dataset.lv||b.dataset.setlv);try{localStorage.setItem('energomap-lv',LV)}catch(e){}applyLv()});
+let act=null;const leg=document.getElementById('legend');
+leg.innerHTML=LINES.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="false" style="--c:${v(k)}"><i></i>${n}</button>`).join('');
+leg.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;act=act==b.dataset.k?null:b.dataset.k;
+ leg.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k==act));
+ svg.querySelectorAll('.ln,.st,.arw').forEach(el=>el.classList.toggle('dim',!!act&&!el.dataset.l.split(' ').includes(act)));});
+
+// ===== Разделы =====
+const step=(r,e,y)=>`<li><span class="y ${y&&y[0]=='+'?'p':y&&y[0]=='−'?'m':''}">${y||''}</span><div class="r">${r}</div><div class="e">${e}</div></li>`;
+const T=(head,rows,cls)=>`<div class="scroll"><table class="${cls||''}"><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${head[i]}" class="${typeof c=='string'&&/^[−+~≈]?\d/.test(c)&&i>0?'n':''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const gym=t=>`<div class="box gym"><h3>В зале</h3><p>${t}</p></div>`;
+const note=(h,t)=>`<div class="box"><h3>${h}</h3>${t}</div>`;
+const SEC=[
+{id:'atp',c:'ph',n:'АТФ — валюта',t:'АТФ: единственное, что тратит мышца',
+L:`<p>Головка миозина делает рабочий ход только на энергии гидролиза АТФ: АТФ → АДФ + Фн. Кроме миозина АТФ тратят кальциевый насос SERCA (возвращает Ca²⁺ в ретикулум, без него мышца не расслабится) и Na⁺/K⁺-насос (3 Na⁺ наружу, 2 K⁺ внутрь за 1 АТФ).</p>
+<p>Своей АТФ в мышце хватает примерно на 2 секунды максимальной работы, поэтому все остальные линии карты существуют ради одного — восстанавливать её. Даже после 30-секундного спринта АТФ падает лишь до ~70% от покоя, а креатинфосфат — до ~20%: клетка защищает АТФ любой ценой.</p>`,
+R:note('Почему без АТФ мышца «каменеет»','<p>АТФ нужна не только для рабочего хода, но и чтобы миозин <b>отцепился</b> от актина. Нет АТФ — мостики остаются сцепленными: отсюда трупное окоченение. Курс пишет, что нехватка АТФ даёт «спазм или судорогу», — для теста так. Но судороги при нагрузке сейчас чаще объясняют нервно-мышечной гипервозбудимостью, а не пустой АТФ: данные спорные.</p>')+note('Сигнал, а не только топливо','<p>Когда АТФ тратится быстрее, чем восстанавливается, растут АДФ, АМФ и фосфат. Именно эти «обломки» включают ферменты всех остальных линий — подробнее в разделе «Регуляция».</p>'),
+G:'Цифры «сколько секунд работает система» описывают, какой путь <i>главный</i> по скорости ресинтеза АТФ, а не когда включается следующий. Включены все и сразу.'},
+{id:'fosfageny',c:'ph',n:'Фосфагены',t:'Фосфагенная система: креатинфосфат и аденилаткиназа',
+L:`<ol class="chain" style="--c:${v('ph')}">${step('КрФ + АДФ → АТФ + креатин','Креатинкиназа (КФК). Самая быстрая реакция ресинтеза, идёт за доли секунды. Запаса КрФ в 3–4 раза больше, чем АТФ.','+1 АТФ')+step('2 АДФ → АТФ + АМФ','Аденилаткиназа. Добывает ещё немного АТФ из «отработанной» АДФ, но главное — растёт АМФ, сигнал тревоги.','+1 АТФ')+step('АМФ → ИМФ + NH₃','АМФ-дезаминаза убирает АМФ и тянет предыдущую реакцию дальше. Отсюда аммиак при тяжёлых интервалах.','')}</ol>
+<p><b>Креатинфосфатный челнок.</b> Митохондриальная КФК прямо у АТФ-синтазы перекладывает фосфат с новой АТФ на креатин. КрФ мелкий и быстро диффундирует к миофибриллам, там цитозольная КФК снова делает АТФ. Поэтому на карте дыхательная цепь приходит на станцию «КрФ».</p>`,
+R:note('Восстановление КрФ','<ul><li>Только аэробно: при пережатом кровотоке ресинтеза нет совсем (Harris, 1976).</li><li>После 30-с спринта: 65% за 1,5 мин, 85% за 6 мин, полупериод ~57 с (Bogdanis, 1995). Быстрая фаза у Harris — полупериод ~21–22 с.</li><li>Скорость ресинтеза зависит от мощности митохондрий — вот зачем аэробная база спринтерам и силовикам.</li></ul>')+note('Курс и реальность','<p>Для теста: фосфагенная система — ~8–12 с, без кислорода, мало АТФ, но мгновенно. Сверх курса: уже на 6-й секунде спринта гликолиз даёт заметную долю, а «отдельного включения» систем нет.</p>'),
+G:'Отдых 3–5 минут между тяжёлыми подходами на силу и мощность — это время вернуть большую часть КрФ (после выматывающего 30-с спринта даже за 6 минут возвращается только ~85%). Короткий отдых — уже тренировка гликолиза, а не силы. Креатин в добавке поднимает запас КрФ и ускоряет его возврат.'},
+{id:'glikogen',c:'gl',n:'Гликоген и глюкоза',t:'Откуда берётся сахар для гликолиза',
+L:`<ol class="chain" style="--c:${v('gl')}">${step('Гликоген → глюкозо-1-фосфат','Гликогенфосфорилаза отрывает глюкозу вместе с неорганическим фосфатом. АТФ не тратится, отсюда +1 АТФ к выходу гликолиза. Ветвления срезает деветвящий фермент.','0 АТФ')+step('Глюкозо-1-фосфат → глюкозо-6-фосфат','Фосфоглюкомутаза. Дальше общий путь с глюкозой крови.','')+step('Глюкоза крови → внутрь клетки','GLUT4. В покое его на мембрану выводит инсулин, при работе — само сокращение (Ca²⁺, AMPK), без инсулина.','')+step('Глюкоза → глюкозо-6-фосфат','Гексокиназа II «запирает» глюкозу фосфатом: заряженная молекула уже не выйдет. Тормозится своим продуктом Г-6-Ф.','−1 АТФ')}</ol>`,
+R:note('Кто включает фосфорилазу','<ul><li><b>Ca²⁺</b> сокращения через киназу фосфорилазы — сразу, вместе с первым импульсом.</li><li><b>АМФ и фосфат</b> — когда энергии не хватает.</li><li><b>Адреналин</b> через β-рецепторы, цАМФ и протеинкиназу А — ещё до старта, от волнения.</li></ul>')+note('Почему мышца «жадная»','<p>В мышце нет глюкозо-6-фосфатазы. Мышечный гликоген (~400 г) служит только своей мышце, а сахар крови держит печень (~100 г гликогена). Гликоген расходуется локально: после дня ног руки не опустошены.</p>'),
+G:'Длинная или интенсивная работа на голодном гликогене тяжелее и медленнее: фосфорилазе нечего резать. Перед ключевыми интервалами и длинными стартами углеводы — не мода, а субстрат.'},
+{id:'glikoliz',c:'gl',n:'Гликолиз',t:'Гликолиз за 10 шагов',
+L:`<ol class="chain" style="--c:${v('gl')}">${step('Глюкоза → Г-6-Ф','Гексокиназа. Из гликогена этот шаг пропускается.','−1 АТФ')+step('Г-6-Ф → Ф-6-Ф','Фосфоглюкоизомераза.','')+step('Ф-6-Ф → Ф-1,6-БФ','Фосфофруктокиназа-1 (ФФК-1) — главный кран, шаг необратим.','−1 АТФ')+step('Ф-1,6-БФ → ДГАФ + ГА-3-Ф','Альдолаза режет 6 углеродов на две тройки.','')+step('ДГАФ → ГА-3-Ф','Триозофосфатизомераза. Дальше всё ×2.','')+step('ГА-3-Ф → 1,3-БФГ','ГА-3-Ф-дегидрогеназа: нужен НАД⁺, получается НАДН.','+2 НАДН')+step('1,3-БФГ → 3-ФГ','Фосфоглицераткиназа: субстратное фосфорилирование.','+2 АТФ')+step('3-ФГ → 2-ФГ','Фосфоглицератмутаза.','')+step('2-ФГ → ФЕП','Енолаза отнимает воду.','')+step('ФЕП → пируват','Пируваткиназа: второе субстратное фосфорилирование.','+2 АТФ')}</ol>
+<p><b>Итог:</b> глюкоза → 2 пирувата + 2 АТФ + 2 НАДН. Из гликогена — 3 АТФ. Мало, зато скорость: по максимальной мощности гликолиз примерно в 1,5–2 раза быстрее окисления углеводов в митохондриях (оценка по классическим данным).</p>`,
+R:note('Кран ФФК-1','<ul><li>Открывают: АМФ, АДФ, фосфат, аммоний, фруктозо-2,6-бисфосфат.</li><li>Закрывают: АТФ, цитрат (сигнал «митохондрии сыты»), кислая среда (H⁺), креатинфосфат.</li><li>Торможение кислотой — защита: клетка не даёт себе «сжечь» pH до нуля.</li></ul>')+note('Узкое место — НАД⁺','<p>Шагу 6 нужен НАД⁺. Если НАДН копится быстрее, чем челноки отдают его в митохондрию, гликолиз встанет. ЛДГ решает это мгновенно: пируват + НАДН → лактат + НАД⁺. Это и есть смысл лактата.</p>'),
+G:'Подход «до жжения» на 40–90 секунд — это в первую очередь работа этой линии, но не только её: в 30-секундном тесте аэробная доля уже ~28%.'},
+{id:'laktat',c:'la',n:'Пируват и лактат',t:'Развилка пирувата, лактат и откуда кислота',
+L:`<ol class="chain" style="--c:${v('la')}">${step('Пируват → ацетил-КоА (в митохондрии)','Через переносчик MPC и пируватдегидрогеназу. Путь «до конца», 2 НАДН на глюкозу.','')+step('Пируват → лактат','ЛДГ возвращает НАД⁺ гликолизу. Лактат образуется <b>всегда</b>, и в покое, просто при высокой скорости гликолиза его больше.','')+step('Лактат → наружу и к соседям','MCT4 выносит лактат из гликолитических волокон, MCT1 заносит в окислительные волокна и сердце. Там ЛДГ делает пируват обратно и он сгорает.','')+step('Лактат → печень → глюкоза','Цикл Кори. Печень тратит 6 АТФ, чтобы из 2 лактатов собрать глюкозу и вернуть её в кровь.','')}</ol>`,
+R:note('Откуда «закисление»','<p>Робергс (2004): протоны дают в первую очередь гидролиз АТФ, который не успевают «забрать» митохондрии, и реакции гликолиза. ЛДГ, наоборот, <b>забирает</b> H⁺, а лактат помогает выносить их из клетки вместе с собой через MCT. Лактат — хороший маркер ацидоза, но не его причина. Часть учёных спорит о бухгалтерии протонов, но вывод «лактат не враг» общий.</p>')+note('Лактатный челнок (Брукс)','<p>Лактат постоянно ходит между волокнами, органами и внутри клетки, в том числе при полном доступе кислорода. Он топливо для сердца и медленных волокон, сырьё для глюконеогенеза и сигнальная молекула.</p>')+note('Курс и реальность','<p>Для теста: анаэробный гликолиз — 1–2 мин, лактат, 2 АТФ. Сверх курса: жжение — в основном H⁺, фосфат и другие метаболиты; крепатура (DOMS) от лактата не бывает, он уходит из крови за час-два.</p>'),
+G:'Лёгкая активность между интервалами и после них быстрее убирает лактат, чем полный покой: работающие окислительные волокна его едят.'},
+{id:'krebs',c:'kr',n:'ПДГ и Кребс',t:'Пируватдегидрогеназа и цикл Кребса',
+L:`<p><b>ПДГ</b> — ворота из углеводного мира в митохондрию: пируват → ацетил-КоА + CO₂ + НАДН. Шаг необратим: из ацетил-КоА глюкозу не сделать, поэтому жирные кислоты не превращаются в сахар (глицерин — может). Пять коферментов: B1 (тиамин), липоевая кислота, B5 (КоА), B2 (ФАД), B3 (НАД).</p>
+<ol class="chain" style="--c:${v('kr')}">${step('Ацетил-КоА + ОАА → цитрат','Цитратсинтаза.','')+step('Цитрат → изоцитрат','Аконитаза.','')+step('Изоцитрат → α-кетоглутарат','Изоцитратдегидрогеназа, главный кран цикла: открывают АДФ и Ca²⁺, закрывают АТФ и НАДН.','+НАДН +CO₂')+step('α-КГ → сукцинил-КоА','α-КГ-дегидрогеназа, тоже включается кальцием.','+НАДН +CO₂')+step('Сукцинил-КоА → сукцинат','Сукцинил-КоА-синтетаза: субстратное фосфорилирование.','+ГТФ')+step('Сукцинат → фумарат','Сукцинатдегидрогеназа = комплекс II дыхательной цепи.','+ФАДН₂')+step('Фумарат → малат','Фумараза.','')+step('Малат → ОАА','Малатдегидрогеназа. Круг замкнулся.','+НАДН')}</ol>
+<p><b>За один ацетил-КоА:</b> 3 НАДН + 1 ФАДН₂ + 1 ГТФ + 2 CO₂ ≈ 10 АТФ. Сам цикл почти не даёт АТФ — он «снимает водород» и отдаёт его цепи.</p>`,
+R:note('Кто включает ПДГ','<ul><li>Киназа ПДК выключает ПДГ: её подстёгивают ацетил-КоА, НАДН и АТФ (сигнал «топлива хватает», например при высоком жире в рационе).</li><li>Фосфатаза включает ПДГ: её запускает Ca²⁺ сокращения. Пируват тормозит ПДК.</li><li>Поэтому с ростом интенсивности углеводы окисляются охотнее.</li></ul>')+note('Курс и реальность','<p>Для теста: цикл Кребса — матрикс митохондрии, снимает водород, выделяет CO₂; кислород в нём не участвует. CO₂ на выдохе — это углероды пирувата, отрезанные ПДГ и циклом.</p>'),
+G:'Витамины группы B — детали конвейера, а не «энергия». Дефицит тормозит, избыток не ускоряет.'},
+{id:'cep',c:'et',n:'Дыхательная цепь',t:'Дыхательная цепь и АТФ-синтаза',
+L:T(['Звено','Что делает','H⁺ наружу'],[['Комплекс I','НАДН → убихинон (Q)','4'],['Комплекс II','Сукцинат (ФАДН₂) → Q, минуя I','0'],['Комплекс III','Q → цитохром c','4'],['Комплекс IV','цитохром c → O₂ → H₂O','2'],['АТФ-синтаза','поток H⁺ крутит ротор, 3 АТФ за оборот','~2,7 на АТФ']],'stack')+
+`<p>От одного НАДН наружу уходит 10 H⁺, от ФАДН₂ — 6. На одну АТФ нужно ~2,7 H⁺ через турбину плюс ~1 H⁺ на доставку фосфата и обмен АДФ/АТФ — около 3,7. Отсюда P/O: 10/3,7 ≈ 2,7 для НАДН и 6/3,7 ≈ 1,6 для ФАДН₂. В учебниках округляют до 2,5 и 1,5.</p>`,
+R:note('Две тонкости','<ul><li><b>Челноки НАДН.</b> НАДН гликолиза в митохондрию не проходит: малат-аспартатный челнок сохраняет 2,5 АТФ, глицерофосфатный (его больше в быстрых волокнах) отдаёт на уровень ФАДН₂ — 1,5.</li><li><b>Утечка.</b> Часть протонов возвращается мимо турбины. В пермеабилизованных мышечных волокнах ATP/O измерен ~2,1 против ~2,4 в изолированных митохондриях (Lark, 2016).</li></ul>')+note('Курс и реальность','<p>Для теста: кислород используется только в конце дыхательной цепи (комплекс IV) и становится водой. Нет O₂ — цепь стоит, НАДН некуда сдать, остаётся гликолиз с лактатом.</p>'),
+G:'VO₂max — это потолок этой линии во всём теле: сколько кислорода доставит сердце и сколько примут митохондрии.'},
+{id:'schet',c:'kr',n:'Подсчёт АТФ',t:'Сколько АТФ на самом деле',
+L:T(['Этап','Продукты','АТФ'],[['Гликолиз','2 АТФ','2'],['Гликолиз → челнок','2 НАДН','3–5'],['ПДГ','2 НАДН','5'],['Цикл Кребса','2 ГТФ','2'],['Цикл Кребса','6 НАДН','15'],['Цикл Кребса','2 ФАДН₂','3'],['<b>Итого на глюкозу</b>','','<b>30–32</b>']],'stack')+
+`<p>Из гликогена +1. Теоретический максимум с точными коэффициентами — 33,45 (Mookerjee, 2017). Классические 36–38 считались по старым P/O 3 и 2.</p>
+<h3>Пальмитат (C16)</h3>`+T(['Этап','Продукты','АТФ'],[['Активация','АТФ → АМФ','−2'],['β-окисление ×7','7 ФАДН₂','10,5'],['β-окисление ×7','7 НАДН','17,5'],['Кребс ×8','8 ацетил-КоА','80'],['<b>Итого</b>','','<b>106</b>']],'stack'),
+R:note('Почему на скорости горят углеводы','<p>Жир даёт больше АТФ на грамм, но меньше на литр кислорода. Глюкоза: 32 АТФ на 6 O₂ ≈ 5,3. Пальмитат: 106 АТФ на 23 O₂ ≈ 4,6. Углеводы дают ~15% больше энергии на каждый вдох (наш расчёт). Когда кислород — лимит, это решает.</p>')+note('Дыхательный коэффициент','<p>RER = выдохнутый CO₂ / поглощённый O₂. Чистые углеводы — 1,0, чистый жир — ~0,70. Так газоанализ видит, что горит.</p>')+note('Для теста курса','<p>Отвечай как в курсе: 2 АТФ гликолиза, ~36–38 АТФ аэробно. Современная цифра 30–32 — «сверх курса».</p>'),
+G:'Темп марафона держится около порога не потому, что жир «не горит», а потому что каждый литр кислорода на углеводах даёт больше работы. Кончился гликоген — темп падает.'},
+{id:'zhiry',c:'fa',n:'Жиры',t:'Жиры: от жировой клетки до β-окисления',
+L:`<ol class="chain" style="--c:${v('fa')}">${step('Триглицерид → глицерин + 3 жирные кислоты','Липолиз: ATGL, затем гормон-чувствительная липаза (HSL), затем MGL. Включает адреналин (β-рецепторы, цАМФ), выключает инсулин — очень сильно, даже малой дозой.','')+step('Перевозка и вход в волокно','Жирные кислоты едут на альбумине и входят через CD36. Есть и свой запас — внутримышечные триглицериды, его больше у тренированных.','')+step('Активация до ацил-КоА','Ацил-КоА-синтетаза, расход двух связей АТФ.','−2 АТФ')+step('Вход в митохондрию','Карнитиновый челнок: CPT1 → транслоказа → CPT2. CPT1 — ворота и главный кран.','')+step('β-окисление, один круг','Ацил-КоА-дегидрогеназа (ФАДН₂) → гидратаза → дегидрогеназа (НАДН) → тиолаза отрезает ацетил-КоА.','+ФАДН₂ +НАДН')}</ol>`,
+R:note('Почему на высокой интенсивности жир «выключается»','<ul><li><b>Малонил-КоА</b> закрывает CPT1. Его делает фермент ACC, когда углеводов много, а AMPK при работе тормозит ACC — так нагрузка открывает ворота жирам.</li><li>На высокой интенсивности ацетил-КоА из гликолиза связывает свободный карнитин, и CPT1 нечем работать.</li><li>Кислая среда тормозит CPT1. Плюс кровоток уходит от жировой ткани.</li></ul>')+note('Бег натощак: польза и пределы','<p><b>Что происходит.</b> После ночи без еды печёночный гликоген частично израсходован, инсулин низкий, липолиз открыт — доля жира в топливе выше. Мышечный гликоген после нормального ужина при этом почти полный: «натощак» и «с пустыми мышцами» — разные вещи. Пустые мышцы даёт «sleep low»: вечером тяжёлая тренировка, потом без углеводов до утренней лёгкой.</p><p><b>Что доказано.</b> Тренировка с низкими углеводами сильнее включает сигналы роста митохондрий и окисления жира (AMPK, PGC-1α) — это хорошо показано на уровне молекул.</p><p><b>Что с результатом.</b> Marquet и др. (2016): 21 триатлонист, 3 недели «sleep low» — 10 км быстрее примерно на 2,9% при нуле в контроле. Слабые места: всего 11 и 10 человек, 3 недели, не элита. Gejl и др. (2017): 26 элитных атлетов, 4 недели — преимущества нет. Метаанализ Gejl и Nybo (2021): общего эффекта на результат не нашли (SMD 0,17, ДИ от −0,15 до 0,49).</p><p><b>Минусы.</b> Натощак хуже идут интервалы и темп, а кишечник к гелям на дистанции приучают только на сытых длинных.</p><p><b>Вывод (оценка, не правило):</b> лёгкие пробежки натощак иногда — допустимый вариант, но не обязательный. Ключевые тренировки и длинные с марафонским темпом — сытым и с питанием по ходу.</p>')+note('Fatmax','<p>Пик окисления жира в среднем около 62–64% VO₂max (Achten 2002, 2003), но разброс большой: примерно от 40 до 65% и ±10% между людьми. Это ориентир, а не «зона жиросжигания» для похудения: за сутки решает энергобаланс.</p>'),
+G:'Рост окисления жира — результат объёма лёгкой работы и митохондрий, а не «правильного пульса» на одной тренировке.'},
+{id:'ketony',c:'ke',n:'Кетоны',t:'Кетоновые тела',
+L:`<ol class="chain" style="--c:${v('ke')}">${step('Ацетил-КоА → кетоны (печень)','Когда углеводов мало и жирные кислоты льются в печень, ОАА уходит на глюконеогенез и ацетил-КоА не помещается в цикл Кребса. ГМГ-КоА-синтаза собирает ацетоацетат и β-гидроксибутират.','')+step('Кетоны → мышца, сердце, мозг','По крови, в клетку через MCT.','')+step('Ацетоацетат → ацетоацетил-КоА','Фермент SCOT забирает КоА у сукцинил-КоА. В печени SCOT нет, поэтому она кетоны делает, но не ест.','')+step('→ 2 ацетил-КоА → цикл Кребса','Дальше как обычно.','')}</ol>`,
+R:note('Роль при нагрузке','<p>В обычных условиях кетоны дают малую долю энергии, их роль растёт при голодании, длительной работе и низкоуглеводном питании. Сверхвысоких скоростей на кетонах не бывает: путь всё равно митохондриальный. Данные о пользе кетоновых добавок для результата противоречивы.</p>'),
+G:'Низкоуглеводная диета повышает окисление жира, но в ряде работ снижает экономичность на высоких скоростях — для соревновательного темпа углеводы остаются главным топливом.'},
+{id:'belki',c:'aa',n:'Аминокислоты',t:'Аминокислоты как топливо',
+L:`<ol class="chain" style="--c:${v('aa')}">${step('BCAA → кетокислоты (в мышце)','Лейцин, изолейцин и валин мышца трансаминирует сама (BCAT), азот уходит на глутамат.','')+step('Кетокислоты → в цикл Кребса','Через BCKDH: ацетил-КоА, сукцинил-КоА.','')+step('Азот → аланин и глутамин','Глутамат отдаёт азот пирувату через АЛТ — получается аланин.','')+step('Аланин → печень → глюкоза','Глюкозо-аланиновый цикл: азот уходит в мочевину, углерод — в новую глюкозу.','')}</ol>`,
+R:note('Сколько это','<p>Оценка: обычно единицы процентов энергии нагрузки, больше при пустом гликогене и очень длительной работе. Протеолиз ради топлива — признак, что углеводов и энергии не хватает.</p>')+note('Ещё один источник аммиака','<p>Цикл пуриновых нуклеотидов (АМФ → ИМФ + NH₃) при спринтах и трансаминирование при длинной работе дают аммиак — один из факторов центрального утомления.</p>'),
+G:'Достаточно углеводов и общей энергии — и аминокислоты идут на стройку, а не в печку. Это аргумент против длинных тренировок на голоде у тех, кто набирает массу.'},
+{id:'pechen',c:'gc',n:'Кровь и печень',t:'Печень, кровь и запасы',
+L:`<p>Печень — «склад и диспетчер»: держит сахар крови около 4–5 ммоль/л, расходуя свой гликоген и собирая новую глюкозу из лактата, аланина и глицерина. Инсулин складывает, глюкагон и адреналин выдают, кортизол поддерживает глюконеогенез.</p>
+<h3>Запасы человека 70 кг</h3><p class="mut">Шкала логарифмическая. Цифры — типичные оценки, у тренированных запасы гликогена больше.</p>
+<div class="bars">${[['Глюкоза крови','~4 г',16,'gc'],['Гликоген печени','~100 г',400,'gc'],['Гликоген мышц','~400 г',1600,'gl'],['Жир (10%)','~7 кг',68000,'fa']].map(([n,g,k,c])=>`<div class="row" style="--c:${v(c)}"><span>${n}</span><span class="bar" style="width:${(Math.log10(k)/Math.log10(68000)*100).toFixed(0)}%"></span><span class="v">${g}<br><span class="mut">${k.toLocaleString('ru')} ккал</span></span></div>`).join('')}</div>`,
+R:note('Почему не хватает только углеводов','<p>Жира хватит на много суток бега, гликогена — на ~1,5–2 часа быстрой работы. Отсюда «стена» в марафоне и смысл питания на дистанции.</p>'),
+G:'Углеводы во время работы дольше 60–90 минут экономят печень и мышечный гликоген. Для марафона это не опция.'},
+{id:'regulyaciya',c:'et',n:'Регуляция',t:'Кто дирижирует картой',
+L:T(['Сигнал','Что включает','Логика'],[['Ca²⁺ сокращения','фосфорилазу, ПДГ, изоцитрат- и α-КГ-дегидрогеназы, GLUT4','запуск заранее, до падения АТФ'],['АДФ, АМФ, Фн','ФФК-1, фосфорилазу, дыхание','энергии мало — ускорить'],['AMPK','GLUT4, окисление жира (через ACC), PGC-1α','датчик топлива и сигнал адаптации'],['Адреналин','фосфорилазу, липолиз','стресс и старт'],['Инсулин','GLUT4 в покое, синтез гликогена; тормозит липолиз','после еды — складывать'],['H⁺, цитрат, АТФ','тормозят ФФК-1','защита от перегрева гликолиза']],'stack'),
+R:note('Усталость — не «кончился лактат»','<p>Ведущие факторы мышечного утомления при интенсивной работе — накопление неорганического фосфата (мешает мостикам и выходу Ca²⁺), снижение выброса Ca²⁺, падение КрФ, H⁺; на длинной работе — пустой гликоген и гипогликемия. Вклад каждого зависит от задачи.</p>'),
+G:'AMPK и кальций — те же сигналы, что запускают рост митохондрий. Поэтому адаптация специфична: что часто включаешь, то и растёт.'},
+{id:'vmeste',c:'gl',n:'Системы вместе',t:'Все линии работают одновременно',
+L:`<p>Вклад систем за всё время максимальной работы (Serresse, 1988):</p>
+<div class="stack3" aria-label="30 секунд: 23% фосфагены, 49% гликолиз, 28% аэробно"><span style="width:23%;background:${v('ph')}">23%</span><span style="width:49%;background:${v('gl')}">49%</span><span style="width:28%;background:${v('kr')}">28%</span></div><p class="mut" style="margin:0">30 с: фосфагены · гликолиз · аэробно</p>
+<h3>Аэробная доля в беге (Spencer, Gastin 2001)</h3><div class="bars">${[['200 м',29],['400 м',43],['800 м',66],['1500 м',84]].map(([n,p])=>`<div class="row" style="--c:${v('kr')}"><span>${n}</span><span class="bar" style="width:${p}%"></span><span class="v">${p}%</span></div>`).join('')}</div>`,
+R:note('Где 50 на 50','<p>Систематический обзор Gastin и Suppiah (2026): за весь отрезок максимальной работы вклад аэробной и анаэробной систем равен примерно на 78,6 с. А «мгновенная» доля аэробной системы становится главной уже на 15–30-й секунде (Spencer, Gastin 2001) — это разные вопросы, не путай.</p>')+note('Курс и реальность','<p>Для теста: 8–12 с, 1–2 мин, «часами». Это правильно как ответ на вопрос «какая система главная по скорости», но не как расписание включения.</p>'),
+G:'Тренируя «гликолитику» интервалами по 30–60 с, ты нагружаешь и митохондрии. Для бегуна на 400–800 м аэробная база — почти половина результата.'},
+];
+SEC.forEach(s=>SECN[s.id]=s.n);
+document.getElementById('toc').innerHTML=SEC.map(s=>`<a href="#${s.id}">${s.n}</a>`).join('');
+document.getElementById('secs').innerHTML=SEC.map(s=>`<section class="band sec" id="${s.id}" style="--c:${v(s.c)}"><div class="wrap"><p class="tag"><i></i>${s.n}</p><h2>${s.t}</h2><div class="cols"><div>${s.L}</div><div><div class="lv2">${s.R}</div>${gym(s.G)}</div></div><div class="quiz" data-s="${s.id}"></div></div></section>`).join('');
+
+// ===== Вопросы =====
+const Q=[
+['atp','Что напрямую тратит головка миозина при рабочем ходе?',['Креатинфосфат','АТФ','Глюкозу','Лактат'],1,'Все остальные системы только восстанавливают АТФ, миозин гидролизует её сам.'],
+['atp','Почему АТФ в мышце почти не падает даже в спринте?',['Её запас огромен','Креатинкиназа мгновенно восстанавливает её за счёт КрФ','Миозин переходит на глюкозу','Печень присылает АТФ с кровью'],1,'После 30-с спринта АТФ ~70% от покоя, а КрФ ~20%: буфером работает КрФ.'],
+['fosfageny','Без чего креатинфосфат не восстанавливается после спринта?',['Без лактата','Без кислорода и кровотока','Без инсулина','Без глюкагона'],1,'При пережатом кровотоке ресинтеза КрФ нет совсем (Harris, 1976).'],
+['fosfageny','Сколько КрФ вернулось через 6 минут после 30-с спринта?',['~50%','~65%','~85%','100%'],2,'65% за 1,5 мин и 85% за 6 мин (Bogdanis, 1995).'],
+['fosfageny','Какой фермент делает из двух АДФ одну АТФ и АМФ?',['Креатинкиназа','Аденилаткиназа','АМФ-дезаминаза','АТФ-синтаза'],1,'Рост АМФ — сигнал тревоги для ФФК-1, фосфорилазы и AMPK.'],
+['glikogen','Почему мышечный гликоген не поднимает сахар крови?',['В мышце нет глюкозо-6-фосфатазы','В мышце нет фосфорилазы','В мышце нет GLUT4','Мышечный гликоген не расщепляется'],0,'Без этого фермента глюкозо-6-фосфат не может стать свободной глюкозой и выйти.'],
+['glikogen','Что выводит GLUT4 на мембрану во время работы без инсулина?',['Только кортизол','Само сокращение: Ca²⁺ и AMPK','Лактат','Глюкагон'],1,'Поэтому нагрузка снижает сахар крови даже при инсулинорезистентности.'],
+['glikoliz','Главный регуляторный фермент гликолиза:',['Гексокиназа','ФФК-1','Альдолаза','Енолаза'],1,'Включают АМФ, АДФ, Фн; тормозят АТФ, цитрат, H⁺.'],
+['glikoliz','Чистый выход АТФ гликолиза из глюкозы и из гликогена:',['2 и 2','2 и 3','4 и 4','3 и 2'],1,'Фосфорилаза не тратит АТФ, поэтому из гликогена на 1 больше.'],
+['glikoliz','Зачем клетке ЛДГ при интенсивной работе?',['Чтобы появилось жжение','Чтобы вернуть НАД⁺ для шага ГА-3-Ф-дегидрогеназы','Чтобы запасти энергию','Чтобы вывести кислород'],1,'Без НАД⁺ гликолиз остановится на шаге 6.'],
+['laktat','Главный источник H⁺ при интенсивной работе по Робергсу:',['Превращение пирувата в лактат','Гидролиз АТФ, не покрытый митохондриями','CO₂ из цикла Кребса','Креатин'],1,'ЛДГ, наоборот, забирает протоны.'],
+['laktat','Через какой транспортёр сердце и медленные волокна забирают лактат?',['MCT1','MCT4','GLUT4','CD36'],0,'MCT4 — в основном на вынос из гликолитических волокон.'],
+['laktat','Цикл Кори — это:',['Лактат мышцы → глюкоза в печени → обратно в мышцу','Аланин → глюкоза','Жир → кетоны','КрФ → креатин'],0,'Печень платит за это 6 АТФ на глюкозу.'],
+['krebs','Где выделяется CO₂ при окислении глюкозы?',['В гликолизе','В ПДГ и цикле Кребса','В комплексе IV','В АТФ-синтазе'],1,'Кислород в комплексе IV становится водой, а не CO₂.'],
+['krebs','Что включает ПДГ в начале нагрузки?',['Ca²⁺ и пируват','Ацетил-КоА','НАДН','АТФ'],0,'Кальций запускает фосфатазу ПДГ, пируват тормозит выключающую киназу.'],
+['krebs','Какой витамин НЕ входит в коферменты ПДГ?',['B1','B2','B3','B12'],3,'B1 (тиамин), B2 (ФАД), B3 (НАД), B5 (КоА) и липоевая кислота.'],
+['cep','Где именно используется кислород?',['В цикле Кребса','В комплексе IV, в конце цепи','В комплексе I','В АТФ-синтазе'],1,'Это и есть ответ курса: «в конце дыхательной цепи».'],
+['cep','Почему ФАДН₂ даёт меньше АТФ, чем НАДН?',['Он идёт мимо комплекса I, и откачано меньше протонов','Он работает без кислорода','Он даёт АТФ напрямую','Он не попадает в митохондрию'],0,'6 H⁺ против 10 — отсюда ~1,5 против ~2,5 АТФ.'],
+['schet','Современная оценка выхода АТФ на одну глюкозу:',['2','30–32','46','106'],1,'В тесте курса выбирай 36–38 — это классическая учебниковая цифра.'],
+['schet','Почему на высокой скорости выгоднее углеводы?',['Больше АТФ на литр кислорода','Больше АТФ на грамм','Им не нужен кислород','Жир выше 60% не окисляется'],0,'~5,3 против ~4,6 АТФ на O₂ (наш расчёт по 32 и 106 АТФ).'],
+['zhiry','Ворота для жирных кислот в митохондрию:',['CPT1','ЛДГ','ФФК-1','Комплекс IV'],0,'Карнитиновый челнок: CPT1 → транслоказа → CPT2.'],
+['zhiry','Что закрывает CPT1 при обилии углеводов?',['Малонил-КоА','Карнитин','AMPK','Адреналин'],0,'AMPK при работе тормозит образование малонил-КоА.'],
+['zhiry','Fatmax в среднем приходится на:',['~25% VO₂max','~45% VO₂max','~60–65% VO₂max','~85% VO₂max'],2,'Achten: 64±4% и 62,5±9,8%, разброс между людьми большой.'],
+['ketony','Почему печень не использует кетоны сама?',['В ней нет фермента SCOT','В ней нет митохондрий','Кетоны не проходят в печень','Их забирает мозг'],0,'Делает, но не ест — всё уходит мышцам, сердцу и мозгу.'],
+['belki','Какие аминокислоты мышца окисляет сама?',['BCAA: лейцин, изолейцин, валин','Глицин','Триптофан','Аргинин'],0,'Трансаминирование BCAA идёт в основном в мышце, а не в печени.'],
+['belki','Глюкозо-аланиновый цикл переносит:',['Азот и углерод из мышцы в печень','Кислород в мышцу','Жир в печень','Лактат в мозг'],0,'Азот уходит в мочевину, углерод — в новую глюкозу.'],
+['pechen','Сколько жира у человека 70 кг при 10% жира?',['~700 г','~7 кг','~20 кг','~70 г'],1,'Около 68 000 ккал против ~2000 ккал в гликогене.'],
+['regulyaciya','Сигнал «энергии мало» для AMPK:',['Рост АМФ и АДФ относительно АТФ','Рост инсулина','Рост КрФ','Падение лактата'],0,'AMPK — датчик энергетического заряда клетки.'],
+['vmeste','Аэробная доля в 30-секундном максимальном тесте (Serresse, 1988):',['~5%','~28%','~50%','~80%'],1,'23% фосфагены, 49% гликолиз, 28% аэробно.'],
+['vmeste','По обзору 2026 года вклад аэробной и анаэробной систем равен примерно на:',['10 с','30 с','~79 с','5 мин'],2,'78,6 с за весь отрезок максимальной работы.'],
+];
+let st={};try{st=JSON.parse(localStorage.getItem('energomap')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('energomap',JSON.stringify(st))}catch(e){}};
+const L4='ABCD';
+function draw(){document.querySelectorAll('.quiz').forEach(box=>{const id=box.dataset.s;const qs=Q.map((q,i)=>[q,i]).filter(([q])=>q[0]==id);
+ const ok=qs.filter(([q,i])=>st[i]===q[3]).length;
+ box.innerHTML=`<h3>Проверь себя <span class="score mut">${ok} из ${qs.length}</span></h3>`+qs.map(([q,i])=>{const a=st[i];const d=a!==undefined;
+ return `<div class="q${d?' done':''}" data-q="${i}"><p>${q[1]}</p>${q[2].map((o,j)=>`<button data-j="${j}" class="${d&&j===q[3]?'ok':d&&j===a?'no':''}"${d?' aria-disabled="true"':''}><b>${L4[j]}</b>${o}</button>`).join('')}<div class="ex"><strong class="${a===q[3]?'':'no'}">${a===q[3]?'Верно.':'Ответ: '+L4[q[3]]+'.'}</strong> ${q[4]}</div></div>`}).join('')});
+ const n=Object.keys(st).length,ok=Q.filter((q,i)=>st[i]===q[3]).length;document.getElementById('total').textContent=n?`Отвечено ${n} из ${Q.length}, верно ${ok}`:`Всего вопросов: ${Q.length}`;}
+document.getElementById('secs').addEventListener('click',e=>{const b=e.target.closest('.q button');if(!b)return;const qd=b.closest('.q');const i=+qd.dataset.q;if(st[i]!==undefined)return;st[i]=+b.dataset.j;save();const y=window.scrollY;draw();window.scrollTo(0,y)});
+document.getElementById('reset').addEventListener('click',()=>{st={};save();draw()});
+draw();
+
+// ===== Станции, маршруты, переходы =====
+const ST=window.ST||{};
+const byId=Object.fromEntries(S.map(s=>[s[0],s]));
+const LN=Object.fromEntries(LINES);
+const ln=id=>byId[id][5].split(' ')[0];
+const NM={blac:'Лактат крови',bala:'Аланин крови',lglyc:'Гликоген печени',lglc:'Глюкоза печени',facoa:'Ацил-КоА в цитоплазме',macoa:'Ацил-КоА в матриксе',kmit:'Кетоны в мышце',k2:'α-кетоглутарат',k3:'Сукцинил-КоА',k7:'Оксалоацетат',c1:'Комплекс I',c3:'Комплекс III',c4:'Комплекс IV',cytc:'Цитохром c',q:'Убихинон (Q)',lac:'Лактат в волокне',ala:'Аланин в волокне'};
+const nm=id=>NM[id]||byId[id][3];
+const SYS=id=>{const l=ln(id);if(l=='ph')return['① Фосфагенная система','без O₂ · секунды','ph'];if(l=='gl'||['lac','blac'].includes(id))return['② Анаэробный гликолиз','без O₂ · 1–2 мин; но пируват может уйти и в аэробный путь','gl'];if(['kr','et','fa','ke'].includes(l))return['③ Аэробная система','с O₂ · часами','kr'];return['Вне мышцы: кровь и печень','снабжают мышцу топливом','gc']};
+const ROUTES=[
+{id:'sprint',c:'ph',t:'Спринт 10 секунд',d:'Как мышца держит АТФ в первые секунды и как потом восстанавливается.',s:[
+['atp','Старт. Миозин, кальциевый и натриевый насосы тратят АТФ.'],['adp','АТФ стала АДФ и фосфатом — растёт сигнал «восстанавливай».'],['pcr','Первая помощь: креатинфосфат отдаёт фосфат за доли секунды. Параллельно уже разгоняется гликолиз.'],['cr','Остаётся креатин — пустая «тележка».'],['amp','КрФ тает, и аденилаткиназа выжимает АТФ из двух АДФ. АМФ будит гликолиз и AMPK.'],['imp','АМФ убирается в ИМФ и аммиак, чтобы АТФ не рухнула.'],['atps','Отдых. Митохондрии делают АТФ…'],['pcr','…и через креатиновый челнок восстанавливают КрФ. Поэтому между спринтами нужны минуты, а не секунды.']]},
+{id:'zhzhenie',c:'gl',t:'Подход до жжения, 45 секунд',d:'Гликоген → лактат → кровь → печень и обратно (цикл Кори).',s:[
+['glycogen','Фосфорилаза включилась кальцием с первым сокращением и адреналином ещё до подхода.'],['g1p',''],['g6p',''],['f6p',''],['f16bp','ФФК-1 широко открыта: много АМФ и фосфата.'],['dhap','Сахар разрезан пополам; вторая половинка переходит в ГА-3-Ф.'],['gap','Здесь нужен НАД⁺ — запомни, это вернётся на станции «Лактат».'],['bpg',''],['pg3',''],['pg2',''],['pep',''],['pyr','Пирувата больше, чем успевает принять ПДГ.'],['lac','ЛДГ возвращает НАД⁺, иначе гликолиз встал бы. Протон при этом забирается.'],['blac','MCT4 выносит лактат вместе с H⁺ в кровь. Часть заберут сердце и медленные волокна.'],['gng','После подхода печень собирает из лактата глюкозу…'],['lglc',''],['bglc','…и возвращает её в кровь. Цикл Кори замкнулся.']]},
+{id:'glyukoza',c:'kr',t:'Глюкоза до CO₂ и воды',d:'Лёгкий бег: полный путь одной глюкозы через гликолиз, Кребс и дыхательную цепь.',s:[
+['bglc','Глюкоза из крови входит через GLUT4.'],['g6p',''],['f6p',''],['f16bp',''],['gap',''],['bpg',''],['pg3',''],['pg2',''],['pep',''],['pyr','Гликолиз спокойный — почти весь пируват уходит в митохондрию.'],['hub','ПДГ: первый CO₂ на выдохе.'],['k0',''],['k1',''],['k2',''],['k3',''],['k4',''],['k5',''],['k6',''],['k7','Круг окончен — снято 3 НАДН и 1 ФАДН₂.'],['nadh','Водород едет в дыхательную цепь.'],['c1',''],['q',''],['c3',''],['cytc',''],['c4','Только здесь нужен кислород, который ты вдохнул.'],['atps','Протоны крутят турбину.'],['pcr','Энергия едет к миофибриллам как КрФ…'],['atp','…и снова становится АТФ. Итого ~30–32 АТФ на глюкозу.']]},
+{id:'zhir',c:'fa',t:'Жир на длинной тренировке',d:'От жировой клетки до воды: липолиз, карнитиновый челнок, β-окисление.',s:[
+['tg','Адреналин открывает жировую каплю; инсулин низкий. Про бег натощак — в обзоре линии «Жиры».'],['ffa','Жирные кислоты едут на альбумине.'],['facoa','Активация стоит 2 АТФ.'],['macoa','Ворота CPT1 открыты: AMPK убрала малонил-КоА.'],['bo','7 кругов для пальмитата.'],['hub','8 ацетил-КоА на одну молекулу.'],['k0','Дальше — цикл Кребса, как у глюкозы.'],['nadh',''],['c1',''],['q',''],['c3',''],['cytc',''],['c4','Жиру нужно больше кислорода на каждую АТФ, чем углеводам.'],['atps','106 АТФ на пальмитат.']]},
+{id:'ketony',c:'ke',t:'Голод и кетоны',d:'Что происходит, когда углеводов мало: печень, жир, кетоны.',s:[
+['lglyc','Ночь без еды: печень тратит гликоген на сахар крови.'],['lglc',''],['tg','Инсулин низкий — липолиз открыт.'],['ffa','Жирные кислоты идут в мышцы и в печень.'],['kt','Печень не успевает сжечь ацетил-КоА и собирает кетоны.'],['kmit','Мышца, сердце и мозг превращают кетоны обратно в ацетил-КоА.'],['hub','']]},
+{id:'aminokisloty',c:'aa',t:'Аминокислоты как топливо',d:'Глюкозо-аланиновый цикл: азот из мышцы в печень.',s:[
+['ala','BCAA отдали азот, пируват его принял — получился аланин.'],['bala',''],['gng','Печень снимает азот в мочевину, углерод — в глюкозу.'],['lglc',''],['bglc','Глюкоза возвращается мышцам.']]},
+];
+const RT=Object.fromEntries(ROUTES.map(r=>[r.id,r]));
+const bf=document.getElementById('bigfig');if(bf&&window.FG_BIG)bf.innerHTML=window.FG_BIG;
+const QS=[['Почему жжёт в подходе?','lac'],['Где нужен кислород?','c4'],['Зачем отдыхать 3 минуты между тяжёлыми подходами?','pcr'],['Почему на скорости почти не горит жир?','macoa'],['Что такое «стена» в марафоне?','lglyc'],['Откуда CO₂, который я выдыхаю?','hub'],['Что показывает лактатный тест?','blac'],['Сколько АТФ даёт глюкоза?','atps'],['Почему отказ в подходе — не «кончилась энергия»?','atp'],['Как креатин помогает в зале?','cr']];
+const FE=window.FE||{};document.getElementById('fes').innerHTML=Object.entries(FE).map(([k,f])=>`<a href="#fe-${k}">${f.n}</a>`).join('');
+document.getElementById('qs').innerHTML=QS.map(([q,id])=>`<a href="#st-${id}">${q}</a>`).join('');
+document.getElementById('routes').innerHTML=ROUTES.map(r=>`<a class="rc" href="#rt-${r.id}-1" style="--c:${v(r.c)}"><b>${r.t}</b><span>${r.d}</span><em>${r.s.length} остановок →</em></a>`).join('');
+document.getElementById('idx').innerHTML=LINES.map(([k,n])=>{const ss=S.filter(s=>ln(s[0])==k);return ss.length?`<div class="ix"><p class="tag" style="--c:${v(k)}"><i></i>${n}</p><div>${ss.map(s=>`<a class="sl" style="--c:${v(k)}" href="#st-${s[0]}">${nm(s[0])}</a>`).join('')}</div></div>`:''}).join('');
+const go=([id,via])=>byId[id]?`<a class="go" href="#st-${id}" style="--c:${v(ln(id))}"><b>${nm(id)}</b><span>${via||''}</span></a>`:'';
+function page(id,rt,k){const s=byId[id];if(!s)return'';const d=ST[id]||{};const ls=s[5].split(' ');const x=s[1],y=s[2];
+ const blk=(t,c,cl,lv)=>c?`<section class="pb${lv?' lv'+lv:''}"><h2>${t}</h2>${cl?`<div class="box ${cl}">${c}</div>`:c}</section>`+(lv?`<button class="lockph lvph${lv}" data-setlv="${lv}"><b>${t}</b><span>есть на уровне «${LVN[lv-1][0]}» — открыть</span></button>`:''):'';
+ const note=rt?rt.s[k-1][1]:'';
+ let o=`<div class="vbar"><a href="#karta">← Карта</a><div class="lvsw" role="group" aria-label="Уровень">${lvHTML()}</div></div>${rt?`<p class="lvdesc" style="margin:8px 0 0">${rt.t} · остановка ${k} из ${rt.s.length}</p>`:''}`;
+ o+=`<header class="vh" style="--c:${v(ls[0])}"><p class="lines">${ls.map(l=>`<span style="--c:${v(l)}"><i></i>${LN[l]}</span>`).join('')}</p><h1>${nm(id)}</h1>${d.full&&d.full!=nm(id)?`<p class="full">${d.full}</p>`:''}${d.z?`<p class="zone">${d.z}</p>`:''}</header>`;
+ {const sy=SYS(id);o+=`<div class="sysc" style="--c:${v(sy[2])}"><p><b>${sy[0]}</b> · ${sy[1]}</p><p class="sysn">Важно: системы работают <b>одновременно</b>, а не по очереди — меняется только их доля. Даже в спринте работают митохондрии, а в лёгком беге образуется немного лактата.</p></div>`;}
+ if(note)o+=`<div class="rnote" style="--c:${v(rt.c)}"><b>На маршруте:</b> ${note}</div>`;
+ o+=`<div class="minibox"><svg class="mp mini" data-x="${x.toFixed(0)}" data-y="${y.toFixed(0)}" viewBox="${(x-190).toFixed(0)} ${(y-105).toFixed(0)} 380 210" role="img" aria-label="Карта вокруг станции, её можно двигать">${MAPH}<circle class="here" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17"/></svg><div class="mz"><button data-z="0.7" aria-label="Приблизить">+</button><button data-z="1.4" aria-label="Отдалить">−</button><button data-z="c" aria-label="К станции">◎</button></div><p class="mhint">Ты здесь. Карту можно двигать пальцем вбок, масштаб — кнопками; соседние станции нажимаются.</p></div>`;
+ const pic=d.fig?null:(window.FG||{})[id];
+ if(['nadh','hub','k0','bo','c1'].includes(id)&&window.FG_BIG)o+=`<section class="pb"><h2>Главная идея</h2><figure class="gfig">${window.FG_BIG}<figcaption>Углерод — упаковка, водород — ценность. Сиреневые плашки ведут на станцию «НАДН».</figcaption></figure></section>`;
+ if(pic)o+=`<section class="pb"><h2>Что происходит — картинкой</h2><figure class="gfig">${pic}<figcaption>Кружок — атом углерода, «Ф» — фосфат. Синяя плашка — фермент, который делает этот шаг; рядом — что он берёт или отдаёт: сиреневые «такси» с водородом (нажми — уедешь в дыхательную цепь), зелёная АТФ, красная — траты, серые — CO₂ и вода.</figcaption></figure></section>`;
+ o+=`<div class="ft"><div><h3>Откуда приходит</h3>${(d.f||[]).map(go).join('')||'<p class="mut">Начало пути на этой карте.</p>'}</div><div><h3>Куда дальше</h3>${(d.t||[]).map(go).join('')||'<p class="mut">Конец пути.</p>'}</div></div>`;
+ o+=blk('Что это',d.w||`<p>${s[7]}</p>`);
+ const fes=Object.entries(FE).filter(([k,f])=>f.a==id||f.b==id||(f.on||[]).includes(id));
+ if(fes.length)o+=blk('Ферменты рядом',`<div class="qs">${fes.map(([k,f])=>`<a href="#fe-${k}">${f.n}</a>`).join('')}</div>`,0,2);
+ if(d.fig)o+=blk('Схема',`<figure class="gfig">${d.fig}<figcaption>${d.figcap||''}</figcaption></figure>`);
+ o+=blk('Что здесь происходит',d.h,0,2);
+ if(d.b&&d.b.length)o+=blk('Энергия',`<div class="bal">${d.b.map(([g,t])=>`<span class="${g=='+'?'p':g=='−'?'m':''}">${g?g+' ':''}${t}</span>`).join('')}</div>`,0,2);
+ o+=blk('Регуляция',d.r,0,3);o+=blk('Цифры',d.n,0,3);
+ o+=blk('Для теста курса',d.c?`<p>${d.c}</p>`:'','course');
+ o+=blk('Тренеру',d.g?`<p>${d.g}</p>`:'','gym" style="--c:'+v(ls[0]));
+ o+=blk('Ловушки и спорное',d.p?`<p>${d.p}</p>`:'','trap',2);
+ const xs=[];ROUTES.forEach(r=>r.s.forEach((st,i)=>{if(st[0]==id&&!(rt&&rt.id==r.id&&i==k-1)&&!xs.some(x=>x[0]==r.id))xs.push([r.id,i+1,r])}));
+ if(xs.length)o+=blk('Пересадка на маршрут',`<div class="xf">${xs.map(([rid,n,r])=>`<a href="#rt-${rid}-${n}" style="--c:${v(r.c)}"><b>${r.t}</b><br><span>остановка ${n} из ${r.s.length} — дальше ${r.s[n]?nm(r.s[n][0]):'конец маршрута'}</span></a>`).join('')}</div>`);
+ o+=`<p><a class="more" href="#${s[6]}">Обзор линии «${SECN[s[6]]}» и вопросы →</a></p>`;
+ o+=`<nav class="endnav"><a href="#karta">← К карте</a>${rt?'':`<a href="#${s[6]}">Обзор линии →</a>`}</nav>`;
+ if(rt){const pv=rt.s[k-2],nx=rt.s[k];
+  o+=`<nav class="endnav rt" style="--c:${v(rt.c)}">${pv?`<a href="#rt-${rt.id}-${k-1}">← ${nm(pv[0])}</a>`:'<span></span>'}${nx?`<a class="nx" href="#rt-${rt.id}-${k+1}">${nm(nx[0])} →</a>`:`<a class="nx" href="#marshruty">Маршрут пройден ✓</a>`}</nav>`;
+  o+=`<nav class="rnav" style="--c:${v(rt.c)}">${pv?`<a href="#rt-${rt.id}-${k-1}">← ${nm(pv[0])}</a>`:`<span>Начало маршрута</span>`}${nx?`<a class="nx" href="#rt-${rt.id}-${k+1}">${nm(nx[0])} →</a>`:`<a class="nx" href="#marshruty">Маршрут пройден ✓</a>`}</nav>`;}
+ return o;}
+function fpage(k){const f=FE[k];if(!f)return'';const c=v(ln(f.a));
+ let o=`<div class="vbar"><a href="#karta">← Карта</a><div class="lvsw" role="group" aria-label="Уровень">${lvHTML()}</div></div><header class="vh" style="--c:${c}"><p class="lines"><span style="--c:${c}"><i></i>Перегон</span></p><h1>${f.n}</h1><p class="zone">${nm(f.a)} → ${nm(f.b)}</p></header>`;
+ o+=`<div class="ft"><div><h3>Берёт</h3>${go([f.a,''])}</div><div><h3>Отдаёт</h3>${go([f.b,''])}</div></div>`;
+ o+=`<section class="pb"><h2>Что делает</h2>${f.w}</section>`; if(f.fig)o+=`<section class="pb"><h2>Схема по шагам</h2><figure class="gfig">${f.fig}<figcaption>${f.figcap||''}</figcaption></figure></section>`;
+ if(f.ff&&ST[f.ff]&&ST[f.ff].fig)o+=`<section class="pb"><h2>Схема</h2><figure class="gfig">${ST[f.ff].fig}<figcaption>${ST[f.ff].figcap||''}</figcaption></figure></section>`;if(f.r)o+=`<section class="pb lv3"><h2>Кто включает и выключает</h2>${f.r}</section><button class="lockph lvph3" data-setlv="3"><b>Кто включает и выключает</b><span>есть на уровне «Наука» — открыть</span></button>`;
+ if(f.x)o+=`<section class="pb"><h2>Интересно и для практики</h2><div class="box gym" style="--c:${c}"><p>${f.x}</p></div></section>`;
+ o+=`<p><a class="more" href="#karta">← Вернуться к карте</a></p>`;return o}
+const home=document.getElementById('home'),view=document.getElementById('view');let homeY=0;
+function show(html){if(!home.hidden)homeY=window.scrollY;view.innerHTML=html;home.hidden=true;view.hidden=false;window.scrollTo(0,0);const m=view.querySelector('svg.mini');if(m)pz(m)}
+function pz(sv){let vb=sv.getAttribute('viewBox').split(' ').map(Number);const cl=(v,lo,hi)=>hi<lo?(lo+hi)/2:Math.min(hi,Math.max(lo,v));const set=()=>{vb[0]=cl(vb[0],-20,1060-vb[2]);vb[1]=cl(vb[1],-20,740-vb[3]);sv.setAttribute('viewBox',vb.map(n=>n.toFixed(1)).join(' '))};set();
+ const P=new Map();let moved=0,d0=0,w0=0;
+ const k=()=>vb[2]/sv.getBoundingClientRect().width;
+ const zoom=(f,cx,cy)=>{const nw=Math.min(1100,Math.max(150,vb[2]*f)),r=nw/vb[2];if(cx==null){cx=vb[0]+vb[2]/2;cy=vb[1]+vb[3]/2}vb=[cx-(cx-vb[0])*r,cy-(cy-vb[1])*r,nw,vb[3]*r];set()};
+ const toSvg=(px,py)=>{const b=sv.getBoundingClientRect();return[vb[0]+(px-b.left)*k(),vb[1]+(py-b.top)*k()]};
+ sv.addEventListener('pointerdown',e=>{P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(P.size==2){const[a,b]=[...P.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1]);w0=vb[2]}});
+ sv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const o=P.get(e.pointerId);
+  if(P.size==1){const dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(e.pointerType!='touch'||Math.abs(dx)>Math.abs(dy)){const kk=k();vb[0]-=dx*kk;vb[1]-=(e.pointerType=='touch'?0:dy)*kk;set()}}
+  P.set(e.pointerId,[e.clientX,e.clientY]);
+  if(P.size==2){const[a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);moved+=10;if(d0){const c=toSvg((a[0]+b[0])/2,(a[1]+b[1])/2);zoom(w0*d0/d/vb[2],c[0],c[1])}}});
+ const up=e=>{P.delete(e.pointerId);if(P.size<2)d0=0};['pointerup','pointercancel','pointerleave'].forEach(t=>sv.addEventListener(t,up));
+ sv.addEventListener('click',e=>{if(moved>8){e.preventDefault();e.stopPropagation()}},true);
+ sv.addEventListener('wheel',e=>{e.preventDefault();const c=toSvg(e.clientX,e.clientY);zoom(e.deltaY>0?1.15:0.87,c[0],c[1])},{passive:false});
+ const box=sv.parentElement;box.querySelector('.mz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.z=='c'){vb=[+sv.dataset.x-190,+sv.dataset.y-105,380,210];set()}else zoom(+b.dataset.z)});}
+function route(){const hs=decodeURIComponent(location.hash.slice(1));let m;
+ if((m=hs.match(/^st-(.+)$/))&&byId[m[1]]){show(page(m[1]));return}
+ if((m=hs.match(/^fe-([a-z0-9]+)$/))&&FE[m[1]]){show(fpage(m[1]));return}
+ if((m=hs.match(/^rt-([a-z]+)-(\d+)$/))&&RT[m[1]]){const r=RT[m[1]],k=Math.min(Math.max(+m[2],1),r.s.length);show(page(r.s[k-1][0],r,k));return}
+ view.hidden=true;home.hidden=false;const el=hs&&document.getElementById(hs);if(el)el.scrollIntoView();else window.scrollTo(0,homeY)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

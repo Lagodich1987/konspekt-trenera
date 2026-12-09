@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.2.1';
+  var APP_VERSION = '1.3.0';
   var STORE_KEY = 'bcs:v1';
   var DAY = 86400000;
   var INTERVALS = [0, 1, 3, 7, 16, 35, 90]; // дни по «коробкам» Лейтнера
@@ -65,6 +65,7 @@
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/\[([^\]]+)\]\((karta\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
     return s;
   }
   function md(text) {
@@ -313,6 +314,8 @@
       html += '<a class="card artcard" href="#/articles"><span class="kicker">Статьи · ' + DATA.articles.length + '</span>' +
         '<b>Разборы с рисунками и исследованиями</b><span class="muted small">Новая: ' + esc(last.t) + '</span></a>';
     }
+    html += '<a class="card artcard" href="karta/"><span class="kicker">Новое · интерактив</span>' +
+      '<b>Карта энергообеспечения</b><span class="muted small">Обмен веществ как схема метро: 48 станций с картинками, маршруты «спринт», «подход до жжения», «жир на длинной», три уровня — Тренер, Глубже, Наука</span></a>';
     DATA.sections.forEach(function (s) {
       html += '<h2 class="section">' + esc(s.title) + '</h2><ul class="modlist">';
       s.modules.forEach(function (id) {

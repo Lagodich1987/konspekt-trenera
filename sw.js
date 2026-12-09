@@ -1,7 +1,7 @@
 /* Офлайн-режим: сначала сеть (чтобы обновления приходили сразу), при её отсутствии — кэш.
    cache: 'no-cache' — не брать устаревшие файлы из HTTP-кэша браузера (GitHub Pages отдаёт max-age=600). */
 var CACHE = 'konspekt-v1';
-var SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png', 'content/index.json'];
+var SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon-180.png', 'icon-512.png', 'content/index.json', 'karta/', 'karta/index.html', 'karta/st.js', 'karta/fg.js'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
