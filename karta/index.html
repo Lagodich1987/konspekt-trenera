@@ -509,6 +509,8 @@ function page(id,rt,k){const s=byId[id];if(!s)return'';const d=ST[id]||{};const 
  if(xs.length)o+=blk('Пересадка на маршрут',`<div class="xf">${xs.map(([rid,n,r])=>`<a href="#rt-${rid}-${n}" style="--c:${v(r.c)}"><b>${r.t}</b><br><span>остановка ${n} из ${r.s.length} — дальше ${r.s[n]?nm(r.s[n][0]):'конец маршрута'}</span></a>`).join('')}</div>`);
  o+=`<p><a class="more" href="#${s[6]}">Обзор линии «${SECN[s[6]]}» и вопросы →</a></p>`;
  o+=`<nav class="endnav"><a href="#karta">← К карте</a>${rt?'':`<a href="#${s[6]}">Обзор линии →</a>`}</nav>`;
+ if(!rt){const pv=(d.f||[])[0],nx=(d.t||[])[0],c=v(ls[0]);
+  if(pv||nx)o+=`<nav class="rnav" style="--c:${c}">${pv&&byId[pv[0]]?`<a href="#st-${pv[0]}">← ${nm(pv[0])}</a>`:'<span></span>'}${nx&&byId[nx[0]]?`<a class="nx" href="#st-${nx[0]}">${nm(nx[0])} →</a>`:'<span></span>'}</nav>`;}
  if(rt){const pv=rt.s[k-2],nx=rt.s[k];
   o+=`<nav class="endnav rt" style="--c:${v(rt.c)}">${pv?`<a href="#rt-${rt.id}-${k-1}">← ${nm(pv[0])}</a>`:'<span></span>'}${nx?`<a class="nx" href="#rt-${rt.id}-${k+1}">${nm(nx[0])} →</a>`:`<a class="nx" href="#marshruty">Маршрут пройден ✓</a>`}</nav>`;
   o+=`<nav class="rnav" style="--c:${v(rt.c)}">${pv?`<a href="#rt-${rt.id}-${k-1}">← ${nm(pv[0])}</a>`:`<span>Начало маршрута</span>`}${nx?`<a class="nx" href="#rt-${rt.id}-${k+1}">${nm(nx[0])} →</a>`:`<a class="nx" href="#marshruty">Маршрут пройден ✓</a>`}</nav>`;}
@@ -521,7 +523,7 @@ function fpage(k){const f=FE[k];if(!f)return'';const c=v(ln(f.a));
  if(f.x)o+=`<section class="pb"><h2>Интересно и для практики</h2><div class="box gym" style="--c:${c}"><p>${f.x}</p></div></section>`;
  o+=`<p><a class="more" href="#karta">← Вернуться к карте</a></p>`;return o}
 const home=document.getElementById('home'),view=document.getElementById('view');let homeY=0;
-function show(html){if(!home.hidden)homeY=window.scrollY;view.innerHTML=html;document.body.classList.toggle('inroute',/^#rt-/.test(location.hash));home.hidden=true;view.hidden=false;window.scrollTo(0,0);const m=view.querySelector('svg.mini');if(m)pz(m)}
+function show(html){if(!home.hidden)homeY=window.scrollY;view.innerHTML=html;view.hidden=false;document.body.classList.toggle('inroute',!!view.querySelector('.rnav'));home.hidden=true;view.hidden=false;window.scrollTo(0,0);const m=view.querySelector('svg.mini');if(m)pz(m)}
 function pz(sv){let vb=sv.getAttribute('viewBox').split(' ').map(Number);const cl=(v,lo,hi)=>hi<lo?(lo+hi)/2:Math.min(hi,Math.max(lo,v));const set=()=>{vb[0]=cl(vb[0],-20,1060-vb[2]);vb[1]=cl(vb[1],-20,740-vb[3]);sv.setAttribute('viewBox',vb.map(n=>n.toFixed(1)).join(' '))};set();
  const P=new Map();let moved=0,d0=0,w0=0;
  const k=()=>vb[2]/sv.getBoundingClientRect().width;
