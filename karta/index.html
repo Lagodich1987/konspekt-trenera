@@ -73,6 +73,8 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:16px;scroll-behavior:smooth}
 .simnote{margin:6px 0 10px;padding:10px 14px;border-radius:12px;background:var(--card);font-size:14.5px;max-width:70ch}.sysc p{margin:0}.sysc .sysn{margin-top:6px;font-size:14px;color:var(--mut)}.sysc{margin:8px 0 0;padding:10px 14px;border-radius:12px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg));font-size:15px}
 .lockph{display:none;width:100%;margin:10px 0 0;padding:10px 14px;min-height:48px;border-radius:12px;border:1.5px dashed var(--line);background:transparent;color:var(--mut);font:inherit;font-size:15px;text-align:left;cursor:pointer;align-items:center;justify-content:space-between;gap:10px}.lockph b{color:var(--ink)}.lockph span{font-size:13.5px}
 body[data-lv="1"] .lvph2,body[data-lv="1"] .lvph3,body[data-lv="2"] .lvph3{display:flex}
+.totop{position:fixed;right:14px;bottom:16px;z-index:9;min-height:48px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:15px;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop.on{opacity:1;pointer-events:auto}body.inroute .totop{bottom:82px}
 .more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 </style>
 </head>
@@ -213,6 +215,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 
 </div>
 <div id="view" hidden></div>
+<button class="totop" id="totop" aria-label="Наверх">↑ Наверх</button>
 <script src="st.js"></script>
 <script src="fg.js"></script>
 <script>
@@ -295,7 +298,7 @@ const ZN=`<rect class="z" x="6" y="6" width="232" height="708" rx="16" style="fi
 const lab=s=>{const[,x,y,t,p]=s;let dx=0,dy=0,a='middle';
  if(p=='t')dy=-13;else if(p=='b')dy=20;else if(p=='r'){dx=12;dy=4;a='start'}else if(p=='l'){dx=-12;dy=4;a='end'}else if(p=='pyr'){dx=10;dy=-9;a='start'}
  else if(p=='in'){const g=s[9],c=Math.cos(g),n=Math.sin(g),cn=[6,6,5,4,4,4,4,4][+s[0].slice(1)];
-  const ix=x-24*c,iy=y-24*n+4,cnt=`<text class="kc ly-hint" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" text-anchor="middle">${cn}C</text>`;
+  const ix=x-24*c,iy=y-24*n+4,cnt=`<text class="kc" x="${ix.toFixed(1)}" y="${iy.toFixed(1)}" text-anchor="middle">${cn}C</text>`;
   if(s[0]=='k7')return cnt.replace('>4C<','>4C<')+`<text class="lb lk" x="${(x+14).toFixed(1)}" y="${(y-12).toFixed(1)}" text-anchor="start">ОАА</text>`;
   if(s[0]=='k0'){dx=-10;dy=21;a='end'}else if(Math.abs(c)>.3){dx=c>0?13:-13;a=c>0?'start':'end';dy=n*12+4}else{dy=n<0?-14:22}
   return cnt+`<text class="lb lk" x="${(x+dx).toFixed(1)}" y="${(y+dy).toFixed(1)}" text-anchor="${a}">${t}</text>`}
@@ -518,7 +521,7 @@ function fpage(k){const f=FE[k];if(!f)return'';const c=v(ln(f.a));
  if(f.x)o+=`<section class="pb"><h2>Интересно и для практики</h2><div class="box gym" style="--c:${c}"><p>${f.x}</p></div></section>`;
  o+=`<p><a class="more" href="#karta">← Вернуться к карте</a></p>`;return o}
 const home=document.getElementById('home'),view=document.getElementById('view');let homeY=0;
-function show(html){if(!home.hidden)homeY=window.scrollY;view.innerHTML=html;home.hidden=true;view.hidden=false;window.scrollTo(0,0);const m=view.querySelector('svg.mini');if(m)pz(m)}
+function show(html){if(!home.hidden)homeY=window.scrollY;view.innerHTML=html;document.body.classList.toggle('inroute',/^#rt-/.test(location.hash));home.hidden=true;view.hidden=false;window.scrollTo(0,0);const m=view.querySelector('svg.mini');if(m)pz(m)}
 function pz(sv){let vb=sv.getAttribute('viewBox').split(' ').map(Number);const cl=(v,lo,hi)=>hi<lo?(lo+hi)/2:Math.min(hi,Math.max(lo,v));const set=()=>{vb[0]=cl(vb[0],-20,1060-vb[2]);vb[1]=cl(vb[1],-20,740-vb[3]);sv.setAttribute('viewBox',vb.map(n=>n.toFixed(1)).join(' '))};set();
  const P=new Map();let moved=0,d0=0,w0=0;
  const k=()=>vb[2]/sv.getBoundingClientRect().width;
@@ -538,8 +541,11 @@ function route(){const hs=decodeURIComponent(location.hash.slice(1));let m;
  if((m=hs.match(/^st-(.+)$/))&&byId[m[1]]){show(page(m[1]));return}
  if((m=hs.match(/^fe-([a-z0-9]+)$/))&&FE[m[1]]){show(fpage(m[1]));return}
  if((m=hs.match(/^rt-([a-z]+)-(\d+)$/))&&RT[m[1]]){const r=RT[m[1]],k=Math.min(Math.max(+m[2],1),r.s.length);show(page(r.s[k-1][0],r,k));return}
- view.hidden=true;home.hidden=false;const el=hs&&document.getElementById(hs);if(el)el.scrollIntoView();else window.scrollTo(0,homeY)}
+ view.hidden=true;home.hidden=false;document.body.classList.remove('inroute');const el=hs&&document.getElementById(hs);if(el)el.scrollIntoView();else window.scrollTo(0,homeY)}
 window.addEventListener('hashchange',route);route();
+const tt=document.getElementById('totop');
+const onScroll=()=>tt.classList.toggle('on',window.scrollY>500);window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+tt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 }
 </script>
 </body>
