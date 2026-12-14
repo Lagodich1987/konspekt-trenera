@@ -1,0 +1,434 @@
+<title>Статья 40. Копенгагенская планка</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* паспорт */
+.passport { margin: 0; display: grid; grid-template-columns: minmax(96px, 150px) minmax(0, 1fr); border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 15.5px; line-height: 1.42; }
+.passport dt, .passport dd { margin: 0; padding: 9px 0; border-bottom: 1px solid var(--rule); min-width: 0; }
+.passport dt { color: var(--muted); padding-right: 12px; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .dash { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 4 4; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+svg .joint { fill: var(--panel); stroke: var(--bone); stroke-width: 3; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); } .f-ten { fill: var(--tendon); } .f-mute { fill: var(--muted); } .f-fg { fill: var(--fg); } .f-panel { fill: var(--panel); }
+.s-sol { stroke: var(--soleus); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-gas { stroke: var(--gastroc); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.s-fg { stroke: var(--fg); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-main { stroke: var(--soleus); stroke-width: 6; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 40 · пн, 14 декабря · упражнение · 8 минут</p>
+  <h1>Копенгагенская планка</h1>
+  <p class="deck">Одно упражнение без снарядов дало футболистам на 41&nbsp;% меньше проблем с пахом за сезон. При этом подтверждающее РКИ одно, мета-анализ на эту тему отозвали, а как положено программу делали только 46&nbsp;% игроков. Разбираем, где у упражнения данные, а где обещания.</p>
+</header>
+
+<section aria-label="Карточка упражнения">
+  <dl class="passport">
+    <dt>Названия</dt><dd>Copenhagen adduction exercise · копенгагенская планка, копенгагенское приведение · plancha de Copenhague, aducción de Copenhague</dd>
+    <dt>Паттерн</dt><dd>боковая планка с опорой на верхнюю ногу: приведение бедра против веса тела, изометрия или уступающая работа</dd>
+    <dt>Главная мышца</dt><dd>длинная приводящая верхней ноги; на длинном рычаге в верхний уровень нагрузки входят все приводящие <a class="ref" href="#s7">[7]</a></dd>
+    <dt>Нагрузка</dt><dd>ЭМГ длинной приводящей около 108&nbsp;% от максимального изометрического усилия <a class="ref" href="#s4">[4]</a> <a class="ref" href="#s5">[5]</a></dd>
+    <dt>Что меняет дозу</dt><dd>точка опоры (колено или лодыжка) и дополнительный вес <a class="ref" href="#s6">[6]</a></dd>
+    <dt>Что доказано</dt><dd>сила приведения растёт за 8 недель; одно кластерное РКИ на профилактику паха у мужчин-футболистов <a class="ref" href="#s1">[1]</a> <a class="ref" href="#s2">[2]</a></dd>
+  </dl>
+</section>
+
+<section>
+  <h2>Работает верхняя нога, и тянет она за лобковую кость</h2>
+  <p>Длинная приводящая начинается на теле лобковой кости, чуть ниже лобкового гребня, рядом с симфизом, и крепится к средней трети медиальной губы шероховатой линии бедра. Иннервация: передняя ветвь запирательного нерва, корешки L2–L4. Она приводит бедро и немного его сгибает <a class="ref" href="#s21">[21]</a>. Большая приводящая лежит глубже и ниже, о ней была <a href="8.html">статья 8</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 340 350" role="img" aria-label="Вид спереди на правую половину таза и бедро. Длинная приводящая идёт узким сухожилием от лобковой кости у симфиза и расходится веером к средней трети бедра. Большая приводящая лежит глубже, от седалищно-лобковой ветви вдоль всего бедра до колена.">
+        <text x="14" y="22" class="t-head">Вид спереди, правая нога</text>
+        <path class="f-bone" fill-rule="evenodd" d="M168 116 L168 142 Q142 150 118 156 Q104 150 100 138 Q84 120 76 100 Q60 74 70 46 Q100 28 134 38 Q156 56 166 92 Z M150 128 Q138 122 124 127 Q116 136 124 144 Q140 145 150 136 Z"/>
+        <path class="s-fg" stroke-width="1.5" stroke-dasharray="3 3" d="M168 112 V146"/>
+        <path class="bone" stroke-width="15" d="M100 114 L80 128"/>
+        <circle cx="76" cy="126" r="10" class="f-bone"/>
+        <path class="bone" stroke-width="16" d="M84 130 L116 322"/>
+        <ellipse cx="116" cy="328" rx="21" ry="10" class="f-bone"/>
+        <circle cx="100" cy="114" r="12" class="f-bone"/>
+        <path class="f-gas" opacity=".9" d="M120 150 L162 144 Q150 230 130 316 L119 318 Q110 240 104 168 Z"/>
+        <path class="f-sol" d="M153 121 L167 126 L114 262 Q106 232 101 196 Z"/>
+        <path class="f-ten" d="M153 121 L167 126 L162 140 L148 135 Z"/>
+        <path class="axis" d="M86 196 h-8 M90 262 h-8 M82 196 V262"/>
+        <text x="14" y="222" class="t-mute">средняя</text>
+        <text x="14" y="238" class="t-mute">треть</text>
+        <path class="lead" d="M166 132 L200 140"/>
+        <text x="204" y="136" class="t-b">Сухожилие</text>
+        <text x="204" y="152">у лобковой кости</text>
+        <path class="lead" d="M136 186 L200 200"/>
+        <text x="204" y="198">Длинная</text>
+        <text x="204" y="214">приводящая</text>
+        <path class="lead" d="M128 292 L200 286"/>
+        <text x="204" y="282">Большая</text>
+        <text x="204" y="298">приводящая</text>
+        <path class="lead" d="M70 60 L40 74"/>
+        <text x="14" y="92" class="t-mute">таз</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Схема без масштаба. Красным длинная приводящая, охрой её сухожилие, синим большая приводящая, серым кости, пунктиром лобковый симфиз. Настоящая анатомия: <a href="https://en.wikipedia.org/wiki/Adductor_longus_muscle">длинная приводящая</a> в Википедии.</figcaption>
+  </figure>
+  <p>Узкое место всей конструкции у лобковой кости. В когорте Сернера из 81 мужчины с острой травмой приводящих дольше всех возвращались те, у кого при пальпации болело проксимальное прикрепление длинной приводящей или прощупывался дефект. На МРТ худший прогноз давала травма на стыке кости и сухожилия. Медиана до первой полной тренировки с командой была 22 дня <a class="ref" href="#s18">[18]</a>.</p>
+  <p>В копенгагенской планке тело висит между предплечьем на полу и верхней ногой на скамье. Таз тянет вниз, и приводящие верхней ноги удерживают его, работая изометрически или уступающе. Нижняя нога в полной версии поднимается к скамье и тоже приводит, но её нагрузка меньше.</p>
+</section>
+
+<section>
+  <h2>Перенести опору на лодыжку почти то же, что добавить 20&nbsp;% массы тела</h2>
+  <p>У упражнения два основных варианта. В коротком скамья под коленом, в длинном под лодыжкой. Тело в обоих остаётся прямой линией, меняется расстояние от тазобедренного сустава до точки опоры.</p>
+  <figure>
+    <div class="pair">
+      <div class="plate">
+        <svg viewBox="0 0 340 230" role="img" aria-label="Короткий рычаг: человек в боковой планке на предплечье, верхняя нога опирается на скамью коленом. Плечо рычага от тазобедренного сустава до опоры равно длине бедра.">
+          <text x="14" y="22" class="t-head">Короткий: опора под коленом</text>
+          <line x1="8" y1="212" x2="332" y2="212" class="axis"/>
+          <rect x="244" y="120" width="92" height="11" rx="2" class="f-mute" opacity=".45"/>
+          <rect x="250" y="131" width="6" height="81" class="f-mute" opacity=".35"/>
+          <rect x="324" y="131" width="6" height="81" class="f-mute" opacity=".35"/>
+          <circle cx="90" cy="164" r="11" class="fig-man"/>
+          <path class="fig-man" d="M103 161 L199 135 L262 117 L324 114"/>
+          <path class="fig-man" d="M103 161 L103 208 L135 208"/>
+          <path class="fig-man" d="M199 135 L232 176 L290 168"/>
+          <path class="s-sol" stroke-width="6" d="M204 141 L246 129"/>
+          <circle class="joint" cx="199" cy="135" r="6"/>
+          <path class="dash" d="M195 121 L258 104 M194 116 L197 126 M256 99 L259 109"/>
+          <text x="216" y="94" text-anchor="middle">плечо ≈ бедро</text>
+          <text x="238" y="200" class="t-mute" text-anchor="end">нижняя нога</text>
+          <text x="190" y="164" class="t-mute" text-anchor="end">таз</text>
+        </svg>
+      </div>
+      <div class="plate">
+        <svg viewBox="0 0 340 230" role="img" aria-label="Длинный рычаг: верхняя нога опирается на скамью лодыжкой. Плечо рычага от тазобедренного сустава до опоры равно длине всей ноги, примерно вдвое больше.">
+          <text x="14" y="22" class="t-head">Длинный: опора под лодыжкой</text>
+          <line x1="8" y1="212" x2="332" y2="212" class="axis"/>
+          <rect x="244" y="120" width="92" height="11" rx="2" class="f-mute" opacity=".45"/>
+          <rect x="250" y="131" width="6" height="81" class="f-mute" opacity=".35"/>
+          <rect x="324" y="131" width="6" height="81" class="f-mute" opacity=".35"/>
+          <circle cx="24" cy="168" r="11" class="fig-man"/>
+          <path class="fig-man" d="M37 165 L135 144 L198 131 L262 117 L274 111"/>
+          <path class="fig-man" d="M37 165 L37 208 L69 208"/>
+          <path class="fig-man" d="M135 144 L196 147 L256 137"/>
+          <path class="s-sol" stroke-width="6" d="M140 150 L180 142"/>
+          <circle class="joint" cx="135" cy="144" r="6"/>
+          <circle class="joint" cx="198" cy="131" r="4"/>
+          <path class="dash" d="M132 130 L259 103 M131 125 L133 135 M258 98 L260 108"/>
+          <text x="186" y="96" text-anchor="middle">плечо ≈ вся нога</text>
+          <text x="128" y="172" class="t-mute" text-anchor="middle">таз</text>
+        </svg>
+      </div>
+    </div>
+    <figcaption>Рисунок 2. Фигуры схематичные. Красным приводящие верхней ноги, пунктиром расстояние от тазобедренного сустава до опоры. В длинном варианте оно примерно вдвое больше, и нижняя нога поднята к скамье.</figcaption>
+  </figure>
+  <p>О’Коннор с коллегами в 2026 году измерили изометрический момент приведения у 48 спортсменов игровых видов, мужчин и женщин, в трёх положениях опоры и с тремя нагрузками: масса тела, плюс 10 и плюс 20&nbsp;% массы тела <a class="ref" href="#s6">[6]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 214" role="img" aria-label="Прибавка момента приведения в изометрической копенгагенской планке. Средний рычаг против короткого плюс 0,30 ньютон-метра на килограмм, длинный против короткого плюс 0,52. Плюс 10 процентов массы тела против одной массы тела плюс 0,25, плюс 20 процентов плюс 0,53.">
+        <text x="14" y="20" class="t-head">Прибавка момента приведения, Н·м/кг</text>
+        <path class="grid" d="M206.7 44 V176 M263.3 44 V176 M320 44 V176"/>
+        <text x="14" y="50" class="t-mute">Рычаг, против короткого</text>
+        <text x="142" y="73" text-anchor="end">средний</text>
+        <path class="f-sol" d="M150 60 H231 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H150 Z"><title>Средний рычаг: +0,30 Н·м/кг</title></path>
+        <text x="243" y="73">+0,30</text>
+        <text x="142" y="95" text-anchor="end" class="t-b">длинный</text>
+        <path class="f-sol" d="M150 82 H293.3 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H150 Z"><title>Длинный рычаг: +0,52 Н·м/кг</title></path>
+        <text x="305" y="95" class="t-b">+0,52</text>
+        <text x="14" y="128" class="t-mute">Вес, против массы тела</text>
+        <text x="142" y="151" text-anchor="end">+10&#8239;% массы</text>
+        <path class="f-gas" d="M150 138 H216.8 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H150 Z"><title>Плюс 10 % массы тела: +0,25 Н·м/кг</title></path>
+        <text x="229" y="151">+0,25</text>
+        <text x="142" y="173" text-anchor="end" class="t-b">+20&#8239;% массы</text>
+        <path class="f-gas" d="M150 160 H296.2 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 H150 Z"><title>Плюс 20 % массы тела: +0,53 Н·м/кг</title></path>
+        <text x="308" y="173" class="t-b">+0,53</text>
+        <line x1="150" y1="40" x2="150" y2="182" class="axis"/>
+        <line x1="150" y1="182" x2="320" y2="182" class="axis"/>
+        <path class="axis" d="M150 182 v5 M206.7 182 v5 M263.3 182 v5 M320 182 v5"/>
+        <text x="150" y="203" text-anchor="middle" class="t-mute">0</text>
+        <text x="206.7" y="203" text-anchor="middle" class="t-mute">0,2</text>
+        <text x="263.3" y="203" text-anchor="middle" class="t-mute">0,4</text>
+        <text x="320" y="203" text-anchor="middle" class="t-mute">0,6</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. O’Connor 2026, средние разницы из реферата, масштаб настоящий. Красным эффект рычага, синим эффект дополнительного веса. Взаимодействия нет, поэтому эффекты складываются: длинный рычаг с весом даёт больше всего.</figcaption>
+  </figure>
+  <p>Переход с короткого рычага на длинный прибавил 0,52&nbsp;Н·м/кг, а 20&nbsp;% массы тела сверху 0,53. Для тренера это простое правило: сначала двигай опору, потом вешай блин. Это изометрия в одной работе, а момент мерили в положении удержания.</p>
+  <p>Модель с ЭМГ на 15 здоровых людях даёт ту же картину по отдельным мышцам. Длинный рычаг попал в верхний уровень нагрузки по всем приводящим, короткий только по длинной и короткой приводящей. Для седалищно-мыщелковой части большой приводящей в верхний уровень вошли ещё становая, сумо-тяга, присед и зашагивание <a class="ref" href="#s7">[7]</a>. Выходит, длинной приводящей нужна именно планка или её аналог, а большая приводящая получает своё в разгибании бедра.</p>
+  <p>И ещё одна деталь. На специальном эксцентрическом динамометре для приводящих пиковый момент вышел выше, чем в любом варианте копенгагенской планки. На двух ногах момент был выше, чем на одной: двусторонняя фасилитация 27,9&nbsp;%. Пик момента во всех упражнениях приходился на 31–39° <a class="ref" href="#s8">[8]</a>. Масса тела ограничивает потолок нагрузки, и у сильного спортсмена планка рано или поздно станет лёгкой.</p>
+</section>
+
+<section>
+  <h2>Сила растёт за 8 недель, крепатура обычно небольшая</h2>
+  <p>Исёй с коллегами дали одной из двух команд U19, всего в исследовании 24 футболиста, 8 недель прогрессии под присмотром поверх обычных тренировок. Эксцентрическая сила приведения выросла на <span class="num">35,7&nbsp;%</span>, отведения на <span class="num">20,3&nbsp;%</span>. В контроле изменений не было. Выполнение 91,25&nbsp;%, медиана крепатуры от 0 до 2 по 10 <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Харёй в 2017 году заменил в разминке FIFA 11+ нордические сгибания на копенгагенскую планку у 45 футболистов U19. Три раза в неделю по одному подходу на сторону, от 3–5 до 12–15 повторений. Эксцентрическая сила выросла с 3,25 до 3,51&nbsp;Н·м/кг, на <span class="num">8,0&nbsp;%</span>. В группе обычной FIFA 11+ не выросла совсем. Время спринта не изменилось ни в одной группе <a class="ref" href="#s3">[3]</a>. В самой FIFA 11+ нет упражнения, которое специально нагружает приводящие.</p>
+  <p>У взрослых профессионалов прошла мягкая прогрессия: 5 уровней изометрии по 20&nbsp;с, потом динамика. Сила выросла на 24–25&nbsp;%, крепатура в среднем 2,2 из 10, но отдельные игроки доходили до 5. Контрольной группы не было <a class="ref" href="#s9">[9]</a>.</p>
+  <p class="note"><b>Неочевидное.</b> У 57 подростков-футболистов 8 недель копенгагенской планки и 8 недель изометрического сжатия приводящих при равном объёме дали одинаковый прирост силы. Крепатура после планки была выше <a class="ref" href="#s10">[10]</a>. А у взрослых регбистов изометрическая планка без веса в малой дозе за 8 недель силу не изменила, с весом прибавила <span class="num">10&nbsp;%</span> <a class="ref" href="#s20">[20]</a>. Мой вывод: ценна нагрузка на приводящие, конкретное упражнение вторично, и тренированному человеку масса тела быстро перестаёт быть стимулом.</p>
+</section>
+
+<section>
+  <h2>Раз в неделю держит результат</h2>
+  <p>Объём оказался не главным. У 52 норвежских футболисток 8 недель с 220 повторениями на сторону дали тот же прирост изометрической силы, что и 394 повторения. Потом 10 недель по одной сессии в неделю, 16 повторений на сторону, и сила держалась в обеих группах <a class="ref" href="#s11">[11]</a>.</p>
+  <p>Частота важнее. У 30 юных хоккеистов на роликах две сессии в неделю дали силы на <span class="num">24&nbsp;%</span> больше, чем одна. Три недели без упражнения значимого падения не дали <a class="ref" href="#s12">[12]</a>. Схема из главного РКИ сюда ложится: 3 раза в неделю в предсезонку, потом раз в неделю <a class="ref" href="#s1">[1]</a>.</p>
+</section>
+
+<section>
+  <h2>Профилактика паха: одно сильное РКИ и много шума</h2>
+  <p>Харёй с коллегами в 2019 году рандомизировали 35 полупрофессиональных команд Норвегии, 652 игрока. Основная группа делала программу из одного упражнения с тремя уровнями сложности: 3 раза в неделю 6–8 недель предсезонки, потом раз в неделю 28 недель сезона. Средняя доля игроков с проблемами в паху за сезон: <span class="num">13,5&nbsp;%</span> против <span class="num">21,3&nbsp;%</span> в контроле. Отношение шансов 0,59, отсюда «на 41&nbsp;% ниже» <a class="ref" href="#s1">[1]</a>.</p>
+  <p>Ограничения: только мужчины, только футбол, исход по еженедельному опроснику, то есть любая жалоба на пах, и одна работа. Отношение шансов при частом исходе завышает снижение риска. По средним долям разница около 37&nbsp;%, это мой пересчёт.</p>
+  <p>Дальше картина мутнеет. В шведском кластерном исследовании программа для приводящих по частоте травм паха не отличалась от расширенного Knee Control <a class="ref" href="#s13">[13]</a>. Сравнения с отсутствием профилактики там не было. В японском кластерном РКИ у 202 школьников-футболистов с копенгагенской планкой и нордическими пострадали 4 игрока, в контроле 18 <a class="ref" href="#s14">[14]</a>. Школ было всего семь, и группы делились по школам. Критический разбор 2023 года нашёл три работы о профилактике: одна в пользу упражнения, две без эффекта <a class="ref" href="#s23">[23]</a>.</p>
+  <p class="note"><b>Мета-анализ отозван.</b> Систематический обзор с мета-анализом 2025 года, который хвалил копенгагенскую планку за профилактику и результаты, журнал отозвал. Редакция нашла, что он искажает данные двух из трёх включённых работ, и содержит методические ошибки, перечёркивающие выводы <a class="ref" href="#s15">[15]</a>. В обзоре по прехабу из базы проекта это уже отмечено: опираться на первичное РКИ Харёя, а не на этот мета-анализ <a class="ref" href="#s19">[19]</a>. Если встретишь ссылку на него в курсе или в соцсетях, проверь.</p>
+  <p>И главный практический факт. После сезона 46&nbsp;% игроков сказали, что делали программу как рекомендовано, и только 31&nbsp;% собирались продолжать в следующем сезоне. При этом у 73&nbsp;% она занимала меньше 5 минут <a class="ref" href="#s16">[16]</a>. Простота упражнения не гарантирует, что его будут делать.</p>
+</section>
+
+<section>
+  <h2>В реабилитации боли в паху тоже работает</h2>
+  <p>В РКИ Альсирхани 30 футболистов с болью, связанной с приводящими, 8 недель по 2 раза делали реабилитацию. Тем, у кого в программе была копенгагенская планка, эксцентрическая сила прибавила на 0,49&nbsp;Н·м/кг больше, а боль снизилась на 1,6 балла больше. Амплитуда в тазобедренном между группами не отличалась <a class="ref" href="#s17">[17]</a>. Выборка маленькая, ослепления пациентов в такой работе быть не может. В рамке «нагрузка против способности» начинать стоит с короткого рычага и изометрии, а боль во время и на следующий день использовать как дозатор.</p>
+</section>
+
+<section>
+  <h2>Как давать</h2>
+  <p>Ниже моя сборка из данных выше, это не проверенный протокол.</p>
+  <div>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Изометрия на коротком рычаге: боковая планка, колено верхней ноги на скамье">
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <rect x="78" y="88" width="42" height="6" rx="1" class="f-mute" opacity=".45"/>
+        <rect x="82" y="94" width="4" height="52" class="f-mute" opacity=".35"/>
+        <circle cx="9" cy="116" r="6" class="fig-man"/>
+        <path class="fig-man" d="M20 118 L58 104 L84 85 L116 84"/>
+        <path class="fig-man" d="M20 118 L20 142 L34 142"/>
+        <path class="fig-man" d="M58 104 L70 128 L96 124"/>
+        <path class="fig-main" d="M62 108 L76 98"/>
+      </svg>
+      <div>
+        <h3>Короткий рычаг, изометрия</h3>
+        <p class="dose">2–3 × 15–20 с на сторону · 2 раза в неделю · 2–3 недели</p>
+        <p>Вход для новичков, подростков и тех, у кого пах уже ныл. Колено на скамье, нижняя нога может касаться пола. Удобно утром в разминку перед силовой.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Длинный рычаг: лодыжка верхней ноги на скамье, таз опускается и поднимается">
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <rect x="86" y="88" width="34" height="6" rx="1" class="f-mute" opacity=".45"/>
+        <rect x="90" y="94" width="4" height="52" class="f-mute" opacity=".35"/>
+        <circle cx="6" cy="122" r="6" class="fig-man"/>
+        <path class="fig-man" d="M16 122 L50 110 L72 99 L94 86"/>
+        <path class="fig-man" d="M16 122 L16 142 L30 142"/>
+        <path class="fig-man" d="M50 110 L72 110 L92 102"/>
+        <path class="fig-main" d="M53 114 L66 107"/>
+        <path class="fig-arrow" d="M44 140 V122 M40 126 L44 122 L48 126 M40 136 L44 140 L48 136"/>
+      </svg>
+      <div>
+        <h3>Длинный рычаг, динамика</h3>
+        <p class="dose">1 × 6–15 на сторону · 3 раза в неделю 6–8 недель, потом 1 раз</p>
+        <p>Частота из РКИ Харёя 2019, повторения из его работы 2017 <a class="ref" href="#s3">[3]</a>. Опусти таз за 2–3&nbsp;с, нижней ногой пол не опирайся. Когда 15 повторений даются легко, добавь блин на верхнюю ногу или переходи на сжатие в динамометре или со жгутом.</p>
+      </div>
+    </article>
+    <article class="ex">
+      <svg viewBox="0 0 120 150" role="img" aria-label="Изометрическое сжатие мяча коленями лёжа на спине">
+        <line x1="0" y1="146" x2="120" y2="146" class="axis"/>
+        <circle cx="9" cy="134" r="6" class="fig-man"/>
+        <path class="fig-man" d="M16 138 L56 138 L78 108 L102 142"/>
+        <circle cx="80" cy="116" r="8" class="f-mute" opacity=".6"/>
+        <path class="fig-main" d="M59 133 L72 115"/>
+      </svg>
+      <div>
+        <h3>Сжатие мяча или валика коленями</h3>
+        <p class="dose">2 × 5–10 с на подход · 2 раза в неделю · объём как у планки</p>
+        <p>Замена, когда планка вызывает сильную крепатуру или боль. У подростков равный объём сжатия дал ту же силу, что и планка <a class="ref" href="#s10">[10]</a>.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Кому давать и кому нет</h2>
+  <ul class="plain">
+    <li><b>Давать.</b> Всем, у кого рывки, смена направления, удары ногой и широкие шаги: футбол, падел, хоккей, единоборства. Тем, у кого пах уже беспокоил: прошлая травма паха входит в факторы риска острой травмы приводящих <a class="ref" href="#s24">[24]</a>.</li>
+    <li><b>Осторожно.</b> При острой боли у лобковой кости, болезненном прикреплении или прощупываемом дефекте: сначала к врачу, потом изометрия на коротком рычаге.</li>
+    <li><b>Не давать как замену.</b> Большой приводящей вместо становой и глубокого приседа, и ягодичным вместо их собственной работы.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Единоборцы и игровики.</b> Длинный рычаг 3 раза в неделю в подготовительный период, затем раз в неделю весь сезон. Доказательства прямые только для футбола, но механика смены направления похожа.</li>
+    <li><b>Танцоры.</b> Короткий рычаг для силы в широкой стойке и в шпагатных позициях. Прямых данных по танцорам нет, это моя экстраполяция.</li>
+    <li><b>Лыжники.</b> Можно включать в межсезонье как силу приводящих. Данных о профилактике у лыжников я не нашёл.</li>
+    <li><b>Бегуны и трейлраннеры.</b> Не в приоритете: работ на бегунах нет. Оставить для тех, у кого пах уже болел.</li>
+    <li><b>Гипертрофия и ягодицы.</b> Приводящие лучше растут от глубокого приседа и становых, планка остаётся дополнением.</li>
+    <li><b>Программисты и новички.</b> Короткий рычаг с изометрией как часть общей силы. Начинать с колена на скамье и нижней ногой на полу.</li>
+    <li><b>Все.</b> Если клиент бросил делать упражнение, раз в неделю всё равно лучше, чем ничего: сила держалась 10 недель на одной сессии <a class="ref" href="#s11">[11]</a>.</li>
+  </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Harøy et al. Br J Sports Med 2019, кластерное РКИ, 35 команд, 652 полупрофессиональных футболиста. Реферат. <a href="https://doi.org/10.1136/bjsports-2017-098937">doi:10.1136/bjsports-2017-098937</a></li>
+    <li id="s2">Ishøi et al. Scand J Med Sci Sports 2016, РКИ, 24 футболиста U19, 8 недель. Реферат. <a href="https://doi.org/10.1111/sms.12585">doi:10.1111/sms.12585</a></li>
+    <li id="s3">Harøy et al. Am J Sports Med 2017, РКИ, 45 футболистов U19, FIFA 11+ с копенгагенской планкой и без. Полный текст. <a href="https://doi.org/10.1177/0363546517720194">doi:10.1177/0363546517720194</a></li>
+    <li id="s4">Serner et al. Br J Sports Med 2014, 40 элитных футболистов, ЭМГ восьми упражнений на приведение. Реферат. <a href="https://doi.org/10.1136/bjsports-2012-091746">doi:10.1136/bjsports-2012-091746</a></li>
+    <li id="s5">Schaber et al. Int J Sports Phys Ther 2021, систематический обзор, 5 работ. Реферат. <a href="https://doi.org/10.26603/001c.27975">doi:10.26603/001c.27975</a></li>
+    <li id="s6">O’Connor et al. J Sport Rehabil 2026, 48 спортсменов игровых видов, изометрический момент при разном рычаге и весе. Реферат. <a href="https://doi.org/10.1123/jsr.2026-0177">doi:10.1123/jsr.2026-0177</a></li>
+    <li id="s7">Collings et al. Med Sci Sports Exerc 2026, 15 человек, ЭМГ-модель сил отдельных приводящих в 8 упражнениях. Реферат. <a href="https://doi.org/10.1249/MSS.0000000000004002">doi:10.1249/MSS.0000000000004002</a></li>
+    <li id="s8">Biomechanics of Copenhagen adduction exercise and eccentric hip adductor exercises on a novel isokinetic dynamometer. Scand J Med Sci Sports 2026, 15 человек. Реферат. <a href="https://doi.org/10.1111/sms.70365">doi:10.1111/sms.70365</a></li>
+    <li id="s9">Impact of a modified progressive Copenhagen adduction exercise programme. BMJ Open Sport Exerc Med 2019, 25 профессиональных футболистов, без контроля. Полный текст. <a href="https://doi.org/10.1136/bmjsem-2019-000570">doi:10.1136/bmjsem-2019-000570</a></li>
+    <li id="s10">Strength effects of the Copenhagen adduction exercise vs an adductor squeeze exercise. Sci Med Footb 2024, РКИ, 57 футболистов 16–17 лет. Реферат. <a href="https://doi.org/10.1080/24733938.2024.2419659">doi:10.1080/24733938.2024.2419659</a></li>
+    <li id="s11">Low- or high-volume protocol of the Adductor Strengthening Programme in female football players. Scand J Med Sci Sports 2025, РКИ, 52 футболистки. Реферат. <a href="https://doi.org/10.1111/sms.70039">doi:10.1111/sms.70039</a></li>
+    <li id="s12">Dose-response of the Copenhagen adduction exercise in high-level youth hockey players. J Sports Sci 2024, кластерное РКИ, 30 игроков 14 лет. Реферат. <a href="https://doi.org/10.1080/02640414.2024.2430875">doi:10.1080/02640414.2024.2430875</a></li>
+    <li id="s13">Lindblom et al. Br J Sports Med 2023, кластерное исследование, 502 футболиста-любителя. Реферат. <a href="https://doi.org/10.1136/bjsports-2022-105890">doi:10.1136/bjsports-2022-105890</a></li>
+    <li id="s14">Groin pain prevention program in male high school soccer players. Int J Sports Phys Ther 2022, кластерное РКИ, 202 игрока, 7 школ. Реферат. <a href="https://doi.org/10.26603/001c.36631">doi:10.26603/001c.36631</a></li>
+    <li id="s15">Retraction: The Copenhagen Adduction Exercise effect on sport performance and injury prevention: a systematic review with meta-analysis. Scand J Med Sci Sports. <a href="https://doi.org/10.1111/sms.70287">doi:10.1111/sms.70287</a></li>
+    <li id="s16">Harøy et al. Scand J Med Sci Sports 2019, опрос 501 участника РКИ о внедрении программы. Реферат. <a href="https://doi.org/10.1111/sms.13444">doi:10.1111/sms.13444</a></li>
+    <li id="s17">Alsirhani et al. Phys Sportsmed 2024, РКИ, 30 футболистов с болью в паху. Реферат. <a href="https://doi.org/10.1080/00913847.2024.2321958">doi:10.1080/00913847.2024.2321958</a></li>
+    <li id="s18">Serner et al. Am J Sports Med 2020, проспективная когорта, 81 спортсмен с острой травмой приводящих. Реферат. <a href="https://doi.org/10.1177/0363546520908610">doi:10.1177/0363546520908610</a></li>
+    <li id="s19">Prehab for Injury Risk Reduction: Evidence-Based Review for Coaches. Файл проекта «Обучение».</li>
+    <li id="s20">Weighted vs unweighted low-dose isometric Copenhagen adduction exercise. Phys Ther Sport 2025, РКИ, 31 регбист. Реферат. <a href="https://doi.org/10.1016/j.ptsp.2025.07.004">doi:10.1016/j.ptsp.2025.07.004</a></li>
+    <li id="s21">Adductor longus muscle. Википедия. <a href="https://en.wikipedia.org/wiki/Adductor_longus_muscle">en.wikipedia.org/wiki/Adductor_longus_muscle</a></li>
+    <li id="s22">Andersen et al. J Strength Cond Res 2014. <a href="https://doi.org/10.1097/JSC.0000000000000232">doi:10.1097/JSC.0000000000000232</a> (для вопроса на повторение, из статьи 38)</li>
+    <li id="s23">Can the Copenhagen adduction exercise prevent groin injuries in soccer players? A critically appraised topic. J Sport Rehabil 2023. Реферат. <a href="https://doi.org/10.1123/jsr.2023-0088">doi:10.1123/jsr.2023-0088</a></li>
+    <li id="s24">Farrell et al. Am J Sports Med 2023, систематический обзор, 30 работ об острой травме приводящих. Реферат. <a href="https://doi.org/10.1177/03635465221140923">doi:10.1177/03635465221140923</a></li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var questions = [
+    { q: "Клиенту стало легко на коротком рычаге. Что даст примерно такую же прибавку момента приведения, как переход на длинный рычаг?",
+      a: ["Плюс 5 повторений в подходе", "Плюс 20 % массы тела на коротком рычаге", "Опора нижней ногой о пол", "Перенос опоры с колена на середину бедра"],
+      c: 1, why: "У О’Коннора длинный рычаг против короткого дал +0,52 Н·м/кг, а 20 % массы тела против одной массы тела +0,53. Опору на середину бедра рычаг укорачивает." },
+    { q: "Единоборец 8 недель делал копенгагенскую планку 3 раза в неделю. Начинается соревновательный период, времени нет. Что делаешь?",
+      a: ["Убираю совсем: сила останется надолго", "Оставляю 3 раза в неделю любой ценой", "Оставляю одну сессию в неделю", "Меняю на растяжку приводящих"],
+      c: 2, why: "У футболисток 10 недель по одной сессии в неделю, 16 повторений на сторону, сохранили силу. В РКИ Харёя в сезоне тоже была одна сессия в неделю." },
+    { q: "Подросток-футболист после копенгагенской планки два дня ходит с крепатурой и пропускает тренировки. Что предложишь?",
+      a: ["Изометрическое сжатие приводящих в том же объёме", "Длинный рычаг с весом, чтобы быстрее привыкнуть", "Отменить работу на приводящие", "Делать планку через день"],
+      c: 0, why: "У 57 подростков сжатие и планка при равном объёме дали одинаковый прирост силы, а крепатура после планки была выше." },
+    { q: "Повторение, статья 38. Клиент просит широкий хват в тяге блока, «чтобы спина была шире». Что говорят данные?",
+      a: ["Широкий хват вдвое сильнее включает широчайшую", "Узкий обратный хват лучше всего для широчайшей по ЭМГ", "Ширина хвата меняет только бицепс", "Ширина от 1 до 2 плеч активность широчайшей почти не меняет, а вес с широким хватом меньше"],
+      c: 3, why: "В работе Андерсена активность широчайшей по всей амплитуде была одинаковой при хвате в 1, 1,5 и 2 ширины плеч, вес на 6 повторений с широким хватом был 77,3 кг против 80,3 и 80,0 [22]." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
