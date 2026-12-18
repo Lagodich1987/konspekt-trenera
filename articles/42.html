@@ -1,0 +1,339 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 42. Кардио съедает мышцы</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .t-b { font-weight: 600; }
+svg .t-ok { fill: var(--ok); font-weight: 600; }
+svg .t-bad { fill: var(--bad); font-weight: 600; }
+svg .t-ten { fill: var(--tendon); font-weight: 600; }
+svg .axis { stroke: var(--muted); stroke-width: 1; }
+svg .grid { stroke: var(--rule); stroke-width: 1; }
+svg .box { fill: var(--bg); stroke: var(--muted); stroke-width: 1; }
+svg .arr { stroke: var(--fg); stroke-width: 1.5; fill: none; }
+.f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-mute { fill: var(--muted); } .f-fg { fill: var(--fg); }
+
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 42 · пт, 18 декабря · миф · 7 минут</p>
+  <h1>Кардио съедает мышцы</h1>
+  <p class="deck">В 43 исследованиях добавленная к силовой аэробная работа не уменьшила ни рост мышцы, ни прирост максимальной силы. Страдает другое: взрывная сила, когда бег и силовая стоят в одной тренировке, и сила ног у тренированных и у мужчин. А на одной ноге велосипед перед силовой даже прибавил объём квадрицепса.</p>
+</header>
+
+<section>
+  <h2>Миф вырос из 11 тренировок в неделю</h2>
+  <p>Хиксон в 1980 году дал одной группе 5 силовых в неделю по 30–40 минут, другой 6 аэробных по 40 минут, третьей обе программы целиком. VO₂max в обеих группах с аэробной работой вырос одинаково: примерно на 25&nbsp;% на велоэргометре и на 20&nbsp;% на дорожке. Сила ног в смешанной группе 7 недель росла так же, как у чистой силовой, затем встала и на 9–10-й неделе пошла вниз <a class="ref" href="#s1">[1]</a>.</p>
+  <p>С этой кривой и пошло слово «интерференция». Но смешанная группа тренировалась 11 раз в неделю. Это скорее опыт про перегрузку, чем про то, что бег в принципе мешает мышце. Мой вывод: на работу 1980 года ссылаются как на закон, а она описывает крайний объём.</p>
+</section>
+
+<section>
+  <h2>Масса и максимальная сила не страдают, взрывная страдает</h2>
+  <p>Шуман, Лундберг и соавторы в 2022 году свели 43 исследования, 1090 человек. Условия строгие: тренировки под присмотром не меньше 4 недель, и группа сравнения делала точно такую же силовую, только без аэробной работы. Различие в приросте мышцы оказалось нулевым, в приросте максимальной силы почти нулевым. Ни бег против велосипеда, ни частота больше 5 тренировок в неделю, ни возраст старше 40, ни тренированность на это не повлияли <a class="ref" href="#s2">[2]</a>.</p>
+  <p>Взрывная сила (прыжок, скорость нарастания усилия, мощность в жиме ногами) выросла меньше. Эффект значим, когда аэробная и силовая шли в одной тренировке с паузой до 20 минут. При разнесении хотя бы на 3 часа его не стало <a class="ref" href="#s2">[2]</a>. Качество включённых работ авторы оценили как среднее, 4,3 из 10 по шкале PEDro.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg id="fp" viewBox="0 0 360 540" role="img" aria-label="Разница в приросте между силовой с аэробной работой и только силовой, в стандартизованных единицах с 95-процентным интервалом. Гипертрофия минус 0,01 и максимальная сила минус 0,06, интервалы пересекают ноль. Взрывная сила минус 0,28, в одной сессии минус 0,31. Сила ног у тренированных в одной сессии минус 0,66, в разные сессии минус 0,10. Сила ног у мужчин минус 0,43, у женщин плюс 0,08. Волокна первого типа при беге минус 0,81.">
+        <text x="14" y="20" class="t-head">Сколько теряет силовая от добавленного кардио</text>
+        <g id="ch1"></g>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Стандартизованная разница в приросте между «силовая + аэробная» и «только силовая», точка и 95&nbsp;% интервал, масштаб настоящий. Красным эффекты, чей интервал не задевает ноль; серым незначимые. Ориентир: 0,2 малый эффект, 0,5 средний, 0,8 большой. Данные из рефератов и полных текстов <a class="ref" href="#s2">[2]</a> <a class="ref" href="#s3">[3]</a> <a class="ref" href="#s4">[4]</a> <a class="ref" href="#s5">[5]</a>.</figcaption>
+  </figure>
+  <p>Свежий зонтичный обзор 2026 года собрал 17 мета-анализов, 144 исследования и 1492 человека. Силовая с аэробной работой дала ту же силу, мощность и гипертрофию, что и одна силовая, а аэробную способность подняла больше <a class="ref" href="#s6">[6]</a>. Вывод там сделан для любителей: данных по элите почти нет.</p>
+</section>
+
+<section>
+  <h2>Где интерференция всё же есть</h2>
+  <p><b>Тренированные и одна сессия.</b> Петре с коллегами разделили людей по уровню. У тех, кто хотя бы 3 месяца тренировался по структурной программе, 1ПМ в приседе и жиме ногами при совмещении рос хуже, эффект −0,35. Весь проигрыш пришёлся на тренировки в одной сессии: −0,66 против незначимых −0,10 при разнесении больше чем на 2 часа. У нетренированных эффекта не было <a class="ref" href="#s4">[4]</a>. Шуман возражает: в этом анализе исследования с несколькими группами входили по нескольку раз, что раздувает мощность <a class="ref" href="#s2">[2]</a>. Направление у обоих анализов одно.</p>
+  <p><b>Мужчины.</b> Мета-анализ 59 работ и 1346 человек нашёл у мужчин малую потерю силы ног, −0,43, а у женщин никакой, +0,08 <a class="ref" href="#s5">[5]</a>. Работ на женщинах мало, так что «у женщин интерференции нет» пока звучит слишком уверенно.</p>
+  <p><b>Бег и волокна I типа.</b> Целая мышца растёт одинаково, а вот отдельные волокна при совмещении растут чуть меньше, −0,23, на грани значимости. Сильнее всего проседают волокна I типа, когда аэробная работа это бег: −0,81. С велосипедом такого нет <a class="ref" href="#s3">[3]</a>. Старый мета-анализ Уилсона 2012 года тоже видел потери в гипертрофии и силе только с бегом, и чем чаще и дольше аэробные тренировки, тем больше потери <a class="ref" href="#s7">[7]</a>. Свежий анализ Шумана разницу бега и велосипеда для целой мышцы не подтвердил <a class="ref" href="#s2">[2]</a>.</p>
+  <p class="note"><b>Неочевидное.</b> В момент тренировки картина обратная. Если аэробная идёт прямо перед силовой, у тренированных мужчин сила падает с умеренным эффектом 0,79, а после работы дольше 30 минут с большим. Велосипед просаживает силу сильнее бега, 0,79 против 0,28, а прыжок не страдает вовсе <a class="ref" href="#s8">[8]</a>. Получается, в моменте больше утомляет велосипед, а за месяцы больше мешает волокнам бег. Моя гипотеза: у бега дело в ударной и уступающей нагрузке на те же мышцы, у велосипеда в усталости на одну тренировку. Прямой проверки этого я не нашёл.</p>
+</section>
+
+<section>
+  <h2>Переключатель AMPK–mTOR у людей не подтвердился</h2>
+  <p>Красивое объяснение мифа звучит так: аэробная работа включает фермент AMPK, тот тормозит mTOR, главный сигнал синтеза белка, и мышца не растёт. Схема пришла в основном из опытов на грызунах. Апро с коллегами проверили её на 8 тренированных мужчинах: интервалы на велосипеде, потом силовая. AMPK вырос примерно на 90&nbsp;%, но активность S6K1, рабочего звена пути mTOR, через 90 и 180 минут была той же, что после одной силовой. Зато выросла экспрессия MuRF1, маркера распада белка <a class="ref" href="#s9">[9]</a>. Значит, если помеха и есть, то скорее со стороны распада, чем синтеза.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 470" role="img" aria-label="Три предполагаемых пути помехи от аэробной работы к силовой. Первый: аэробная работа меньше чем за 20 минут до силовой даёт остаточное утомление, и взрывная сила растёт меньше; доказано, через 3 часа эффекта нет. Второй: AMPK растёт на 90 процентов, но торможения mTOR нет, сигнал роста S6K1 тот же; гипотеза у людей не подтвердилась. Третий: бег даёт много шагов и ударов, волокна первого типа растут меньше; предварительные данные, механизм не установлен.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="f-fg"/></marker></defs>
+        <text x="14" y="22" class="t-head">Три пути, которыми кардио может мешать</text>
+
+        <text x="14" y="56" class="t-b">1. Остаточное утомление</text>
+        <rect class="box" x="14" y="66" width="130" height="62" rx="6"/>
+        <text x="79" y="88" text-anchor="middle">аэробная</text><text x="79" y="104" text-anchor="middle">за ≤ 20 мин</text><text x="79" y="120" text-anchor="middle">до силовой</text>
+        <line class="arr" x1="148" y1="97" x2="210" y2="97" marker-end="url(#ah)"/>
+        <text x="179" y="88" text-anchor="middle" class="t-mute">хуже</text><text x="179" y="116" text-anchor="middle" class="t-mute">подходы</text>
+        <rect class="box" x="216" y="66" width="130" height="62" rx="6" style="stroke:var(--soleus);stroke-width:2"/>
+        <text x="281" y="92" text-anchor="middle">взрывная сила</text><text x="281" y="108" text-anchor="middle">растёт меньше</text>
+        <text x="14" y="150" class="t-ok">доказано:</text><text x="88" y="150">−0,31; через ≥ 3 ч нет</text>
+
+        <text x="14" y="198" class="t-b">2. Переключатель AMPK → mTOR</text>
+        <rect class="box" x="14" y="208" width="130" height="62" rx="6"/>
+        <text x="79" y="234" text-anchor="middle">AMPK</text><text x="79" y="250" text-anchor="middle">+90&#8239;%</text>
+        <line class="arr" x1="148" y1="239" x2="210" y2="239" marker-end="url(#ah)" stroke-dasharray="4 4"/>
+        <path d="M170 227 L188 251 M188 227 L170 251" stroke="var(--bad)" stroke-width="2.5" stroke-linecap="round"/>
+        <rect class="box" x="216" y="208" width="130" height="62" rx="6"/>
+        <text x="281" y="234" text-anchor="middle">сигнал роста</text><text x="281" y="250" text-anchor="middle">S6K1 тот же</text>
+        <text x="14" y="292" class="t-bad">не подтвердилось</text><text x="140" y="292">у людей</text>
+
+        <text x="14" y="340" class="t-b">3. Нагрузка бега на волокна</text>
+        <rect class="box" x="14" y="350" width="130" height="62" rx="6"/>
+        <text x="79" y="376" text-anchor="middle">бег: шаги,</text><text x="79" y="392" text-anchor="middle">удары, уступка</text>
+        <line class="arr" x1="148" y1="381" x2="210" y2="381" marker-end="url(#ah)"/>
+        <text x="179" y="372" text-anchor="middle" class="t-mute">как?</text>
+        <rect class="box" x="216" y="350" width="130" height="62" rx="6" style="stroke:var(--soleus);stroke-width:2"/>
+        <text x="281" y="376" text-anchor="middle">волокна I типа</text><text x="281" y="392" text-anchor="middle">растут меньше</text>
+        <text x="14" y="434" class="t-ten">предварительно:</text><text x="132" y="434">−0,81, только бег;</text>
+        <text x="14" y="454">механизм не установлен</text>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Схема без масштаба, моя сводка по [2], [3] и [9]. Красная рамка у того, что измерено как потеря; зачёркнутая стрелка у гипотезы, которую у людей не подтвердили. Про типы волокон: <a href="https://en.wikipedia.org/wiki/Skeletal_muscle#Muscle_fiber_types">скелетная мышца, типы волокон</a> в Википедии.</figcaption>
+  </figure>
+  <p>Ещё сильнее миф подрывает опыт Лундберга 2013 года. 10 мужчин 5 недель тренировали разгибание колена обеими ногами, 4 подхода по 7 максимальных повторений. Одна нога вдобавок за 6 часов до силовой крутила одноногий велоэргометр около 45 минут. Нога с велосипедом прибавила в объёме квадрицепса 14&nbsp;%, нога без него 8&nbsp;% <a class="ref" href="#s10">[10]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 300" role="img" aria-label="Опыт Лундберга 2013 года, прирост за 5 недель. Объём квадрицепса: велосипед плюс силовая 14 процентов, только силовая 8. Площадь волокна: 17 против 9, у одной силовой незначимо. Изометрическая сила: 9 против 11. Пиковая мощность: 29 против 24.">
+        <text x="14" y="20" class="t-head">Одна нога с велосипедом, другая без</text>
+        <g id="ch2"></g>
+      </svg>
+    </div>
+    <figcaption>Рисунок 3. Lundberg 2013, прирост за 5 недель в процентах, масштаб настоящий. Красным нога «велосипед + силовая», синим нога «только силовая». Площадь волокна в ноге без велосипеда выросла незначимо <a class="ref" href="#s10">[10]</a>.</figcaption>
+  </figure>
+  <p>Ограничения серьёзные: 10 человек, 5 недель, одно упражнение на тренажёре, велосипед и разгибание колена нагружают одну мышцу. Сила и мощность от добавки не выросли, так что прибавку объёма нельзя считать выигрышем в результате. Авторы аккуратно пишут, что интенсивную аэробную работу можно ставить перед силовой без потерь. Я бы добавил: при паузе в 6 часов.</p>
+</section>
+
+<section>
+  <h2>Что решает: пауза, приоритет, объём</h2>
+  <p>Из всего этого складываются три рычага. Первый: пауза. Взрывная сила и сила ног у тренированных проседали только в одной сессии, при разнесении на 2–3 часа эффект пропадал <a class="ref" href="#s2">[2]</a> <a class="ref" href="#s4">[4]</a>. Второй: порядок. В зонтичном обзоре порядок значимо не влиял, но тенденция в пользу силовой первой <a class="ref" href="#s6">[6]</a>, и острые данные говорят, что аэробная работа до силовой роняет силу <a class="ref" href="#s8">[8]</a>. Значит, первым идёт то, что сейчас в приоритете. Третий: объём аэробной работы. Чем чаще и дольше, тем больше потерь, хотя связь там корреляционная <a class="ref" href="#s7">[7]</a>.</p>
+  <p>В конспекте NSCA у нас записано: «одновременное развитие силы и аэробики частично конфликтует, управляется разнесением и приоритезацией». С данными это совпадает, только конфликт уже, чем звучит: он касается взрывной силы и силы ног у тренированных, а мышечная масса в нём почти не участвует.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Гипертрофия и ягодицы.</b> Кардио 2–3 раза в неделю массу не отнимает. Ставь его после силовой или в другой день. Если клиентка хочет много бега и максимум роста бёдер, велосипед для ног мягче: потери волокон I типа видны только с бегом, но данные предварительные.</li>
+    <li><b>Бегуны и трейлраннеры.</b> Силовая с бегом совместима, масса и максимальная сила растут. Прыжки и тяжёлые подходы ставь минимум через 3 часа после бега или в отдельный день, иначе страдает именно взрывная сила, ради которой их дают.</li>
+    <li><b>Единоборцы, лыжники, танцоры, игровики.</b> Им важнее всего взрывная сила, и она первой страдает в одной сессии. Скоростно-силовая работа на свежие ноги, кросс или интервалы через несколько часов или на следующий день.</li>
+    <li><b>Новички и программисты.</b> У нетренированных интерференции по силе не нашли. Две тренировки в одной, силовая и затем кардио, для них нормальный формат: экономит время и даёт и силу, и выносливость.</li>
+    <li><b>Тренированные мужчины, которые гонят 1ПМ в приседе.</b> Здесь совмещение в одной сессии реально мешает. В блок на силу разноси кардио и ноги по разным тренировкам.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Hickson. Eur J Appl Physiol 1980, контролируемое исследование, 10 недель, три группы. Реферат. <a href="https://doi.org/10.1007/BF00421333">doi:10.1007/BF00421333</a></li>
+    <li id="s2">Schumann, Feuerbacher, Sünkeler, Freitag, Rønnestad, Doma, Lundberg. Sports Med 2022, систематический обзор и мета-анализ, 43 работы, 1090 человек. Полный текст. <a href="https://doi.org/10.1007/s40279-021-01587-7">doi:10.1007/s40279-021-01587-7</a></li>
+    <li id="s3">Lundberg, Feuerbacher, Sünkeler, Schumann. Sports Med 2022, систематический обзор и мета-анализ, 15 работ, гипертрофия волокон. Реферат. <a href="https://doi.org/10.1007/s40279-022-01688-x">doi:10.1007/s40279-022-01688-x</a></li>
+    <li id="s4">Petré, Hemmingsson, Rosdahl, Psilander. Sports Med 2021, систематический обзор и мета-анализ, 27 работ, 1ПМ ног по уровню тренированности. Полный текст. <a href="https://doi.org/10.1007/s40279-021-01426-9">doi:10.1007/s40279-021-01426-9</a></li>
+    <li id="s5">Huiberts, Wüst, van der Zwaard. Sports Med 2024, систематический обзор и мета-анализ, 59 работ, 1346 человек, пол и тренированность. Реферат. <a href="https://doi.org/10.1007/s40279-023-01943-9">doi:10.1007/s40279-023-01943-9</a></li>
+    <li id="s6">Held et al. Sports Med 2026, зонтичный обзор, 17 мета-анализов, 144 работы, 1492 человека. Реферат. <a href="https://doi.org/10.1007/s40279-026-02401-y">doi:10.1007/s40279-026-02401-y</a></li>
+    <li id="s7">Wilson et al. J Strength Cond Res 2012, мета-анализ, 21 работа. Реферат. <a href="https://doi.org/10.1519/JSC.0b013e31823a3e2d">doi:10.1519/JSC.0b013e31823a3e2d</a></li>
+    <li id="s8">Markov et al. Sports Med 2022, систематический обзор и мета-анализ, 15 работ, острый эффект у тренированных мужчин. Реферат. <a href="https://doi.org/10.1007/s40279-021-01615-6">doi:10.1007/s40279-021-01615-6</a></li>
+    <li id="s9">Apró et al. Am J Physiol Endocrinol Metab 2015, рандомизированный перекрёстный опыт, 8 тренированных мужчин, биопсии. Реферат. <a href="https://doi.org/10.1152/ajpendo.00486.2014">doi:10.1152/ajpendo.00486.2014</a></li>
+    <li id="s10">Lundberg, Fernandez-Gonzalo, Gustafsson, Tesch. J Appl Physiol 2013, 10 мужчин, 5 недель, сравнение двух ног одного человека. Реферат. <a href="https://doi.org/10.1152/japplphysiol.01013.2012">doi:10.1152/japplphysiol.01013.2012</a></li>
+    <li id="s11">Конспект NSCA «Основы», ядро 2, адаптации к анаэробному тренингу. База проекта.</li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function f(v, d) { return v.toFixed(d).replace(".", ",").replace("-", "−"); }
+
+  // Рисунок 1: стандартизованные разницы, точка ± 95 % интервал
+  var g1 = document.getElementById("ch1");
+  var rows = [
+    ["Гипертрофия целой мышцы", -0.01, -0.16, 0.18],
+    ["Максимальная сила", -0.06, -0.20, 0.09],
+    ["Взрывная сила", -0.28, -0.48, -0.08],
+    ["Взрывная, в одной сессии", -0.31, -0.62, -0.01],
+    ["Сила ног, тренированные, одна сессия", -0.66, -1.08, -0.25],
+    ["Сила ног, тренированные, разные сессии", -0.10, -0.43, 0.23],
+    ["Сила ног, мужчины", -0.43, -0.64, -0.22],
+    ["Сила ног, женщины", 0.08, -0.34, 0.49],
+    ["Волокна I типа, когда кардио это бег", -0.81, -1.26, -0.36]
+  ];
+  var x0 = 20, x1 = 340, lo = -1.4, hi = 0.6;
+  function X(v) { return x0 + (x1 - x0) * (v - lo) / (hi - lo); }
+  var top = 36, step = 50, bottom = top + rows.length * step;
+  [-1.2, -0.8, -0.4, 0, 0.4].forEach(function (t) {
+    g1.appendChild(el("line", { x1: X(t), x2: X(t), y1: top, y2: bottom, "class": t === 0 ? "axis" : "grid" }));
+    g1.appendChild(el("text", { x: X(t), y: bottom + 18, "text-anchor": "middle", "class": "t-mute" }, t === 0 ? "0" : f(t, 1)));
+  });
+  rows.forEach(function (r, i) {
+    var y = top + i * step;
+    var sig = r[3] < 0 || r[2] > 0;
+    var col = sig ? "var(--soleus)" : "var(--muted)";
+    g1.appendChild(el("text", { x: 14, y: y + 17 }, r[0]));
+    var cy = y + 34;
+    g1.appendChild(el("line", { x1: X(r[2]), x2: X(r[3]), y1: cy, y2: cy, stroke: col, "stroke-width": 2, "stroke-linecap": "round" }));
+    var c = el("circle", { cx: X(r[1]), cy: cy, r: 6, fill: col, stroke: "var(--panel)", "stroke-width": 2 });
+    c.appendChild(el("title", {}, r[0] + ": " + f(r[1], 2) + " (" + f(r[2], 2) + "…" + f(r[3], 2) + ")"));
+    g1.appendChild(c);
+    var lx = X(r[3]) + 8, anchor = "start";
+    if (lx > 316) { lx = X(r[2]) - 8; anchor = "end"; }
+    g1.appendChild(el("text", { x: lx, y: cy + 5, "text-anchor": anchor, "class": "t-b" }, f(r[1], 2)));
+  });
+  g1.appendChild(el("text", { x: X(lo) , y: bottom + 40, "class": "t-mute" }, "← хуже с кардио"));
+  g1.appendChild(el("text", { x: x1, y: bottom + 40, "text-anchor": "end", "class": "t-mute" }, "лучше →"));
+
+  // Рисунок 3: Lundberg 2013, прирост в %
+  var g2 = document.getElementById("ch2");
+  var data = [["Объём квадрицепса", 14, 8], ["Площадь волокна", 17, 9], ["Изометрическая сила", 9, 11], ["Пиковая мощность", 29, 24]];
+  var bx0 = 20, bx1 = 300, vmax = 30;
+  function BX(v) { return bx0 + (bx1 - bx0) * v / vmax; }
+  g2.appendChild(el("rect", { x: 14, y: 34, width: 14, height: 8, rx: 2, "class": "f-sol" }));
+  g2.appendChild(el("text", { x: 34, y: 42 }, "велосипед + силовая"));
+  g2.appendChild(el("rect", { x: 190, y: 34, width: 14, height: 8, rx: 2, "class": "f-gas" }));
+  g2.appendChild(el("text", { x: 210, y: 42 }, "только силовая"));
+  var gtop = 58, gstep = 54, gbot = gtop + data.length * gstep;
+  [0, 10, 20, 30].forEach(function (t) {
+    g2.appendChild(el("line", { x1: BX(t), x2: BX(t), y1: gtop, y2: gbot, "class": t === 0 ? "axis" : "grid" }));
+    g2.appendChild(el("text", { x: BX(t), y: gbot + 18, "text-anchor": "middle", "class": "t-mute" }, t + (t === 30 ? " %" : "")));
+  });
+  data.forEach(function (d, i) {
+    var y = gtop + i * gstep;
+    g2.appendChild(el("text", { x: 24, y: y + 14 }, d[0]));
+    [[d[1], "f-sol", "велосипед + силовая"], [d[2], "f-gas", "только силовая"]].forEach(function (s, j) {
+      var yy = y + 20 + j * 14;
+      var w = BX(s[0]) - BX(0);
+      var bar = el("path", { d: "M" + BX(0) + " " + yy + " H" + (BX(0) + w - 3) + " a3 3 0 0 1 3 3 v6 a3 3 0 0 1 -3 3 H" + BX(0) + " Z", "class": s[1] });
+      bar.appendChild(el("title", {}, d[0] + ", " + s[2] + ": +" + s[0] + " %"));
+      g2.appendChild(bar);
+      g2.appendChild(el("text", { x: BX(s[0]) + 6, y: yy + 11, "class": "t-b" }, "+" + s[0] + " %"));
+    });
+  });
+
+  // Проверь себя
+  var questions = [
+    { q: "Клиентка тренирует ягодицы 3 раза в неделю и хочет добавить 3 пробежки по 30 минут. Боится «сжечь мышцы». Что ей сказать по данным?",
+      a: ["Бег отменит рост, оставь только ходьбу", "Можно бегать: в мета-анализах масса при добавлении кардио не страдает; бег после силовой или в другой день", "Бегать можно только натощак до силовой, чтобы не мешать синтезу белка", "Нужно удвоить объём силовой, чтобы перекрыть потери"],
+      c: 1, why: "У Шумана 2022 разница в приросте мышцы между совмещением и одной силовой −0,01, интервал на нуле. Разносить по времени стоит ради качества силовой, а если бега станет много, разумно следить за объёмом." },
+    { q: "Единоборец хочет развивать прыжок и рывок, плюс ему нужна выносливость. Как поставить кросс и плиометрику?",
+      a: ["Кросс сразу перед плиометрикой как разминку на 40 минут", "Плиометрику сразу после кросса, чтобы научиться прыгать уставшим", "Порядок неважен, интерференции нет", "Плиометрику на свежие ноги, кросс через 3 часа и больше или в другой день"],
+      c: 3, why: "Взрывная сила при совмещении растёт хуже (−0,28), значимо в одной сессии с паузой до 20 минут (−0,31) и без эффекта при разнесении на 3 часа и больше. Аэробная работа больше 30 минут перед силовой роняет силу с большим эффектом." },
+    { q: "Что показал опыт Апро 2015 года про переключатель AMPK–mTOR?",
+      a: ["AMPK вырос примерно на 90 %, но сигнал роста S6K1 после силовой был тем же", "AMPK полностью заблокировал mTOR на 3 часа", "Велосипед не изменил AMPK", "Синтез белка вырос только без велосипеда, распад не менялся"],
+      c: 0, why: "Активность S6K1 через 90 и 180 минут не отличалась между условиями. Отличие нашли в маркере распада MuRF1, он вырос только после велосипеда перед силовой." },
+    { q: "Повторение, статья 40. Что дал переход копенгагенской планки с короткого рычага на длинный по сравнению с добавкой 20 % массы тела?",
+      a: ["Длинный рычаг дал вдвое меньше", "Длинный рычаг ничего не дал, только вес", "Примерно столько же: 0,52 против 0,53 Н·м/кг", "Добавка веса снизила момент"],
+      c: 2, why: "У О’Коннор 2026 эффекты рычага и веса почти равны и складываются. Правило из статьи 40: сначала двигай опору, потом вешай блин." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var s = document.createElement("span"); s.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(s); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>
