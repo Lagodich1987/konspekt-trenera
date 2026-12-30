@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3D-анатомия · Конспект тренера</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../icon.svg">
+<meta name="claude:search" content="Интерактивный 3D-атлас мышц, костей и связок на русском с латинскими и испанскими названиями. Тело можно крутить, снимать слои, нажимать на мышцу и видеть её работу и упражнения. Второй режим: карточки, которые переворачиваются, как в Quizlet, с 3D-изображением на обороте. Тёмный экран для телефона.">
+<style>
+:root{--bg:#101011;--card:#1b1a1b;--ink:#E5D7CE;--mute:#BCADA4;--line:rgb(229 215 206/.16);--soft:rgb(229 215 206/.08);--acc:#EC6742;--accf:#C44421;--fd:"Unbounded","Arial Black",system-ui,sans-serif;--fu:"Onest",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;min-width:0;min-height:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.45 var(--fu);overflow:hidden;-webkit-text-size-adjust:100%;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:3px}
+.seg button{flex:1 0 auto;border:0;background:none;min-height:44px;padding:0 12px;border-radius:11px;color:var(--mute);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#1a1614}
+header{display:flex;gap:10px;align-items:center;padding:8px 14px}
+header .seg{flex:none}.bk{width:36px;min-height:44px;margin-left:-8px;display:grid;place-items:center;font-size:32px;color:var(--ink);text-decoration:none}header h1{margin:0;font:700 17px/1.1 var(--fd);letter-spacing:-.02em;flex:1}
+main{flex:1;position:relative;display:flex;flex-direction:column;overflow:hidden}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+</style></head><body>
+<header><a class="bk" href="../" aria-label="Назад в конспект">‹</a><h1>Анатомия</h1><div class="seg" id="tabs"><button data-t="body" aria-pressed="true">Тело</button><button data-t="cards" aria-pressed="false">Карточки</button></div></header>
+<main>
+<style>
+#body{flex:1;position:relative;display:flex;flex-direction:column}
+#stage{flex:1;position:relative;overflow:hidden}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);text-align:center;padding:20px}
+#tip{position:absolute;left:12px;right:12px;bottom:74px;max-width:440px;margin:auto;text-align:center;background:var(--ink);color:#1a1614;border-radius:16px;padding:12px 16px;font-weight:600;font-size:15px;z-index:2;pointer-events:none}
+.xt{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:14.5px}.xt a{color:#ff9470}
+.tools{position:absolute;left:12px;right:12px;top:4px;display:flex;gap:8px;pointer-events:none;z-index:2}
+.tools>*{pointer-events:auto}
+.tools button.r{min-height:44px;border:1px solid var(--line);background:rgb(27 26 27/.86);border-radius:14px;padding:0 14px;font-weight:600;font-size:15px}
+.tools .sp{flex:1}
+#layers{position:absolute;left:12px;right:12px;bottom:12px;max-width:440px;margin:auto;background:rgb(35 33 34/.92);z-index:2}
+#info{flex:none;background:var(--card);border-radius:22px 22px 0 0;padding:16px 18px calc(16px + env(safe-area-inset-bottom,0px));max-height:46%;overflow:auto}
+#info h2,.face h2{margin:0;font:500 20px/1.2 var(--fd);letter-spacing:-.01em;text-wrap:balance}
+.lat{color:var(--mute);margin:5px 0 0;font-size:15px}.lat b{color:var(--ink);font-weight:600}
+.hd{display:flex;gap:10px;align-items:flex-start}.hd>div{flex:1}
+.x{flex:none;width:44px;height:44px;margin:-8px -10px 0 0;border:0;background:none;font-size:26px;color:var(--mute)}
+.fn{margin:12px 0 0}.oi{margin:8px 0 0;color:var(--mute);font-size:15px}
+.ex{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
+.ex li{background:var(--soft);border-radius:10px;padding:6px 11px;font-size:14.5px}
+#list{position:absolute;inset:0;background:var(--bg);z-index:5;display:flex;flex-direction:column;padding:4px 14px 0}
+#list .hd{align-items:center}
+#q{flex:1;width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--soft);padding:0 14px;font-size:16px}
+#rows{overflow:auto;flex:1;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+#rows h3{font:600 15px var(--fu);color:var(--acc);margin:18px 0 4px}
+#rows button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 0;min-height:48px}
+#rows small{display:block;color:var(--mute);font-size:14px}
+</style>
+<section id="body">
+  <div id="stage"><div class="tools"><button class="r" id="find">Найти мышцу</button><span class="sp"></span><button class="r" id="turn">Повернуть</button></div><div id="tip" hidden>Нажми на мышцу, чтобы узнать, что она делает.<br>Одним пальцем крутишь, двумя приближаешь.</div><div id="wait">Загружаю тело…</div>
+  <div class="seg" id="layers"><button data-l="0" aria-pressed="true">Снаружи</button><button data-l="1" aria-pressed="false">Глубже</button><button data-l="2" aria-pressed="false">Кости</button></div></div>
+  <div id="info" hidden></div>
+</section>
+<div id="list" hidden><div class="hd"><input id="q" type="search" placeholder="Ягодичная, soleus, glúteo…" aria-label="Поиск"><button class="x" id="lx" aria-label="Закрыть" style="margin:0 -8px 0 0">×</button></div><div id="rows"></div></div>
+<style>
+#cards{flex:1;display:flex;flex-direction:column;gap:10px;padding:4px 14px calc(14px + env(safe-area-inset-bottom,0px));max-width:620px;width:100%;margin:0 auto}
+.scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;flex:none}
+.scroll button{flex:none;min-height:44px;border:1px solid var(--line);background:none;border-radius:13px;padding:0 13px;font-size:15px;color:var(--mute)}
+.scroll button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);background:rgb(236 103 66/.16)}
+#bar{height:4px;border-radius:2px;background:var(--soft);flex:none}#bar i{display:block;height:100%;width:0;border-radius:2px;background:var(--acc);transition:width .3s}
+.st{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;flex:none}
+#persp{flex:1;perspective:1400px;min-height:0;display:flex}
+#card{flex:1;border:0;text-align:left;background:var(--card);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;padding:0;position:relative;transition:transform .19s ease-in;cursor:pointer}
+.face{padding:20px;display:flex;flex-direction:column}
+.face.q{flex:1;justify-content:center;gap:16px}
+.face.q p{margin:0;font:500 clamp(20px,5.8vw,27px)/1.32 var(--fu);text-wrap:pretty}
+.hint{color:var(--mute);font-size:15px}
+.pic{position:relative;flex:1;min-height:0;background:radial-gradient(circle at 50% 42%,#2b2524,#161516 72%)}
+.face.a{flex:none;padding:14px 18px 18px;max-height:58%;overflow:auto}
+.acts{display:flex;gap:10px;flex:none}
+.acts button{flex:1;min-height:54px;border-radius:17px;border:1px solid var(--line);background:none;font-weight:600;font-size:16.5px}
+.acts .pri{background:var(--accf);border-color:var(--accf);color:#fff}
+.end{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px}.end b{font:700 44px/1 var(--fd);color:var(--acc)}
+#cred{color:var(--mute);font-size:13px;padding:14px 0}#cred a{color:var(--ink)}
+@media(max-height:620px){.face.a .oi{display:none}}
+</style>
+<section id="cards" hidden>
+  <div class="scroll" id="deck"></div>
+  <div class="scroll" id="mode"></div>
+  <div class="st"><span id="pos"></span><span id="known"></span></div><div id="bar"><i></i></div>
+  <p class="hint" id="lead" style="margin:0"></p>
+  <div id="persp"><div id="card" role="button" tabindex="0" aria-label="Перевернуть карточку"></div></div>
+  <div class="acts" id="acts"></div>
+</section>
+</main>
+<script src="../lib/three.min.js"></script>
+<script src="data.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>

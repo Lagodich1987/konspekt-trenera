@@ -1,0 +1,130 @@
+{
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* ---------- модель ---------- */
+const canvas=document.createElement('canvas'), rd=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+rd.outputEncoding=THREE.sRGBEncoding; rd.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(28,1,.05,20);
+scene.add(new THREE.HemisphereLight(0xfff4ec,0x4a3a36,.8));
+const key=new THREE.DirectionalLight(0xffffff,.95), rim=new THREE.DirectionalLight(0xffb79a,.45); scene.add(key,rim);
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),vertexColors:true,roughness:.86,metalness:0},o));
+const M={muscle:mat(0xb4594c),bone:mat(0xe9dfc6),soft:mat(0xd9cdbd),shell:mat(0x8a7a73),sel:mat(0xffa21f,{emissive:0xff6a00,emissiveIntensity:.16,roughness:.5}),
+ ghost:mat(0xe0a090,{transparent:true,opacity:.09,depthWrite:false}),dim:mat(0xb3ac9f)};
+const parts=[], byBase={};
+const top=new Set(('rectus_abdominis external_oblique latissimus_dorsi trapezius_upper trapezius_middle trapezius_lower pectoralis_major_clavicular pectoralis_major_sternocostal pectoralis_major_abdominal sternocleidomastoid deltoid_anterior deltoid_lateral deltoid_posterior biceps_brachii_long biceps_brachii_short triceps_long triceps_lateral brachioradialis flexor_carpi_radialis palmaris_longus flexor_carpi_ulnaris flexor_digitorum_superficialis extensor_carpi_radialis_longus extensor_digitorum extensor_carpi_ulnaris gluteus_maximus tensor_fasciae_latae sartorius rectus_femoris vastus_lateralis adductor_longus gracilis biceps_femoris_long semitendinosus gastrocnemius_medial gastrocnemius_lateral tibialis_anterior extensor_digitorum_longus fibularis_longus thoracolumbar_fascia iliotibial_tract linea_alba plantar_aponeurosis').split(' '));
+const D=window.DATA, of={}; D.forEach((d,i)=>{d.n=i;d.ids.forEach(x=>of[x]=d)});
+function build(){
+  const m=window.MODEL,s=atob(m.b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);m.b64='';
+  for(const [id,layer,la,off,nv,nt] of m.parts){
+    let o=off;const q=new Uint16Array(u.buffer,o,nv*3);o+=nv*6;const ix=new Uint16Array(u.buffer,o,nt*3);o+=nt*6;
+    const nn=new Int8Array(u.buffer,o,nv*3);o+=nv*3;const sh=new Uint8Array(u.buffer,o,nv);
+    const p=new Float32Array(nv*3),c=new Float32Array(nv*3);
+    for(let i=0;i<nv;i++)for(let k=0;k<3;k++){p[i*3+k]=m.lo[k]+q[i*3+k]/65535*(m.hi[k]-m.lo[k]);c[i*3+k]=.2+.8*Math.pow(sh[i]/255,1.35)}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(nn,3,true));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(new THREE.BufferAttribute(ix,1));g.computeBoundingBox();g.computeBoundingSphere();
+    const base=id.replace(/_[lr]$/,''),me=new THREE.Mesh(g);me.userData={id,base,layer,la,left:id.endsWith('_l')};scene.add(me);parts.push(me);(byBase[base]=byBase[base]||[]).push(me);
+  }
+}
+/* ---------- вид ---------- */
+let layer=0,sel=null,view={az:-20,el:4,d:4.1,x:0,y:.73,z:.09},goal=null,dirty=true;
+const HOME={az:-20,el:4,d:4.1,x:0,y:.73,z:.09};
+function paint(){
+  const ids=sel?new Set(sel.ids||[sel.base]):null, deep=sel&&sel.deep, bone=sel&&sel.g==='b';
+  for(const p of parts){const u=p.userData,on=ids&&ids.has(u.base);let vis=true,mt;
+    if(on)mt=M.sel;
+    else if(u.layer==='bones')mt=bone?M.dim:M.bone;
+    else if(deep||bone){mt=M.ghost;vis=u.layer!=='shell'&&(!bone||u.layer==='muscles')}
+    else{mt=u.layer==='muscles'?M.muscle:u.layer==='shell'?M.shell:M.soft;
+      if(layer===2)vis=false;else if(layer===1)vis=!top.has(u.base)&&u.layer!=='shell';}
+    p.visible=vis;p.material=mt;p.renderOrder=mt===M.ghost?2:on?1:0}
+  dirty=true}
+function frameFor(d){
+  const b=new THREE.Box3();for(const id of d.ids)for(const p of byBase[id]||[])if(!p.userData.left)b.union(p.geometry.boundingBox);
+  if(b.isEmpty())return HOME;const c=b.getCenter(new THREE.Vector3()),s=b.getSize(new THREE.Vector3());
+  const asp=cam.aspect||1,t=Math.tan(14*Math.PI/180);
+  return{az:d.az,el:d.ids[0]==='pelvic_floor'?-35:6,d:Math.max(1.3,Math.min(3.6,Math.max(s.y*1.55,Math.max(s.x,s.z)*1.9/asp)/(2*t)+.12)),x:c.x*.85,y:c.y,z:c.z}}
+function go(v,now){let a=((v.az-view.az+540)%360)-180;goal=Object.assign({},v,{az:view.az+a});if(now||calm){view=goal;goal=null}dirty=true}
+function pick(d,now){sel=d;paint();if(d)go(frameFor(d),now)}
+function size(){const p=canvas.parentNode;if(!p)return;const w=p.clientWidth,h=p.clientHeight;if(!w||!h)return;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=true}
+const ro=new ResizeObserver(size);
+function mount(el){if(canvas.parentNode===el)return;ro.disconnect();el.appendChild(canvas);ro.observe(el);size()}
+function tick(){requestAnimationFrame(tick);
+  if(goal){let far=0;for(const k in goal){const e=goal[k]-view[k];view[k]+=e*.14;far=Math.max(far,Math.abs(e)*(k==='az'||k==='el'?.01:1))}if(far<.002){view=goal;goal=null}dirty=true}
+  if(!dirty||!canvas.isConnected)return;dirty=false;
+  const a=view.az*Math.PI/180,e=view.el*Math.PI/180,ce=Math.cos(e);
+  let d=view.d;if(view===HOME||d>=4.09){const t=Math.tan(14*Math.PI/180);d=Math.max(d,.78/(2*t*cam.aspect))}
+  cam.position.set(view.x+Math.sin(a)*ce*d,view.y+Math.sin(e)*d,view.z+Math.cos(a)*ce*d);cam.lookAt(view.x,view.y,view.z);
+  key.position.set(Math.sin(a-.6)*3,3+view.y,Math.cos(a-.6)*3);rim.position.set(Math.sin(a+2.5)*3,2,Math.cos(a+2.5)*3);
+  rd.render(scene,cam)}
+/* ---------- пальцы ---------- */
+const pts=new Map();let moved=0,pinch=0,midY=0;
+canvas.addEventListener('pointerdown',e=>{if(!$('#tip').hidden){$('#tip').hidden=true;K.hint=1;save()}canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;else{moved=99;pinch=0}goal=null});
+canvas.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===1){moved+=Math.abs(dx)+Math.abs(dy);view=Object.assign({},view,{az:view.az-dx*.45,el:Math.max(-40,Math.min(60,view.el+dy*.3))})}
+  else{const [a,b]=[...pts.values()],r=Math.hypot(a[0]-b[0],a[1]-b[1]),my=(a[1]+b[1])/2;if(pinch){view=Object.assign({},view,{d:Math.max(.6,Math.min(5,view.d*pinch/r)),y:Math.max(0,Math.min(1.65,view.y+(my-midY)/canvas.clientHeight*view.d*.5))})}pinch=r;midY=my}
+  dirty=true});
+const up=e=>{if(pts.delete(e.pointerId)&&!pts.size&&moved<9&&e.type==='pointerup')tap(e);pinch=0};
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
+canvas.addEventListener('wheel',e=>{e.preventDefault();view=Object.assign({},view,{d:Math.max(.6,Math.min(5,view.d*Math.exp(e.deltaY*.001)))});dirty=true},{passive:false});
+const ray=new THREE.Raycaster();
+function tap(e){
+  if(tab==='cards'){flip();return}
+  const r=canvas.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);
+  const h=ray.intersectObjects(parts.filter(p=>p.visible&&p.material!==M.ghost))[0]||ray.intersectObjects(parts.filter(p=>p.visible))[0];
+  if(!h){close();return}const u=h.object.userData,d=of[u.base];if(d)show(d,true);else{sel={base:u.base};paint();info(null,u.la)}}
+/* ---------- тело ---------- */
+const names=d=>`<h2>${esc(d.ru)}</h2><p class="lat"><i>${esc(d.la)}</i> · <b lang="es">${esc(d.es)}</b></p>`;
+const ext=d=>{const e=EXTRA[d.ids[0]];return e?`<p class="xt"><b>Сверх курса.</b> ${esc(e[0])} <a href="${e[2]}" target="_blank" rel="noopener">${esc(e[1])}</a></p>`:''};
+const more=d=>`<p class="fn">${esc(d.fn)}</p><p class="oi">${esc(d.oi)}</p>${d.ex.length?`<ul class="ex">${d.ex.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${ext(d)}`;
+function info(d,la){const el=$('#info');el.hidden=false;el.scrollTop=0;el.innerHTML=`<div class="hd"><div>${d?names(d):`<h2><i>${esc(la)}</i></h2><p class="lat">Описания для этой структуры пока нет</p>`}</div><button class="x" id="ix" aria-label="Закрыть">×</button></div>${d?more(d):''}`;$('#ix').onclick=close}
+function show(d,stay){$('#tip').hidden=true;info(d);size();sel=d;paint();const f=frameFor(d);if(stay&&!d.deep){f.az=view.az;f.el=view.el;f.d=Math.min(view.d,Math.max(f.d,1.6))}go(f)}
+function close(){sel=null;$('#info').hidden=true;size();paint();go(HOME)}
+$('#layers').onclick=e=>{const b=e.target.closest('button');if(!b)return;layer=+b.dataset.l;sel=null;$('#info').hidden=true;press('#layers',b);paint()};
+$('#turn').onclick=()=>go(Object.assign({},goal||view,{az:(goal||view).az+180.001}));
+const press=(p,b)=>document.querySelectorAll(p+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+function rows(){const q=$('#q').value.trim().toLowerCase().replace(/ё/g,'е');$('#rows').innerHTML=Object.entries(GROUPS).map(([g,t])=>{const l=D.filter(d=>d.g===g&&(d.ru+' '+d.la+' '+d.es+' '+d.ex.join(' ')).toLowerCase().replace(/ё/g,'е').includes(q));return l.length?`<h3>${t}</h3>`+l.map(d=>`<button data-n="${d.n}">${esc(d.ru)}<small>${esc(d.la)} · ${esc(d.es)}</small></button>`).join(''):''}).join('')+`<p id="cred">Модель тела: human-muscle-rig © 2026 Robin Neubauer, лицензия <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, изменена: убрана анимация, сжаты данные. Основа: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/">BodyParts3D</a>, © The Database Center for Life Science, CC BY 4.0.</p>`}
+$('#find').onclick=()=>{$('#list').hidden=false;rows()};$('#lx').onclick=()=>$('#list').hidden=true;$('#q').oninput=rows;
+$('#rows').onclick=e=>{const b=e.target.closest('button');if(b){$('#list').hidden=true;show(D[b.dataset.n])}};
+/* ---------- карточки ---------- */
+let tab='body',deck='all',mode='fn',run=[],at=0,back=false,ok=0,again=[],K={};
+try{K=JSON.parse(localStorage.getItem('lag-anat')||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('lag-anat',JSON.stringify(K))}catch(e){}};
+const MODES={fn:'Работа → мышца',pic:'Картинка → название',es:'Русский → испанский'};
+const LEAD={fn:'Прочитай, что делает мышца, вспомни название, переверни.',pic:'Посмотри, что подсвечено жёлтым, назови, переверни.',es:'Вспомни испанское название. Нужно, если учишься в Испании.'};
+const kid=d=>mode+':'+d.ids[0], pool=()=>D.filter(d=>deck==='all'||d.g===deck);
+$('#deck').innerHTML=[['all','Всё'],...Object.entries(GROUPS)].map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===deck}">${t}</button>`).join('');
+$('#mode').innerHTML=Object.entries(MODES).map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
+$('#deck').onclick=e=>{const b=e.target.closest('button');if(b){deck=b.dataset.k;press('#deck',b);start()}};
+$('#mode').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.k;press('#mode',b);start()}};
+/* коробки: 0 новая, 1–3 знал столько раз подряд; сначала то, что знаешь хуже */
+function start(list){run=list||pool().map(d=>[(K[kid(d)]||0)+Math.random()*.9,d]).sort((a,b)=>a[0]-b[0]).slice(0,12).map(x=>x[1]);at=0;ok=0;again=[];back=false;draw()}
+function draw(){
+  const p=pool(),c=$('#card'),d=run[at];$('#known').textContent='Знаю уверенно: '+p.filter(x=>(K[kid(x)]||0)>=3).length+' из '+p.length;
+  $('#bar i').style.width=run.length?at/run.length*100+'%':'0';
+  if(!d){$('#pos').textContent='Подход закончен';canvas.remove();c.innerHTML=`<div class="end"><b>${ok} из ${run.length}</b><span>${again.length?'Остальные вернутся первыми.':'Чисто. Можно брать следующие.'}</span></div>`;
+    $('#acts').innerHTML=(again.length?`<button id="rep">Повторить ошибки: ${again.length}</button>`:'')+'<button class="pri" id="nx">Ещё подход</button>';if($('#rep'))$('#rep').onclick=()=>start(again);$('#nx').onclick=()=>start();return}
+  $('#pos').textContent=`${at+1} из ${run.length}`;$('#lead').textContent=LEAD[mode];$('#lead').hidden=at>0||back;
+  const b=d.g==='b',s=d.g==='c';
+  if(!back){canvas.remove();
+    c.innerHTML=mode==='pic'?'<div class="pic"></div><div class="face a"><span class="hint">Что подсвечено?</span></div>':`<div class="face q"><p>${esc(mode==='fn'?d.q:d.ru)}</p><span class="hint">${mode==='es'?'Как это по-испански?':b?'Какая это кость?':s?'Что это?':'Какая это мышца?'}</span></div>`;
+    if(mode==='pic'){mount(c.querySelector('.pic'));pick(d,true)}
+    $('#acts').innerHTML='<button class="pri" id="fl">Перевернуть</button>';$('#fl').onclick=flip}
+  else{c.innerHTML=`<div class="pic"></div><div class="face a">${mode==='es'?`<h2 lang="es">${esc(d.es)}</h2><p class="lat">${esc(d.ru)} · <i>${esc(d.la)}</i></p>`:names(d)}<p class="fn">${esc(d.fn)}</p><p class="oi">${esc(d.oi)}</p>${ext(d)}</div>`;
+    mount(c.querySelector('.pic'));layer=0;pick(d,true);
+    $('#acts').innerHTML='<button id="no">Не знал</button><button class="pri" id="ye">Знал</button>';$('#no').onclick=()=>mark(0);$('#ye').onclick=()=>mark(1)}
+}
+let busy=false;
+function turn(f){if(busy)return;const c=$('#card');if(calm){f();return}busy=true;c.style.transform='rotateY(90deg)';setTimeout(()=>{f();c.style.transition='none';c.style.transform='rotateY(-90deg)';c.offsetWidth;c.style.transition='';c.style.transform='';busy=false},190)}
+function flip(){if(!run[at])return;turn(()=>{back=!back;draw()})}
+function mark(y){if(busy)return;const d=run[at],k=kid(d);K[k]=y?Math.min(3,(K[k]||0)+1):0;save();if(y)ok++;else again.push(d);turn(()=>{at++;back=false;draw()})}
+$('#card').onclick=e=>{if(e.target!==canvas&&!e.target.closest('a'))flip()};
+$('#card').onkeydown=e=>{if(e.target===$('#card')&&(e.key===' '||e.key==='Enter')){e.preventDefault();flip()}};
+addEventListener('keydown',e=>{if(tab!=='cards'||!back)return;if(e.key==='1')mark(0);if(e.key==='2')mark(1)});
+const goTab=b=>{if(!b||b.dataset.t===tab)return;tab=b.dataset.t;press('#tabs',b);$('#body').hidden=tab!=='body';$('#cards').hidden=tab!=='cards';$('#list').hidden=true;
+  if(tab==='body'){mount($('#stage'));sel=null;$('#info').hidden=true;layer=0;press('#layers',$('#layers button'));paint();go(HOME,true)}else start()};
+$('#tabs').onclick=e=>goTab(e.target.closest('button'));
+/* ссылки из конспекта: #gluteus_maximus открывает мышцу, #cards-n открывает колоду */
+function link(){const h=location.hash.slice(1),d=of[h],m=h.match(/^cards-(\w+)$/);if(d){if(tab!=='body')goTab($('#tabs [data-t=body]'));show(d)}else if(m&&(GROUPS[m[1]]||m[1]==='all')){deck=m[1];{const b=$(`#deck [data-k="${deck}"]`);press('#deck',b);setTimeout(()=>b.parentNode.scrollLeft=b.offsetLeft-60)}if(tab==='cards')start();else goTab($('#tabs [data-t=cards]'))}}
+addEventListener('hashchange',link);
+setTimeout(()=>{try{build();$('#wait').remove();mount($('#stage'));paint();tick();link();if(!sel&&tab==='body'&&!K.hint)$('#tip').hidden=false}catch(e){$('#wait').textContent='Не получилось показать модель на этом устройстве. Карточки с текстом работают.';console.error(e)}},30);
+window.__a={show:n=>show(D.find(d=>d.ids[0]===n)),D,parts,byBase,pick:n=>pick(D.find(d=>d.ids[0]===n),true)};
+}

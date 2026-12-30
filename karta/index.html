@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#2160d6">
+<meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../icon.svg">
-<title>Карта энергообеспечения мышцы</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;800&display=swap">
+<title>Путь энергии</title>
+<meta name="claude:search" content="Карта энергообмена мышцы в виде схемы метро: станции — молекулы, перегоны — ферменты, три уровня подробности, страница у каждой станции. К каждой линии есть 3D-мультик по шагам: жир, гликоген, глюкоза, лактат, кетоны, аминокислоты, креатинфосфат, цикл Кребса, дыхательная цепь, печень, кислород, митохондрия и саркомер. Серии связаны между собой ссылками «куда ушло».">
 <style>
 /* VOICE: точный учебник биохимии без снисхождения, короткие тренерские выводы
    IDEA: схема метро — линии это пути обмена, станции это молекулы, пересадки это узлы (Г-6-Ф, пируват, ацетил-КоА)
@@ -77,6 +76,123 @@ body[data-lv="1"] .lvph2,body[data-lv="1"] .lvph3,body[data-lv="2"] .lvph3{displ
 .totop.on{opacity:1;pointer-events:auto}body.inroute .totop{bottom:82px}
 .more{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 </style>
+<style>
+#app,#films,#sheet{--bg:light-dark(#fff,#0f1217);--ink:light-dark(#14171d,#e8ebf1);--mut:light-dark(#5c6470,#9aa3b2);--line:light-dark(#e3e6ec,#262b35);--card:light-dark(#f5f7fa,#171b22);--stage:light-dark(#e9eef5,#12161e);--aa:light-dark(#8a5a2b,#c99462);--z1:light-dark(#fdf0ef,#24161a);--z2:light-dark(#f8e3dc,#2e1c1c);--z3:light-dark(#fff4dc,#2b2414);--z4:light-dark(#f6f7f9,#151920);--z5:light-dark(#e3ecfd,#141d2e);--z6:light-dark(#d6e3fc,#18233a);
+--ph:light-dark(#a87400,#f0b429);--gl:light-dark(#d9342b,#ff6b5e);--kr:light-dark(#2160d6,#5b93ff);--et:light-dark(#7344cf,#a985ff);--la:light-dark(#cf3a80,#ff79b4);--gc:light-dark(#6b7280,#9aa3b2);--fa:light-dark(#c75f00,#ff9a3c);--ke:light-dark(#0b8a7e,#2fd3c1);--ok:light-dark(#137a3a,#4cd07d);--bad:light-dark(#c62828,#ff7070);--acc:var(--ink)}
+:where(#app,#films,#sheet) button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:where(#app,#films,#sheet) button:focus-visible,:where(#app,#films,#sheet) a:focus-visible{outline:3px solid var(--kr);outline-offset:2px}
+:where(#app,#films,#sheet) svg{width:22px;height:22px;display:block}
+#app{height:100vh;height:100svh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+#top{display:flex;gap:8px;align-items:center;padding:8px 12px}
+:where(#app,#films,#sheet) .depth{flex:1;max-width:420px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--line);border-radius:12px;padding:3px;background:var(--card)}
+:where(#app,#films,#sheet) .depth button{min-height:38px;border-radius:9px;font-weight:700;font-size:15px}
+:where(#app,#films,#sheet) .depth button[aria-pressed=true]{background:var(--kc);color:#1d1f24}
+body[data-lv="1"] :where(#app,#films,#sheet){--kc:light-dark(#8cc79d,#7fba8f)}
+body[data-lv="2"] :where(#app,#films,#sheet){--kc:light-dark(#e6c662,#d9bc63)}
+body[data-lv="3"] :where(#app,#films,#sheet){--kc:light-dark(#e2968b,#d98d82)}
+:where(#app,#films,#sheet) .ic{width:44px;height:44px;flex:none;border-radius:12px;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:800}
+:where(#app,#films,#sheet) .help{margin-left:auto;font-size:18px}
+:where(#app,#films,#sheet) .top{display:flex;gap:8px;align-items:center;padding:8px 12px}
+#stage{position:relative;overflow:hidden;touch-action:none;background:radial-gradient(110% 90% at 50% 40%,var(--bg),var(--stage))}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#veil{position:absolute;inset:0;background:var(--stage);opacity:0;pointer-events:none}
+#lb{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+:where(#app,#films,#sheet) .lb{position:absolute;left:0;top:0;white-space:nowrap;font-size:13.5px;font-weight:700;line-height:1.2;padding:4px 9px;border-radius:8px;background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--c);border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);opacity:0;transition:opacity .25s}
+:where(#app,#films,#sheet) .lb.mu{background:none;border-color:transparent;font-weight:600;font-size:13px;color:var(--mut)}
+:where(#app,#films,#sheet) .lb.mu.on{background:var(--kr);color:#fff}
+#cnt{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;max-width:calc(100% - 16px);background:color-mix(in srgb,var(--bg) 92%,transparent);border-radius:9px;padding:4px 11px;font-size:13.5px;pointer-events:none}
+#c2{position:absolute;inset:0;width:100%;height:100%;display:block}
+#s3{position:absolute;inset:0}
+#cnt i{display:inline-block;width:1px;height:12px;background:var(--mut);margin:0 9px;vertical-align:-1px}
+#cnt{border:1.5px solid var(--line)}
+#load{position:absolute;left:0;right:0;top:40%;text-align:center;color:var(--mut)}
+#panel{padding:8px 12px 10px;border-top:1px solid var(--line)}
+#ttl{display:flex;align-items:center;gap:8px;min-height:36px;width:100%;text-align:left;font-size:17px;padding:0}
+#ttl i{width:26px;height:8px;border-radius:4px;flex:none}
+#ttl b{font-weight:800}
+#ttl span{color:var(--mut);font-size:14px;margin-left:auto}
+#ttl::after{content:"";width:8px;height:8px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none;margin:0 4px}
+#cap{height:72px;overflow:auto;font-size:17px;line-height:1.32;font-weight:500;margin:2px 0 4px}
+body[data-lv="3"] #cap{height:94px}
+#bar{position:relative;height:34px}
+#segs{position:absolute;inset:12px 0;display:flex;gap:3px}
+#segs i{background:color-mix(in srgb,var(--c) 24%,var(--bg));border-radius:5px;overflow:hidden}
+#segs b{display:block;height:100%;width:0;background:var(--c)}
+#seek{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#bar:focus-within{outline:3px solid var(--kr);border-radius:8px}
+#ctl{display:flex;align-items:center;gap:8px}
+#play{width:58px;height:50px;border-radius:14px;background:var(--ink);color:var(--bg);display:grid;place-items:center}
+#play svg{width:26px;height:26px}
+#rate{font-size:15px}
+#test{margin-left:auto;min-height:50px;padding:0 9px;font-size:15px;border-radius:14px;border:2px solid var(--ink);font-weight:800;white-space:nowrap}
+#test.hot{background:var(--kr);border-color:var(--kr);color:light-dark(#fff,#0b1220)}
+@media (max-height:640px) and (orientation:portrait){#cap{height:74px;font-size:15.5px}}
+@media (min-width:860px){#cap{height:52px;max-width:90ch}body[data-lv="3"] #cap{height:56px}#panel{padding:10px 20px 16px}}
+:where(#app,#films,#sheet) .sts button{position:relative;display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:8px;border-radius:10px;font-size:15px}
+:where(#app,#films,#sheet) .sts b{display:block;font-size:16px}
+:where(#app,#films,#sheet) .sts button.on{background:var(--card)}
+:where(#app,#films,#sheet) .sts button i{width:22px;height:22px;flex:none;border-radius:50%;border:4px solid var(--ink);background:var(--bg);position:relative;z-index:1}
+:where(#app,#films,#sheet) .sts button::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:6px;background:var(--c)}
+:where(#app,#films,#sheet) .sts button:first-child::before{top:14px}
+:where(#app,#films,#sheet) .sts button:last-child::before{bottom:auto;height:14px}
+#list{padding:0 12px}
+#list h2{font-size:18px;font-weight:800;margin:20px 2px 8px}
+:where(#app,#films,#sheet) .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px}
+#sheet{width:min(560px,100%);max-width:100%;max-height:88svh;margin:auto auto 0;border:0;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);padding:18px 18px 24px}
+#sheet::backdrop{background:rgba(10,14,22,.45)}
+@media(min-width:700px){#sheet{margin:auto;border-radius:22px}}
+#shx{position:absolute;right:10px;top:10px;border:0}
+#sheet h2{font-size:22px;line-height:1.18;margin:0 44px 12px 0;font-weight:800}
+#sheet h3{font-size:17px;margin:22px 0 6px}
+#sheet p{margin:0 0 10px}
+:where(#app,#films,#sheet) .lvn{color:var(--mut);font-size:14.5px;margin-right:44px!important}
+:where(#app,#films,#sheet) .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;text-align:left;padding:9px 12px;margin:0 0 8px;border:1.5px solid var(--line);border-radius:12px;font-weight:500}
+:where(#app,#films,#sheet) .opt span{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--card);font-weight:800}
+:where(#app,#films,#sheet) .opt:disabled{color:var(--ink);cursor:default}
+:where(#app,#films,#sheet) .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+:where(#app,#films,#sheet) .opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 9%,var(--bg))}
+:where(#app,#films,#sheet) .ex{padding-top:6px}
+:where(#app,#films,#sheet) .gob,:where(#app,#films,#sheet) .alt{display:block;width:100%;min-height:52px;border-radius:13px;font-weight:700;margin-top:8px;padding:8px 14px}
+:where(#app,#films,#sheet) .gob{background:var(--kr);color:light-dark(#fff,#0b1220)}
+:where(#app,#films,#sheet) .alt{border:2px solid var(--line)}
+:where(#app,#films,#sheet) .key{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px 10px;align-items:center;margin:0 0 14px}
+:where(#app,#films,#sheet) .key i{width:22px;height:22px;border-radius:50%;background:var(--k);border:1px solid rgba(0,0,0,.15);justify-self:center}
+#sheet a{color:var(--kr)}
+#sheet li{margin:.35em 0}
+#s3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ser{flex:1;display:flex;align-items:center;gap:8px;font-size:18px}
+#ser i{width:26px;height:8px;border-radius:4px;flex:none}
+#ser b{font-weight:800;line-height:1.1}
+#ser small{font-size:13.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--kc);color:#1d1f24}
+#list .g{grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:14px 10px;align-items:start}
+:where(#app,#films,#sheet) .next{display:flex!important;align-items:center;gap:12px;text-align:left;padding:8px!important;font-size:18px}
+:where(#app,#films,#sheet) .next img{width:104px;height:72px;object-fit:cover;border-radius:9px}
+:where(#app,#films,#sheet) .next small{display:block;font-size:13.5px;font-weight:500}
+:where(#app,#films,#sheet) .md{grid-template-columns:1fr 1fr!important}
+:where(#app,#films,#sheet) .depth.md button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#play{flex:1;max-width:220px;min-width:84px;width:auto}
+#play.nx3{background:var(--kr);color:light-dark(#fff,#0b1220);display:flex;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:17px}
+#play.nx3 svg{width:20px;height:20px}
+#test{margin-left:0}
+#cap{height:96px}
+body[data-lv="3"] #cap{height:118px}
+@media (min-width:860px){#cap,body[data-lv="3"] #cap{height:58px}#test{margin-left:auto}}
+#app,#films,#sheet{font:16px/1.45 "Golos Text",system-ui,sans-serif}#app *,#sheet *,#films *{box-sizing:border-box}
+#app [hidden],#app[hidden],#go3[hidden]{display:none!important}
+#app{position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--ink);height:100%;height:100dvh;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)!important}
+#app #top,#app header.top{padding:8px 12px;max-width:none;margin:0;display:flex}#app #stage,#app #panel,#app header.top{grid-column:1!important}
+html.in3d{overflow:hidden}html.in3d body{overflow:hidden}html.in3d .totop,html.in3d .rnav{display:none}
+#films{margin:22px 0 6px}#films h2{margin:0 0 .25em}#films h3{font-size:18px;margin:20px 0 8px}#films>p{margin:0 0 12px}
+#mode{max-width:400px}#films #list{padding:0}#ser b{min-width:0}#ser small{flex:none;white-space:nowrap}#ser{min-width:0}#ttl span{white-space:nowrap;flex:none}#ttl b{min-width:0;line-height:1.15}@media(max-width:480px){#ser small{display:none}}
+#films .card{display:block;padding:0;text-align:left;border-radius:14px;color:var(--ink)}#films .po{display:block;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/11;background:var(--card);border-bottom:7px solid var(--c)}#films .po img{width:100%;height:100%;object-fit:cover;display:block}#films em{position:absolute;right:7px;bottom:7px;display:flex;align-items:center;gap:4px;font-style:normal;font-weight:700;font-size:13px;padding:2px 7px;border-radius:7px;background:rgba(18,21,28,.78);color:#fff}#films em svg{width:15px;height:15px;color:#7fe0a0}#films .card b{display:block;margin:7px 4px 0;font-size:17px;line-height:1.2}#films .card small{display:block;margin:0 4px;font-size:14px;line-height:1.3;color:var(--mut)}
+.play3{display:flex;align-items:center;gap:12px;width:100%;max-width:520px;min-height:72px;margin:12px 0;padding:8px 14px 8px 8px;border:2px solid var(--c);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}.play3 img{width:92px;height:62px;object-fit:cover;border-radius:9px}.play3 span{flex:1;min-width:0}.play3 b{display:block;font-size:17px;line-height:1.2}.play3 small{font-size:14px;color:var(--mut)}.play3 svg{width:26px;height:26px;color:var(--c);flex:none}
+#chips{display:flex;gap:8px;overflow-x:auto;min-height:44px;margin:0 -12px 2px;padding:2px 12px;scrollbar-width:none}#chips::-webkit-scrollbar{display:none}#chips button{flex:none;min-height:40px;padding:0 13px;border-radius:11px;border:2px solid var(--c,var(--line));font-weight:700;font-size:14.5px}#chips .stn{border:1.5px solid var(--line);font-weight:600;color:var(--mut)}#chips .ret{border-color:var(--ink)}#chips .nt{border:1.5px dashed var(--mut);color:var(--ink)}.nsrc{display:block;font-size:14px;line-height:1.7;margin:4px 0 6px}#notes{margin:26px 0 0;border-top:1.5px solid var(--line);padding-top:6px}#notes summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}#notes summary::before{content:'*';font-size:22px;line-height:1;padding-top:6px}#notes ol,#notes ul{padding-left:24px;margin:4px 0 14px}#notes li{margin:0 0 12px}#notes .nwh{color:var(--mut)}#notes a,.nsrc a{color:var(--kr)}
+#cap{height:92px}
+#app .wt{height:4px;margin:0 0 5px;border-radius:2px;overflow:hidden;background:var(--line);visibility:hidden}#app .wt.on{visibility:visible}#wait{display:block;height:100%;background:var(--ink);transform:scaleX(0);transform-origin:0 50%}
+@media (max-height:640px) and (orientation:portrait){#cap{height:74px}}
+
+</style>
+<style>#films{scroll-margin-top:96px}</style>
 </head>
 <body>
 <div id="home">
@@ -129,9 +245,11 @@ body[data-lv="2"] .lvsw .knob{transform:translateX(100%)}body[data-lv="3"] .lvsw
   <p class="lvdesc" id="lvdesc"></p>
   <p class="simnote">① ② ③ — три энергосистемы курса. Они работают <b>одновременно</b>, а не включаются по очереди: меняется только доля каждой. Таблицы «8–12 секунд, потом 1–2 минуты» показывают, какая система главная по скорости, а не расписание запуска.</p>
   <div class="legend" id="legend"></div>
+  <div id="go3" hidden></div>
 
   <div class="mapbox" id="karta"><svg id="map" class="mp" viewBox="0 0 1040 720" role="img" aria-label="Схема метро энергообмена мышечной клетки"></svg></div>
   <p class="hint">На телефоне карту можно листать вбок. Каждая станция — ссылка на подробную страницу.</p>
+  <section id="films"><h2>Мультики в 3D</h2><p>По одной теме за раз. После каждого шага картинка замирает, чтобы ты успел прочитать, и едет дальше сама. Сложность та же, что у карты: переключатель наверху. Нажми на линию в легенде или открой любую станцию, там тоже есть кнопка в 3D.</p><div id="list"></div></section>
   <div class="how">
     <h2>Главная идея</h2>
     <figure class="gfig" id="bigfig"></figure>
@@ -216,6 +334,20 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;p
 </div>
 <div id="view" hidden></div>
 <button class="totop" id="totop" aria-label="Наверх">↑ Наверх</button>
+<div id="app" hidden>
+<header class="top"><button class="ic" id="back" aria-label="К карте"></button><div id="ser"></div><button class="ic" id="rate" aria-label="Скорость">1×</button><button class="ic help" aria-label="Что есть что">?</button></header>
+<div id="stage" aria-label="Мультик. Нажми, чтобы остановить."><div id="s3"></div><div id="veil"></div><div id="lb"></div><div id="cnt" hidden></div><div id="load" hidden></div></div>
+<section id="panel"><button id="ttl" aria-label="Список станций"></button><div id="cap"></div><div id="chips"></div><div class="wt"><i id="wait"></i></div>
+<div id="bar"><div id="segs"></div><input id="seek" type="range" min="0" max="1" step="0.05" value="0" aria-label="Перемотка"></div>
+<div id="ctl"><button class="ic" id="prev" aria-label="Предыдущий шаг"></button><button id="play" aria-label="Смотреть"></button><button class="ic" id="next" aria-label="Следующий шаг"></button><button id="test">Проверить себя</button></div></section>
+</div>
+<dialog id="sheet"><button class="ic" id="shx" aria-label="Закрыть"></button><div id="shc"></div></dialog>
+<template id="tplHelp"><h2>Что есть что</h2><div class="key">
+<i style="--k:#e8730c"></i><span>углерод топлива</span><i style="--k:#7a8aa6"></i><span>углерод носителя в цикле Кребса</span><i style="--k:#e0559a"></i><span>фосфат</span><i style="--k:#58aef0"></i><span>водород, его возят такси</span><i style="--k:#0ea596"></i><span>такси НАД</span><i style="--k:#d9a900"></i><span>такси ФАД, даёт меньше АТФ</span><i style="--k:#2f6fe0"></i><span>КоА, ручка для топлива</span><i style="--k:#3fa35c"></i><span>азот</span><i style="--k:#8a5cd6"></i><span>натрий</span><i style="--k:#2bb38c"></i><span>калий</span><i style="--k:#33c4e6"></i><span>кальций</span><i style="--k:#ff4d5e"></i><span>протоны H⁺</span><i style="--k:#e5484d"></i><span>кислород</span></div>
+<h3>Как смотреть</h3><p>Сложность выбирается переключателем над картой, до начала серии. После каждого шага картинка замирает на время чтения, тёмная полоска показывает, сколько осталось, и мультик едет дальше сам. Кнопка «* Сноска» есть у шагов с оговоркой: там спорное место или упрощение и ссылки на источники. Нужно больше времени — нажми на экран, он встанет на паузу. Общую скорость меняет кнопка «1×» вверху. Веди пальцем, чтобы повернуть, своди два пальца, чтобы приблизить. «Проверить себя» спрашивает о той станции, на которой ты остановился. Нажми на её название, чтобы увидеть все станции серии.</p>
+<h3>Что здесь условно</h3><p>Молекулы увеличены, время сжато, лишние атомы не показаны. Щель между мембранами внизу митохондрии шире настоящей, чтобы были видны протоны. В мышце митохондрии часто соединены в сеть, здесь показана одна. Кислород нарисован одним атомом, это половина молекулы O₂.</p>
+<h3>Глубже по теме</h3><ul><li><a href="../anatomiya/">3D-анатомия и карточки</a></li></ul>
+<h3>Источники</h3><p>Berg и др., Biochemistry (гл. 16–22); Mookerjee, 2017 (выход АТФ); Bogdanis, 1995 (креатинфосфат); Robergs, 2004 и Brooks, 2018 (лактат); Maunder, 2018 (жир и карнитин); Davies, 2011 и Strauss, 2008 (ряды АТФ-синтаз на рёбрах крист); Nielsen, 2017 (плотность крист у спортсменов); Glancy, 2015 (сеть митохондрий в мышце); Barclay, 2015 (на что уходит АТФ). Источники к серии «Нерв» и спорным местам собраны в сносках под списком мультиков. В курсе Body Coach на глюкозу дают 36–38 АТФ, здесь современная оценка 30–32.</p><p>Лёша Лагодич</p></template>
 <script src="st.js"></script>
 <script src="fg.js"></script>
 <script>
@@ -319,7 +451,7 @@ const MAPH=h;
 const SECN={};
 const LVN=[['Тренер','●○○'],['Глубже','●●○'],['Наука','●●●']];
 const LVD=['Тренер: главное для работы и для теста курса — картинка, суть, тренерский вывод.','Глубже: плюс механизмы, баланс энергии, промежуточные молекулы и связи на карте.','Наука: всё — ферменты на карте, регуляция, цифры и источники.'];
-let LV=3;try{LV=+(localStorage.getItem('energomap-lv')||3)}catch(e){}
+let LV=1;try{LV=+(localStorage.getItem('energomap-lv')||1)}catch(e){}
 const lvHTML=()=>'<span class="knob" aria-hidden="true"></span>'+LVN.map(([n,d],i)=>`<button data-lv="${i+1}" aria-pressed="${LV==i+1}"><i>${d}</i>${n}</button>`).join('');
 const applyLv=()=>{document.body.dataset.lv=LV;document.querySelectorAll('.lvsw').forEach(w=>w.innerHTML=lvHTML());const d=document.getElementById('lvdesc');if(d)d.textContent=LVD[LV-1]};applyLv();
 document.addEventListener('click',e=>{const b=e.target.closest('.lvsw button,[data-setlv]');if(!b)return;LV=+(b.dataset.lv||b.dataset.setlv);try{localStorage.setItem('energomap-lv',LV)}catch(e){}applyLv()});
@@ -540,9 +672,9 @@ function pz(sv){let vb=sv.getAttribute('viewBox').split(' ').map(Number);const c
  const box=sv.parentElement;box.querySelector('.mz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.z=='c'){vb=[+sv.dataset.x-190,+sv.dataset.y-105,380,210];set()}else zoom(+b.dataset.z)});}
 function route(){const hs=decodeURIComponent(location.hash.slice(1));let m;
- if((m=hs.match(/^st-(.+)$/))&&byId[m[1]]){show(page(m[1]));return}
+ if((m=hs.match(/^st-(.+)$/))&&byId[m[1]]){show(page(m[1]));window.F3?.(m[1]);return}
  if((m=hs.match(/^fe-([a-z0-9]+)$/))&&FE[m[1]]){show(fpage(m[1]));return}
- if((m=hs.match(/^rt-([a-z]+)-(\d+)$/))&&RT[m[1]]){const r=RT[m[1]],k=Math.min(Math.max(+m[2],1),r.s.length);show(page(r.s[k-1][0],r,k));return}
+ if((m=hs.match(/^rt-([a-z]+)-(\d+)$/))&&RT[m[1]]){const r=RT[m[1]],k=Math.min(Math.max(+m[2],1),r.s.length);show(page(r.s[k-1][0],r,k));window.F3?.(r.s[k-1][0]);return}
  view.hidden=true;home.hidden=false;document.body.classList.remove('inroute');const el=hs&&document.getElementById(hs);if(el)el.scrollIntoView();else window.scrollTo(0,homeY)}
 window.addEventListener('hashchange',route);route();
 const tt=document.getElementById('totop');
@@ -550,5 +682,10 @@ const onScroll=()=>tt.classList.toggle('on',window.scrollY>500);window.addEventL
 tt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 }
 </script>
+<script src="content.js"></script>
+<script src="content2.js"></script>
+<script src="content3.js"></script>
+<script src="notes.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

@@ -65,7 +65,7 @@
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-    s = s.replace(/\[([^\]]+)\]\((karta\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+    s = s.replace(/\[([^\]]+)\]\(((?:karta|anatomiya)\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
     return s;
   }
   function md(text) {
@@ -309,13 +309,17 @@
       (due ? '<a class="btn" href="#/review">Повторить ' + due + ' ' + plural(due, 'карточку', 'карточки', 'карточек') + '</a>'
            : '<a class="btn secondary" href="#/review">Учить новые карточки</a>') +
       '</section>';
+    html += '<a class="card artcard" href="anatomiya/"><span class="kicker">Новое · 3D</span>' +
+      '<b>Анатомия: тело и карточки</b><span class="muted small">Покрути тело, нажми на мышцу и увидишь, что она делает и чем её нагрузить. Или проверь себя: карточка с вопросом, на обороте мышца в 3D</span></a>';
+    html += '<a class="card artcard" href="karta/#films"><span class="kicker">Новое · 3D</span>' +
+      '<b>Откуда мышца берёт энергию: мультики</b><span class="muted small">Гликоген, жир, лактат, митохондрия, нерв и сокращение. По шагам, с паузой на чтение и тестом в конце</span></a>';
     if (DATA.articles.length) {
       var last = DATA.articles[0];
       html += '<a class="card artcard" href="#/articles"><span class="kicker">Статьи · ' + DATA.articles.length + '</span>' +
         '<b>Разборы с рисунками и исследованиями</b><span class="muted small">Новая: ' + esc(last.t) + '</span></a>';
     }
-    html += '<a class="card artcard" href="karta/"><span class="kicker">Новое · интерактив</span>' +
-      '<b>Карта энергообеспечения</b><span class="muted small">Обмен веществ как схема метро: 48 станций с картинками, маршруты «спринт», «подход до жжения», «жир на длинной», три уровня — Тренер, Глубже, Наука</span></a>';
+    html += '<a class="card artcard" href="karta/"><span class="kicker">Карта</span>' +
+      '<b>Карта энергообеспечения</b><span class="muted small">Те же пути целиком, как схема метро: 48 станций и три уровня сложности</span></a>';
     DATA.sections.forEach(function (s) {
       html += '<h2 class="section">' + esc(s.title) + '</h2><ul class="modlist">';
       s.modules.forEach(function (id) {
@@ -612,5 +616,7 @@
   });
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('sw.js').catch(function () {});
+    /* 3D-файлы для офлайна докачиваем в фоне, когда главная уже открылась */
+    navigator.serviceWorker.ready.then(function (r) { setTimeout(function () { if (r.active) r.active.postMessage('heavy'); }, 5000); }).catch(function () {});
   }
 })();
