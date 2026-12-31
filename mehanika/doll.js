@@ -46,7 +46,7 @@ const L=[
 ['ham2','semitendinosus',.9,['root',.04,.79,0,[0,-1,-.6]],['shin',.045,.253,.01],0,'g'],
 ['quad','vastus_lateralis',1.1,['thigh',.085,.725,.137],['shin',.074,.32,.122],{w:'shin',p:'thigh',r:.064,s:F_},'q'],
 ['rf','rectus_femoris',.9,['root',.085,.88,.14],['shin',.085,.325,.12],{w:'shin',p:'thigh',r:.064,s:F_},'qh'],
-['hf','psoas_major',1,['spine_05',.04,1.12,.15],['thigh',.075,.72,.137],0,'h'],
+['hf','psoas_major',1,['root',.075,.895,.14],['thigh',.075,.665,.137],0,'h'],
 ['add','adductor_magnus',.9,['root',.03,.815,.14],['thigh',.05,.6,.13],0,'g'],
 ['calf','gastrocnemius_medial',1,['thigh',.076,.44,.008],['foot',.074,-.028,.012,Bk],{w:'shin',p:'thigh',r:.062,s:Bk},'c'],
 ['calfs','gastrocnemius_medial',1,['thigh',.077,.473,.008],['shin',.07,.175,.012],{w:'shin',p:'thigh',r:.055,s:Bk},'c'],
