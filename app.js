@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.3.0';
+  var APP_VERSION = '1.4.0';
   var STORE_KEY = 'bcs:v1';
   var DAY = 86400000;
   var INTERVALS = [0, 1, 3, 7, 16, 35, 90]; // дни по «коробкам» Лейтнера
@@ -14,7 +14,7 @@
   var $back = document.getElementById('backBtn');
   var $dueDot = document.getElementById('dueDot');
 
-  var DATA = { sections: [], modules: {}, order: [], articles: [] };
+  var DATA = { sections: [], modules: {}, order: [], articles: [], links: {}, scenes: [] };
   var session = null; // текущая сессия карточек или теста
 
   /* ---------- Хранилище прогресса ---------- */
@@ -65,7 +65,7 @@
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>');
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-    s = s.replace(/\[([^\]]+)\]\(((?:karta|anatomiya)\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+    s = s.replace(/\[([^\]]+)\]\(((?:karta|anatomiya|mehanika)\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
     return s;
   }
   function md(text) {
@@ -219,7 +219,9 @@
       DATA.order = ids;
       var arts = fetch('content/articles.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; })
         .then(function (a) { DATA.articles = a.slice().sort(function (x, y) { return y.n - x.n; }); }).catch(function () {});
-      return Promise.all([arts].concat(ids.map(function (id) {
+      var tri = fetch('content/3d.json', { cache: 'no-cache' }).then(function (r) { return r.json(); })
+        .then(function (d) { DATA.links = d.links; DATA.scenes = d.scenes; }).catch(function () {});
+      return Promise.all([arts, tri].concat(ids.map(function (id) {
         return fetch('content/' + id + '.md', { cache: 'no-cache' }).then(function (r) {
           if (!r.ok) throw new Error(id);
           return r.text();
@@ -285,6 +287,7 @@
     if (parts[0] === 'mistakes') return viewMistakes();
     if (parts[0] === 'search') return viewSearch(decodeURIComponent((h.split('?q=')[1] || '')));
     if (parts[0] === 'about') return viewAbout();
+    if (parts[0] === '3d') return view3d();
     if (parts[0] === 'articles') return viewArticles(decodeURIComponent((h.split('?k=')[1] || '')));
     return viewHome();
   }
@@ -309,17 +312,13 @@
       (due ? '<a class="btn" href="#/review">Повторить ' + due + ' ' + plural(due, 'карточку', 'карточки', 'карточек') + '</a>'
            : '<a class="btn secondary" href="#/review">Учить новые карточки</a>') +
       '</section>';
-    html += '<a class="card artcard" href="anatomiya/"><span class="kicker">Новое · 3D</span>' +
-      '<b>Анатомия: тело и карточки</b><span class="muted small">Покрути тело, нажми на мышцу и увидишь, что она делает и чем её нагрузить. Или проверь себя: карточка с вопросом, на обороте мышца в 3D</span></a>';
-    html += '<a class="card artcard" href="karta/#films"><span class="kicker">Новое · 3D</span>' +
-      '<b>Откуда мышца берёт энергию: мультики</b><span class="muted small">Гликоген, жир, лактат, митохондрия, нерв и сокращение. По шагам, с паузой на чтение и тестом в конце</span></a>';
+    html += '<a class="card big3" href="#/3d"><img src="mehanika/t/osi.jpg" alt="" width="480" height="270"><span><span class="kicker">Новое · 3D</span><b>Посмотреть, как это работает</b>' +
+      '<span class="muted small">Суставы, мышцы, упражнения и энергия в движении. С подсказкой, с чего начать</span></span></a>';
     if (DATA.articles.length) {
       var last = DATA.articles[0];
       html += '<a class="card artcard" href="#/articles"><span class="kicker">Статьи · ' + DATA.articles.length + '</span>' +
         '<b>Разборы с рисунками и исследованиями</b><span class="muted small">Новая: ' + esc(last.t) + '</span></a>';
     }
-    html += '<a class="card artcard" href="karta/"><span class="kicker">Карта</span>' +
-      '<b>Карта энергообеспечения</b><span class="muted small">Те же пути целиком, как схема метро: 48 станций и три уровня сложности</span></a>';
     DATA.sections.forEach(function (s) {
       html += '<h2 class="section">' + esc(s.title) + '</h2><ul class="modlist">';
       s.modules.forEach(function (id) {
@@ -334,6 +333,36 @@
     });
     html += '<p class="muted small" style="text-align:center;margin-top:28px">Неофициальный конспект однокурсников. Не заменяет лекции.<br><a href="#/about">Как установить на телефон и как учиться</a></p>';
     $app.innerHTML = html;
+  }
+
+  /* ---------- Раздел 3D: один вход во всё, что двигается ---------- */
+  function tile3d(href, img, t, d, tag) {
+    return '<a class="t3" href="' + href + '"><img src="' + img + '" alt="" loading="lazy" width="480" height="270"><span><b>' + t + '</b><small>' + d + '</small>' + (tag ? '<i>' + tag + '</i>' : '') + '</span></a>';
+  }
+  function view3d() {
+    setHeader('3D: посмотреть'); setNav('3d');
+    var T = 'mehanika/t/', M = 'mehanika/#';
+    $app.innerHTML = '<section class="card md first3"><h2>С чего начать</h2><p class="small muted">Иди по порядку, сверху вниз. Один экран занимает полминуты, движение можно остановить ползунком.</p>' +
+      '<ol class="path"><li><a href="' + M + 'plosk-1">Оси и плоскости</a>: вокруг чего всё крутится</li><li><a href="' + M + 'karta-1">Суставы</a>: какая форма что разрешает</li><li><a href="' + M + 'mzhivot-1">Мышцы</a>: кто куда тянет</li><li><a href="' + M + 'spina-1">Тросы</a>: рычаги и цифры</li><li><a href="' + M + 'prised-1">Упражнения</a>: всё вместе</li></ol></section>' +
+      '<h2 class="section">Как двигается тело</h2><div class="g3">' +
+      tile3d(M + 'plosk-1', T + 'osi.jpg', 'Оси и плоскости', 'Копьё сквозь сустав показывает, куда он может крутиться') +
+      tile3d(M + 'karta-1', T + 'sust.jpg', 'Суставы', 'Петля, кольцо, седло, шар: кость и рядом деталь') +
+      tile3d(M + 'spina-1', T + 'tros.jpg', 'Тросы и корсет', 'Рычаги мышц, связки, диафрагма и давление в животе') +
+      tile3d(M + 'prised-1', T + 'upr.jpg', 'Упражнения', 'Присед, тяги, жимы, кор: кто двигает, а кто держит') +
+      '</div><h2 class="section">Мышцы</h2><div class="g3">' +
+      tile3d(M + 'mzhivot-1', T + 'mysh.jpg', 'Каждая мышца отдельно', '43 главные мышцы: откуда, куда и что делают') +
+      tile3d('anatomiya/', T + 'telo.jpg', 'Тело целиком', 'Покрути и нажми на любую мышцу') +
+      tile3d('anatomiya/#cards-all', T + 'kart.jpg', 'Карточки', 'Вопрос, а на обороте мышца в 3D. Есть по-испански', 'проверь себя') +
+      tile3d(M + 'kugadai-1', T + 'ugad.jpg', 'Угадай', 'Где копьё? <u data-h="' + M + 'mugadai-1">А какая мышца?</u>', 'проверь себя') +
+      '</div><h2 class="section">Энергия</h2><div class="g3">' +
+      tile3d('karta/#films', 'karta/p-mito.jpg', 'Мультики', 'Гликоген, жир, лактат, митохондрия, нерв') +
+      tile3d('karta/', 'karta/p-all.jpg', 'Карта метро', 'Все пути целиком, 48 станций, три уровня') +
+      '</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-h]'), function (u) { u.onclick = function (e) { e.preventDefault(); e.stopPropagation(); location.href = u.getAttribute('data-h'); }; });
+  }
+  function links3d(id) {
+    var l = DATA.links[id];
+    return l ? '<nav class="look" aria-label="Посмотреть в 3D"><span>Посмотреть</span>' + l.map(function (x) { return '<a href="' + x[1] + '">' + esc(x[0]) + '</a>'; }).join('') + '</nav>' : '';
   }
 
   function viewModule(mod, tab) {
@@ -356,7 +385,7 @@
         '<div class="card md">' + md(mod.extra) + '</div>';
       return;
     }
-    body.innerHTML = '<article class="card md">' + md(mod.summary) + '</article>' +
+    body.innerHTML = links3d(mod.id) + '<article class="card md">' + md(mod.summary) + '</article>' +
       (mod.source ? '<p class="muted small">Источник: ' + esc(mod.source) + '</p>' : '') +
       '<div class="row"><a class="btn secondary" href="#/m/' + mod.id + '/cards">Карточки</a><a class="btn secondary" href="#/m/' + mod.id + '/quiz">Тест</a></div>';
   }
@@ -578,6 +607,10 @@
         if (s2) hits.push({ href: '#/m/' + id + '/cards', t: m.title + ' · карточка', s: s2 });
       });
     });
+    DATA.scenes.forEach(function (x) {
+      var sn = snippet(x.h + ' — ' + x.t);
+      if (sn) hits.push({ href: x.u, t: '3D · ' + x.h, s: sn });
+    });
     DATA.articles.forEach(function (a) {
       var sn = snippet(a.t + ' — ' + (a.desc || ''));
       if (sn) hits.push({ href: 'articles/' + a.n + '.html', t: 'Статья ' + a.n + ' · ' + a.t, s: sn });
@@ -594,7 +627,7 @@
       '<section class="card md">' +
       '<h2>Что это</h2><p>Конспекты, карточки и тесты по лекциям курса Body Coach, собранные однокурсником. Это неофициальное дополнение к видео и конспектам курса. Оно их не заменяет.</p>' +
       '<p><span class="badge course">курс</span> — то, что даёт Body Coach. <span class="badge">сверх курса</span> — учебники, исследования и наши заметки. Где курс и данные расходятся, это отмечено.</p>' +
-      '<h2>Как учиться</h2><ol><li>Посмотри лекцию.</li><li>Прочитай «Конспект» темы.</li><li>Пройди «Карточки»: честно отмечай «помню / сомневаюсь / не помню». Приложение само напомнит повторить в нужный день.</li><li>Перед тестом курса пройди «Тест» и раздел «Ошибки».</li></ol>' +
+      '<h2>Как учиться</h2><ol><li>Посмотри лекцию.</li><li>Прочитай «Конспект» темы.</li><li>Открой кнопки «Посмотреть» вверху темы: там то же самое движется в 3D.</li><li>Пройди «Карточки»: честно отмечай «помню / сомневаюсь / не помню». Приложение само напомнит повторить в нужный день.</li><li>Перед тестом курса пройди «Тест» и раздел «Ошибки».</li></ol>' +
       '<h2>Как поставить на экран телефона</h2><p><b>iPhone:</b> открой ссылку в Safari → «Поделиться» → «На экран „Домой“».<br><b>Android:</b> Chrome → меню ⋮ → «Добавить на главный экран».</p><p>После первого открытия всё работает без интернета. Прогресс хранится только на твоём телефоне.</p>' +
       '<h2>Нашёл ошибку?</h2><p>Напиши в общий чат курса: тему и что не так. Исправим.</p>' +
       '</section>' +
