@@ -90,5 +90,10 @@ canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-acti
 </section>
 </main>
 <script src="../lib/three.min.js"></script>
-<script src="data.js"></script><script src="fib.js"></script><script src="model.js"></script><script src="app.js"></script>
+<script src="data.js"></script><script src="fib.js"></script><script src="myo.js"></script><script src="model.js"></script><script src="app.js"></script><script>/* Если страница не собралась: чаще всего виноваты старые сохранённые файлы. Один раз чистим их и открываем заново, и только потом пишем, что не так */
+if(!window.__m&&!window.__a)(async()=>{const w=document.querySelector('#wait')||document.body.appendChild(document.createElement('p'));let gl=null;try{const c=document.createElement('canvas');gl=c.getContext('webgl2')||c.getContext('webgl')}catch(e){}
+let was=1;try{was=sessionStorage.getItem('re3d');sessionStorage.setItem('re3d','1')}catch(e){}
+if(gl&&!was){w.textContent='Обновляю файлы…';try{for(const k of await caches.keys())await caches.delete(k)}catch(e){}
+try{await Promise.all([...document.scripts].filter(s=>s.src&&s.src.startsWith(location.origin)).map(s=>fetch(s.src,{cache:'reload'})))}catch(e){}location.reload();return}
+w.textContent=gl?'Страница загрузилась не до конца. Проверь интернет и открой её ещё раз.':'На этом устройстве отключена 3D-графика. Попробуй другой браузер.'})();else try{sessionStorage.removeItem('re3d')}catch(e){}</script>
 </body></html>

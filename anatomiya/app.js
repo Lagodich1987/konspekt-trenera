@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- модель ---------- */
 const canvas=document.createElement('canvas');let rd;
-try{rd=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){$('#wait').textContent='На этом устройстве отключена 3D-графика, поэтому тело не показать. Попробуй другой браузер или телефон.';throw e}
+try{rd=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){throw e}
 rd.outputEncoding=THREE.sRGBEncoding; rd.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(28,1,.05,20);
 scene.add(new THREE.HemisphereLight(0xfff4ec,0x4a3a36,.8));

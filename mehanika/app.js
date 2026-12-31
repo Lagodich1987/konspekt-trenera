@@ -1,5 +1,5 @@
 {const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
-if(!window.Body)$('#wait').textContent='На этом устройстве отключена 3D-графика. Попробуй другой браузер или телефон.';
+if(!window.Body);
 else{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;$('#wait').remove();Body.mount($('#real'));$('#plan').appendChild(Schema.c);
 let si0=-1,ci=0,si=0,t=0,dir=1,play=!calm,hold=0,last=0,st=null,txt='',pk='',more=false;
 const ic={p:'<svg viewBox="0 0 20 20"><path d="M4 2h4v16H4zM12 2h4v16h-4z"/></svg>',g:'<svg viewBox="0 0 20 20"><path d="M4 2l14 8-14 8z"/></svg>'};
