@@ -2,25 +2,29 @@
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ---------- модель ---------- */
-const canvas=document.createElement('canvas'), rd=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+const canvas=document.createElement('canvas');let rd;
+try{rd=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){$('#wait').textContent='На этом устройстве отключена 3D-графика, поэтому тело не показать. Попробуй другой браузер или телефон.';throw e}
 rd.outputEncoding=THREE.sRGBEncoding; rd.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(28,1,.05,20);
 scene.add(new THREE.HemisphereLight(0xfff4ec,0x4a3a36,.8));
 const key=new THREE.DirectionalLight(0xffffff,.95), rim=new THREE.DirectionalLight(0xffb79a,.45); scene.add(key,rim);
-const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),vertexColors:true,roughness:.86,metalness:0},o));
-const M={muscle:mat(0xb4594c),bone:mat(0xe9dfc6),soft:mat(0xd9cdbd),shell:mat(0x8a7a73),sel:mat(0xffa21f,{emissive:0xff6a00,emissiveIntensity:.16,roughness:.5}),
+const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),vertexColors:true,roughness:.5,metalness:0},o));
+const M={muscle:mat(0xa8463c),bone:mat(0xe9dfc6),soft:mat(0xd9cdbd),shell:mat(0x8a7a73),mut:mat(0xa8463c),sel:mat(0xf08a1c,{emissive:0xc24400,emissiveIntensity:.14,roughness:.42}),
  ghost:mat(0xe0a090,{transparent:true,opacity:.09,depthWrite:false}),dim:mat(0xb3ac9f)};
+
+/* Волокна: направление посчитано от начала мышцы к креплению (уравнение Лапласа, как у Choi и Blemker, 2013) */
+Myo.skin(rd,M.muscle,{k:'m',lo:0x5e1814,hi:0xcf5444});Myo.skin(rd,M.mut,{k:'d',lo:0x40201d,hi:0x7d443c,ten:.6});Myo.skin(rd,M.sel,{k:'s',ten:.85,lo:0x7e2a06,hi:0xfb8f2e});
 const parts=[], byBase={};
 const top=new Set(('rectus_abdominis external_oblique latissimus_dorsi trapezius_upper trapezius_middle trapezius_lower pectoralis_major_clavicular pectoralis_major_sternocostal pectoralis_major_abdominal sternocleidomastoid deltoid_anterior deltoid_lateral deltoid_posterior biceps_brachii_long biceps_brachii_short triceps_long triceps_lateral brachioradialis flexor_carpi_radialis palmaris_longus flexor_carpi_ulnaris flexor_digitorum_superficialis extensor_carpi_radialis_longus extensor_digitorum extensor_carpi_ulnaris gluteus_maximus tensor_fasciae_latae sartorius rectus_femoris vastus_lateralis adductor_longus gracilis biceps_femoris_long semitendinosus gastrocnemius_medial gastrocnemius_lateral tibialis_anterior extensor_digitorum_longus fibularis_longus thoracolumbar_fascia iliotibial_tract linea_alba plantar_aponeurosis').split(' '));
 const D=window.DATA, of={}; D.forEach((d,i)=>{d.n=i;d.ids.forEach(x=>of[x]=d)});
-function build(){
+function build(){const fb=atob(FIB.b64),F=new Int8Array(fb.length);for(let i=0;i<fb.length;i++)F[i]=fb.charCodeAt(i);
   const m=window.MODEL,s=atob(m.b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);m.b64='';
   for(const [id,layer,la,off,nv,nt] of m.parts){
     let o=off;const q=new Uint16Array(u.buffer,o,nv*3);o+=nv*6;const ix=new Uint16Array(u.buffer,o,nt*3);o+=nt*6;
     const nn=new Int8Array(u.buffer,o,nv*3);o+=nv*3;const sh=new Uint8Array(u.buffer,o,nv);
     const p=new Float32Array(nv*3),c=new Float32Array(nv*3);
     for(let i=0;i<nv;i++)for(let k=0;k<3;k++){p[i*3+k]=m.lo[k]+q[i*3+k]/65535*(m.hi[k]-m.lo[k]);c[i*3+k]=.2+.8*Math.pow(sh[i]/255,1.35)}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(nn,3,true));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(new THREE.BufferAttribute(ix,1));g.computeBoundingBox();g.computeBoundingSphere();
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(nn,3,true));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(new THREE.BufferAttribute(ix,1));{const a=FIB.at[id],f=new Int8Array(nv*3),t=new Uint8Array(nv);if(a!==undefined){f.set(F.subarray(a,a+nv*3));for(let i=0;i<nv;i++)t[i]=F[a+nv*3+i]}if(layer==='muscles')Myo.fill(p,f);g.setAttribute('fib',new THREE.BufferAttribute(f,3,true));g.setAttribute('ten',new THREE.BufferAttribute(t,1,true))}g.computeBoundingBox();g.computeBoundingSphere();
     const base=id.replace(/_[lr]$/,''),me=new THREE.Mesh(g);me.userData={id,base,layer,la,left:id.endsWith('_l')};scene.add(me);parts.push(me);(byBase[base]=byBase[base]||[]).push(me);
   }
 }
@@ -33,9 +37,9 @@ function paint(){
     if(on)mt=M.sel;
     else if(u.layer==='bones')mt=bone?M.dim:M.bone;
     else if(deep||bone){mt=M.ghost;vis=u.layer!=='shell'&&(!bone||u.layer==='muscles')}
-    else{mt=u.layer==='muscles'?M.muscle:u.layer==='shell'?M.shell:M.soft;
+    else{mt=u.layer==='muscles'?(sel?M.mut:M.muscle):u.layer==='shell'?M.shell:M.soft;
       if(layer===2)vis=false;else if(layer===1)vis=!top.has(u.base)&&u.layer!=='shell';}
-    p.visible=vis;p.material=mt;p.renderOrder=mt===M.ghost?2:on?1:0}
+    if(u.layer==='shell')vis=false;p.visible=vis;p.material=mt;p.renderOrder=mt===M.ghost?2:on?1:0}
   dirty=true}
 function frameFor(d){
   const b=new THREE.Box3();for(const id of d.ids)for(const p of byBase[id]||[])if(!p.userData.left)b.union(p.geometry.boundingBox);
