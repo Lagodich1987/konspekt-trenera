@@ -1,0 +1,325 @@
+<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="kt-bar" style="position:sticky;top:0;z-index:50;display:flex;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:rgba(246,245,241,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.08);font:600 16px -apple-system,BlinkMacSystemFont,sans-serif"><a href="../#/articles" style="color:#1f6f5c;text-decoration:none;padding:6px 4px">‹ Все статьи</a></div><style>@media (prefers-color-scheme:dark){#kt-bar{background:rgba(16,22,20,.92)!important;border-color:rgba(255,255,255,.08)!important}#kt-bar a{color:#5cc4a6!important}}:root{padding-top:0!important}</style>
+<title>Статья 48. Экономичность бега</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap">
+<style>
+/* Лист анатомического атласа: одна колонка для чтения с планшета,
+   цвет закреплён за тканью и на всех рисунках значит одно и то же. */
+:root {
+  --bg: #F3F5F6; --panel: #E8EDF0; --fg: #1B2228; --muted: #55626D; --rule: #D3DBE0; --bone: #B9C4CC;
+  --soleus: #B3283C; --gastroc: #2C78A6; --tendon: #B97F12; --fat: #E2C770; --ok: #1F7A55; --bad: #A8322D;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --sans: "Golos Text", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --fat: #8C7A3C; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #12171B; --panel: #1C2329; --fg: #E6EBEE; --muted: #9AA7B1; --rule: #2C353C; --bone: #56636D;
+  --soleus: #D9485C; --gastroc: #3E93BF; --tendon: #DDA63A; --fat: #8C7A3C; --ok: #55C096; --bad: #EE8078; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--serif); font-size: 18px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+.page { max-width: 700px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 56px; display: flex; flex-direction: column; gap: 40px; }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+p, ul, ol { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; color: var(--muted); margin: 0; }
+h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(34px, 8.6vw, 50px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 12px; text-wrap: balance; }
+.deck { font-size: 21px; line-height: 1.45; color: var(--fg); margin: 0; }
+h2 { font-family: var(--sans); font-weight: 800; font-size: 25px; line-height: 1.2; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
+.ref { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; padding: 2px 1px; white-space: nowrap; }
+.num { white-space: nowrap; }
+
+/* рисунки */
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+figcaption { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 600px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+.plate { background: var(--panel); border-radius: 6px; padding: 8px; min-width: 0; }
+svg text { font-family: var(--sans); font-size: 13px; fill: var(--fg); paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+svg .t-head { font-weight: 600; font-size: 14px; }
+svg .t-mute { fill: var(--muted); }
+svg .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+svg .bone { stroke: var(--bone); fill: none; stroke-linecap: round; }
+.f-fat { fill: var(--fat); } .f-sol { fill: var(--soleus); } .f-gas { fill: var(--gastroc); } .f-bone { fill: var(--bone); }
+.s-ten { stroke: var(--tendon); fill: none; stroke-linecap: round; }
+.s-mus { stroke: var(--soleus); fill: none; stroke-linecap: round; }
+.s-syn { stroke: var(--gastroc); fill: none; stroke-linecap: round; }
+.s-bar { stroke: var(--fg); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+/* выноска */
+.plate.narrow svg { max-width: 480px; margin-inline: auto; }
+.note { background: var(--panel); border-radius: 6px; padding: 14px 16px; font-family: var(--sans); font-size: 16px; line-height: 1.5; }
+.note b { font-weight: 600; }
+
+/* упражнения */
+.ex { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; padding-block: 16px; border-top: 1px solid var(--rule); align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--rule); }
+.ex h3 { font-family: var(--sans); font-weight: 600; font-size: 18px; line-height: 1.25; margin: 0 0 4px; }
+.ex p { font-family: var(--sans); font-size: 15.5px; line-height: 1.48; }
+.ex .dose { font-family: var(--mono); font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+.fig-man { stroke: var(--fg); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig-calf { stroke: var(--soleus); stroke-width: 7; fill: none; stroke-linecap: round; }
+.fig-ten { stroke: var(--tendon); stroke-width: 4; fill: none; stroke-linecap: round; }
+.fig-arrow { stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+ul.plain { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+ul.plain b { font-family: var(--sans); font-weight: 600; }
+
+/* проверь себя */
+.q { display: flex; flex-direction: column; gap: 8px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.q > p { font-family: var(--sans); font-weight: 600; font-size: 17px; line-height: 1.35; }
+.q button { appearance: none; font: inherit; font-family: var(--sans); font-size: 16px; line-height: 1.3; color: var(--fg); text-align: left; min-height: 50px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); cursor: pointer; display: flex; gap: 10px; touch-action: manipulation; }
+.q button span { font-family: var(--mono); color: var(--muted); }
+.q button:focus-visible { outline: 2px solid var(--gastroc); outline-offset: 2px; }
+.q button[disabled] { cursor: default; }
+.q button.right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.q button.wrong { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.q .why { font-family: var(--sans); font-weight: 400; font-size: 15.5px; line-height: 1.48; }
+.q .why b { font-weight: 600; }
+#score { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+
+/* источники */
+.src { font-family: var(--sans); font-size: 14.5px; line-height: 1.45; padding-left: 26px; display: flex; flex-direction: column; gap: 7px; color: var(--muted); }
+.src a { color: var(--fg); overflow-wrap: anywhere; }
+</style>
+
+<main class="page">
+
+<header>
+  <p class="eyebrow">Статья 48 · пт, 1 января · бег · 7 минут</p>
+  <h1>Экономичность бега</h1>
+  <p class="deck">Экономичность, которую меряют на свежую голову, к 90-й минуте бега ухудшается на 2–6&nbsp;%. Сильнее всего она плывёт у тех, кто не бегает длительных, и в жару. Суперкроссовки срезают около 3&nbsp;% цены километра, но её рост не тормозят. Силовая с плиометрикой в РКИ этот рост остановила.</p>
+</header>
+
+<section>
+  <h2>Когда VO₂max одинаковый, решает цена километра</h2>
+  <p>Экономичность бега это сколько кислорода или энергии уходит на километр при заданной скорости: мл·кг⁻¹·км⁻¹ или ккал·кг⁻¹·км⁻¹. Классика жанра, работа Конли и Кренбюля: 12 бегунов из первой двадцатки национального забега на 10 км, в среднем 32,1 минуты и VO₂max 71,7 мл·кг⁻¹·мин⁻¹. Связь VO₂max с результатом в этой группе была нулевой, r = −0,12, а экономичность объяснила 65,4&nbsp;% разброса времени <a class="ref" href="#s1">[1]</a>. Выборка крошечная и однородная, но вывод прижился: при равном моторе выигрывает тот, кто тратит меньше на каждый шаг.</p>
+  <p>Загвоздка в том, где её меряют. Стандартный тест идёт на отдохнувшем бегуне, в первые минуты ступени. Мондер, Зайлер и коллеги в 2021 году предложили оценивать отдельное качество, устойчивость (durability): когда и насколько ухудшаются показатели профиля по ходу долгой работы <a class="ref" href="#s2">[2]</a>. Для марафона это главный вопрос, потому что решающие километры бегутся на третьем часу.</p>
+  <p>Мерить устойчивость можно всерьёз. У Занини цена километра на протяжении 90 минут воспроизводилась между двумя одинаковыми забегами с коэффициентом вариации 0,6–1,2&nbsp;% <a class="ref" href="#s13">[13]</a>. Сдвиги в 2–6&nbsp;%, о которых дальше речь, превышают шум измерения в несколько раз.</p>
+</section>
+
+<section>
+  <h2>К 90-й минуте километр дорожает на 2–6&nbsp;%</h2>
+  <p>Занини прогнал 44 хорошо тренированных мужчин 90 минут на скорости первого лактатного порога. Кислородная цена километра выросла у всех, но по-разному: у сильной подгруппы (10 км за 31:20) на 2,4&nbsp;%, у более медленной (41:50) на 4,5&nbsp;%. Уже на отметке 16,7 км разница была 1,2 против 3,4&nbsp;% <a class="ref" href="#s3">[3]</a>. Считать в кислороде или в энергии оказалось почти всё равно, разница 0,1&nbsp;%: смесь топлива за это время почти не сдвинулась.</p>
+  <p>У марафонцев уровня 2:47 на скорости чуть выше первого порога цена километра выросла на 4,2&nbsp;% за 90 минут и на 5,8&nbsp;% за 120, почти линейно со временем <a class="ref" href="#s4">[4]</a>. У Швальма у бегунов и бегуний высокого уровня за 90 минут она выросла на 5,6&nbsp;% <a class="ref" href="#s8">[8]</a>. Тренированность защищает: при часовом беге на 70&nbsp;% VO₂max потребление кислорода у тренированных выросло на 0,07 л/мин, у просто активных людей на 0,20, а их доля от достижимого максимума поднялась на 2,6 против 8,3&nbsp;% <a class="ref" href="#s7">[7]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 330" role="img" aria-label="Рост кислородной цены километра к 90-й минуте бега. Бегуны с результатом 31:20 на 10 км плюс 2,4 процента, с результатом 41:50 плюс 4,5. Бегуны с регулярными длительными от 90 минут плюс 3,1, без длительных плюс 6,0. При 19 градусах плюс 1,7, при 30 градусах плюс 5,4.">
+        <text x="14" y="20" class="t-head">Рост цены километра к 90-й минуте</text>
+        <text x="14" y="38" class="t-mute">в % от начала бега</text>
+        <g id="drift"></g>
+      </svg>
+    </div>
+    <figcaption>Рисунок 1. Масштаб настоящий, три разные работы: уровень бегунов <a class="ref" href="#s3">[3]</a>, тип тренировок при одинаковом результате на 10 км <a class="ref" href="#s5">[5]</a>, температура <a class="ref" href="#s10">[10]</a>. Красным худший вариант в паре, синим лучший. В работе про жару рост считали с 15-й минуты, поэтому пары между собой сравнивать напрямую нельзя.</figcaption>
+  </figure>
+  <p>Откуда берётся прирост, точно не известно. Версия «мышцы устали» данными не подтверждается: у бегунов без длительных сила в изометрическом приседе упала на 19,4&nbsp;%, у бегунов с длительными на 12,2&nbsp;%, но с ухудшением экономичности эти потери не коррелировали <a class="ref" href="#s5">[5]</a>. Смена топлива в той работе на 44 бегунах тоже почти ничего не объяснила <a class="ref" href="#s3">[3]</a>. Моя оценка: это сумма мелочей, от работы дыхательных мышц и сердца до перестройки шага, и одной главной причины под неё нет.</p>
+</section>
+
+<section>
+  <h2>Порог уезжает вместе с экономичностью</h2>
+  <p>Для марафона важнее итог: на какой скорости ты упираешься в порог к концу гонки. У марафонцев Занини скорость лактатного порога упала с 14,0 км/ч (3,89 м/с, 4:17/км) до 13,5 км/ч (3,75 м/с, 4:27/км) после 90 минут бега и до 13,0 км/ч (3,61 м/с, 4:37/км) после 120. VO₂peak снизился на 3,1 и 7,1&nbsp;% и падал тем быстрее, чем дольше длился бег <a class="ref" href="#s4">[4]</a>.</p>
+  <figure>
+    <div class="plate narrow">
+      <svg viewBox="0 0 360 316" role="img" aria-label="Скорость лактатного порога у марафонцев: на свежую голову 14,0 километра в час, темп 4:17 на километр; после 90 минут бега 13,5, темп 4:27; после 120 минут 13,0, темп 4:37. VO2peak ниже на 3,1 и 7,1 процента, цена километра выше на 4,2 и 5,8 процента.">
+        <text x="14" y="20" class="t-head">Скорость лактатного порога</text>
+        <text x="14" y="38" class="t-mute">км/ч, после скольких минут бега</text>
+        <g id="slt"></g>
+      </svg>
+    </div>
+    <figcaption>Рисунок 2. Zanini 2025, 14 марафонцев, в среднем 2:47, масштаб настоящий, ось начинается с 12,6 км/ч. Под осью сдвиг VO₂peak и кислородной цены километра в те же моменты <a class="ref" href="#s4">[4]</a>.</figcaption>
+  </figure>
+  <p>Не все работы видят одно и то же. У 18 участников Лондонского марафона, в среднем 3:17, после 90 минут на пороге VO₂peak упал с 56,7 до 53,4 мл·кг⁻¹·мин⁻¹, скорость порога с 12,8 до 12,1 км/ч (с 4:41 до 4:58/км), а экономичность в повторном тесте не изменилась. Чем меньше падала скорость порога, тем быстрее человек пробежал марафон, r = 0,68 <a class="ref" href="#s11">[11]</a>. У Барретта после двух часов бега скорость первого вентиляционного порога снизилась на 6–8&nbsp;% в основном из-за падения метаболической мощности, экономичность в этом почти не участвовала <a class="ref" href="#s14">[14]</a>. Честный вывод: цена километра к концу долгой работы обычно растёт, порог съезжает и по другим причинам, и марафон, похоже, лучше всего предсказывает именно его устойчивость.</p>
+  <p class="note"><b>Что это значит на трассе.</b> Моя оценка по простой пропорции: если марафонский темп на свежую голову стоит 80&nbsp;% VO₂max, рост цены километра на 5&nbsp;% поднимает его до 84&nbsp;%. Если при этом потолок снизился на 3–7&nbsp;%, доля уходит к 87–90&nbsp;%. Тот же темп к 30-му километру становится другой зоной интенсивности.</p>
+</section>
+
+<section>
+  <h2>Устойчивость растят длительные и силовая</h2>
+  <p>Занини подобрал пары бегунов с одинаковым результатом на 10 км (около 39 минут) и близким VO₂max. У тех, кто регулярно бегал длительные от 90 минут, цена километра за 90 минут у порога выросла на 3,1&nbsp;%, у тех, чьи пробежки были короче 70 минут, на 6,0&nbsp;%, и рост начался раньше. Чем длиннее самая длинная пробежка недели, тем меньше деградация, r = −0,67; с общим объёмом связь слабее, r = −0,48 <a class="ref" href="#s5">[5]</a>. Это поперечное сравнение, длительные здесь могут оказаться маркером опыта, причинность не доказана.</p>
+  <p>Для силовой причинность проверили в РКИ. 28 хорошо тренированных мужчин (10 км за 39:02) 10 недель либо только бегали, либо дважды в неделю добавляли максимальную силу и плиометрику. До и после блока они бежали 90 минут со скоростью 13,1 км/ч (3,64 м/с, 4:35/км), около 80&nbsp;% VO₂max. После силового блока цена километра на 90-й минуте стала на 2,1&nbsp;% ниже исходной, в контроле на 0,6&nbsp;% выше. Бег до отказа сразу после этих 90 минут на 16,1 км/ч (4,47 м/с, 3:44/км) у силовой группы удлинился на 35&nbsp;%, в контроле сократился на 8&nbsp;% <a class="ref" href="#s6">[6]</a>. Как встроить силовую бегуну, разобрано в <a href="41.html">статье 41</a>.</p>
+  <p class="note"><b>Насколько это надёжно.</b> Почти все работы на мужчинах, по 10–44 человека, на беговой дорожке в лаборатории. В сравнении бегуний и бегунов одного уровня за 3 часа бега экономичность ухудшилась одинаково, хотя скорость в контрольных отрезках женщины сохранили лучше: −1 против −10&nbsp;% <a class="ref" href="#s12">[12]</a>. Сам показатель «дрейф экономичности» надёжно воспроизводится только во второй половине длинного бега <a class="ref" href="#s15">[15]</a>.</p>
+</section>
+
+<section>
+  <h2>Кроссовки экономят 3&nbsp;%, жара отнимает больше</h2>
+  <p>Швальм в рандомизированном перекрёстном исследовании сравнил кроссовки с карбоновой пластиной и пеной нового поколения с обычными: 90 минут на дорожке, 9 бегунов высокого уровня. В суперкроссовках цена километра была в среднем на 3,18&nbsp;% ниже (95&nbsp;% ДИ 2,14–4,22) и оставалась ниже до конца, но росла со временем одинаково в обеих парах <a class="ref" href="#s8">[8]</a>. У Мадсена за 80 минут картина та же, плюс ниже лактат, пульс и ощущение нагрузки, а скорость порога в карбоне была на 0,5–0,6 км/ч выше <a class="ref" href="#s9">[9]</a>. Кроссовки сдвигают всю кривую вниз, наклон у неё остаётся прежним.</p>
+  <p>Жара делает наоборот. Хантер гонял 10 тренированных бегунов по 90 минут при 19 и 30&nbsp;°C и влажности 40&nbsp;%, интенсивность подбирал под каждое условие отдельно. Цена километра с 15-й по 90-ю минуту выросла на 1,7&nbsp;% в прохладе и на 5,4&nbsp;% в жаре. Скорость вентиляционного порога в жаре была на 7&nbsp;% ниже уже на старте, а после бега оказалась на 17,1&nbsp;% ниже исходной в прохладе <a class="ref" href="#s10">[10]</a>.</p>
+</section>
+
+<section>
+  <h2>Как прикинуть устойчивость без лаборатории</h2>
+  <p>В лаборатории самым воспроизводимым показателем оказалось падение максимальной скорости в ступенчатом тесте после долгого бега, а из того, что меряют по ходу бега, дрейф экономичности и пульса во второй половине <a class="ref" href="#s15">[15]</a>. Моё практическое предложение: раз в 3–4 недели смотреть в длительной по ровному маршруту, насколько при том же темпе растёт пульс между первой и последней третью, или насколько падает темп при том же пульсе. Мера косвенная: на пульс влияют жара, питьё и сон, поэтому сравнивай похожие дни. Валидации у такого полевого теста нет.</p>
+</section>
+
+<section>
+  <h2>Что взять в работу</h2>
+  <ul class="plain">
+    <li><b>Марафонцы-любители.</b> Длительная от 90 минут каждую неделю и две силовые с плиометрикой: только у этих двух рычагов есть данные по устойчивости экономичности <a class="ref" href="#s5">[5]</a> <a class="ref" href="#s6">[6]</a>. Темп на вторую половину гонки планируй с поправкой: к двум часам бега порог съезжает на 5–7&nbsp;% <a class="ref" href="#s4">[4]</a> <a class="ref" href="#s11">[11]</a>.</li>
+    <li><b>Трейлраннеры.</b> Гонки идут часами и часто в тепле, а жара втрое ускоряет рост цены километра <a class="ref" href="#s10">[10]</a>. Летний старт закладывай медленнее, чем подсказывает тест, сделанный в прохладе.</li>
+    <li><b>Новички, которые бегают по 30–40 минут.</b> У нетренированных деградация за час втрое больше, чем у бегунов <a class="ref" href="#s7">[7]</a>. Прежде чем ставить цель на полумарафон, постепенно дотягивай самую длинную пробежку недели.</li>
+    <li><b>Все, кто покупает карбон.</b> Кроссовки дают около 3&nbsp;% на всей дистанции, но устойчивость за тебя не тренируют <a class="ref" href="#s8">[8]</a>: провал к 30-му километру они сдвигают, но не убирают.</li>
+    </ul>
+</section>
+
+<section aria-label="Проверь себя">
+  <h2>Проверь себя</h2>
+  <div id="quiz"></div>
+  <p id="score" hidden></p>
+</section>
+
+<section>
+  <h2>Источники</h2>
+  <ol class="src">
+    <li id="s1">Conley, Krahenbuhl. Med Sci Sports Exerc 1980, 12 бегунов высокого уровня, корреляционное исследование. <a href="https://pubmed.ncbi.nlm.nih.gov/7453514/">PubMed 7453514</a></li>
+    <li id="s2">Maunder et al. Sports Med 2021, обзор, понятие устойчивости. <a href="https://doi.org/10.1007/s40279-021-01459-0">doi:10.1007/s40279-021-01459-0</a></li>
+    <li id="s3">Zanini et al. Med Sci Sports Exerc 2024, 44 тренированных мужчины, 90 минут у LT1. <a href="https://doi.org/10.1249/MSS.0000000000003499">doi:10.1249/MSS.0000000000003499</a></li>
+    <li id="s4">Zanini et al. Scand J Med Sci Sports 2025, 14 марафонцев, 90 и 120 минут. <a href="https://doi.org/10.1111/sms.70076">doi:10.1111/sms.70076</a></li>
+    <li id="s5">Zanini et al. Med Sci Sports Exerc 2026, поперечное сравнение 2 × 13 бегунов, подобранных по результату. <a href="https://doi.org/10.1249/MSS.0000000000003840">doi:10.1249/MSS.0000000000003840</a></li>
+    <li id="s6">Zanini et al. Med Sci Sports Exerc 2025, РКИ, 28 тренированных мужчин, 10 недель. <a href="https://doi.org/10.1249/MSS.0000000000003685">doi:10.1249/MSS.0000000000003685</a></li>
+    <li id="s7">Unhjem et al. Scand J Med Sci Sports 2024, 10 тренированных и 10 активных. <a href="https://doi.org/10.1111/sms.14637">doi:10.1111/sms.14637</a></li>
+    <li id="s8">Schwalm et al. Med Sci Sports Exerc 2025, рандомизированное перекрёстное, 9 бегунов высокого уровня. <a href="https://doi.org/10.1249/MSS.0000000000003823">doi:10.1249/MSS.0000000000003823</a></li>
+    <li id="s9">Madsen et al. Scand J Med Sci Sports 2025, перекрёстное, 10 бегунов. <a href="https://doi.org/10.1111/sms.70139">doi:10.1111/sms.70139</a></li>
+    <li id="s10">Hunter et al. Scand J Med Sci Sports 2026, перекрёстное, 10 бегунов, 19 и 30 °C. <a href="https://doi.org/10.1111/sms.70394">doi:10.1111/sms.70394</a></li>
+    <li id="s11">Hunter et al. Eur J Sport Sci 2025, 18 участников Лондонского марафона. <a href="https://doi.org/10.1002/ejsc.70073">doi:10.1002/ejsc.70073</a></li>
+    <li id="s12">Jaén-Carrillo et al. Scand J Med Sci Sports 2026, 11 женщин и 11 мужчин, 180 минут. <a href="https://doi.org/10.1111/sms.70299">doi:10.1111/sms.70299</a></li>
+    <li id="s13">Zanini et al. Scand J Med Sci Sports 2025, воспроизводимость, 14 марафонцев. <a href="https://doi.org/10.1111/sms.70080">doi:10.1111/sms.70080</a></li>
+    <li id="s14">Barrett et al. Eur J Appl Physiol 2025, 12 бегунов, 120 минут по ровному и со спусками. <a href="https://doi.org/10.1007/s00421-025-05792-4">doi:10.1007/s00421-025-05792-4</a></li>
+    <li id="s15">Malinen et al. Eur J Sport Sci 2026, воспроизводимость, 26 бегунов, около 2,5 часа. <a href="https://doi.org/10.1002/ejsc.70178">doi:10.1002/ejsc.70178</a></li>
+    <li id="s16">Meardon et al. Sports Biomech 2012 (для вопроса на повторение, из статьи 46). <a href="https://doi.org/10.1080/14763141.2012.699547">doi:10.1080/14763141.2012.699547</a></li>
+  </ol>
+  <p class="eyebrow">Статьи найдены через PubMed.</p>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function f(v) { return String(v).replace(".", ","); }
+
+  // Рисунок 1: рост цены километра к 90-й минуте, %
+  var g = document.getElementById("drift");
+  var groups = [
+    ["Уровень бегуна", [["10 км за 31:20", 2.4, "f-gas"], ["10 км за 41:50", 4.5, "f-sol"]]],
+    ["Тренировки при равном результате", [["длительные ≥90 мин", 3.1, "f-gas"], ["все пробежки <70 мин", 6.0, "f-sol"]]],
+    ["Температура воздуха", [["19 °C", 1.7, "f-gas"], ["30 °C", 5.4, "f-sol"]]]
+  ];
+  var x0 = 158, x1 = 322, max = 7;
+  function X(v) { return x0 + (x1 - x0) * v / max; }
+  var yTop = 52, yBot = 290;
+  [0, 2, 4, 6].forEach(function (t) {
+    g.appendChild(el("line", { x1: X(t), x2: X(t), y1: yTop, y2: yBot, stroke: "currentColor", "stroke-opacity": t === 0 ? ".35" : ".12" }));
+    g.appendChild(el("text", { x: X(t), y: yBot + 18, "text-anchor": "middle", "class": "t-mute" }, "+" + t + " %"));
+  });
+  var y = yTop + 4;
+  groups.forEach(function (gr) {
+    g.appendChild(el("text", { x: 14, y: y + 14, "class": "t-head", style: "font-size:13px" }, gr[0]));
+    y += 22;
+    gr[1].forEach(function (r) {
+      g.appendChild(el("text", { x: x0 - 8, y: y + 15, "text-anchor": "end" }, r[0]));
+      var bar = el("rect", { x: x0, y: y + 4, width: X(r[1]) - x0, height: 16, rx: 3, "class": r[2] });
+      bar.appendChild(el("title", {}, r[0] + ": +" + f(r[1].toFixed(1)) + " %"));
+      g.appendChild(bar);
+      g.appendChild(el("text", { x: X(r[1]) + 6, y: y + 16, "class": "t-mute" }, "+" + f(r[1].toFixed(1))));
+      y += 26;
+    });
+    y += 8;
+  });
+
+  // Рисунок 2: скорость лактатного порога после 0, 90, 120 минут бега (Zanini 2025)
+  var s = document.getElementById("slt");
+  var pts = [[0, 14.0, "4:17/км"], [90, 13.5, "4:27/км"], [120, 13.0, "4:37/км"]];
+  var px0 = 96, px1 = 316, vMin = 12.6, vMax = 14.2, py0 = 214, py1 = 62;
+  function PX(m) { return px0 + (px1 - px0) * m / 120; }
+  function PY(v) { return py0 - (py0 - py1) * (v - vMin) / (vMax - vMin); }
+  [13.0, 13.5, 14.0].forEach(function (v) {
+    s.appendChild(el("line", { x1: px0, x2: px1, y1: PY(v), y2: PY(v), stroke: "currentColor", "stroke-opacity": ".12" }));
+    s.appendChild(el("text", { x: px0 - 10, y: PY(v) + 4, "text-anchor": "end", "class": "t-mute" }, f(v.toFixed(1))));
+  });
+  s.appendChild(el("line", { x1: px0, x2: px1, y1: py0, y2: py0, stroke: "currentColor", "stroke-opacity": ".35" }));
+  [0, 30, 60, 90, 120].forEach(function (m) {
+    s.appendChild(el("text", { x: PX(m), y: py0 + 18, "text-anchor": "middle", "class": "t-mute" }, m + " мин"));
+  });
+  var d = pts.map(function (p, i) { return (i ? "L" : "M") + PX(p[0]) + " " + PY(p[1]); }).join(" ");
+  s.appendChild(el("path", { d: d, stroke: "var(--soleus)", "stroke-width": 2.5, fill: "none", "stroke-linejoin": "round" }));
+  pts.forEach(function (p, i) {
+    var c = el("circle", { cx: PX(p[0]), cy: PY(p[1]), r: 6, fill: "var(--soleus)", stroke: "var(--panel)", "stroke-width": 2 });
+    c.appendChild(el("title", {}, p[0] + " мин: " + f(p[1].toFixed(1)) + " км/ч, " + p[2]));
+    s.appendChild(c);
+    var anchor = ["start", "middle", "end"][i];
+    var lx = [PX(p[0]) + 10, PX(p[0]), PX(p[0]) - 12][i];
+    var ly = [PY(p[1]) - 26, PY(p[1]) - 30, PY(p[1]) - 2][i];
+    var t1 = el("text", { x: lx, y: ly, "text-anchor": anchor, style: "font-weight:600" }, f(p[1].toFixed(1)) + " км/ч");
+    var t2 = el("text", { x: lx, y: ly + 16, "text-anchor": anchor, "class": "t-mute" }, p[2]);
+    s.appendChild(t1); s.appendChild(t2);
+  });
+  var rowsB = [["VO₂peak", "", "−3,1 %", "−7,1 %"], ["цена км", "", "+4,2 %", "+5,8 %"]];
+  rowsB.forEach(function (r, i) {
+    var yy = py0 + 52 + i * 20;
+    s.appendChild(el("text", { x: 14, y: yy, "class": "t-mute" }, r[0]));
+    s.appendChild(el("text", { x: PX(90), y: yy, "text-anchor": "middle" }, r[2]));
+    s.appendChild(el("text", { x: PX(120), y: yy, "text-anchor": "middle" }, r[3]));
+  });
+
+  // Проверь себя
+  var questions = [
+    { q: "Клиент готовится к первому марафону на 3:45. Из-за работы все его пробежки по 40–60 минут, силовой нет. На контрольном полумарафоне после 15 км темп поплыл. Что меняешь в первую очередь по данным статьи?",
+      a: ["Добавляю второй интервальный день на уровне VO₂max", "Покупаем карбоновые кроссовки: они уберут провал во второй половине", "Ввожу еженедельную длительную от 90 минут и две силовые с плиометрикой в неделю", "Ежедневная растяжка икр и задней поверхности бедра"],
+      c: 2, why: "У бегунов без пробежек длиннее 70 минут цена километра за 90 минут выросла на 6,0 % против 3,1 % у тех, кто бегает длительные, а силовая с плиометрикой в РКИ Занини снизила цену километра на 90-й минуте на 2,1 %. Карбон сдвигает кривую вниз примерно на 3 %, но её наклон не меняет." },
+    { q: "Что показало перекрёстное исследование Швальма про суперкроссовки на 90-минутном беге?",
+      a: ["Экономия около 3 % держится весь бег, а рост цены километра со временем такой же, как в обычных", "Экономия исчезает после 45 минут", "В суперкроссовках цена километра со временем не растёт", "Экономия есть только у бегуний"],
+      c: 0, why: "Цена километра в суперкроссовках была на 3,18 % ниже на всём отрезке с 15-й по 90-ю минуту, а рост на 5,6 % со временем не зависел от обуви." },
+    { q: "Как жара повлияла на устойчивость экономичности у Хантера при беге 90 минут?",
+      a: ["Никак: интенсивность подбирали под условия, поэтому всё совпало", "В жаре цена километра росла медленнее из-за разогретых мышц", "Изменился только VO₂peak", "Цена километра выросла на 5,4 % при 30 °C против 1,7 % при 19 °C"],
+      c: 3, why: "Рост цены километра в жаре был примерно втрое больше, а скорость вентиляционного порога после бега в жаре оказалась на 17,1 % ниже исходной в прохладе. Падение VO₂peak при этом от температуры не зависело." },
+    { q: "Повторение, статья 46. Бегунья с болью снаружи колена ставит стопы почти на одну линию. Что по модели Мирдона будет с растяжением подвздошно-большеберцового тракта, если шаг сделать шире?",
+      a: ["Вырастет, потому что тракт натянется сильнее", "Уменьшится вместе со скоростью нагружения, зависимость почти линейная", "Не изменится: тракт приращён к бедру", "Уменьшится только на спусках"],
+      c: 1, why: "У 15 здоровых бегунов при более узком шаге растяжение тракта и скорость его нагружения росли, при более широком падали. Это модель без исходов, но рычаг простой, а рост каденса на 10 % тоже уменьшает приведение бедра." }
+  ];
+  var root = document.getElementById("quiz");
+  var score = document.getElementById("score");
+  var letters = ["A", "B", "C", "D"];
+  var answered = 0, right = 0;
+  questions.forEach(function (item, i) {
+    var box = document.createElement("div"); box.className = "q";
+    var p = document.createElement("p"); p.textContent = (i + 1) + ". " + item.q; box.appendChild(p);
+    var why = document.createElement("p"); why.className = "why"; why.hidden = true;
+    var btns = item.a.map(function (text, k) {
+      var b = document.createElement("button"); b.type = "button"; b.id = "q" + i + "a" + k;
+      var sp = document.createElement("span"); sp.textContent = letters[k];
+      var t = document.createElement("div"); t.textContent = text;
+      b.appendChild(sp); b.appendChild(t);
+      b.addEventListener("click", function () {
+        btns.forEach(function (x) { x.disabled = true; });
+        btns[item.c].classList.add("right");
+        if (k !== item.c) { b.classList.add("wrong"); } else { right++; }
+        why.innerHTML = "";
+        var head = document.createElement("b");
+        head.textContent = (k === item.c ? "Верно. " : "Правильный ответ: " + letters[item.c] + ". ");
+        why.appendChild(head); why.appendChild(document.createTextNode(item.why));
+        why.hidden = false;
+        answered++;
+        if (answered === questions.length) { score.textContent = "Итог: " + right + " из " + questions.length; score.hidden = false; }
+      });
+      box.appendChild(b);
+      return b;
+    });
+    box.appendChild(why);
+    root.appendChild(box);
+  });
+})();
+</script>
+
+</body></html>
