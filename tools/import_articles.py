@@ -4,10 +4,12 @@
 - номер, дату и рубрику берёт из оглавления (массив A), описание — из p.deck статьи;
 - убирает личные пункты «Ты. …» (про забеги автора), служебные claude-метатеги;
 - ссылки на claude.ai/artifact/… между статьями переписывает на локальные N.html;
+- чистит внутренние пометки, название курса и «для экзамена» (clean_article.py); строки «ПЕРЕПИСАТЬ» в выводе поправить руками;
 - добавляет noindex и полоску «‹ Все статьи»;
 - пишет articles/N.html и обновляет content/articles.json (существующие записи сохраняет).
 """
 import json, os, re, sys, html
+from clean_article import clean, left
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -54,7 +56,9 @@ def main():
         deck = re.search(r'<p class="deck">(.*?)</p>', s, re.S)
         desc = html.unescape(re.sub(r'<[^>]+>', '', deck.group(1))).strip() if deck else ''
         mins = re.search(r'·\s*(\d+)\s*минут', s)
-        open(os.path.join(out_dir, f'{n}.html'), 'w', encoding='utf-8').write(transform(s, url_to_n))
+        out = clean(transform(s, url_to_n))
+        for l in left(out): print('ПЕРЕПИСАТЬ', n, '|', l)
+        open(os.path.join(out_dir, f'{n}.html'), 'w', encoding='utf-8').write(out)
         idx[n] = {'n': n, 't': meta['t'], 'd': meta['d'], 'k': meta['k'], 'desc': desc, 'min': int(mins.group(1)) if mins else None}
         print('ок', n, meta['t'])
     json.dump([idx[k] for k in sorted(idx)], open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
