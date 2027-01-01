@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.6.1';
+  var APP_VERSION = '1.6.2';
   var STORE_KEY = 'bcs:v1';
   var DAY = 86400000;
   var INTERVALS = [0, 1, 3, 7, 16, 35, 90]; // дни по «коробкам» Лейтнера

@@ -6,6 +6,7 @@ const LAY={[C.bone]:['#6f675c','#a89d8c','#d6cbb8','#f6efe1'],[C.pull]:['#8a2c10
 const xc=document.createElement('canvas');const S={xc:{c:xc,g:xc.getContext('2d')},LAY,c,g,C,
  size(){const p=c.parentNode;if(!p)return;const r=Math.min(devicePixelRatio||1,3);W=p.clientWidth;H=p.clientHeight;c.width=W*r;c.height=H*r;g.setTransform(r,0,0,r,0,0);xc.width=W*r;xc.height=H*r;xc.getContext('2d').setTransform(r,0,0,r,0,0)},
  frame(x0,x1,y0,y1){if(S.zoom&&S.zk>0){const z=S.zoom,e=S.zk*S.zk*(3-2*S.zk);const f=(a,b)=>a+(b-a)*e;x0=f(x0,z[0]-z[2]/2);x1=f(x1,z[0]+z[2]/2);y0=f(y0,z[1]-z[3]/2);y1=f(y1,z[1]+z[3]/2)}S.mute=false;const bg=g.createRadialGradient(W*.5,H*.42,0,W*.5,H*.5,Math.max(W,H)*.72);bg.addColorStop(0,'#252224');bg.addColorStop(1,'#131213');g.fillStyle=bg;g.fillRect(0,0,W,H);k=Math.min((W-16)/(x1-x0),(H-34)/(y1-y0));ox=W/2-k*(x0+x1)/2;oy=(H+26)/2+k*(y0+y1)/2;g.lineCap=g.lineJoin='round';S.busy=S.pl?[[W-112,H-46,112,46]]:[];if(S.d3){S.q=[];Mech.flat.begin(H/k)}},
+ over(){S.busy=[];S.mute=false;g.lineCap=g.lineJoin='round';g.clearRect(0,0,W,H);k=Math.max(1,Math.min(W,H)/170)},
  free(v,ex){S.busy=[];g.lineCap=g.lineJoin='round';Body.dollFree(S.xc.g,v,W,H,ex);g.drawImage(S.xc.c,0,0,W,H);S.mute=true},
  /* силуэт тела вместо палочек: кости из линий после этого не рисуются */
  body(dir,o){S.xc.g.clearRect(0,0,W,H);Body.doll(S.xc.g,dir,[-ox/k,(W-ox)/k,(oy-H)/k,oy/k],W,H,o);g.save();g.globalAlpha=1;g.drawImage(S.xc.c,0,0,W,H);g.restore();S.mute=true},
