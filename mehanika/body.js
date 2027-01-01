@@ -185,4 +185,4 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();view=Object.assign({},vie
 const ids=(re,ly)=>Object.keys(parts).filter(i=>(!ly||parts[i].userData.layer===ly)&&(!re||re.test(i)));
 const proj=p=>{V.set(...p).project(cam);return[(V.x+1)/2*W,(1-V.y)/2*H]};
 const slow=k=>{rd.setPixelRatio(Math.min(rd.getPixelRatio(),k));if(k<=1)key.shadow.radius=2;CW=0;fit();dirty=true};
-return{dproj,slow,skate,props,_:{scene,bones,ji,J,col,parts,M},proj,flat,spear,axis,diaf,glassZ,doll,dollFree,marks,mount,pose,show,go,draw,at,spot,ids,parts,mats:M,get view(){return view}}})();
+return{grip,dproj,slow,skate,props,_:{scene,bones,ji,J,col,parts,M},proj,flat,spear,axis,diaf,glassZ,doll,dollFree,marks,mount,pose,show,go,draw,at,spot,ids,parts,mats:M,get view(){return view}}})();
