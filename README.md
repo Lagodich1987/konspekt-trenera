@@ -77,6 +77,6 @@ python3 tools/import_articles.py <оглавление.html> <статья.html>
 
 ## 3D-анатомия (`anatomiya/`)
 
-`data.js` — 84 структуры (названия, работа, крепление, упражнения, «Сверх курса»), `model.js` — модель тела, `app.js` — просмотр и карточки. Прямые ссылки: `anatomiya/#gluteus_maximus`, `anatomiya/#cards-n` (колода). Модель: human-muscle-rig © 2026 Robin Neubauer, CC BY 4.0, на основе BodyParts3D © DBCLS, CC BY 4.0. Указание авторов убирать нельзя.
+`data.js` — 84 структуры (названия, работа, крепление, упражнения, «Сверх курса»), `model3.js` — модель тела, `app3.js` — просмотр и карточки. Прямые ссылки: `anatomiya/#gluteus_maximus`, `anatomiya/#cards-n` (колода). Мышцы и кости: Z-Anatomy, CC BY-SA 4.0, сетка упрощена, добавлены волокна, сухожилия и тени; изменённая модель на тех же условиях. Основа: BodyParts3D, © The Database Center for Life Science. Указание авторов убирать нельзя. «Изолировать» и «Убрать» в `app3.js`; упражнения со значком ▶ открывают `mehanika/` поверх тела. При смене `model3.js` или `fib3.js` поднять HEAVY в `sw.js`.
 
 Тяжёлые файлы (`lib/three.min.js`, `anatomiya/model.js`, картинки мультиков) лежат в отдельном кэше `HEAVY` в `sw.js`. Изменил такой файл — подними номер кэша.
