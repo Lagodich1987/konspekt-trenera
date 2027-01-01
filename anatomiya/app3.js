@@ -35,6 +35,9 @@ function build(){const fb=atob(FIB.b64),F=new Int8Array(fb.length);for(let i=0;i
 let layer=0,sel=null,view={az:-20,el:4,d:4.1,x:0,y:.73,z:.09},goal=null,dirty=true;
 const HOME={az:-20,el:4,d:4.1,x:0,y:.73,z:.09};
 /* одна выбранная структура: «изолировать» делает остальное прозрачным, «убрать» прячет её, чтобы увидеть, что под ней */
+const wipe=async()=>{try{for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()};
+function heal(e){console.error(e);const w=$('#wait');if(!w)return;let n=1;try{n=+(sessionStorage.getItem('re3t')||0);sessionStorage.setItem('re3t',n+1)}catch(x){}if(!n){w.textContent='Обновляю файлы…';wipe();return}
+  const miss=['MODEL','FIB','Myo','THREE'].filter(k=>!window[k]);w.innerHTML='<span>Тело не загрузилось: '+(miss.length?'не дошёл файл модели':'ошибка показа')+'.<br><button id="again" style="min-height:48px;padding:0 20px;margin:14px 0;border:0;border-radius:14px;background:var(--ink);color:#1a1614;font-weight:600">Загрузить ещё раз</button><br><small>'+esc(miss.join(', ')||String(e&&e.message||e)).slice(0,160)+'</small></span>';$('#again').onclick=()=>{w.textContent='Загружаю…';wipe()}}
 let iso=true;const gone=[];
 function paint(){
   const ids=sel?new Set(sel.ids||[sel.base]):null,bone=sel&&[...ids].some(i=>(byBase[i]||[]).some(p=>p.userData.layer==='bones')),I=iso||tab==='cards',hid=new Set(tab==='cards'?[]:gone.flatMap(g=>g.ids)),lay=sel?(bone?2:sel.deep||[...ids].every(i=>!top.has(i))?Math.max(1,Math.min(layer,1)):layer===2?0:layer):layer;
@@ -144,6 +147,6 @@ $('#tabs').onclick=e=>goTab(e.target.closest('button'));
 /* ссылки из конспекта: #gluteus_maximus открывает мышцу, #cards-n открывает колоду */
 function link(){const h=location.hash.slice(1),d=of[h],m=h.match(/^cards-(\w+)$/);if(d){if(tab!=='body')goTab($('#tabs [data-t=body]'));show(d)}else if(m&&(GROUPS[m[1]]||m[1]==='all')){deck=m[1];{const b=$(`#deck [data-k="${deck}"]`);press('#deck',b);setTimeout(()=>b.parentNode.scrollLeft=b.offsetLeft-60)}if(tab==='cards')start();else goTab($('#tabs [data-t=cards]'))}}
 addEventListener('hashchange',link);
-setTimeout(()=>{try{iso=!K.solid;build();$('#wait').remove();mount($('#stage'));paint();tick();link();if(!sel&&tab==='body'&&!K.hint)$('#tip').hidden=false}catch(e){$('#wait').textContent='Не получилось показать модель на этом устройстве. Карточки с текстом работают.';console.error(e)}},30);
+setTimeout(()=>{try{iso=!K.solid;build();try{sessionStorage.removeItem('re3t')}catch(e){}$('#wait').remove();mount($('#stage'));paint();tick();link();if(!sel&&tab==='body'&&!K.hint)$('#tip').hidden=false}catch(e){heal(e)}},30);
 window.__a={show:n=>show(D.find(d=>d.ids[0]===n)),D,parts,byBase,pick:n=>pick(D.find(d=>d.ids[0]===n),true)};
 }
