@@ -35,6 +35,8 @@ def transform(s, url_to_n):
     for u, n in url_to_n.items():
         s = s.replace(u, f'{n}.html')
     s = re.sub(r'target="_blank"(\s+rel="[^"]*")?(?=[^>]*href="\d+\.html")', '', s)
+    if '<body' not in s:  # нет <body>: иначе пропадают ширина под телефон и кнопка «назад»
+        i = s.index('<main'); s = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}</style>' + s[:i] + '</head><body>' + s[i:] + '</body></html>'
     s = s.replace('<head>', '<head><meta name="robots" content="noindex, nofollow">', 1)
     s = re.sub(r'(<body[^>]*>)', r'\1' + BAR.replace('\\', '\\\\'), s, count=1)
     return s
