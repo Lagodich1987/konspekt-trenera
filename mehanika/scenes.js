@@ -234,7 +234,7 @@ const raise=[{h:'Гантель или блок: где тяжело',t:'Ган�
  n:'Для роста, похоже, всё равно: за 8 недель у 24 тренированных людей средняя дельта выросла одинаково на гантели и на блоке. Блок здесь стоит чуть ниже таза, выше или ниже кривая будет другой.',src:['Larsen, 2025','https://www.frontiersin.org/articles/10.3389/fphys.2025.1611468/full'],
  view:fV,show:rz({pull:both('deltoid_lateral'),help:both('supraspinatus')}),props:['db_l'],arr:raArr,pose:t=>({name:'raise',t}),ends:['внизу','в сторону'],fmt:t=>'рука '+round(t*96)+'°',draw:t=>raDraw(t,0)},
 {h:'Кто поднимает, а кто держит',t:'Поднимает средняя дельта, надостная помогает с самого начала. Остальная манжета держит шар в суставе, трапеция и зубчатая поворачивают лопатку.',
- n:'Роли расставил по анатомии и лекциям, это не замер активности. Чем тяжелее гантель, тем больше трапеция поднимает плечи к ушам.',legend:0,
+ n:'Роли расставлены по анатомии, это не замер активности. Чем тяжелее гантель, тем больше трапеция поднимает плечи к ушам.',legend:0,
  view:fV,show:rz({pull:both('deltoid_lateral'),help:both('supraspinatus deltoid_anterior deltoid_posterior'),hold:both('infraspinatus teres_minor subscapularis serratus_anterior trapezius_upper trapezius_lower')}),props:['db_l','db_r'],arr:()=>[down(grip('l'),.2),down(grip('r'),.2)],pose:t=>({name:'raise',t}),ends:['внизу','в сторону'],fmt:t=>'рука '+round(t*96)+'°',draw:t=>raDraw(t,1)}];
 /* ---------- мёртвый жук на валике ---------- */
 Object.assign(SW,{a:0,h:0,l:0});Object.assign(SWT,{a:0,h:0,l:0});
@@ -624,7 +624,7 @@ squat[0].n=(squat[0].n||'')+' Если увести таз дальше наза
 raise[1].n=(raise[1].n||'')+' С гантелью тяжелее всего на горизонтали. Трос с нижнего блока тянет вбок, и с ним тяжело сразу, а наверху легче.';
 /* резинки куклы: только главные мышцы упражнения */
 const RB=(L,ids)=>{for(const x of [].concat(L))x.rb=ids.split(' ')};RB(squat,'quad glute ham back sol');RB(squat[2],'quad glute back');RB(squat[0],'quad glute');RB(squat[1],'quad glute');RB(rdl,'ham glute back');RB(rdl[0],'ham glute');RB(rdl[2],'quad ham glute back sol');RB(Ex.row,'lat dp back');RB(Ex.pull,'lat');RB(Ex.bench,'pec tri');RB(Ex.ohp,'dl tri');RB(Ex.curl,'bi');RB(Ex.push,'tri');RB(Ex.legext,'quad');RB(Ex.legcurl,'ham');RB(core[0],'abs');RB(core[1],'back glute');RB(core[2],'obl gmed');RB(core[3],'obl iob');RB(core[4],'abs glute');RB(raise[0],'dl');RB(raise[1],'dl tu');RB(zhuk,'abs hf lat2');RB(run,'calfs');
-/* вывод под каждым экраном осей: куда вошло копьё → ось → плоскость → что за движение. Термины как в лекции 1 (ось перпендикулярна плоскости) */
+/* вывод под каждым экраном осей: куда вошло копьё → ось → плоскость → что за движение. Термины: (ось перпендикулярна плоскости) */
 const AXN={s:['фронтальная','сагиттальная'],f:['сагиттальная','фронтальная'],v:['вертикальная','горизонтальная']},AXD={
 plosk:[['s','сбоку, сквозь оба плеча','сгибание и разгибание'],['f','спереди, сквозь плечо','отведение и приведение, наклон вбок'],['v','через макушку','повороты'],0],
 kzhivot:[['s','в бок','сгибание и разгибание корпуса'],['f','в живот','наклон вбок'],['v','в макушку','поворот корпуса']],
