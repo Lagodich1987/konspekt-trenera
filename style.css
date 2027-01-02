@@ -289,3 +289,5 @@ h2.section { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; 
 .look { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
 .look span { font-size: 13px; color: var(--muted); }
 .look a { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 13px; border-radius: 20px; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 14.5px; line-height: 1.2; text-decoration: none; }
+
+.g3.body3{grid-template-columns:1fr;margin-top:18px}.g3.body3 img{aspect-ratio:16/9;object-fit:cover}

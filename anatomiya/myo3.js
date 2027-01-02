@@ -31,5 +31,5 @@ s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>
 vec3 tn=mix(vec3(.62,.41,.22),vec3(1.),smoothstep(.12,.8,oc));diffuseColor.rgb*=mix(.3,1.,oc)*tn*(1.+(n1-.5)*.3+BV*.13);`)
 .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+BV*.18,.3,1.);')
 .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-{vec3 q=-vViewPosition,sx=dFdx(q),sy=dFdy(q);float hx=dFdx(HV),hy=dFdy(HV);vec3 k1=cross(sy,normal),k2=cross(normal,sx);float dt=dot(sx,k1);vec3 g=sign(dt)*(hx*k1+hy*k2)*.0006;normal=normalize(abs(dt)*normal-g);}`)};m.customProgramCacheKey=()=>'bone';return m};
+{vec3 q=-vViewPosition,sx=dFdx(q),sy=dFdy(q);float hx=dFdx(HV),hy=dFdy(HV);vec3 k1=cross(sy,normal),k2=cross(normal,sx);float dt=dot(sx,k1);vec3 g=sign(dt)*(hx*k1+hy*k2)*.00035;normal=normalize(abs(dt)*normal-g);}`)};m.customProgramCacheKey=()=>'bone';return m};
 return{skin,fill,bone}})();

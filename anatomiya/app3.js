@@ -12,14 +12,14 @@ const key=new THREE.DirectionalLight(0xfff3e6,1.5),rim=new THREE.DirectionalLigh
 /* студийный свет: три мягких окна */
 const studio=r=>{const e=new THREE.Scene(),b=(w,h,x,y,z,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};e.add(new THREE.Mesh(new THREE.SphereGeometry(12,24,16),new THREE.MeshBasicMaterial({color:0x17161a,side:1})));b(7,4,-5,6,5,0xfff4e8,3.2);b(3,8,8,1,1,0xffd9c4,1.7);b(8,2.5,0,2,-8,0xdfe7ff,2.2);b(10,10,0,-7,0,0x2a2220,1);const p=new THREE.PMREMGenerator(r),t=p.fromScene(e,.035).texture;p.dispose();return t};scene.environment=studio(rd);
 const mat=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:new THREE.Color(c).convertSRGBToLinear(),vertexColors:true,roughness:.43,metalness:0,envMapIntensity:.8},o));
-const M={muscle:mat(0xa8463c),bone:mat(0xe3d3b0,{roughness:.56}),soft:mat(0xe3dac6,{roughness:.36,side:2}),lig:mat(0xcdbb97,{roughness:.42,side:2}),sheath:mat(0xe8dfcc,{roughness:.3,side:2,transparent:true,opacity:.42,depthWrite:false}),shell:mat(0x8a7a73),mut:mat(0x7d5a54,{roughness:.66}),sel:mat(0xc2402e,{emissive:0x5c1206,emissiveIntensity:.12,roughness:.36}),work:mat(0xb03a2c,{emissive:0xff4a18,emissiveIntensity:.05,roughness:.36}),
+const M={muscle:mat(0xa8463c),bone:mat(0xe3d3b0,{roughness:.56}),soft:mat(0xe3dac6,{roughness:.36,side:2}),lig:mat(0xb4d2dc,{roughness:.42,side:2}),sheath:mat(0xe8dfcc,{roughness:.24,side:0,transparent:true,opacity:.2,depthWrite:false}),shell:mat(0x8a7a73),mut:mat(0x7d5a54,{roughness:.66}),sel:mat(0xc2402e,{emissive:0x5c1206,emissiveIntensity:.12,roughness:.36}),work:mat(0xb03a2c,{emissive:0xff4a18,emissiveIntensity:.05,roughness:.36}),
  nerve:mat(0xf0c43c,{roughness:.42,emissive:0x5a3c00,emissiveIntensity:.35}),nsel:mat(0xffe27a,{roughness:.35,emissive:0xff9a10,emissiveIntensity:.55}),ndim:mat(0x8d7a45,{roughness:.6}),brain:mat(0xd9a69a,{roughness:.5}),glass:mat(0xe3d3b0,{transparent:true,opacity:.2,depthWrite:false,roughness:.4}),
  ghost:mat(0xe3a898,{transparent:true,opacity:.2,depthWrite:false}),gbone:mat(0xe9dcc2,{transparent:true,opacity:.5,depthWrite:false,roughness:.5}),dim:mat(0x9b9484,{roughness:.7})};
 /* призрак: в середине почти прозрачный, по краю виден контур */
 const veil=(m,k)=>{m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','float rim=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));gl_FragColor=vec4(outgoingLight,diffuseColor.a*mix('+k+',1.,rim*rim));')};m.customProgramCacheKey=()=>'veil'+k;return m};veil(M.ghost,'.12');veil(M.gbone,'.3');veil(M.glass,'.45');
 Myo.bone(rd,M.bone);Myo.bone(rd,M.dim);
 /* Волокна: направление посчитано от начала мышцы к креплению (уравнение Лапласа, как у Choi и Blemker, 2013) */
-Myo.skin(rd,M.muscle,{k:'m',lo:0x6e1b17,hi:0xb9453a,sheen:.4,bump:.0009});Myo.skin(rd,M.mut,{k:'d',lo:0x352220,hi:0x6a4a44,ten:.42,bump:.0008});Myo.skin(rd,M.sel,{k:'s',lo:0x8a2118,hi:0xd94e3a,sheen:.35,bump:.0009});Myo.skin(rd,M.work,{k:'w',bump:.0009});Myo.skin(rd,M.soft,{k:'c',lo:0xbcae93,hi:0xe3d8c0,ten:.01,bump:.0007});Myo.skin(rd,M.lig,{k:'l',lo:0xa08c68,hi:0xd6c49e,ten:.01,bump:.0007});Myo.skin(rd,M.sheath,{k:'h',lo:0xbcae93,hi:0xe8dfcc,ten:.01,bump:.0007});
+Myo.skin(rd,M.muscle,{k:'m',lo:0x54130f,hi:0xa63c31,sheen:.3,bump:.0008});Myo.skin(rd,M.mut,{k:'d',lo:0x352220,hi:0x6a4a44,ten:.42,bump:.0008});Myo.skin(rd,M.sel,{k:'s',lo:0x8a2118,hi:0xd94e3a,sheen:.35,bump:.0009});Myo.skin(rd,M.work,{k:'w',bump:.0009});Myo.skin(rd,M.soft,{k:'c',lo:0xbcae93,hi:0xe3d8c0,ten:.01,bump:.0007});Myo.skin(rd,M.lig,{k:'l',lo:0x6f98a8,hi:0xc4e0e8,ten:.01,bump:.0007});Myo.skin(rd,M.sheath,{k:'h',lo:0xbcae93,hi:0xe8dfcc,ten:.01,bump:.0007});
 const parts=[], byBase={};
 const top=new Set(('rectus_abdominis external_oblique latissimus_dorsi trapezius_upper trapezius_middle trapezius_lower pectoralis_major_clavicular pectoralis_major_sternocostal pectoralis_major_abdominal sternocleidomastoid deltoid_anterior deltoid_lateral deltoid_posterior biceps_brachii_long biceps_brachii_short triceps_long triceps_lateral brachioradialis flexor_carpi_radialis palmaris_longus flexor_carpi_ulnaris flexor_digitorum_superficialis extensor_carpi_radialis_longus extensor_digitorum extensor_carpi_ulnaris gluteus_maximus tensor_fasciae_latae sartorius rectus_femoris vastus_lateralis adductor_longus gracilis biceps_femoris_long semitendinosus gastrocnemius_medial gastrocnemius_lateral tibialis_anterior extensor_digitorum_longus fibularis_longus thoracolumbar_fascia iliotibial_tract linea_alba plantar_aponeurosis').split(' '));
 const D=window.DATA, of={}; D.forEach((d,i)=>{d.n=i;d.ids.forEach(x=>of[x]=d)});
@@ -33,7 +33,7 @@ function build(){const fb=atob(FIB.b64),F=new Int8Array(fb.length);for(let i=0;i
     let o=off;const q=new Uint16Array(u.buffer,o,nv*3);o+=nv*6;const ix=new Uint16Array(u.buffer,o,nt*3);o+=nt*6;
     const nn=new Int8Array(u.buffer,o,nv*3);o+=nv*3;const sh=new Uint8Array(u.buffer,o,nv);
     const p=new Float32Array(nv*3),c=new Float32Array(nv*3);
-    for(let i=0;i<nv;i++)for(let k=0;k<3;k++){p[i*3+k]=m.lo[k]+q[i*3+k]/65535*(m.hi[k]-m.lo[k]);c[i*3+k]=.2+.8*Math.pow(sh[i]/255,1.35)}
+    for(let i=0;i<nv;i++)for(let k=0;k<3;k++){p[i*3+k]=m.lo[k]+q[i*3+k]/65535*(m.hi[k]-m.lo[k]);c[i*3+k]=.1+.9*Math.pow(sh[i]/255,1.7)}if(layer==='lig')for(let i=0;i<nv*3;i++)p[i]+=nn[i]/127*.0009;if(layer==='muscles'){let z=0;for(const q of id.replace(/_r$/,''))z=(z*31+q.charCodeAt(0))>>>0;const t=[.86+(z%29)/29*.26,.84+(z%23)/23*.3,.84+(z%19)/19*.3];for(let i=0;i<nv*3;i++)c[i]*=t[i%3]}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',new THREE.BufferAttribute(nn,3,true));g.setAttribute('color',new THREE.BufferAttribute(c,3));g.setIndex(new THREE.BufferAttribute(ix,1));{const a=FIB.at[id],f=new Int8Array(nv*3),t=new Uint8Array(nv);if(a!==undefined){f.set(F.subarray(a,a+nv*3));for(let i=0;i<nv;i++)t[i]=F[a+nv*3+i]}if(layer!=='bones'&&1||layer==='muscles')Myo.fill(p,f);g.setAttribute('fib',new THREE.BufferAttribute(f,3,true));g.setAttribute('ten',new THREE.BufferAttribute(t,1,true))}g.computeBoundingBox();g.computeBoundingSphere();
     const base=id.replace(/_[lr]$/,''),me=new THREE.Mesh(g);me.userData={id,base,layer,la,left:id.endsWith('_l')};scene.add(me);parts.push(me);(byBase[base]=byBase[base]||[]).push(me);if(m.v===2&&/_r$/.test(id)){const ml=new THREE.Mesh(g);ml.scale.x=-1;ml.userData={id:base+'_l',base,layer,la,left:true};scene.add(ml);parts.push(ml);byBase[base].push(ml)}
   }
@@ -51,15 +51,15 @@ function paint(){
   const att=new Set(sel&&sel.ids?ATT[sel.ids[0]]||[]:[]),nl=layer===3&&!sel&&tab==='body';
   for(const p of parts){const u=p.userData,on=ids&&ids.has(u.base);let vis=true,mt;
     if(on)mt=u.layer==='muscles'||u.layer==='bones'?M.sel:M.csel;
-    else if(u.layer==='bones')mt=bone?(I?M.gbone:M.dim):sel&&I?M.gbone:nl&&/^(skull|mandible)$/.test(u.base)?M.glass:M.bone;
+    else if(u.layer==='bones')mt=bone?(I?M.gbone:layer===2?M.bone:M.dim):sel&&I?M.gbone:nl&&/^(skull|mandible)$/.test(u.base)?M.glass:M.bone;
     else if(nl){vis=false;mt=M.bone}
-    else if(u.layer==='lig'){mt=M.lig;vis=!bone&&lay>0&&!(sel&&I)}
+    else if(u.layer==='lig'||lay===2&&/^(patellar_ligament|inguinal_ligament|long_plantar_ligament)$/.test(u.base)){mt=M.lig;vis=(!bone||layer===2)&&lay>0&&!(sel&&I)}
     else if(u.base==='rectus_sheath'){mt=M.sheath;vis=lay===0&&!(sel&&I)&&!(ids&&ids.has('rectus_abdominis'))}
     else if(u.base==='io_sheath'&&!(sel&&I)){mt=M.soft;vis=lay===1&&!(ids&&ids.has('transversus_abdominis'))}
     else if(sel&&I){mt=att.has(u.base)?(FOG.has(u.base)?M.fog:M.soft):M.ghost;vis=!bone||u.layer==='muscles'}
     else{mt=u.layer==='muscles'?(sel?M.mut:M.muscle):M.soft;if(lay===2)vis=false;else if(lay===1)vis=!top.has(u.base)&&!/^(patellar_retinacula|palmar_ap|epicranial|extensor_ret|ankle_ret)/.test(u.base)}
     if(u.layer==='shell'||hid.has(u.base))vis=false;if(mo)vis=false;p.visible=vis;p.material=mt;p.renderOrder=mt===M.ghost||mt===M.gbone||mt===M.fog?2:mt===M.sheath?1:0}
-  npaint();
+  npaint();dress();
   bar();dirty=true}
 function bar(){const c=tab==='cards',n=gone.length;$('#layers').hidden=(!!sel||!!mo||!!nsel)&&!c;$('#one').hidden=!sel||c||!!mo;$('#iso').setAttribute('aria-pressed',iso);$('#undo').hidden=!n||c;$('#all').hidden=n<2;if(n)$('#back').textContent='↩ Вернуть: '+gone[n-1].n}
 function frameFor(d){
@@ -78,10 +78,25 @@ function tick(now){requestAnimationFrame(tick);mtick(now||0);
   const a=view.az*Math.PI/180,e=view.el*Math.PI/180,ce=Math.cos(e);
   let d=view.d;if(view===HOME||d>=4.09){const t=Math.tan(14*Math.PI/180);d=Math.max(d,.78/(2*t*cam.aspect))}
   cam.position.set(view.x+Math.sin(a)*ce*d,view.y+Math.sin(e)*d,view.z+Math.cos(a)*ce*d);cam.lookAt(view.x,view.y,view.z);
-  key.position.set(Math.sin(a-.6)*3,3+view.y,Math.cos(a-.6)*3);rim.position.set(Math.sin(a+2.5)*3,2,Math.cos(a+2.5)*3);
+  key.position.set(Math.sin(a-.6)*3,3+view.y,Math.cos(a-.6)*3);rim.position.set(Math.sin(a+2.5)*3,2,Math.cos(a+2.5)*3);cool.position.set(Math.sin(a-2.35)*3,1.6,Math.cos(a-2.35)*3);
   if(sig.visible)sig.material.uniforms.h.value=canvas.height;rd.render(scene,cam)}
+/* ---------- вид: глаза, пол, свет ---------- */
+const eyes=[];{const g=new THREE.SphereGeometry(.0119,48,40),n=g.attributes.position.count,c=new Float32Array(n*3),P=g.attributes.position,v=new THREE.Vector3(),C=h=>new THREE.Color(h).convertSRGBToLinear(),W=C(0xe9e1d6),R=C(0xb98a7c),I0=C(0x2e1c12),I1=C(0x7a5230),K=C(0x050404);
+  for(let i=0;i<n;i++){v.fromBufferAttribute(P,i).normalize();const a=Math.acos(Math.min(1,v.z));let q=a<.17?K.clone():a<.44?I1.clone().lerp(I0,Math.abs((a-.3)/.14)):W.clone().lerp(R,Math.max(0,Math.min(1,(a-.8)/.7)));c.set([q.r,q.g,q.b],i*3);/* роговица чуть выпуклая */if(a<.46)P.setXYZ(i,...v.multiplyScalar(.0119+.0011*(1-(a/.46)**2)).toArray())}
+  g.setAttribute('color',new THREE.BufferAttribute(c,3));g.computeVertexNormals();const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.12,metalness:0,envMapIntensity:1.1});
+  const lid=new THREE.MeshStandardMaterial({color:C(0x7d2a22),roughness:.5,side:2,envMapIntensity:.7});
+  for(const s of[-1,1]){const e=new THREE.Mesh(g,m);e.position.set(s*.0325,1.5088,.0592);e.visible=false;scene.add(e);eyes.push(e);
+    /* веки: без них взгляд испуганный */
+    for(const [t0,t1]of[[0,74],[112,180]]){const l=new THREE.Mesh(new THREE.SphereGeometry(.0129,40,18,0,Math.PI*2,t0*Math.PI/180,(t1-t0)*Math.PI/180),lid);l.position.copy(e.position);l.rotation.z=s*-.09;l.visible=false;scene.add(l);eyes.push(l)}}}
+/* мягкое пятно света на полу и тень под стопами */
+const floor_=(()=>{const k=512,cv=document.createElement('canvas');cv.width=cv.height=k;const x=cv.getContext('2d'),g=x.createRadialGradient(k/2,k/2,0,k/2,k/2,k/2);g.addColorStop(0,'rgba(150,118,98,.5)');g.addColorStop(.45,'rgba(96,74,64,.28)');g.addColorStop(1,'rgba(40,32,30,0)');x.fillStyle=g;x.fillRect(0,0,k,k);
+  const sh=(px,pz,rx,rz,a)=>{x.save();x.translate(k/2+px*k/1.7,k/2+pz*k/1.7);x.scale(rx*k/1.7,rz*k/1.7);const q=x.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,`rgba(6,4,4,${a})`);q.addColorStop(.55,`rgba(6,4,4,${a*.55})`);q.addColorStop(1,'rgba(6,4,4,0)');x.fillStyle=q;x.fillRect(-1,-1,2,2);x.restore()};
+  sh(0,.03,.34,.22,.55);for(const s of[-1,1])sh(s*.095,.055,.085,.17,.85);
+  const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;const m=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.7),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.position.y=-.0745;m.renderOrder=-1;scene.add(m);return m})();
+const cool=new THREE.DirectionalLight(0xa9c4e6,.75);scene.add(cool);
+function dress(){const solid=!mo&&!(sel&&(iso||tab==='cards'))&&!(sel&&sel.g==='b');for(const e of eyes)e.visible=solid&&(layer<2||!!sel)&&!gone.some(g=>g.ids.includes('face_muscles'));floor_.visible=tab==='body'&&view.el>-4}
 /* ---------- движение и нервный сигнал прямо на теле ---------- */
-const V0='?v=10',need={},lib=(f,k)=>need[f]||(need[f]=new Promise((ok,no)=>{if(window[k])return ok();const s=document.createElement('script');s.src=f+V0;s.onload=()=>window[k]?ok():no(Error(f));s.onerror=()=>{need[f]=0;no(Error(f))};document.head.append(s)}));
+const V0='?v=11',need={},lib=(f,k)=>need[f]||(need[f]=new Promise((ok,no)=>{if(window[k])return ok();const s=document.createElement('script');s.src=f+V0;s.onload=()=>window[k]?ok():no(Error(f));s.onerror=()=>{need[f]=0;no(Error(f))};document.head.append(s)}));
 const un64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 /* нервы: свой файл, грузится при первом нажатии */
 const nerv=[],NB={};let nOn=false;
@@ -264,7 +279,7 @@ const goTab=b=>{if(!b||b.dataset.t===tab)return;if(mo)mstop(true);nsel=null;iso=
   if(tab==='body'){gone.length=0;mount($('#stage'));sel=null;$('#info').hidden=true;layer=0;press('#layers',$('#layers button'));paint();go(HOME,true)}else start()};
 $('#tabs').onclick=e=>goTab(e.target.closest('button'));
 /* ссылки из конспекта: #gluteus_maximus открывает мышцу, #cards-n открывает колоду */
-function link(){const h=location.hash.slice(1),d=of[h],m=h.match(/^cards-(\w+)$/);if(d){if(tab!=='body')goTab($('#tabs [data-t=body]'));show(d);byLink=d}else if(m&&(GROUPS[m[1]]||m[1]==='all')){deck=m[1];{const b=$(`#deck [data-k="${deck}"]`);press('#deck',b);setTimeout(()=>b.parentNode.scrollLeft=b.offsetLeft-60)}if(tab==='cards')start();else goTab($('#tabs [data-t=cards]'))}}
+function link(){const h=location.hash.slice(1),d=of[h],m=h.match(/^cards-(\w+)$/);if(d){if(tab!=='body')goTab($('#tabs [data-t=body]'));show(d);byLink=d}else if(h==='bones'||h==='nerves'){if(tab!=='body')goTab($('#tabs [data-t=body]'));$('#layers [data-l="'+(h==='bones'?2:3)+'"]').click()}else if(m&&(GROUPS[m[1]]||m[1]==='all')){deck=m[1];{const b=$(`#deck [data-k="${deck}"]`);press('#deck',b);setTimeout(()=>b.parentNode.scrollLeft=b.offsetLeft-60)}if(tab==='cards')start();else goTab($('#tabs [data-t=cards]'))}}
 addEventListener('hashchange',link);
 setTimeout(()=>{try{build();try{sessionStorage.removeItem('re3t')}catch(e){}$('#wait').remove();mount($('#stage'));paint();tick();link();if(!sel&&tab==='body'&&!K.hint)$('#tip').hidden=false}catch(e){heal(e)}},30);
 window.__a={tapshow:n=>show(D.find(d=>d.ids[0]===n),true),move:()=>$("#mgo").click(),at:c=>{mplay(false);mo.in=1;mo.c=c;mframe()},zoom:n=>mview(n,true),view:(az,el,d,y,x=0,z=.0)=>{sel=null;paint();go({az,el,d,x,y,z},true)},show:n=>show(D.find(d=>d.ids[0]===n)),D,parts,byBase,pick:n=>pick(D.find(d=>d.ids[0]===n),true)};
