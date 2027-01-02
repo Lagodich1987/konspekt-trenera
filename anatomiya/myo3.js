@@ -11,10 +11,10 @@ precision highp sampler3D;uniform sampler3D uN;varying vec3 vF,vO;varying float 
 float lic(vec3 p,vec3 d,float s,float len){float a=0.;for(int i=0;i<12;i++){a+=texture(uN,(p+d*len*(float(i)/11.-.5))*s).r;}return clamp((a/12.-.5)*4.6,-1.,1.);}`)
 .replace('#include <color_fragment>',`#include <color_fragment>
 if(dot(vF,vF)>.2){const mat3 RT=mat3(.6943,.5345,-.4819,-.6263,.7788,-.0386,.3547,.3286,.8754);vec3 d=RT*normalize(vF),pO=RT*vO;float a=lic(pO,d,4.4,.058),b=lic(pO+3.1,d,8.5,.031),e=lic(pO+7.7,d,17.,.0155);
-FV=clamp(a*.46+b*.36+e*.24,-1.,1.);
-TN=smoothstep(.3,.72,vT+FV*.2);vec3 tint=diffuseColor.rgb/max(vec3(.02),vColor);float h=smoothstep(-.7,.55,FV);
+FV=clamp(a*.26+b*.38+e*.36,-1.,1.);
+TN=smoothstep(.34,.66,vT+(a*.22+b*.13));vec3 tint=diffuseColor.rgb/max(vec3(.02),vColor);float h=smoothstep(-.7,.55,FV);
 vec3 fl=mix(${o.lo?c(o.lo):'tint*.24'},${o.hi?c(o.hi):'tint*1.3'},h);${o.lo?`fl*=UT;`:''}
-diffuseColor.rgb=mix(fl,vec3(.78,.71,.6)*(1.+FV*.22),TN*${(o.ten||.95).toFixed(2)})*vColor;${o.sheen?`float fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),3.);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.38,.33)*vColor,fr*${o.sheen});`:''}}`)
+diffuseColor.rgb=mix(fl,vec3(.76,.7,.585)*(1.+FV*.16),TN*${(o.ten||.95).toFixed(2)})*vColor;${o.sheen?`float fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),3.);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.42,.36)*vColor,fr*${o.sheen});`:''}}`)
 .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
 roughnessFactor=clamp(roughnessFactor-FV*.12+TN*.08,.2,1.);`)
 .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>

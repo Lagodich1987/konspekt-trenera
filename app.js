@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var APP_VERSION = '1.7.1';
+  var APP_VERSION = '1.8.0';
   var STORE_KEY = 'bcs:v1';
   var DAY = 86400000;
   var INTERVALS = [0, 1, 3, 7, 16, 35, 90]; // дни по «коробкам» Лейтнера
@@ -354,7 +354,7 @@
       '</div><h2 class="section">Мышцы</h2><div class="g3">' +
       tile3d(M + 'mzhivot-1', T + 'mysh.jpg', 'Каждая мышца отдельно', '43 главные мышцы: откуда, куда и что делают') +
       tile3d('anatomiya/', T + 'telo.jpg', 'Тело целиком', 'Покрути и нажми на любую мышцу') +
-      tile3d('anatomiya/#cards-all', T + 'kart.jpg', 'Карточки', 'Вопрос, а на обороте мышца в 3D. Есть по-испански', 'проверь себя') +
+      tile3d('anatomiya/#cards-all', T + 'kart.jpg', 'Карточки', 'Вопрос, а на обороте мышца в 3D. Есть и на латыни', 'проверь себя') +
       tile3d(M + 'kugadai-1', T + 'ugad.jpg', 'Угадай', 'Где копьё? <u data-h="' + M + 'mugadai-1">А какая мышца?</u>', 'проверь себя') +
       '</div><h2 class="section">Энергия</h2><div class="g3">' +
       tile3d('karta/#films', 'karta/p-mito.jpg', 'Мультики', 'Гликоген, жир, лактат, митохондрия, нерв') +
