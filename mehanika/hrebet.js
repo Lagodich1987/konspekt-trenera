@@ -53,3 +53,9 @@ if(window.SCENES)(()=>{const g=i=>SCENES.find(c=>c.id===i),mv=(a,b)=>{const x=g(
  g('svyaz').q=1;mv('svyaz','nogap');Object.assign(g('plecho'),{q:2,n:'Манжета',k:'манжета'});mv('plecho','mruka');g('korset').q=2;mv('korset','mugadai');
  g('gruz').n='Где тяжело';mv('gruz','moment');mv('plmy','moment');
  const O=[1,2,4,5,0,3,6],A=SCENES.map((c,i)=>[O.indexOf(c.q),i,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);SCENES.splice(0,SCENES.length,...A)})();
+
+/* один человек на все мультики (Лёша, 02.01.2027). Деревянный показывает принцип на базовых движениях, остальные мышцы живут на теле. Старые экраны открываются по ссылкам, но в меню их нет */
+if(window.SCENES)(()=>{const g=i=>SCENES.find(c=>c.id===i);if(!g('mruka')||g('baza'))return;const B=window.BAZA=['mruka-1','mruka-4','mplecho-3','mplecho-1','mspina-1','mzhivot-1','mtaz-1','mbedro-1','mbedro-3','mgolen-1'],at=x=>{const[a,b]=x.split('-');return g(a).s[b-1]};
+ B.forEach((x,i)=>{if(CAPS[x])CAPS['baza-'+(i+1)]=CAPS[x]});const i=SCENES.findIndex(c=>c.q===2),s=B.map(at);for(const c of SCENES)if(/^m(zhivot|spina|plecho|ruka|taz|bedro|golen)$/.test(c.id))c.hid=1;SCENES.splice(i,0,{id:'baza',n:'Как тянет мышца',k:'мышцы',s,q:2});
+ /* рука и нога не висят в воздухе: рычаги тоже на целом человеке */
+ const sk=at('prised-1').show.bone;for(const x of['gruz-1','plmy-1','plmy-3','rychag-2','rychag-3','rychag-4']){const o=at(x);if(o&&o.show)o.show={...o.show,bone:sk}}})();
